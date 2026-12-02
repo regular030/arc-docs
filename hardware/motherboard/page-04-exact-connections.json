@@ -1,0 +1,799 @@
+{
+  "updatedOn": "2026-12-02",
+  "status": "Concrete internally reviewed wiring proposal; native schematic, firmware and receiving controllers not released",
+  "nativeSchematicEdited": false,
+  "rail": "LOGIC_3V3",
+  "refsNote": "U401–U407 / R401–R423 / C401–C410 / J401–J402 are proposed guide references; annotate consistently in EasyEDA",
+  "circuits": [
+    {
+      "ref": "U401",
+      "part": "C6820",
+      "title": "HC14 · STOP sensing, ARM edge and output disable",
+      "pins": [
+        {
+          "pin": 1,
+          "name": "1A",
+          "net": "STOP_SENSE",
+          "note": ""
+        },
+        {
+          "pin": 2,
+          "name": "1Y",
+          "net": "STOP_PRESSED",
+          "note": ""
+        },
+        {
+          "pin": 3,
+          "name": "2A",
+          "net": "STOP_PRESSED",
+          "note": ""
+        },
+        {
+          "pin": 4,
+          "name": "2Y",
+          "net": "STOP_LOOP_OK",
+          "note": ""
+        },
+        {
+          "pin": 5,
+          "name": "3A",
+          "net": "ARM_RAW",
+          "note": ""
+        },
+        {
+          "pin": 6,
+          "name": "3Y",
+          "net": "ARM_CLOCK",
+          "note": ""
+        },
+        {
+          "pin": 7,
+          "name": "GND",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 8,
+          "name": "4Y",
+          "net": "NC",
+          "note": "Unused output: no-connect marker"
+        },
+        {
+          "pin": 9,
+          "name": "4A",
+          "net": "GND",
+          "note": "Unused input tied low"
+        },
+        {
+          "pin": 10,
+          "name": "5Y",
+          "net": "BRAKE_DISABLE",
+          "note": ""
+        },
+        {
+          "pin": 11,
+          "name": "5A",
+          "net": "HEALTH_OK",
+          "note": ""
+        },
+        {
+          "pin": 12,
+          "name": "6Y",
+          "net": "NC",
+          "note": "Unused output: no-connect marker"
+        },
+        {
+          "pin": 13,
+          "name": "6A",
+          "net": "GND",
+          "note": "Unused input tied low"
+        },
+        {
+          "pin": 14,
+          "name": "VCC",
+          "net": "LOGIC_3V3",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "ref": "U402",
+      "part": "C337768",
+      "title": "HC08 · combine health conditions",
+      "pins": [
+        {
+          "pin": 1,
+          "name": "1A",
+          "net": "WD_OK",
+          "note": ""
+        },
+        {
+          "pin": 2,
+          "name": "1B",
+          "net": "LOGIC_PWR_OK",
+          "note": ""
+        },
+        {
+          "pin": 3,
+          "name": "1Y",
+          "net": "WD_QUAL_IN",
+          "note": ""
+        },
+        {
+          "pin": 4,
+          "name": "2A",
+          "net": "STOP_LOOP_OK",
+          "note": ""
+        },
+        {
+          "pin": 5,
+          "name": "2B",
+          "net": "WD_QUAL_OK",
+          "note": ""
+        },
+        {
+          "pin": 6,
+          "name": "2Y",
+          "net": "HW_OK",
+          "note": ""
+        },
+        {
+          "pin": 7,
+          "name": "GND",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 8,
+          "name": "3Y",
+          "net": "HEALTH_OK",
+          "note": ""
+        },
+        {
+          "pin": 9,
+          "name": "3A",
+          "net": "HW_OK",
+          "note": ""
+        },
+        {
+          "pin": 10,
+          "name": "3B",
+          "net": "MCU_RUN_OK",
+          "note": ""
+        },
+        {
+          "pin": 11,
+          "name": "4Y",
+          "net": "RUN_PERMIT",
+          "note": ""
+        },
+        {
+          "pin": 12,
+          "name": "4A",
+          "net": "ARM_Q",
+          "note": ""
+        },
+        {
+          "pin": 13,
+          "name": "4B",
+          "net": "HEALTH_OK",
+          "note": ""
+        },
+        {
+          "pin": 14,
+          "name": "VCC",
+          "net": "LOGIC_3V3",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "ref": "U403",
+      "part": "C6762",
+      "title": "HC74 · manual re-arm memory",
+      "pins": [
+        {
+          "pin": 1,
+          "name": "1CLR_N",
+          "net": "HEALTH_OK",
+          "note": "LOW clears permission immediately"
+        },
+        {
+          "pin": 2,
+          "name": "1D",
+          "net": "LOGIC_3V3",
+          "note": ""
+        },
+        {
+          "pin": 3,
+          "name": "1CLK",
+          "net": "ARM_CLOCK",
+          "note": "Direct button clock; do not gate with health"
+        },
+        {
+          "pin": 4,
+          "name": "1PRE_N",
+          "net": "LOGIC_3V3",
+          "note": ""
+        },
+        {
+          "pin": 5,
+          "name": "1Q",
+          "net": "ARM_Q",
+          "note": ""
+        },
+        {
+          "pin": 6,
+          "name": "1Q_N",
+          "net": "NC",
+          "note": ""
+        },
+        {
+          "pin": 7,
+          "name": "GND",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 8,
+          "name": "2Q_N",
+          "net": "NC",
+          "note": ""
+        },
+        {
+          "pin": 9,
+          "name": "2Q",
+          "net": "NC",
+          "note": ""
+        },
+        {
+          "pin": 10,
+          "name": "2PRE_N",
+          "net": "LOGIC_3V3",
+          "note": ""
+        },
+        {
+          "pin": 11,
+          "name": "2CLK",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 12,
+          "name": "2D",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 13,
+          "name": "2CLR_N",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 14,
+          "name": "VCC",
+          "net": "LOGIC_3V3",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "ref": "U404",
+      "part": "C1852782",
+      "title": "STWD100NXWY3F · 102 ms nominal watchdog",
+      "pins": [
+        {
+          "pin": 1,
+          "name": "WDO_N",
+          "net": "WD_OK",
+          "note": "10 kΩ pull-up to LOGIC_3V3; open-drain output"
+        },
+        {
+          "pin": 2,
+          "name": "GND",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 3,
+          "name": "EN_N",
+          "net": "GND",
+          "note": "Keep enabled"
+        },
+        {
+          "pin": 4,
+          "name": "WDI",
+          "net": "MCU_SAFETY_WDI_SENSE",
+          "note": "PG9 → 1 kΩ → this net; 10 kΩ to GND"
+        },
+        {
+          "pin": 5,
+          "name": "VCC",
+          "net": "LOGIC_3V3",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "ref": "U405",
+      "part": "C625122",
+      "title": "MCP100T-300I/TT · startup / brownout reset",
+      "pins": [
+        {
+          "pin": 1,
+          "name": "RESET_N",
+          "net": "LOGIC_PWR_OK",
+          "note": "Push-pull: do not join directly to WD_OK"
+        },
+        {
+          "pin": 2,
+          "name": "VDD",
+          "net": "LOGIC_3V3",
+          "note": ""
+        },
+        {
+          "pin": 3,
+          "name": "VSS",
+          "net": "GND",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "ref": "U406",
+      "part": "C7451343",
+      "title": "LTC6994IS6-1 · reject watchdog retry pulses",
+      "pins": [
+        {
+          "pin": 1,
+          "name": "IN",
+          "net": "WD_QUAL_IN",
+          "note": ""
+        },
+        {
+          "pin": 2,
+          "name": "GND",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 3,
+          "name": "SET",
+          "net": "WD_SET",
+          "note": "300 kΩ 1% to GND"
+        },
+        {
+          "pin": 4,
+          "name": "DIV",
+          "net": "WD_DIV",
+          "note": "100 kΩ to 3V3; 51 kΩ to GND; no added capacitor"
+        },
+        {
+          "pin": 5,
+          "name": "V+",
+          "net": "LOGIC_3V3",
+          "note": ""
+        },
+        {
+          "pin": 6,
+          "name": "OUT",
+          "net": "WD_QUAL_OK",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "ref": "U407",
+      "part": "C6059",
+      "title": "74LVC125APW · one output per controller",
+      "pins": [
+        {
+          "pin": 1,
+          "name": "1OE_N",
+          "net": "BRAKE_DISABLE",
+          "note": ""
+        },
+        {
+          "pin": 2,
+          "name": "1A",
+          "net": "RUN_PERMIT",
+          "note": ""
+        },
+        {
+          "pin": 3,
+          "name": "1Y",
+          "net": "STOP_FL_DRV",
+          "note": "100 Ω → A50S_FL_ESTOP_N"
+        },
+        {
+          "pin": 4,
+          "name": "2OE_N",
+          "net": "BRAKE_DISABLE",
+          "note": ""
+        },
+        {
+          "pin": 5,
+          "name": "2A",
+          "net": "RUN_PERMIT",
+          "note": ""
+        },
+        {
+          "pin": 6,
+          "name": "2Y",
+          "net": "STOP_FR_DRV",
+          "note": "100 Ω → A50S_FR_ESTOP_N"
+        },
+        {
+          "pin": 7,
+          "name": "GND",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 8,
+          "name": "3Y",
+          "net": "STOP_RL_DRV",
+          "note": "100 Ω → A50S_RL_ESTOP_N"
+        },
+        {
+          "pin": 9,
+          "name": "3A",
+          "net": "RUN_PERMIT",
+          "note": ""
+        },
+        {
+          "pin": 10,
+          "name": "3OE_N",
+          "net": "BRAKE_DISABLE",
+          "note": ""
+        },
+        {
+          "pin": 11,
+          "name": "4Y",
+          "net": "STOP_RR_DRV",
+          "note": "100 Ω → A50S_RR_ESTOP_N"
+        },
+        {
+          "pin": 12,
+          "name": "4A",
+          "net": "RUN_PERMIT",
+          "note": ""
+        },
+        {
+          "pin": 13,
+          "name": "4OE_N",
+          "net": "BRAKE_DISABLE",
+          "note": ""
+        },
+        {
+          "pin": 14,
+          "name": "VCC",
+          "net": "LOGIC_3V3",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "passives": [
+    {
+      "ref": "R401",
+      "part": "C21190",
+      "a": "LOGIC_3V3",
+      "b": "STOP_SEND",
+      "use": "STOP outgoing current limit"
+    },
+    {
+      "ref": "R402",
+      "part": "C21190",
+      "a": "STOP_RETURN",
+      "b": "STOP_SENSE",
+      "use": "STOP return series"
+    },
+    {
+      "ref": "R403",
+      "part": "C25804",
+      "a": "STOP_SENSE",
+      "b": "GND",
+      "use": "STOP defaults low"
+    },
+    {
+      "ref": "C401",
+      "part": "C14663",
+      "a": "STOP_SENSE",
+      "b": "GND",
+      "use": "STOP filter"
+    },
+    {
+      "ref": "R404",
+      "part": "C25804",
+      "a": "LOGIC_3V3",
+      "b": "ARM_RAW",
+      "use": "ARM pull-up"
+    },
+    {
+      "ref": "R405",
+      "part": "C21190",
+      "a": "ARM_RAW",
+      "b": "ARM_RETURN",
+      "use": "ARM switch series"
+    },
+    {
+      "ref": "C402",
+      "part": "C15849",
+      "a": "ARM_RAW",
+      "b": "GND",
+      "use": "ARM debounce filter"
+    },
+    {
+      "ref": "R406",
+      "part": "C21190",
+      "a": "MCU_SAFETY_WDI",
+      "b": "MCU_SAFETY_WDI_SENSE",
+      "use": "Separate net names across resistor"
+    },
+    {
+      "ref": "R407",
+      "part": "C25804",
+      "a": "MCU_SAFETY_WDI_SENSE",
+      "b": "GND",
+      "use": "WDI defaults low"
+    },
+    {
+      "ref": "R408",
+      "part": "C25804",
+      "a": "WD_OK",
+      "b": "LOGIC_3V3",
+      "use": "Open-drain pull-up"
+    },
+    {
+      "ref": "R409",
+      "part": "C23024",
+      "a": "WD_SET",
+      "b": "GND",
+      "use": "300 kΩ SET"
+    },
+    {
+      "ref": "R410",
+      "part": "C25803",
+      "a": "LOGIC_3V3",
+      "b": "WD_DIV",
+      "use": "100 kΩ upper"
+    },
+    {
+      "ref": "R411",
+      "part": "C23196",
+      "a": "WD_DIV",
+      "b": "GND",
+      "use": "51 kΩ lower"
+    },
+    {
+      "ref": "R412",
+      "part": "C21190",
+      "a": "MCU_RUN_OK_RAW",
+      "b": "MCU_RUN_OK",
+      "use": "Separate net names across resistor"
+    },
+    {
+      "ref": "R413",
+      "part": "C25804",
+      "a": "MCU_RUN_OK",
+      "b": "GND",
+      "use": "MCU reset = not ready"
+    },
+    {
+      "ref": "R414",
+      "part": "C21190",
+      "a": "STOP_LOOP_OK",
+      "b": "ESTOP_STATUS",
+      "use": "MCU observation only"
+    },
+    {
+      "ref": "R415",
+      "part": "C25804",
+      "a": "BRAKE_DISABLE",
+      "b": "LOGIC_3V3",
+      "use": "OE defaults disabled"
+    },
+    {
+      "ref": "R416",
+      "part": "C22775",
+      "a": "STOP_FL_DRV",
+      "b": "A50S_FL_ESTOP_N",
+      "use": "Separate 100 Ω output resistor"
+    },
+    {
+      "ref": "R420",
+      "part": "C25804",
+      "a": "A50S_FL_ESTOP_N",
+      "b": "GND",
+      "use": "10 kΩ at connector side"
+    },
+    {
+      "ref": "R417",
+      "part": "C22775",
+      "a": "STOP_FR_DRV",
+      "b": "A50S_FR_ESTOP_N",
+      "use": "Separate 100 Ω output resistor"
+    },
+    {
+      "ref": "R421",
+      "part": "C25804",
+      "a": "A50S_FR_ESTOP_N",
+      "b": "GND",
+      "use": "10 kΩ at connector side"
+    },
+    {
+      "ref": "R418",
+      "part": "C22775",
+      "a": "STOP_RL_DRV",
+      "b": "A50S_RL_ESTOP_N",
+      "use": "Separate 100 Ω output resistor"
+    },
+    {
+      "ref": "R422",
+      "part": "C25804",
+      "a": "A50S_RL_ESTOP_N",
+      "b": "GND",
+      "use": "10 kΩ at connector side"
+    },
+    {
+      "ref": "R419",
+      "part": "C22775",
+      "a": "STOP_RR_DRV",
+      "b": "A50S_RR_ESTOP_N",
+      "use": "Separate 100 Ω output resistor"
+    },
+    {
+      "ref": "R423",
+      "part": "C25804",
+      "a": "A50S_RR_ESTOP_N",
+      "b": "GND",
+      "use": "10 kΩ at connector side"
+    },
+    {
+      "ref": "C403",
+      "part": "C14663",
+      "a": "LOGIC_3V3",
+      "b": "GND",
+      "use": "Local bypass directly beside U401"
+    },
+    {
+      "ref": "C404",
+      "part": "C14663",
+      "a": "LOGIC_3V3",
+      "b": "GND",
+      "use": "Local bypass directly beside U402"
+    },
+    {
+      "ref": "C405",
+      "part": "C14663",
+      "a": "LOGIC_3V3",
+      "b": "GND",
+      "use": "Local bypass directly beside U403"
+    },
+    {
+      "ref": "C406",
+      "part": "C14663",
+      "a": "LOGIC_3V3",
+      "b": "GND",
+      "use": "Local bypass directly beside U404"
+    },
+    {
+      "ref": "C407",
+      "part": "C14663",
+      "a": "LOGIC_3V3",
+      "b": "GND",
+      "use": "Local bypass directly beside U405"
+    },
+    {
+      "ref": "C408",
+      "part": "C14663",
+      "a": "LOGIC_3V3",
+      "b": "GND",
+      "use": "Local bypass directly beside U406"
+    },
+    {
+      "ref": "C409",
+      "part": "C14663",
+      "a": "LOGIC_3V3",
+      "b": "GND",
+      "use": "Local bypass directly beside U407"
+    },
+    {
+      "ref": "C410",
+      "part": "C15850",
+      "a": "LOGIC_3V3",
+      "b": "GND",
+      "use": "Local 10 µF bulk"
+    }
+  ],
+  "connectors": [
+    {
+      "ref": "J401",
+      "part": "C158012",
+      "pins": [
+        {
+          "pin": 1,
+          "name": "STOP out",
+          "net": "STOP_SEND",
+          "note": ""
+        },
+        {
+          "pin": 2,
+          "name": "STOP return",
+          "net": "STOP_RETURN",
+          "note": ""
+        }
+      ],
+      "external": "Normally-closed dry-contact STOP between pins 1 and 2; neither pin is GND"
+    },
+    {
+      "ref": "J402",
+      "part": "C158012",
+      "pins": [
+        {
+          "pin": 1,
+          "name": "ARM ground",
+          "net": "GND",
+          "note": ""
+        },
+        {
+          "pin": 2,
+          "name": "ARM return",
+          "net": "ARM_RETURN",
+          "note": ""
+        }
+      ],
+      "external": "Normally-open dry-contact ARM between pins 1 and 2"
+    }
+  ],
+  "mcu": [
+    {
+      "net": "MCU_SAFETY_WDI",
+      "gpio": "PG9",
+      "pad": 124,
+      "direction": "MCU output",
+      "connection": "R406 → MCU_SAFETY_WDI_SENSE → U404.4"
+    },
+    {
+      "net": "MCU_RUN_OK_RAW",
+      "gpio": "PG14",
+      "pad": 129,
+      "direction": "New proposed MCU output",
+      "connection": "R412 → MCU_RUN_OK → U402.10"
+    },
+    {
+      "net": "ESTOP_STATUS",
+      "gpio": "PF2",
+      "pad": 12,
+      "direction": "MCU input",
+      "connection": "U401.4 → R414 → PF2; HIGH = STOP loop healthy"
+    }
+  ],
+  "logic": {
+    "WD_QUAL_IN": "WD_OK && LOGIC_PWR_OK",
+    "WD_QUAL_OK": "Rising edge delayed 196.608 ms nominal; falling edge prompt",
+    "HW_OK": "STOP_LOOP_OK && WD_QUAL_OK",
+    "HEALTH_OK": "HW_OK && MCU_RUN_OK",
+    "ARM_Q": "Positive ARM_CLOCK edge loads 1 only with HEALTH_OK high; HEALTH_OK low asynchronously clears",
+    "RUN_PERMIT": "ARM_Q && HEALTH_OK",
+    "BRAKE_DISABLE": "!HEALTH_OK"
+  },
+  "timing": {
+    "watchdogTimeoutMs": {
+      "min": 71,
+      "typ": 102,
+      "max": 142
+    },
+    "qualifierNominalMs": 196.608,
+    "qualifierConservativeMinMs": 187.6,
+    "notes": "Recovery qualification only. POR forces qualifier input LOW through startup. Qualification exceeds maximum watchdog retry-high window; no 196 ms delay on stop."
+  },
+  "boundaries": [
+    "Controller input contact, 3.3 V loading, receiving pulldown and braking firmware require qualification",
+    "MCU health, fresh Ethernet heartbeat and re-arm implementation remain fail-safe stubs",
+    "Physical debounce, supply ramps and timing require bench verification",
+    "External independent torque-cut allocation in accepted systems remains unresolved"
+  ]
+}

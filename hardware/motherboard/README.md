@@ -1,12 +1,14 @@
 # ARC motherboard
 
+**Wire page 04 first:** use the [exact stop/watchdog/ARM wiring guide](page-04-exact-wiring.html), with [copyable connection data](page-04-exact-connections.json) and [parts and footprints](page-04-exact-parts.json). The internal circuit is an independently reviewed proposal; capture, bench tests, controller receiving inputs and firmware integration remain to verify. Then use the [remaining sheets wiring guide](remaining-sheets-wiring.html).
+
 **Latest17:40schematic review:** [exact keep/change/missing list](current-schematic-review.html), [reviewedPDF](SCH_Motherboard_2026-12-02.pdf), [copy-ready page04 paragraph](page-04-explanation.txt). The nativeEasyEDAproject is uploaded as the owner’s savedsnapshot; the review did not rewire it.
 
 **Owner-confirmed working scope, 2 December 2026:** this is one low-voltage/sync motherboard. A branch of the external battery harness feeds the board; the board still supplies the **12 V Jetson**, STM32, Ethernet PHY and sensors. Motors, motor controllers and servo/steering power stay on the separate heavy-wire harness. This PCB carries controller data and stop/reference signals; it has **no motor power distribution, precharge or braking resistor, motor-bus switch or steering power fuse**.
 
 The [replacement workbench](finish-wiring.html) now includes inline pin diagrams and a [copyable replacement parts/footprint list](replacement-parts.txt). The confirmed compute target is future Orin NX40W mode plus carrier and peripherals; input fuse/TVS and startup ratings remain TBC.
 
-The [powered braking-stop guide](page-04-braking.html) uses the normal logic rails. The dedicated TPS7A1601/AP2112 auxiliary regulators and old whole-board OFF latch are removed. Physical STOP, stale Jetson/operator heartbeat, failed conditions and an external STM32watchdog all request controller braking while electronics remain powered; exact receiver/logic and manualrearm firmware remain unfinished.
+The [powered braking-stop overview](page-04-braking.html) explains the normal-rail architecture. The dedicated TPS7A1601/AP2112 auxiliary regulators and old whole-board OFF latch are removed in the proposed wiring. Physical STOP, stale Jetson/operator heartbeat, failed conditions and an external STM32 watchdog request controller braking while electronics remain powered. The [exact internal circuit](page-04-exact-wiring.html) is now defined; controller receiver qualification and manual re-arm firmware remain unfinished.
 
 Start with the [current scope and removal guide](sync-board-scope.html), [updated wiring workbench](finish-wiring.html) and [text removal checklist](schematic-removal-checklist.txt). The [scope record](motherboard-scope.json) stores the confirmed boundary and open interfaces. The native project has not been edited to apply these changes.
 

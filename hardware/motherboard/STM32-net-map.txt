@@ -54,7 +54,9 @@ BR and BL are called RR and RL in the earlier guide. Use the BR and BL
 spellings above on both sheets to match the EasyEDA connectors.
 U14 contacts are 1 GND, 2 VESC_COMM_TX, 3 VESC_COMM_RX, 4 unused.
 For PWM, wire PB7 -> STEER_PWM_MCU -> 33 ohms -> STEER_PWM -> U15 pin 3.
-A50S_ESTOP_N goes to the independent stop circuit on sheet 04.
+Split the old shared A50S_ESTOP_N into four sheet04 driver outputs:
+A50S_FL_ESTOP_N, A50S_FR_ESTOP_N, A50S_RL_ESTOP_N, A50S_RR_ESTOP_N.
+These hardware stop outputs do not connect directly to STM32 GPIOs.
 U15 pin 1 has a ground wire and a no-connect flag in the saved drawing.
 Remove the flag at pin1 and retain its signal-ground reference. In the revised
 scope pin2 stays NC: servo/BEC power goes directly through the external
@@ -151,14 +153,19 @@ net VBAT from sheet 01 off this pad.
 
 04-06 | SYNC / EXTERNAL POWER INTERFACE RESERVATIONS
 --------------------------------------------------
-MCU_SAFETY_WDI    -> PG9  [124]  GPIO  Health-loop/watchdog reservation
-PG14 [129] / PG10 [125] / PG15 [132] -> spare/TBC in revised scope
+MCU_SAFETY_WDI    -> PG9  [124]  GPIO  Healthy-loop output, through 1k to STWD100 WDI4
+MCU_RUN_OK_RAW    -> PG14 [129]  GPIO  Ready output, through 1k to MCU_RUN_OK
+PG10 [125] / PG15 [132] -> spare/TBC in revised scope
 
 Old MCU_POWER_STAGE_OK, MCU_MOTION_OK and PRECHARGE_READY_N belonged to
 the retired motor-switch proposal; do not implement that logic unchanged.
-External controller-stop/enable behavior and its MCU mapping remain TBC.
+The proposed internal stop/arm circuit is defined in
+page-04-exact-connections.json and page-04-exact-wiring.html. MCU_RUN_OK
+means readiness independent of the hardware ARM_Q latch; default LOW.
+The physical controller receiving contact/levels and braking integration
+remain unqualified. The GPIO functions below are not implemented firmware.
 
-ESTOP_STATUS      -> PF2  [ 12]  GPIO  Conditioned input from sheet 04
+ESTOP_STATUS      -> PF2  [ 12]  GPIO  STOP_LOOP_OK via 1k; healthy HIGH / stopped LOW
 PWR_GOOD          -> PE4  [  3]  GPIO  Conditioned input
 PWR_ALERT_1       -> PE5  [  4]  GPIO  Conditioned input
 PWR_FAULT_1       -> PE6  [  5]  GPIO  Conditioned input
@@ -251,24 +258,56 @@ stop/watchdog interface, not the retired motor-power state machine.
 
 SHEET04 — POWERED BRAKING STOP ON NORMAL RAILS
 --------------------------------------------
-LOGIC_3V3 -> retained STWD100 VCC5, MCP100 VDD2, 3.3V logic.
-STWD100 GND2/EN3 -> GND;WDI4 -> reviewed WDI_N_SAFE;WDO1 -> WD_OK.
-WD_OK has10k pullup toLOGIC_3V3 and must feed qualified stop logic;
-STWDretryHIGH pulses alone never restore motion permission.
-MCU_SAFETY_WDI -> PG9[124] guide reservation, firmware not implemented.
-ESTOP_STATUS -> PF2[12] conditioned physicalSTOP status reservation.
-LOGIC_5V -> conditional LM2903B VCC8 andREF3325 IN1.
-REF3325 OUT2 -> REF_2V5;GND3 -> GND. Comparator GND4 -> GND.
-MCP100 RESET_N1 -> LOGIC_PWR_OK,not wire-OR with other outputs.
-Remove U04_AUX TPS7A1601, its divider/regulator-only caps and U04_REG
-AP2112/regulator-only caps. Keep every retained IC local bypass cap.
-EmergencySTOP never drives U4EN6. Keep the electronics powered to brake.
-Fresh Jetson/operator heartbeat travels over existing Ethernet; no extra
-heartbeat connector is required. PHYlink and1HzLINK_STATUS are not health.
-Heartbeat expiry, failed condition, buttonSTOP or qualified MCU-watchdog
-loss must stop all4controllers and blockdrive until deliberate rearm.
-Controller fanout/receiver physical pins and manual-rearm firmware remain
-unqualified/unimplemented. See page-04-braking.html andbraking-stop-contract.json.
+PROPOSED internal circuit, independently reviewed; native CAD and firmware
+have not been changed to implement it. Exact pins, values and matched parts:
+page-04-exact-wiring.html / page-04-exact-connections.json /
+page-04-exact-parts.json. This map supplements that pin-by-pin guide.
+
+Every retained IC uses LOGIC_3V3/GND and its own 100nF local bypass.
+MCU_SAFETY_WDI -> PG9[124] -> 1k -> MCU_SAFETY_WDI_SENSE -> STWD100 pin4.
+MCU_SAFETY_WDI_SENSE has 10k pulldown. No old NPN WDI translator is needed.
+STWD100 VCC5 -> LOGIC_3V3; GND2/EN_N3 -> GND; WDO_N1 -> WD_OK,
+with 10k pullup. MCP100 VDD2 -> LOGIC_3V3; VSS3 -> GND;
+RESET_N1 -> LOGIC_PWR_OK (push-pull, never wire-OR with WD_OK).
+WD_QUAL_IN = WD_OK AND LOGIC_PWR_OK. LTC6994-1 rising qualification
+196.608ms nominal (SET300k, DIV100k top/51k bottom, code5/POL0),
+falling edge prompt. POR holds IN LOW through timer startup. A dead
+STWD100X retry-HIGH <=142ms cannot pass this qualification.
+
+MCU_RUN_OK_RAW -> PG14[129] -> 1k -> MCU_RUN_OK; 10k pulldown at MCU_RUN_OK.
+This is the new functional MCU_RUN_OK GPIO. Keep distinct RAW/SENSE
+names across each series resistor so net labels do not bypass resistors.
+MCU_RUN_OK = application healthy/READY, independently of ARM_Q. Stale
+Jetson/operator packets, invalid commands or failed conditions force LOW.
+Do not generate WDI from an unconditional timer that survives a stalled
+control loop. GPIO and health-loop integration remain unimplemented.
+
+NC STOP loop -> HC14 -> STOP_LOOP_OK -> 1k -> ESTOP_STATUS -> PF2[12].
+ESTOP_STATUS is healthy HIGH / pressed or broken LOW.
+HEALTH_OK = STOP_LOOP_OK AND WD_QUAL_OK AND MCU_RUN_OK.
+HC74 asynchronously clears ARM_Q when HEALTH_OK is LOW. A fresh debounced
+manual ARM positive edge clocks D=HIGH only while healthy; never AND the
+ARM clock with health (a held button must not auto-arm on recovery).
+RUN_PERMIT = ARM_Q AND HEALTH_OK.
+HEALTH_OK through HC14 inversion -> BRAKE_DISABLE -> four LVC125 /OE pins.
+Four separate buffer outputs (100ohm series +10k pulldown each):
+A50S_FL_ESTOP_N, A50S_FR_ESTOP_N, A50S_RL_ESTOP_N, A50S_RR_ESTOP_N.
+LOW requests STOP; HIGH permits run. Never join buffer outputs together.
+Receiver-side pulldowns and actual controller contacts/3.3V compatibility/
+braking behavior still need qualification; board pulldowns cannot protect
+an unplugged remote input. The current Trampa UART is not an independently
+qualified hardwired stop input.
+
+Remove TPS7A1601/AP2112 separate-supply circuits, motor-power sequencing,
+old NPN translators and unused source-window comparator/reference blocks
+from this minimal stop page. Retain used IC bypass capacitors.
+Emergency STOP never drives U4 EN6 or LV_RUN_EN: electronics stay powered.
+Fresh application/operator heartbeat uses existing Ethernet; PHY link and
+1Hz LINK_STATUS alone are not application health. Fault recovery leaves
+ARM_Q cleared until a fresh manual press and required firmware re-arm.
+ERC, package checks, actual-button debounce, startup/brownout/held-ARM,
+watchdog freeze/retry and actual-controller braking tests remain required.
+Accepted systems records' external torque-cut allocation remains open.
 
 LATEST 17:40 PDF REVIEW
 current-schematic-review.html / .txt give exact keep/change/missing items.

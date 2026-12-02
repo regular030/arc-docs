@@ -1,7 +1,7 @@
 {
   "updatedOn": "2026-12-02",
-  "status": "Shared normal rails replace previous auxiliary-regulator proposal; powered braking-stop guide",
-  "activeGuide": "page-04-braking.html",
+  "status": "Shared normal LOGIC_3V3; concrete internally reviewed proposal supersedes old translated/auxiliary-supply circuit",
+  "activeGuide": "page-04-exact-wiring.html",
   "nativeSchematicEdited": false,
   "removedDedicatedParts": [
     "U04_AUX",
@@ -16,51 +16,123 @@
   ],
   "retainedComponents": [
     {
-      "ref": "U04_POR",
-      "code": "C625122",
-      "mpn": "MCP100T-300I/TT",
+      "ref": "U401",
+      "code": "C6820",
+      "title": "HC14 · STOP sensing, ARM edge and output disable",
       "pins": {
-        "1 RESET_N": "LOGIC_PWR_OK",
+        "1 1A": "STOP_SENSE",
+        "2 1Y": "STOP_PRESSED",
+        "3 2A": "STOP_PRESSED",
+        "4 2Y": "STOP_LOOP_OK",
+        "5 3A": "ARM_RAW",
+        "6 3Y": "ARM_CLOCK",
+        "7 GND": "GND",
+        "8 4Y": "NC — Unused output: no-connect marker",
+        "9 4A": "GND — Unused input tied low",
+        "10 5Y": "BRAKE_DISABLE",
+        "11 5A": "HEALTH_OK",
+        "12 6Y": "NC — Unused output: no-connect marker",
+        "13 6A": "GND — Unused input tied low",
+        "14 VCC": "LOGIC_3V3"
+      }
+    },
+    {
+      "ref": "U402",
+      "code": "C337768",
+      "title": "HC08 · combine health conditions",
+      "pins": {
+        "1 1A": "WD_OK",
+        "2 1B": "LOGIC_PWR_OK",
+        "3 1Y": "WD_QUAL_IN",
+        "4 2A": "STOP_LOOP_OK",
+        "5 2B": "WD_QUAL_OK",
+        "6 2Y": "HW_OK",
+        "7 GND": "GND",
+        "8 3Y": "HEALTH_OK",
+        "9 3A": "HW_OK",
+        "10 3B": "MCU_RUN_OK",
+        "11 4Y": "RUN_PERMIT",
+        "12 4A": "ARM_Q",
+        "13 4B": "HEALTH_OK",
+        "14 VCC": "LOGIC_3V3"
+      }
+    },
+    {
+      "ref": "U403",
+      "code": "C6762",
+      "title": "HC74 · manual re-arm memory",
+      "pins": {
+        "1 1CLR_N": "HEALTH_OK — LOW clears permission immediately",
+        "2 1D": "LOGIC_3V3",
+        "3 1CLK": "ARM_CLOCK — Direct button clock; do not gate with health",
+        "4 1PRE_N": "LOGIC_3V3",
+        "5 1Q": "ARM_Q",
+        "6 1Q_N": "NC",
+        "7 GND": "GND",
+        "8 2Q_N": "NC",
+        "9 2Q": "NC",
+        "10 2PRE_N": "LOGIC_3V3",
+        "11 2CLK": "GND",
+        "12 2D": "GND",
+        "13 2CLR_N": "GND",
+        "14 VCC": "LOGIC_3V3"
+      }
+    },
+    {
+      "ref": "U404",
+      "code": "C1852782",
+      "title": "STWD100NXWY3F · 102 ms nominal watchdog",
+      "pins": {
+        "1 WDO_N": "WD_OK — 10 kΩ pull-up to LOGIC_3V3; open-drain output",
+        "2 GND": "GND",
+        "3 EN_N": "GND — Keep enabled",
+        "4 WDI": "MCU_SAFETY_WDI_SENSE — PG9 → 1 kΩ → this net; 10 kΩ to GND",
+        "5 VCC": "LOGIC_3V3"
+      }
+    },
+    {
+      "ref": "U405",
+      "code": "C625122",
+      "title": "MCP100T-300I/TT · startup / brownout reset",
+      "pins": {
+        "1 RESET_N": "LOGIC_PWR_OK — Push-pull: do not join directly to WD_OK",
         "2 VDD": "LOGIC_3V3",
         "3 VSS": "GND"
       }
     },
     {
-      "ref": "U04_REF",
-      "code": "C69039",
-      "mpn": "REF3325AIDBZR",
+      "ref": "U406",
+      "code": "C7451343",
+      "title": "LTC6994IS6-1 · reject watchdog retry pulses",
       "pins": {
-        "1 IN": "LOGIC_5V",
-        "2 OUT": "REF_2V5",
-        "3 GND": "GND"
+        "1 IN": "WD_QUAL_IN",
+        "2 GND": "GND",
+        "3 SET": "WD_SET — 300 kΩ 1% to GND",
+        "4 DIV": "WD_DIV — 100 kΩ to 3V3; 51 kΩ to GND; no added capacitor",
+        "5 V+": "LOGIC_3V3",
+        "6 OUT": "WD_QUAL_OK"
       }
     },
     {
-      "ref": "C04_POR",
-      "code": "C14663",
-      "value": "100nF50V",
-      "between": [
-        "LOGIC_3V3",
-        "GND"
-      ]
-    },
-    {
-      "ref": "C04_REF_IN",
-      "code": "C15849",
-      "value": "1uF50V",
-      "between": [
-        "LOGIC_5V",
-        "GND"
-      ]
-    },
-    {
-      "ref": "C04_REF_OUT",
-      "code": "C14663",
-      "value": "100nF50V",
-      "between": [
-        "REF_2V5",
-        "GND"
-      ]
+      "ref": "U407",
+      "code": "C6059",
+      "title": "74LVC125APW · one output per controller",
+      "pins": {
+        "1 1OE_N": "BRAKE_DISABLE",
+        "2 1A": "RUN_PERMIT",
+        "3 1Y": "STOP_FL_DRV — 100 Ω → A50S_FL_ESTOP_N",
+        "4 2OE_N": "BRAKE_DISABLE",
+        "5 2A": "RUN_PERMIT",
+        "6 2Y": "STOP_FR_DRV — 100 Ω → A50S_FR_ESTOP_N",
+        "7 GND": "GND",
+        "8 3Y": "STOP_RL_DRV — 100 Ω → A50S_RL_ESTOP_N",
+        "9 3A": "RUN_PERMIT",
+        "10 3OE_N": "BRAKE_DISABLE",
+        "11 4Y": "STOP_RR_DRV — 100 Ω → A50S_RR_ESTOP_N",
+        "12 4A": "RUN_PERMIT",
+        "13 4OE_N": "BRAKE_DISABLE",
+        "14 VCC": "LOGIC_3V3"
+      }
     }
   ],
   "normalPowerRails": [
@@ -675,5 +747,55 @@
         }
       ]
     }
-  }
+  },
+  "archivedPreExact04SharedRailComponents": [
+    {
+      "ref": "U04_POR",
+      "code": "C625122",
+      "mpn": "MCP100T-300I/TT",
+      "pins": {
+        "1 RESET_N": "LOGIC_PWR_OK",
+        "2 VDD": "LOGIC_3V3",
+        "3 VSS": "GND"
+      }
+    },
+    {
+      "ref": "U04_REF",
+      "code": "C69039",
+      "mpn": "REF3325AIDBZR",
+      "pins": {
+        "1 IN": "LOGIC_5V",
+        "2 OUT": "REF_2V5",
+        "3 GND": "GND"
+      }
+    },
+    {
+      "ref": "C04_POR",
+      "code": "C14663",
+      "value": "100nF50V",
+      "between": [
+        "LOGIC_3V3",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C04_REF_IN",
+      "code": "C15849",
+      "value": "1uF50V",
+      "between": [
+        "LOGIC_5V",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C04_REF_OUT",
+      "code": "C14663",
+      "value": "100nF50V",
+      "between": [
+        "REF_2V5",
+        "GND"
+      ]
+    }
+  ],
+  "exactConnections": "page-04-exact-connections.json"
 }

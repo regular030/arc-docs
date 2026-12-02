@@ -1,0 +1,152 @@
+PAGE 04 — EXACT SHARED-RAIL WIRING PROPOSAL
+2 December 2026. Native schematic not edited. Controller and hardware qualification remain open.
+
+Keep / reuse: One HC14, one HC08, one HC74, STWD100, MCP100, one LTC6994-1 and one LVC125. Rewire them to the pin tables below.
+
+Remove: AP2112 auxiliary regulator and its safety-only support parts; any separate SAFETY_3V3 / SAFETY_5V / SAFETY_3V3_AON supplies. No replacement auxiliary supply.
+
+Remove: Old MAIN / STEER / precharge / READY power sequencer, its power-switch drivers and four surplus LTC6994 timers. Remove surplus HC logic packages after retaining one of each required type.
+
+Remove: Six old MMBT3904 translation blocks and their dedicated base/collector resistors if they served only the old 3.3-to-5 V logic domain. The new chain stays 3.3 V.
+
+Remove: Old motor/brake resistor, motor shunt, motor power distribution, steering power fuse and safety-only comparator/reference blocks. Motors and servo power remain on the external harness.
+
+Keep elsewhere: Page 01 input protection / ORing / Q3; page 02 +12 V, LOGIC_5V and LOGIC_3V3 converters. Do not remove their required capacitors or protection.
+
+Disconnect old stop-to-power link: STOP, watchdog and ARM must not drive U4 EN/UVLO pin 6. U4.6 stays tied to U4.10 / LV_OR_RAW as in the current always-on plan.
+
+J401 C158012
+  1 STOP out → STOP_SEND
+  2 STOP return → STOP_RETURN
+  Normally-closed dry-contact STOP between pins 1 and 2; neither pin is GND
+
+J402 C158012
+  1 ARM ground → GND
+  2 ARM return → ARM_RETURN
+  Normally-open dry-contact ARM between pins 1 and 2
+
+U401 HC14 · STOP sensing, ARM edge and output disable C6820
+  1 1A → STOP_SENSE
+  2 1Y → STOP_PRESSED
+  3 2A → STOP_PRESSED
+  4 2Y → STOP_LOOP_OK
+  5 3A → ARM_RAW
+  6 3Y → ARM_CLOCK
+  7 GND → GND
+  8 4Y → NC (Unused output: no-connect marker)
+  9 4A → GND (Unused input tied low)
+  10 5Y → BRAKE_DISABLE
+  11 5A → HEALTH_OK
+  12 6Y → NC (Unused output: no-connect marker)
+  13 6A → GND (Unused input tied low)
+  14 VCC → LOGIC_3V3
+
+U402 HC08 · combine health conditions C337768
+  1 1A → WD_OK
+  2 1B → LOGIC_PWR_OK
+  3 1Y → WD_QUAL_IN
+  4 2A → STOP_LOOP_OK
+  5 2B → WD_QUAL_OK
+  6 2Y → HW_OK
+  7 GND → GND
+  8 3Y → HEALTH_OK
+  9 3A → HW_OK
+  10 3B → MCU_RUN_OK
+  11 4Y → RUN_PERMIT
+  12 4A → ARM_Q
+  13 4B → HEALTH_OK
+  14 VCC → LOGIC_3V3
+
+U403 HC74 · manual re-arm memory C6762
+  1 1CLR_N → HEALTH_OK (LOW clears permission immediately)
+  2 1D → LOGIC_3V3
+  3 1CLK → ARM_CLOCK (Direct button clock; do not gate with health)
+  4 1PRE_N → LOGIC_3V3
+  5 1Q → ARM_Q
+  6 1Q_N → NC
+  7 GND → GND
+  8 2Q_N → NC
+  9 2Q → NC
+  10 2PRE_N → LOGIC_3V3
+  11 2CLK → GND
+  12 2D → GND
+  13 2CLR_N → GND
+  14 VCC → LOGIC_3V3
+
+U404 STWD100NXWY3F · 102 ms nominal watchdog C1852782
+  1 WDO_N → WD_OK (10 kΩ pull-up to LOGIC_3V3; open-drain output)
+  2 GND → GND
+  3 EN_N → GND (Keep enabled)
+  4 WDI → MCU_SAFETY_WDI_SENSE (PG9 → 1 kΩ → this net; 10 kΩ to GND)
+  5 VCC → LOGIC_3V3
+
+U405 MCP100T-300I/TT · startup / brownout reset C625122
+  1 RESET_N → LOGIC_PWR_OK (Push-pull: do not join directly to WD_OK)
+  2 VDD → LOGIC_3V3
+  3 VSS → GND
+
+U406 LTC6994IS6-1 · reject watchdog retry pulses C7451343
+  1 IN → WD_QUAL_IN
+  2 GND → GND
+  3 SET → WD_SET (300 kΩ 1% to GND)
+  4 DIV → WD_DIV (100 kΩ to 3V3; 51 kΩ to GND; no added capacitor)
+  5 V+ → LOGIC_3V3
+  6 OUT → WD_QUAL_OK
+
+U407 74LVC125APW · one output per controller C6059
+  1 1OE_N → BRAKE_DISABLE
+  2 1A → RUN_PERMIT
+  3 1Y → STOP_FL_DRV (100 Ω → A50S_FL_ESTOP_N)
+  4 2OE_N → BRAKE_DISABLE
+  5 2A → RUN_PERMIT
+  6 2Y → STOP_FR_DRV (100 Ω → A50S_FR_ESTOP_N)
+  7 GND → GND
+  8 3Y → STOP_RL_DRV (100 Ω → A50S_RL_ESTOP_N)
+  9 3A → RUN_PERMIT
+  10 3OE_N → BRAKE_DISABLE
+  11 4Y → STOP_RR_DRV (100 Ω → A50S_RR_ESTOP_N)
+  12 4A → RUN_PERMIT
+  13 4OE_N → BRAKE_DISABLE
+  14 VCC → LOGIC_3V3
+
+PASSIVES
+R401 C21190: LOGIC_3V3 ↔ STOP_SEND; STOP outgoing current limit
+R402 C21190: STOP_RETURN ↔ STOP_SENSE; STOP return series
+R403 C25804: STOP_SENSE ↔ GND; STOP defaults low
+C401 C14663: STOP_SENSE ↔ GND; STOP filter
+R404 C25804: LOGIC_3V3 ↔ ARM_RAW; ARM pull-up
+R405 C21190: ARM_RAW ↔ ARM_RETURN; ARM switch series
+C402 C15849: ARM_RAW ↔ GND; ARM debounce filter
+R406 C21190: MCU_SAFETY_WDI ↔ MCU_SAFETY_WDI_SENSE; Separate net names across resistor
+R407 C25804: MCU_SAFETY_WDI_SENSE ↔ GND; WDI defaults low
+R408 C25804: WD_OK ↔ LOGIC_3V3; Open-drain pull-up
+R409 C23024: WD_SET ↔ GND; 300 kΩ SET
+R410 C25803: LOGIC_3V3 ↔ WD_DIV; 100 kΩ upper
+R411 C23196: WD_DIV ↔ GND; 51 kΩ lower
+R412 C21190: MCU_RUN_OK_RAW ↔ MCU_RUN_OK; Separate net names across resistor
+R413 C25804: MCU_RUN_OK ↔ GND; MCU reset = not ready
+R414 C21190: STOP_LOOP_OK ↔ ESTOP_STATUS; MCU observation only
+R415 C25804: BRAKE_DISABLE ↔ LOGIC_3V3; OE defaults disabled
+R416 C22775: STOP_FL_DRV ↔ A50S_FL_ESTOP_N; Separate 100 Ω output resistor
+R420 C25804: A50S_FL_ESTOP_N ↔ GND; 10 kΩ at connector side
+R417 C22775: STOP_FR_DRV ↔ A50S_FR_ESTOP_N; Separate 100 Ω output resistor
+R421 C25804: A50S_FR_ESTOP_N ↔ GND; 10 kΩ at connector side
+R418 C22775: STOP_RL_DRV ↔ A50S_RL_ESTOP_N; Separate 100 Ω output resistor
+R422 C25804: A50S_RL_ESTOP_N ↔ GND; 10 kΩ at connector side
+R419 C22775: STOP_RR_DRV ↔ A50S_RR_ESTOP_N; Separate 100 Ω output resistor
+R423 C25804: A50S_RR_ESTOP_N ↔ GND; 10 kΩ at connector side
+C403 C14663: LOGIC_3V3 ↔ GND; Local bypass directly beside U401
+C404 C14663: LOGIC_3V3 ↔ GND; Local bypass directly beside U402
+C405 C14663: LOGIC_3V3 ↔ GND; Local bypass directly beside U403
+C406 C14663: LOGIC_3V3 ↔ GND; Local bypass directly beside U404
+C407 C14663: LOGIC_3V3 ↔ GND; Local bypass directly beside U405
+C408 C14663: LOGIC_3V3 ↔ GND; Local bypass directly beside U406
+C409 C14663: LOGIC_3V3 ↔ GND; Local bypass directly beside U407
+C410 C15850: LOGIC_3V3 ↔ GND; Local 10 µF bulk
+
+MCU
+MCU_SAFETY_WDI PG9 pad 124: R406 → MCU_SAFETY_WDI_SENSE → U404.4
+MCU_RUN_OK_RAW PG14 pad 129: R412 → MCU_RUN_OK → U402.10
+ESTOP_STATUS PF2 pad 12: U401.4 → R414 → PF2; HIGH = STOP loop healthy
+
+See HTML for timing, recovery, qualification and stock/footprint sources.

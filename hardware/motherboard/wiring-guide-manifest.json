@@ -17,7 +17,13 @@
     "braking-stop-contract.json",
     "current-schematic-review.html",
     "current-schematic-review.txt",
-    "page-04-explanation.txt"
+    "page-04-explanation.txt",
+    "page-04-exact-wiring.html",
+    "page-04-exact-wiring.txt",
+    "page-04-exact-connections.json",
+    "page-04-exact-parts.json",
+    "page-04-logic-verification.txt",
+    "remaining-sheets-wiring.html"
   ],
   "motorPowerOnBoard": false,
   "motorResistorsOnBoard": false,
@@ -165,5 +171,6 @@
   "replacementParts": "replacement-parts.json",
   "sheet04Braking": "page-04-braking.html",
   "archivedAuxiliarySupply": "page-04-supply.html",
-  "latestSchematic": "SCH_Motherboard_2026-12-02.pdf"
+  "latestSchematic": "SCH_Motherboard_2026-12-02.pdf",
+  "page04InternalCircuit": "Concrete independently reviewed proposal; native capture, physical tests and receiver qualification unfinished"
 }

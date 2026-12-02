@@ -1,0 +1,68 @@
+PAGE 04 — INDEPENDENT LOGIC DESIGN REVIEW
+Reviewed: 2026-12-02
+Status: internal capture proposal accepted for schematic entry, subject to the release checks below. Native schematic, actual PCB and controller interface are not verified by this report. No systems requirement or accepted ADR was changed.
+
+Scope
+The reviewed proposal uses normal LOGIC_3V3/GND for the NC stop loop, power supervisor, external watchdog, watchdog qualification, manual ARM latch and four independent controller permission outputs. STOP requests braking while computer/controller power remains available. It does not drive LV_RUN_EN and does not switch the motor supply.
+
+Functional result
+WD_QUAL_IN = WD_OK AND LOGIC_PWR_OK.
+WD_QUAL_OK is a qualified rising edge; a falling input removes it promptly.
+HW_OK = STOP_LOOP_OK AND WD_QUAL_OK.
+HEALTH_OK = HW_OK AND MCU_RUN_OK.
+HC74 CLR_N = HEALTH_OK, D = 1, PRE_N = 1, CLK = independent ARM_CLOCK.
+RUN_PERMIT = ARM_Q AND HEALTH_OK.
+BRAKE_DISABLE = NOT HEALTH_OK, connected to all four LVC125 OE_N inputs.
+
+HEALTH-controlled output enable is correct. A fault clears ARM_Q, forces the final permission LOW, and disables all output buffers independently of the latch value. The disabled outputs are high impedance, not actively driven LOW. The four connector-side 10k pull-downs produce LOW with a finite cable/input-capacitance discharge time. A separate pull-down must also exist at each controller receiver so a broken cable reads STOP at its far end. The board's pull-down cannot define an unplugged remote input.
+
+Package-pin check
+The proposed physical pins agree with the cited primary datasheets:
+
+SN74HC14DR SOIC14: VCC14/GND7; STOP sense1 -> output2 -> input3 -> healthy output4. ARM raw5 -> clock6. HEALTH input11 -> BRAKE_DISABLE output10. Unused inputs9/13 tied GND, outputs8/12 left open.
+SN74HC08DR SOIC14: VCC14/GND7; gates (1,2)->3, (4,5)->6, (9,10)->8, (12,13)->11.
+SN74HC74DR SOIC14: VCC14/GND7; CLR1_N1, D1=2, CLK1=3, PRE1_N4, Q1=5, Q1_N6. Spare half CLR2_N13=GND, D2=12=GND, CLK2=11=GND, PRE2_N10=3V3; outputs9/8 open.
+MCP100T-300I/TT SOT23-3: RESET_N1, VDD2, VSS3. Verified visually against DS11187F p1 and the rotated numbered package on p9. Do not substitute TO-92 pin numbering.
+STWD100NXWY3F SOT23-5: WDO_N1, GND2, EN_N3=GND, WDI4, VCC5. WDO_N has its own 10k pull-up.
+LTC6994IS6-1#WTRMPBF TSOT23-6: IN1, GND2, SET3, DIV4, V+5, OUT6. DFN numbering differs.
+74LVC125APW,118 TSSOP14: VCC14/GND7; OE_N1/4/10/13; A2/5/9/12; Y3/6/8/11. Four Y pins remain separate, each through its own 100ohm resistor and connector-side 10k pull-down.
+STM32H723 LQFP144: PF2/pad12 receives ESTOP_STATUS; PG9/pad124 drives WDI; PG14/pad129 is the newly proposed MCU_RUN_OK_RAW GPIO reservation. ST DS13313 Rev5 confirms these package numbers. The existing motherboard net-map uses PB13 for ETH_TXD1, leaving PG14 available in the guide. The reservation still needs native-sheet and firmware implementation.
+
+Button polarity and timing
+NC STOP loop: 3V3 -> 1k -> NC switch -> 1k -> sense, with sense 10k/100nF to GND. Closed nominal voltage is 2.75V at a 3.3V rail. Opening the loop gives a nominal 1ms decay time constant. Crossing a representative 0.2*VCC threshold takes approximately 1.43ms; this is an illustration, not a guaranteed HC14 threshold/response bound. Scope the actual button, component tolerances and harness. Cable open or short to GND requests STOP. A short bypassing the NC contact or tying its return to 3V3 is not detected by this unmonitored loop.
+NO ARM loop: 10k pull-up/1uF at ARM_RAW; button connects it through1k to GND. Released means raw HIGH/clock LOW. Press gives raw LOW/clock HIGH through exactly one HC14 inverter. Thus pressing, not releasing, produces the required positive clock edge. Press/release RC scales are approximately1ms/10ms; actual contact-bounce behavior remains a bench check.
+Never gate ARM_CLOCK with HEALTH. A held ARM would otherwise generate an edge when HEALTH recovers. CLR release alone does not clock the chosen HC74. At cold startup the discharged ARM capacitor may initially look pressed; reset must hold the latch clear while it settles.
+
+Watchdog / supervisor / qualifier timing
+STWD100X timeout is71/102/142ms min/typ/max, with140/210/280ms asserted LOW pulses. Without WDI edges it retries, so a raw WDO HIGH alone is insufficient proof of health. Its EN_N remains grounded. WDI transitions must come from the actual healthy control-loop pass, not an unconditional timer/DMA source. A proposed10ms edge interval requires firmware timing verification.
+MCP100-300 reset release is150/350/700ms min/typ/max, threshold2.85/2.925/3.00V. Its push-pull output stays separate from the watchdog's open-drain output. Do not wire those outputs together.
+LTC6994-1 POL0 delays only rising health. Code5 gives N=32768. RSET300k produces196.608ms nominal. Full-temperature IC error+/-3%, resistor1%, and100ppm/C drift over65C give a conservative minimum187.58ms, above the watchdog142ms maximum retry-HIGH interval. A falling input does not wait196ms.
+The selected100k/51k DIV pair has nominal ratio.337748 and source impedance33.8k. Across resistor1%, opposite100ppm/C drifts over65C, DIV leakage+/-10nA and2.85V supply, calculated ratio.330289..345288 stays within code5's.32875..35875 inner range. No SET/DIV capacitor is added.
+LTC startup copies IN directly without the normal delay. POR-gating WD_QUAL_IN keeps it LOW through startup and provides a fresh rising edge after supervisor release. Typical startup with300k is3ms, well below the supervisor150ms minimum. Slow-ramp/DIV settling is still a physical validation item; typical startup is not a guaranteed maximum.
+SYS-04's150ms TBC total limit leaves8ms after the external watchdog142ms worst case for output and controller response. The model does not prove that total latency. Measure the complete path. Do not add the re-arm qualification delay to the stopping path.
+
+Independent temporal-model test results
+Run: node hardware/motherboard/page-04-logic.test.cjs
+Result on 2026-12-02: 21 tests, 21 passed, 0 failed.
+The model independently exercises startup, held ARM at startup, NC/software/watchdog/POR faults, held ARM across recovery, premature ARM, thirty consecutive worst-case retry windows, prompt qualification removal, disabled OE despite a stale HIGH latch, MCU reset, power loss, divider corners, button polarity, and the receiving-end pull-down requirement. Two negative controls demonstrate that health-gating the ARM clock and omitting the POR qualifier gate expose the specific unsafe behaviors being prevented. Three guide-artifact checks additionally compare every IC package pin, all critical passive paths, connector/MCU mappings and the complete placement count with the independently reviewed proposal.
+
+Final guide artifact comparison
+Reviewed page-04-exact-connections.json and page-04-exact-parts.json after they were written. U401=HC14, U402=HC08, U403=HC74, U404=STWD100, U405=MCP100, U406=LTC6994, U407=LVC125. Canonical labels STOP_SENSE, ARM_RAW, WD_QUAL_IN, WD_QUAL_OK, RUN_PERMIT and BRAKE_DISABLE match throughout the pin/passive map. All physical IC pins match the independent package review. All required critical resistor/capacitor paths exist, with separate labels on each side of series resistors. The guide has 23 resistors + 10 capacitors = 33 passives; seven ICs and two headers make 42 placements across 17 unique JLC codes. BOM quantities agree exactly. The additional C410 10uF local bulk is a reasonable supply bypass addition to the original proposal. Stock/library fields are evidence snapshots supplied by the parent task, not a reservation or another independent live stock check.
+For a disabled output, tau = 10k * total cable/input capacitance; time to a receiving threshold VIL is tau * ln(Vinitial/VIL). At an illustrative 1nF and VIL=0.3*3.3V, the decay is approximately 12us. Actual capacitance/loading, controller pulls and thresholds must be measured/qualified. There is no new PG10 status assignment: only PG9/PG14/PF2 are used by this proposal.
+The model checks the proposed truth/edge/timer behavior and the stop contract. It is not firmware, an analog simulator, ERC, a native-netlist comparison or hardware qualification. Gate delays, asynchronous recovery/removal races, real switch bounce, partial-voltage behavior, cable noise and controller action need bench evidence.
+
+Release boundaries
+The four receiving controller contacts, 3.3V logic compatibility/loading, their default-LOW pulls, powered braking response and installed ARC braking firmware remain unqualified. An ESTOP_N net name or UART connector does not make a stock controller brake. The Jetson/application/operator heartbeat path, MCU freshness checks, zero-first/re-arm policy and healthy-loop GPIO behavior remain implementation work; current fail-safe stubs must remain fail-safe until completed.
+Normal logic-power loss makes LVC125 outputs high impedance; receiving-end pulls must cause STOP, but loss of controller power cannot guarantee active braking. This is ordinary nonredundant logic, not a monitored safety relay. The accepted SYS-05 independent hardware torque-cut requirement remains unresolved at the separate motor harness and is not satisfied by this permission circuit.
+Before motion: inspect native package mappings/ERC and scope all four connector outputs plus ARM_Q, HEALTH_OK, WD_OK and WD_QUAL_OK during cold boot, slow ramp, brownout, button opening/release, broken wires, MCU reset, WDI frozen HIGH/LOW, stale application packets, ARM held through startup/recovery and actual button bounce. Confirm no permission pulse during a STOP state and require a fresh ARM after every recovery. Then qualify the actual powered controller receiver and braking behavior with wheels lifted.
+
+Primary references
+ST STWD100 DocID14134 Rev11: https://www.st.com/resource/en/datasheet/stwd100.pdf
+ADI LTC6994-1/-2 RevC: https://www.analog.com/media/en/technical-documentation/data-sheets/LTC6994-1-6994-2.pdf
+Microchip MCP100/101 DS11187F: https://ww1.microchip.com/downloads/en/devicedoc/11187f.pdf
+TI HC14 SCLS085L: https://www.ti.com/lit/ds/symlink/sn74hc14.pdf
+TI HC08 SCLS081J: https://www.ti.com/lit/ds/symlink/sn74hc08.pdf
+TI HC74 SCLS094F: https://www.ti.com/lit/ds/symlink/sn74hc74.pdf
+Nexperia74LVC125A Rev12: https://assets.nexperia.com/documents/data-sheet/74LVC125A.pdf
+ST STM32H723 DS13313 Rev5: https://www.st.com/resource/en/datasheet/stm32h723zg.pdf
+Uniroyal general0603 resistor temperature coefficient: https://www.uni-royal.cn/en/images/userfile/file/1753752986c56505e6d9ab55c7.pdf

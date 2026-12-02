@@ -1,6 +1,6 @@
 {
   "updatedOn": "2026-12-02",
-  "status": "Owner-requested working braking-stop architecture; receiver, gate logic and firmware integration not released",
+  "status": "PROPOSED owner-requested braking-stop circuit; internal pin-level topology independently reviewed, capture/bench/receiver/firmware integration not released",
   "intent": "Emergency STOP, stale Jetson/operator heartbeat, failed operating condition or stalled STM32 requests braking from all drive controllers while electronics and motor-controller power remain available for braking",
   "scope": {
     "normalPowerRails": [
@@ -16,24 +16,48 @@
   },
   "healthChain": {
     "jetson": "Fresh validated application/operator heartbeat forwarded through Jetson over existing Ethernet; link-up and ARC_LINK_STATUS do not prove control health",
-    "stm32": "Supervisor evaluates heartbeat freshness, operating conditions and latched manual re-arm",
-    "externalWatchdog": "MCU_SAFETY_WDI toggled only by a healthy supervisor/control loop; external watchdog qualifier directly inhibits controller stop outputs on stall",
-    "physicalButton": "Hardwired NC STOP loop directly inhibits output permission; MCU status observation is additional",
-    "permission": "Run allowed only with healthy physical loop, qualified external watchdog and valid armed supervisor state; exact gate/driver circuit TBC",
+    "stm32": "Evaluates application/operator heartbeat freshness and operating conditions; MCU_RUN_OK expresses readiness independently of hardware ARM_Q; firmware arming integration remains unimplemented",
+    "externalWatchdog": "PG9 MCU_SAFETY_WDI passes through 1 kOhm to STWD100 WDI4 with 10 kOhm pulldown; only a healthy control-loop pass feeds it; POR-gated LTC6994 qualifier rejects retry-HIGH pulses",
+    "physicalButton": "NC STOP loop conditioned by HC14 directly clears hardware arm and disables all four output drivers; ESTOP_STATUS is healthy HIGH / stopped LOW",
+    "permission": "RUN_PERMIT = ARM_Q AND HEALTH_OK; HEALTH_OK = STOP_LOOP_OK AND WD_QUAL_OK AND MCU_RUN_OK. A manual ARM button edge clocks HC74 only while healthy; any unhealthy condition clears it asynchronously. Health must never gate the ARM clock.",
     "outputs": [
       "A50S_FL_ESTOP_N",
       "A50S_FR_ESTOP_N",
       "A50S_RL_ESTOP_N",
       "A50S_RR_ESTOP_N"
     ],
-    "restart": "Heartbeat/button restoration alone must not resume motion; require operator re-arm and required checks"
+    "restart": "Heartbeat/button restoration alone does not resume motion; hardware ARM_Q remains cleared until a fresh manual ARM edge while healthy; firmware must also enforce operator re-arm and checks"
   },
   "implementation": {
     "a50sBraking": "ARC controller routine and hooks exist; selected physical receiver contact/voltage and installed harness remain unqualified",
     "jetsonHeartbeat": "Current link exchanges1HzLINK_STATUS; required heartbeat forwarding not implemented end-to-end",
-    "stm32Supervisor": "Safety heartbeat and manual re-arm are fail-safe stubs",
-    "stm32Wdi": "PG9/pad124 is reserved in guide; GPIO/toggling not implemented",
-    "currentTrampa": "Installed firmware not qualified by the A50S-target code"
+    "stm32Supervisor": "Safety heartbeat and manual re-arm remain fail-safe stubs; proposed hardware circuit does not implement them in firmware",
+    "stm32Wdi": "MCU_SAFETY_WDI PG9/pad124 -> 1 kOhm -> MCU_SAFETY_WDI_SENSE -> STWD100 WDI4; 10 kOhm pulldown; GPIO/toggling not implemented",
+    "currentTrampa": "Installed firmware not qualified by the A50S-target code",
+    "internalCircuit": {
+      "status": "PROPOSED; primary-source pin/timing review and independent temporal logic review completed; not physically verified",
+      "connections": "page-04-exact-connections.json",
+      "guide": "page-04-exact-wiring.html",
+      "parts": "page-04-exact-parts.json",
+      "rails": [
+        "LOGIC_3V3",
+        "GND"
+      ],
+      "devices": [
+        "SN74HC14DR",
+        "SN74HC08DR",
+        "SN74HC74DR",
+        "MCP100T-300I/TT",
+        "STWD100NXWY3F",
+        "LTC6994IS6-1#WTRMPBF",
+        "74LVC125APW,118"
+      ],
+      "watchdogQualifier": "LTC6994-1 POL0/DIV5, SET300 kOhm, DIV100 kOhm top/51 kOhm bottom; nominal196.608 ms rising qualification with prompt falling response; POR forces a fresh rising edge after timer startup",
+      "outputDefault": "HEALTH_OK inversion disables LVC125 via /OE; four independent outputs each have 100 Ohm series and 10 kOhm connector-side pulldown; receiver-side pulldowns and compatibility remain to qualify",
+      "nativeSchematicEdited": false
+    },
+    "stm32RunOk": "MCU_RUN_OK_RAW PG14/pad129 -> 1 kOhm -> MCU_RUN_OK -> HC08; 10 kOhm pulldown; proposed readiness GPIO, firmware not implemented",
+    "stm32StopStatus": "STOP_LOOP_OK -> 1 kOhm -> ESTOP_STATUS PF2/pad12; healthy HIGH / pressed or broken LOW; firmware polarity integration not implemented"
   },
   "releaseEvidence": [
     "Physical STOP causes controlled braking and commands blocked on all4",
@@ -42,7 +66,10 @@
     "Watchdog retry pulses cannot restore drive permission",
     "Button/heartbeat recovery alone does not re-arm",
     "Controller signal power-off/reset/disconnected cable defaults to STOP",
-    "Independent external hardware torque cut remains unresolved per accepted systems records"
+    "Independent external hardware torque cut remains unresolved per accepted systems records",
+    "ERC and package-pin inspection match the independently reviewed internal proposal",
+    "Scope startup, slow ramp, brownout and held-ARM recovery: no stopped-state permission pulses",
+    "Verify selected physical ARM button debounce on press and release"
   ],
   "nativeSchematicEdited": false
 }

@@ -173,25 +173,25 @@
       "sheet": "04",
       "action": "REVIEW",
       "where": "Five LTC6994 timers, HC08/HC14/HC74 network",
-      "what": "All five timers have IN/OUT/SET/DIV floating; only supplies are wired. None is identified as WDQUAL. Remove motor-power timer functions; keep/design one qualified watchdog-latch path that rejects STWD100 X retry HIGH pulses. Old permission equations must be rebuilt, not repaired by tying missing inputs HIGH."
+      "what": "All five timers have IN/OUT/SET/DIV floating; only supplies are wired. None is identified as WDQUAL in the PDF. Remove four motor-power timer functions and rewire one watchdog qualifier plus one HC14/HC08/HC74 network using page-04-exact-wiring.html and page-04-exact-connections.json. The independently reviewed internal proposal is defined; native capture, bench tests and receiving-controller qualification remain open. Do not tie missing old permission inputs HIGH."
     },
     {
       "sheet": "04",
       "action": "CONNECT",
       "where": "STWD100 above the A3 frame",
-      "what": "Currently wholly unwired: pin 5 VCC→LOGIC_3V3; pins 2 GND / 3 EN_N→GND; pin 4 WDI→reviewed WDI_N_SAFE; pin 1 WDO_N→WD_OK with 10k pullup and 100 nF local bypass. Qualified watchdog output must independently inhibit controller permission."
+      "what": "Currently wholly unwired in the PDF. Proposed wiring: pin 5 VCC→LOGIC_3V3; pins 2 GND / 3 EN_N→GND; pin 4 WDI→MCU_SAFETY_WDI_SENSE from PG9/pad124 through 1 kOhm, with 10 kOhm pulldown; pin 1 WDO_N→WD_OK with 10 kOhm pullup and 100 nF local bypass. Remove the old NPN WDI translator. Use the defined POR-gated qualifier and stop logic in page-04-exact-wiring.html; retry-HIGH pulses must not restore permission."
     },
     {
       "sheet": "04",
       "action": "CONNECT",
-      "where": "MCP100, retained NPNs,74LVC125",
-      "what": "MCP100 VSS pin 3 / RESET pin 1 are open: pin 3 GND, pin 2 LOGIC_3V3, pin 1 LOGIC_PWR_OK. All six NPN collectors lack outgoing connection/labels. LVC125 Y pins3/6/8/11 are open: four separate qualified stop outputs, never tied together. Exact gate/driver defaults still require review."
+      "where": "MCP100, placed NPNs, 74LVC125",
+      "what": "MCP100 VSS pin 3 / RESET pin 1 are open in the PDF: connect pin 3 GND, pin 2 LOGIC_3V3, pin 1 LOGIC_PWR_OK. All six placed NPN collectors lack outgoing connections/labels; remove these former safety-domain translators for the common-3.3-V proposal. LVC125 Y pins3/6/8/11 are open: wire four separate outputs, each through 100 Ohm with connector-side 10 kOhm pulldown, never tied together. HEALTH_OK inversion drives all /OE inputs with a 10 kOhm pullup. Exact internal gates/defaults are now proposed in page-04-exact-connections.json; startup, receiver and bench qualification remain open."
     },
     {
       "sheet": "04",
       "action": "CONNECT",
       "where": "NC STOP and ARM headers; STM32 health/heartbeat",
-      "what": "Two 2-pin headers are unwired. Add the actual NC STOP and ARM circuits, conditioned ESTOP_STATUS→PF2/pad12 and reviewed MCU_SAFETY_WDI→PG9/pad124. Use existing Ethernet for fresh heartbeat, not an extra heartbeat connector. Manual re-arm/heartbeat/WDI firmware remain unfinished."
+      "what": "Two 2-pin headers are unwired in the PDF. Capture the defined NC STOP and NO ARM circuits in page-04-exact-wiring.html. STOP_LOOP_OK→1 kOhm→ESTOP_STATUS PF2/pad12 is healthy HIGH/stopped LOW; MCU_SAFETY_WDI is PG9/pad124; proposed MCU_RUN_OK_RAW PG14/pad129→1 kOhm→MCU_RUN_OK has 10 kOhm pulldown. Existing Ethernet carries fresh application heartbeat; no extra connector. Manual re-arm/heartbeat/WDI firmware and actual-controller input integration remain unfinished."
     },
     {
       "sheet": "04",
