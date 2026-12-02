@@ -112,3 +112,11 @@ power/sync architecture and independent-stop/disconnected-pack requirements
 in systems/ are not silently rewritten. Their allocation to the external
 power system remains open. Former motor-power parts/cost guides are archived,
 not a purchasing list for this revised motherboard.
+
+REPLACEMENT WALKTHROUGH (2 December 2026)
+finish-wiring.html contains16 inline wiring/interface diagrams and47 replacement-part entries.
+replacement-parts.txt / .json include matched EasyEDA device and footprint links where selected.
+Compute target: futureOrinNX40W pluscarrier/peripherals; recorded compute estimates total58W.
+The12V converter must be reviewed for compute plus the cascaded3V3 load, currentlimit and startup.
+Input fuses/TVS, the upstream latched shutdown drive, reduced04stop logic and05measurement interfaces remain TBC.
+Do not copy HOLD/DNP rows as purchased or final wiring.

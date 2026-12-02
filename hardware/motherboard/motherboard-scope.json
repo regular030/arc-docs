@@ -45,7 +45,8 @@
     "connectorRatingSource": "https://atta.szlcsc.com/upload/public/pdf/source/20260512/44DCAD64372E1BD5858607BB49F0D805.pdf",
     "fuse": "F_BOARD; value TBD from Jetson+board+sensor load, connector, wire and inrush budget",
     "proposedConnectorRecord": "board-input-connector.json",
-    "proposedPositiveNet": "BOARD_BAT_IN_RAW"
+    "proposedPositiveNet": "BOARD_BAT_IN_RAW",
+    "harnessAWG": "TBC — not supplied"
   },
   "wallInput": {
     "retained": true,
@@ -54,7 +55,8 @@
     "nets": [
       "WALL_19V_IN",
       "GND"
-    ]
+    ],
+    "currentRatingA": "TBC — not supplied"
   },
   "retainedPowerNets": [
     "VBAT",
@@ -102,5 +104,29 @@
     "Related power-rail ICD/BOM/monitor allocation"
   ],
   "nativeSchematicEdited": false,
-  "publishedSchematicEvidence": "SCH_Motherboard_2026-12-02.pdf, supplied export at 11:53; newer editor changes not verified"
+  "publishedSchematicEvidence": "SCH_Motherboard_2026-12-02.pdf, supplied export at 11:53; newer editor changes not verified",
+  "computeTarget": {
+    "ownerConfirmed": "Future Orin NX40W mode, plus carrier and peripherals",
+    "budgetStatus": "Planning estimates, not measured peak or inrush",
+    "moduleW": 40,
+    "carrierW": 5,
+    "nvmeW": 8,
+    "wifiW": 3,
+    "fanW": 2,
+    "computeTotalW": 58,
+    "logicAndSensorsProxyW": 4.38,
+    "combinedLoadProxyW": 62.38,
+    "efficiencyIllustration": 0.9,
+    "illustrativeInputA": {
+      "12V": 5.775925925925926,
+      "19V": 3.6479532163742694
+    },
+    "limitations": [
+      "Source: systems/budgets/power.csv estimates rescaled to8angle,2IMU,4ToF",
+      "Not a substitute for cascaded converter efficiency, transient,5Vextra load or wire ratings",
+      "12Vstage needs review above5A when compute plus3V3module load are included"
+    ]
+  },
+  "replacementGuide": "finish-wiring.html",
+  "replacementParts": "replacement-parts.json"
 }

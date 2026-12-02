@@ -7,8 +7,17 @@
     "code": "C7429634",
     "ratedCurrentA": 2,
     "actualPitchMm": 2.5,
-    "bodyMm": {"width": 12.5, "depth": 5.9, "height": 7},
-    "pinout": {"1": "GND", "2": "NC", "3": "NC", "4": "BAT_SPLIT_4S_RAW"},
+    "bodyMm": {
+      "width": 12.5,
+      "depth": 5.9,
+      "height": 7
+    },
+    "pinout": {
+      "1": "GND",
+      "2": "NC",
+      "3": "NC",
+      "4": "BAT_SPLIT_4S_RAW"
+    },
     "source": "https://atta.szlcsc.com/upload/public/pdf/source/20260512/44DCAD64372E1BD5858607BB49F0D805.pdf"
   },
   "proposed": {
@@ -23,7 +32,10 @@
     "instantaneousCurrentA": 30,
     "manufacturerDrawing": "https://www.triopak.fi/files/product/Amass/XT30PW%20SPEC.pdf",
     "manufacturerProduct": "https://www.china-amass.net/xt30pw-m-product/",
-    "planOutlineMm": [13.95, 13.3],
+    "planOutlineMm": [
+      13.95,
+      13.3
+    ],
     "bodyThicknessMm": 5,
     "pinExtensionMm": 2,
     "deviceUrl": "https://easyeda.com/component/a5840929b24f4c1eb727ea4219c56c07",
@@ -34,7 +46,9 @@
     "cableStockSource": "https://jlcpcb.com/partdetail/Changzhou_AmassElec-XT30UF/C99102",
     "polarity": "Use marked positive/negative contacts from the exact device and connector drawing; no inherited four-pin numbering",
     "positiveNet": "BOARD_BAT_IN_RAW",
-    "negativeNet": "GND"
+    "negativeNet": "GND",
+    "currentJlcMpn": "XT30PW-M30.G.Y",
+    "libraryRevisionNote": "Current JLC/EasyEDA identity is XT30PW-M30.G.Y. Older XT30PW-M dimensions/rating in this record are family-reference only; exact revision drawing and fit must be checked before routing."
   },
   "constraints": [
     "Not a drop-in XH footprint or mating cable replacement",

@@ -58,7 +58,9 @@
         "9"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C882766/components"
+      "sourceUrl": "https://easyeda.com/api/products/C882766/components",
+      "stockAvailable": 951,
+      "stockCheckedAt": "2026-12-02T21:42:02.827Z"
     },
     "C2923760": {
       "code": "C2923760",
@@ -203,7 +205,9 @@
         "3"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C69039/components"
+      "sourceUrl": "https://easyeda.com/api/products/C69039/components",
+      "stockAvailable": 11152,
+      "stockCheckedAt": "2026-12-02T21:25:36.712Z"
     },
     "C636891": {
       "code": "C636891",
@@ -319,7 +323,9 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C95204/components"
+      "sourceUrl": "https://easyeda.com/api/products/C95204/components",
+      "stockAvailable": 1207131,
+      "stockCheckedAt": "2026-12-02T21:25:32.988Z"
     },
     "C149937": {
       "code": "C149937",
@@ -397,7 +403,9 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C21190/components"
+      "sourceUrl": "https://easyeda.com/api/products/C21190/components",
+      "stockAvailable": 26366475,
+      "stockCheckedAt": "2026-12-02T21:42:04.506Z"
     },
     "C25804": {
       "code": "C25804",
@@ -418,7 +426,9 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C25804/components"
+      "sourceUrl": "https://easyeda.com/api/products/C25804/components",
+      "stockAvailable": 26671988,
+      "stockCheckedAt": "2026-12-02T21:42:10.296Z"
     },
     "C25803": {
       "code": "C25803",
@@ -439,7 +449,9 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C25803/components"
+      "sourceUrl": "https://easyeda.com/api/products/C25803/components",
+      "stockAvailable": 13536095,
+      "stockCheckedAt": "2026-12-02T21:42:08.462Z"
     },
     "C23162": {
       "code": "C23162",
@@ -565,7 +577,9 @@
         "2"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C14663/components"
+      "sourceUrl": "https://easyeda.com/api/products/C14663/components",
+      "stockAvailable": 15463410,
+      "stockCheckedAt": "2026-12-02T21:42:13.729Z"
     },
     "C15849": {
       "code": "C15849",
@@ -586,7 +600,9 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C15849/components"
+      "sourceUrl": "https://easyeda.com/api/products/C15849/components",
+      "stockAvailable": 13478854,
+      "stockCheckedAt": "2026-12-02T21:25:41.272Z"
     },
     "C13585": {
       "code": "C13585",
@@ -607,7 +623,9 @@
         "2"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C13585/components"
+      "sourceUrl": "https://easyeda.com/api/products/C13585/components",
+      "stockAvailable": 2781119,
+      "stockCheckedAt": "2026-12-02T21:25:38.205Z"
     },
     "C15850": {
       "code": "C15850",
@@ -628,7 +646,9 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C15850/components"
+      "sourceUrl": "https://easyeda.com/api/products/C15850/components",
+      "stockAvailable": 4576427,
+      "stockCheckedAt": "2026-12-02T21:25:39.225Z"
     },
     "C431092": {
       "code": "C431092",
@@ -653,7 +673,9 @@
         "4"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C431092/components"
+      "sourceUrl": "https://easyeda.com/api/products/C431092/components",
+      "stockAvailable": 64692,
+      "stockCheckedAt": "2026-12-02T21:42:02.595Z"
     },
     "C144395": {
       "code": "C144395",
@@ -705,7 +727,11 @@
         "2"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C2286/components"
+      "sourceUrl": "https://easyeda.com/api/products/C2286/components",
+      "manufacturer": "KENTO",
+      "manufacturerPart": "KT-0603R",
+      "stockAvailable": 7288951,
+      "stockCheckedAt": "2026-12-02T21:42:07.367Z"
     },
     "C558628": {
       "code": "C558628",
@@ -750,7 +776,9 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C4190/components"
+      "sourceUrl": "https://easyeda.com/api/products/C4190/components",
+      "stockAvailable": 2425911,
+      "stockCheckedAt": "2026-12-02T21:42:11.081Z"
     },
     "C157991": {
       "code": "C157991",
@@ -1037,7 +1065,9 @@
         "5"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C51118/components"
+      "sourceUrl": "https://easyeda.com/api/products/C51118/components",
+      "stockAvailable": 29510,
+      "stockCheckedAt": "2026-12-02T21:25:34.114Z"
     },
     "C625122": {
       "code": "C625122",
@@ -1060,7 +1090,9 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C625122/components"
+      "sourceUrl": "https://easyeda.com/api/products/C625122/components",
+      "stockAvailable": 1170,
+      "stockCheckedAt": "2026-12-02T21:25:35.087Z"
     },
     "C6059": {
       "code": "C6059",
@@ -1266,7 +1298,9 @@
         "9"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C2865275/components"
+      "sourceUrl": "https://easyeda.com/api/products/C2865275/components",
+      "stockAvailable": 14,
+      "stockCheckedAt": "2026-12-02T21:25:30.904Z"
     },
     "C705766": {
       "code": "C705766",
@@ -1283,7 +1317,152 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C705766/components"
+      "sourceUrl": "https://easyeda.com/api/products/C705766/components",
+      "stockAvailable": 8710,
+      "stockCheckedAt": "2026-12-02T21:25:31.848Z"
+    },
+    "C3215600": {
+      "code": "C3215600",
+      "title": "LM74800QDRRRQ1",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "LM74800QDRRRQ1",
+      "symbolUrl": "https://easyeda.com/component/484ef10185f64112a493e232b998cca4",
+      "footprintUrl": "https://easyeda.com/component/ae6dc36c22f2449483d05e4aec6164bc",
+      "footprintName": "WSON-12_L3.0-W3.0-P0.50-TL-EP-2",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C3215600/components",
+      "stockAvailable": 2403,
+      "stockCheckedAt": "2026-12-02T21:42:01.097Z"
+    },
+    "C2941042": {
+      "code": "C2941042",
+      "title": "LM74700QDBVRQ1",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "LM74700QDBVRQ1",
+      "symbolUrl": "https://easyeda.com/component/e0bd53ae31854de0937fc0aab2a024e4",
+      "footprintUrl": "https://easyeda.com/component/9a066f903e65476fa74739d5e9b0ceb9",
+      "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C2941042/components",
+      "stockAvailable": 3004,
+      "stockCheckedAt": "2026-12-02T21:42:01.401Z"
+    },
+    "C86513": {
+      "code": "C86513",
+      "title": "CSD18540Q5B",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "CSD18540Q5B",
+      "symbolUrl": "https://easyeda.com/component/9800097138ac442cb8be31966721e09f",
+      "footprintUrl": "https://easyeda.com/component/bbdded9929b7434e9b2eb36986393925",
+      "footprintName": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C86513/components",
+      "stockAvailable": 0,
+      "stockCheckedAt": "2026-12-02T21:42:01.807Z"
+    },
+    "C30051679": {
+      "code": "C30051679",
+      "title": "TPSM863253RDXR",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "TPSM863253RDXR",
+      "symbolUrl": "https://easyeda.com/component/fabdb65396db4ea68f82b215fb326fef",
+      "footprintUrl": "https://easyeda.com/component/a135f8d59c0348eaa9c5fcd9f5146843",
+      "footprintName": "QFN-7_L4.0-W3.3_TPSM863257RDXR",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C30051679/components",
+      "stockAvailable": 5988,
+      "stockCheckedAt": "2026-12-02T21:42:03.044Z"
+    },
+    "C99102": {
+      "code": "C99102",
+      "title": "XT30U-F",
+      "manufacturer": "AMASS(艾迈斯)",
+      "manufacturerPart": "XT30U-F",
+      "symbolUrl": "https://easyeda.com/component/54690b060cdc47ad95a6d2eb43d7a591",
+      "footprintUrl": "https://easyeda.com/component/307685795dc84f1a977d163760ba935e",
+      "footprintName": "FL_002",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C99102/components",
+      "stockAvailable": 33344,
+      "stockCheckedAt": "2026-12-02T21:42:07.716Z"
+    },
+    "C23184": {
+      "code": "C23184",
+      "title": "0603WAF4992T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF4992T5E",
+      "symbolUrl": "https://easyeda.com/component/04e04bb2ea877f5b826a459a504cf632",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C23184/components",
+      "stockAvailable": 1095541,
+      "stockCheckedAt": "2026-12-02T21:42:12.629Z"
+    },
+    "C22944": {
+      "code": "C22944",
+      "title": "0603WAF2741T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF2741T5E",
+      "symbolUrl": "https://easyeda.com/component/71f803bae2bd3d871521a152a2919474",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C22944/components",
+      "stockAvailable": 5383,
+      "stockCheckedAt": "2026-12-02T21:42:14.090Z"
+    },
+    "C23231": {
+      "code": "C23231",
+      "title": "0603WAF6802T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF6802T5E",
+      "symbolUrl": "https://easyeda.com/component/9dedf144b145f8dbcc0788c6f37c32d1",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C23231/components",
+      "stockAvailable": 758195,
+      "stockCheckedAt": "2026-12-02T21:52:36.623Z"
+    },
+    "C22967": {
+      "code": "C22967",
+      "title": "0603WAF2702T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF2702T5E",
+      "symbolUrl": "https://easyeda.com/component/5da43154c723c6a0288929edd44cf5fc",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C22967/components",
+      "stockAvailable": 435235,
+      "stockCheckedAt": "2026-12-02T21:52:36.702Z"
+    },
+    "C45783": {
+      "code": "C45783",
+      "title": "CL21A226MAQNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL21A226MAQNNNE",
+      "symbolUrl": "https://easyeda.com/component/3eed98608c2542ad840aa25932b95975",
+      "footprintUrl": "https://easyeda.com/component/2ee8eb13a0124a108e622ce40c0c25a8",
+      "footprintName": "C0805",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C45783/components",
+      "stockAvailable": 3498548,
+      "stockCheckedAt": "2026-12-02T21:52:36.627Z"
+    },
+    "C59461": {
+      "code": "C59461",
+      "title": "CL10A226MQ8NRNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL10A226MQ8NRNC",
+      "symbolUrl": "https://easyeda.com/component/b1d30d497d224ba09bec7e2c6ad65229",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C59461/components",
+      "stockAvailable": 3808507,
+      "stockCheckedAt": "2026-12-02T21:52:37.156Z"
     }
   }
 }

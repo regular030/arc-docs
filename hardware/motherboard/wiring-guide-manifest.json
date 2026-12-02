@@ -8,7 +8,12 @@
     "page-05-monitoring.html",
     "schematic-removal-checklist.txt",
     "STM32-net-map.txt",
-    "page-04-supply.html"
+    "page-04-supply.html",
+    "replacement-01.html",
+    "replacement-04-14.html",
+    "replacement-parts.json",
+    "replacement-parts.txt",
+    "replacement-02.html"
   ],
   "motorPowerOnBoard": false,
   "motorResistorsOnBoard": false,
@@ -152,5 +157,6 @@
       ]
     }
   },
-  "sheet04Supply": "page-04-supply-connections.json"
+  "sheet04Supply": "page-04-supply-connections.json",
+  "replacementParts": "replacement-parts.json"
 }
