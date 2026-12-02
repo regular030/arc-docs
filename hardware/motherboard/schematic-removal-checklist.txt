@@ -15,11 +15,12 @@ editor changes need their own exported-netlist/ERC inspection.
 Remove the PCB XT60/main-50-A motor-feed arrangement and MOTOR_BUS_RAW branch.
 Replace that input with the board-only battery-branch connector.
 Existing cable: ZX-XH2.54-4PZZ, 1 GND, 2/3 NC, 4 raw4S positive.
-Its verified rating is 2 A. A higher-current connector of similar size is
-proposed as XT30PW-M C431092 / cable XT30U-F C99102 (not a drop-in).
-Check greater depth and the entire upstream harness; this branch ALSO
-supplies the Jetson. Do not assume
-the existing 2 A contact or an identical footprint is adequate.
+Keep the required exact four-pin XH mating cable and connector C7429634.
+Pin1GND,2NC,3NC,4BOARD_BAT_IN_RAW before F_BOARD. The previous two-pin
+XT30 battery proposal is withdrawn. Its verified rating remains2A; this
+path cannot qualify full future NX40W plus carrier/peripheral battery power.
+Record that unresolved power-delivery/load conflict; do not increase the
+fuse or repurpose pins2/3 to hide it.
 
 Planned board path:
   board battery input -> F_BOARD -> protection -> protected VBAT -> ORing
@@ -114,7 +115,7 @@ power system remains open. Former motor-power parts/cost guides are archived,
 not a purchasing list for this revised motherboard.
 
 REPLACEMENT WALKTHROUGH (2 December 2026)
-finish-wiring.html contains16 inline wiring/interface diagrams and47 replacement-part entries.
+finish-wiring.html contains17 inline wiring/interface diagrams and47 replacement-part entries.
 replacement-parts.txt / .json include matched EasyEDA device and footprint links where selected.
 Compute target: futureOrinNX40W pluscarrier/peripherals; recorded compute estimates total58W.
 The12V converter must be reviewed for compute plus the cascaded3V3 load, currentlimit and startup.

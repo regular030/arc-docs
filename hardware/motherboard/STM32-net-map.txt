@@ -226,11 +226,12 @@ BATTERY BRANCH INPUT - CURRENT OWNER SCOPE
 Existing cable ZX-XH2.54-4PZZ: 1 GND, 2 NC, 3 NC, 4 BAT_SPLIT_4S_RAW.
 This is a motherboard supply branch only. It feeds the Jetson, STM32 and
 sensors; motors/controllers/servo power use the external heavy harness.
-Original connector rating is 2 A. Proposed compact replacement is XT30PW-M
-C431092 with cable socket XT30U-F C99102: marked + -> BOARD_BAT_IN_RAW
--> F_BOARD -> VBAT; marked - -> GND. No inherited four-pin numbering.
-Check its greater depth/3D clearance and upgrade the entire branch harness,
-including any 2 A XH contact at the splitter. Input fuse F_BOARD is TBC.
+Owner requires existing four-pin XH cable: keep ZX-XH2.54-4PZZ C7429634.
+Pin1 -> GND; pin2 -> NC; pin3 -> NC; pin4 -> BOARD_BAT_IN_RAW
+-> F_BOARD -> protected VBAT. Original pin4 name BAT_SPLIT_4S_RAW means
+this same raw input, not the fused side. No two-pin battery replacement.
+The2A path does not qualify full future NX battery operation; power delivery
+resolution and F_BOARD sizing remain TBC. Do not repurpose pins2/3.
 Keep 12 V Jetson, LOGIC_5V and LOGIC_3V3 regulators and wall/battery ORing.
 Board GND is the logic/sensor/signal return, not a motor-current return.
 

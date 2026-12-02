@@ -1463,6 +1463,19 @@
       "sourceUrl": "https://easyeda.com/api/products/C59461/components",
       "stockAvailable": 3808507,
       "stockCheckedAt": "2026-12-02T21:52:37.156Z"
+    },
+    "C7429634": {
+      "code": "C7429634",
+      "title": "ZX-XH2.54-4PZZ",
+      "manufacturerPart": "ZX-XH2.54-4PZZ",
+      "manufacturer": "Megastar(兆星)",
+      "symbolUrl": "https://easyeda.com/component/9a3fb7510ee54df7a9e031ebef2ddd2f",
+      "footprintUrl": "https://easyeda.com/component/4b726cc418924ba2b113f2b24c1e4f4b",
+      "footprintName": "CONN-TH_4P-P2.50_4PIN",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C7429634/components",
+      "stockAvailable": 1247774,
+      "stockCheckedAt": "2026-12-02T22:11:42.173Z"
     }
   }
 }

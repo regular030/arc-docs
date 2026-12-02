@@ -7,35 +7,35 @@
   "rows": [
     {
       "sheet": "01",
-      "action": "Proposed replace",
+      "action": "Keep required; battery power HOLD",
       "ref": "J_BAT_BRANCH",
       "qty": 1,
-      "code": "C431092",
-      "value": "XT30PW-M30.G.Y",
-      "note": "Exact current library MPN; XT30PW family. New footprint, mechanical fit and entire harness capacity TBC. No retained upstream 2 A XH bottleneck.",
-      "mpn": "XT30PW-M30.G.Y",
-      "available": 64692,
-      "checkedAt": "2026-12-02T21:42:02.595Z",
-      "jlc": "https://jlcpcb.com/partdetail/part/C431092",
-      "deviceUrl": "https://easyeda.com/component/a5840929b24f4c1eb727ea4219c56c07",
-      "footprintUrl": "https://easyeda.com/component/baf2517fd99744ddb1d75451575bc1ce",
-      "footprintName": "CONN-TH_XT30PW-M"
+      "code": "C7429634",
+      "value": "ZX-XH2.54-4PZZ",
+      "note": "MUST mate existing four-pin XH cable.1GND;2/3NC;4BOARD_BAT_IN_RAW before F_BOARD. Existing2A path does not qualify full future NX battery load.",
+      "mpn": "ZX-XH2.54-4PZZ",
+      "available": 1247774,
+      "checkedAt": "2026-12-02T22:11:42.173Z",
+      "jlc": "https://jlcpcb.com/partdetail/part/C7429634",
+      "deviceUrl": "https://easyeda.com/component/9a3fb7510ee54df7a9e031ebef2ddd2f",
+      "footprintUrl": "https://easyeda.com/component/4b726cc418924ba2b113f2b24c1e4f4b",
+      "footprintName": "CONN-TH_4P-P2.50_4PIN"
     },
     {
       "sheet": "01",
-      "action": "Off-board mate",
-      "ref": "Battery cable mate",
+      "action": "Keep existing cable; battery power HOLD",
+      "ref": "Existing four-pin XH cable",
       "qty": 1,
-      "code": "C99102",
-      "value": "XT30U-F",
-      "note": "Cable-side mate; wire to terminal polarity markings. Not an SMT assembly part.",
-      "mpn": "XT30U-F",
-      "available": 33344,
-      "checkedAt": "2026-12-02T21:42:07.716Z",
-      "jlc": "https://jlcpcb.com/partdetail/part/C99102",
-      "deviceUrl": "https://easyeda.com/component/54690b060cdc47ad95a6d2eb43d7a591",
-      "footprintUrl": "https://easyeda.com/component/307685795dc84f1a977d163760ba935e",
-      "footprintName": "FL_002"
+      "code": null,
+      "value": "Existing keyed four-pin XH mating cable",
+      "note": "Retain pin1GND,2NC,3NC,4raw4S. No XT30U-F battery cable replacement. Verify keying and wire-to-contact order, not left/right from an unverified view.",
+      "mpn": null,
+      "available": null,
+      "checkedAt": null,
+      "jlc": null,
+      "deviceUrl": null,
+      "footprintUrl": null,
+      "footprintName": null
     },
     {
       "sheet": "01",
@@ -758,11 +758,13 @@
     "checkedAt": "2026-12-02T21:42:01.807Z"
   },
   "pending": [
+    "Required2A four-pin XH battery path is incompatible with full future NX load; power-delivery resolution open",
     "Input fuses and TVS coordination",
     "Complete upstream-powered unplug-to-reset shutdown latch",
     "Q3 inrush/SOA and future Jetson power-stage rating",
     "Reduced04stop/ARM logic and external torque-cut interface",
     "05 partial-power-safe voltage/current sensing",
     "Future controller connector hardware revision"
-  ]
+  ],
+  "batteryConnectorRequirement": "Exact four-pin existingXH mating cable required; no two-pin battery connector"
 }

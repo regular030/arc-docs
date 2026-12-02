@@ -8,7 +8,7 @@ The [sheet 04 supply wiring](page-04-supply.html) replaces the deleted sheet03 a
 
 Start with the [current scope and removal guide](sync-board-scope.html), [updated wiring workbench](finish-wiring.html) and [text removal checklist](schematic-removal-checklist.txt). The [scope record](motherboard-scope.json) stores the confirmed boundary and open interfaces. The native project has not been edited to apply these changes.
 
-The existing four-pin ZX-XH2.54-4PZZ is **2 A rated**. Its known cable order is 1 GND, 2/3 NC, 4 raw 4S. The owner requests a higher-current connector in similar space because this branch also supplies the Jetson; replacement footprint/cable and branch fuse rating remain under review. Retain wall/battery ORing, the 12 V/5 V/3.3 V converters and their required protection.
+The existing four-pin ZX-XH2.54-4PZZ is **2 A rated**. Its known cable order is 1 GND, 2/3 NC, 4 raw 4S. The owner requires this exact four-pin XH mating cable. Keep **C7429634** / ZX-XH2.54-4PZZ with1GND,2/3NC,4raw4S; the two-pin XT30 battery proposal is withdrawn. This2A path does **not** qualify the future full NX40W-plus-peripherals battery load. Power delivery/load resolution and branch-fuse sizing remain open. Retain wall/battery ORing, the 12 V/5 V/3.3 V converters and their required protection.
 
 A monitor inside this supply branch measures only Jetson/board/sensor current. It cannot measure motor/servo current or provide whole-pack fuel-gauge percentage while those loads bypass it. Whole-pack and cell telemetry need an external measurement/interface if required.
 

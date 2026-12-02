@@ -41,12 +41,22 @@
       "3": "NC",
       "4": "BAT_SPLIT_4S_RAW"
     },
-    "connectorPlan": "Owner requests similar-space higher-current input; XT30PW-M C431092 / XT30U-F C99102 proposed, mechanical fit and full harness capacity TBC",
+    "connectorPlan": "Keep ZX-XH2.54-4PZZ C7429634; exact existing four-pin XH cable is mandatory. Future full NX battery-load qualification is blocked by2A path.",
     "connectorRatingSource": "https://atta.szlcsc.com/upload/public/pdf/source/20260512/44DCAD64372E1BD5858607BB49F0D805.pdf",
     "fuse": "F_BOARD; value TBD from Jetson+board+sensor load, connector, wire and inrush budget",
     "proposedConnectorRecord": "board-input-connector.json",
     "proposedPositiveNet": "BOARD_BAT_IN_RAW",
-    "harnessAWG": "TBC — not supplied"
+    "harnessAWG": "TBC — not supplied",
+    "requiredPinCount": 4,
+    "mustMateExistingCable": true,
+    "selectedConnectorRecord": "board-input-connector.json",
+    "selectedPinout": {
+      "1": "GND",
+      "2": "NC",
+      "3": "NC",
+      "4": "BOARD_BAT_IN_RAW"
+    },
+    "powerQualification": "HOLD: full future NX load cannot be carried by this2A XH path. No alternative feed or load reduction has been selected."
   },
   "wallInput": {
     "retained": true,

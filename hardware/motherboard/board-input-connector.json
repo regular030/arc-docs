@@ -1,7 +1,7 @@
 {
   "checkedOn": "2026-12-02",
-  "status": "Proposed compact higher-current input; mechanical fit and entire harness capacity remain TBC",
-  "reason": "The motherboard branch still supplies the Jetson as well as logic/sensors",
+  "status": "Owner requires existing four-pin XH cable; connector retained, full future NX battery load is not qualified",
+  "ownerRequirement": "Must mate with existing ZX-XH2.54-4PZZ cable; four positions required",
   "existing": {
     "mpn": "ZX-XH2.54-4PZZ",
     "code": "C7429634",
@@ -20,7 +20,51 @@
     },
     "source": "https://atta.szlcsc.com/upload/public/pdf/source/20260512/44DCAD64372E1BD5858607BB49F0D805.pdf"
   },
-  "proposed": {
+  "selected": {
+    "code": "C7429634",
+    "mpn": "ZX-XH2.54-4PZZ",
+    "title": "ZX-XH2.54-4PZZ",
+    "manufacturer": "Megastar(兆星)",
+    "available": 1247774,
+    "source": "https://jlcpcb.com/partdetail/part/C7429634",
+    "checkedAt": "2026-12-02T22:11:42.173Z",
+    "jlcHttp": 200,
+    "deviceUrl": "https://easyeda.com/component/9a3fb7510ee54df7a9e031ebef2ddd2f",
+    "footprintUrl": "https://easyeda.com/component/4b726cc418924ba2b113f2b24c1e4f4b",
+    "footprintName": "CONN-TH_4P-P2.50_4PIN",
+    "libraryFound": true,
+    "pinCount": 4,
+    "pitchMm": 2.5,
+    "ratedCurrentA": 2,
+    "pinout": {
+      "1": "GND",
+      "2": "NC",
+      "3": "NC",
+      "4": "BOARD_BAT_IN_RAW"
+    },
+    "originalCablePin4Name": "BAT_SPLIT_4S_RAW",
+    "fusedPositiveNet": "VBAT",
+    "fuseRef": "F_BOARD",
+    "placement": "J_BAT_BRANCH on sheet01; use exact matched footprint and verify pin1 against keyed cable"
+  },
+  "powerQualification": {
+    "status": "HOLD for full future NX battery operation",
+    "reason": "Only pins1 and4 carry current. The existing2A-rated XH path cannot supply the confirmed NX40W plus carrier/peripheral target.",
+    "maximumInputPowerBeforeLossW": {
+      "at12V": 24,
+      "at16_8V": 33.6
+    },
+    "planningLoadW": 62.38,
+    "illustrativeRequiredBatteryAat12V": 5.775925925925926,
+    "limitations": [
+      "This is not a released operating power limit or fuse choice",
+      "Do not parallel or repurpose pins2/3",
+      "No larger fuse, thicker PCB trace or different same-shape header upgrades the existing cable contacts",
+      "A future power-delivery revision or reduced load requires owner decision; not selected here"
+    ]
+  },
+  "supersededTwoPinProposal": {
+    "status": "Withdrawn for battery input; incompatible with required XH cable and four-pin constraint",
     "mpn": "XT30PW-M",
     "manufacturer": "Amass",
     "pcbCode": "C431092",
@@ -51,12 +95,12 @@
     "libraryRevisionNote": "Current JLC/EasyEDA identity is XT30PW-M30.G.Y. Older XT30PW-M dimensions/rating in this record are family-reference only; exact revision drawing and fit must be checked before routing."
   },
   "constraints": [
-    "Not a drop-in XH footprint or mating cable replacement",
-    "Similar width but greater depth; inspect edge placement and 3D clearance",
-    "Upgrade every current-carrying element in the board branch, including any XH connector at the splitter end",
-    "A remaining 2A contact limits the branch regardless of the new motherboard connector",
-    "Select wire size and F_BOARD only after actual Jetson, carrier, sensors, regulator efficiency and startup current are budgeted",
-    "Stock is available-order quantity at the check, not reserved",
-    "This is a board supply connector; motor/servo power stays outside this PCB"
+    "Keep exact four-pin XH mating interface",
+    "Pin1GND;pin2NC;pin3NC;pin4raw4S input before F_BOARD",
+    "No two-pin XT30 battery replacement",
+    "Select F_BOARD to protect actual existing cable/contact path; valueTBC",
+    "Wall input is a separate two-wire path and remains independent",
+    "Motor/controller/servo power stays in the external heavy harness",
+    "Existing XH retention is a mating requirement, not approval for full NX load"
   ]
 }
