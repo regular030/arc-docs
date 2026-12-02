@@ -66,7 +66,16 @@
       "WALL_19V_IN",
       "GND"
     ],
-    "currentRatingA": "TBC — not supplied"
+    "currentRatingA": "TBC — not supplied",
+    "connector": {
+      "code": "C8465",
+      "mpn": "WJ500V-5.08-2P",
+      "pinout": {
+        "1": "WALL_19V_IN",
+        "2": "GND"
+      },
+      "footprint": "CONN-TH_2P-P5.00_WJ500V-5.08-2P"
+    }
   },
   "retainedPowerNets": [
     "VBAT",
@@ -118,7 +127,7 @@
     "Related power-rail ICD/BOM/monitor allocation"
   ],
   "nativeSchematicEdited": false,
-  "publishedSchematicEvidence": "SCH_Motherboard_2026-12-02.pdf, supplied export at 11:53; newer editor changes not verified",
+  "publishedSchematicEvidence": "SCH_Motherboard_2026-12-02.pdf, exported17:40:25;10PDFpages. Visual review current-schematic-review.html; noERC/layout/load-test approval.",
   "computeTarget": {
     "ownerConfirmed": "Future Orin NX40W mode, plus carrier and peripherals",
     "budgetStatus": "Planning estimates, not measured peak or inrush",
@@ -143,5 +152,6 @@
   },
   "replacementGuide": "finish-wiring.html",
   "replacementParts": "replacement-parts.json",
-  "normalBoardEnable": "For current always-powered arrangement U4pin6EN/UVLO -> pin10VS/LV_OR_RAW. Emergency STOP never controls this pin."
+  "normalBoardEnable": "For current always-powered arrangement U4pin6EN/UVLO -> pin10VS/LV_OR_RAW. Emergency STOP never controls this pin.",
+  "latestReview": "current-schematic-review.html"
 }

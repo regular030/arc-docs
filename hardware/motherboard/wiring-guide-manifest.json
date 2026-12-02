@@ -14,7 +14,10 @@
     "replacement-parts.txt",
     "replacement-02.html",
     "page-04-braking.html",
-    "braking-stop-contract.json"
+    "braking-stop-contract.json",
+    "current-schematic-review.html",
+    "current-schematic-review.txt",
+    "page-04-explanation.txt"
   ],
   "motorPowerOnBoard": false,
   "motorResistorsOnBoard": false,
@@ -161,5 +164,6 @@
   "sheet04Supply": "page-04-supply-connections.json",
   "replacementParts": "replacement-parts.json",
   "sheet04Braking": "page-04-braking.html",
-  "archivedAuxiliarySupply": "page-04-supply.html"
+  "archivedAuxiliarySupply": "page-04-supply.html",
+  "latestSchematic": "SCH_Motherboard_2026-12-02.pdf"
 }

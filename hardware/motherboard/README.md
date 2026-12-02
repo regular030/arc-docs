@@ -1,5 +1,7 @@
 # ARC motherboard
 
+**Latest17:40schematic review:** [exact keep/change/missing list](current-schematic-review.html), [reviewedPDF](SCH_Motherboard_2026-12-02.pdf), [copy-ready page04 paragraph](page-04-explanation.txt). The nativeEasyEDAproject is uploaded as the owner’s savedsnapshot; the review did not rewire it.
+
 **Owner-confirmed working scope, 2 December 2026:** this is one low-voltage/sync motherboard. A branch of the external battery harness feeds the board; the board still supplies the **12 V Jetson**, STM32, Ethernet PHY and sensors. Motors, motor controllers and servo/steering power stay on the separate heavy-wire harness. This PCB carries controller data and stop/reference signals; it has **no motor power distribution, precharge or braking resistor, motor-bus switch or steering power fuse**.
 
 The [replacement workbench](finish-wiring.html) now includes inline pin diagrams and a [copyable replacement parts/footprint list](replacement-parts.txt). The confirmed compute target is future Orin NX40W mode plus carrier and peripherals; input fuse/TVS and startup ratings remain TBC.

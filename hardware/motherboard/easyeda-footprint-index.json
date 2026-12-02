@@ -1229,7 +1229,7 @@
     "C21189": {
       "code": "C21189",
       "title": "0603WAF0000T5E",
-      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturer": "UNI-ROYAL(åŽšå£°)",
       "manufacturerPart": "0603WAF0000T5E",
       "symbolUuid": "90120144a29f250f52c5fae09d57661e",
       "symbolUrl": "https://easyeda.com/component/90120144a29f250f52c5fae09d57661e",
@@ -1245,7 +1245,9 @@
         "1"
       ],
       "libraryFound": true,
-      "sourceUrl": "https://easyeda.com/api/products/C21189/components"
+      "sourceUrl": "https://easyeda.com/api/products/C21189/components",
+      "stockAvailable": 10641871,
+      "stockCheckedAt": "2026-12-02T22:47:19.661Z"
     },
     "C23140": {
       "code": "C23140",
@@ -1476,6 +1478,32 @@
       "sourceUrl": "https://easyeda.com/api/products/C7429634/components",
       "stockAvailable": 1247774,
       "stockCheckedAt": "2026-12-02T22:11:42.173Z"
+    },
+    "C8465": {
+      "code": "C8465",
+      "title": "WJ500V-5.08-2P-14-00A",
+      "manufacturerPart": "WJ500V-5.08-2P",
+      "manufacturer": "KANGNEX(康奈克斯电气)",
+      "symbolUrl": "https://easyeda.com/component/0cdb1cb49c9de4de639ad6555a869608",
+      "footprintUrl": "https://easyeda.com/component/2127145c93364200a59baa001c0fca39",
+      "footprintName": "CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C8465/components",
+      "stockAvailable": 208870,
+      "stockCheckedAt": "2026-12-02T22:39:30.225Z"
+    },
+    "C23630": {
+      "code": "C23630",
+      "title": "CL10A225KO8NNNC",
+      "manufacturerPart": "CL10A225KO8NNNC",
+      "manufacturer": "SAMSUNG(ä¸‰æ˜Ÿ)",
+      "symbolUrl": "https://easyeda.com/component/32e4919d23af4eecd707a20e2b831b93",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C23630/components",
+      "stockAvailable": 2152392,
+      "stockCheckedAt": "2026-12-02T22:47:20.664Z"
     }
   }
 }

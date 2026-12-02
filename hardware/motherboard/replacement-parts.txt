@@ -1,9 +1,9 @@
-ARC MOTHERBOARD — REPLACEMENT PARTS,2DECEMBER2026
-Current STOP=controlledbraking with electronics powered. Dedicated auxiliary regulators and whole-board OFF latch removed. REMOVE/HOLD/DNP rows are not purchase instructions.
+ARC REPLACEMENT PARTS —2December2026
+Read current-schematic-review.html for the17:40PDF. Remove/DNP/HOLD rows are not fitted purchase instructions; candidates need qualification.
 
 01 | Keep required; battery power HOLD | J_BAT_BRANCH | 1 | C7429634 | ZX-XH2.54-4PZZ | CONN-TH_4P-P2.50_4PIN | 1247774 at 2026-12-02T22:11:42.173Z | MUST mate existing four-pin XH cable.1GND;2/3NC;4BOARD_BAT_IN_RAW before F_BOARD. Existing2A path does not qualify full future NX battery load.
 01 | Keep existing cable; battery power HOLD | Existing four-pin XH cable | 1 | TBC | Existing keyed four-pin XH mating cable | Existing/TBC | No fresh stock claim | Retain pin1GND,2NC,3NC,4raw4S. No XT30U-F battery cable replacement. Verify keying and wire-to-contact order, not left/right from an unverified view.
-01 | Optional proposal | J_WALL | 1 | C431092 | XT30PW-M30.G.Y | CONN-TH_XT30PW-M | 64692 at 2026-12-02T21:42:02.595Z | Possible two-wire wall connector. Existing rated two-wire connector may be kept. Label BAT and WALL clearly; do not assume pin numbering.
+01 | Place screw terminal | J_WALL | 1 | C8465 | WJ500V-5.08-2P | CONN-TH_2P-P5.00_WJ500V-5.08-2P | 208870 at 2026-12-02T22:39:30.225Z | Wall19V: pin1WALL_19V_IN beforeF_WALL;pin2GND. Actual spacing5.08mm despite legacyP5.00 footprint name.
 01 | Keep | U2 | 1 | C2941042 | LM74700QDBVRQ1 | SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL | 3004 at 2026-12-02T21:42:01.401Z |
 01 | Keep | U4 | 1 | C3215600 | LM74800QDRRRQ1 | WSON-12_L3.0-W3.0-P0.50-TL-EP-2 | 2403 at 2026-12-02T21:42:01.097Z |
 01 | HOLD candidate | Q1 Q2 Q3 | 3 | C882766 | CSD18532Q5B | SON-8_L5.0-W6.0-P1.27-BL-1 | 951 at 2026-12-02T21:42:02.827Z | Original CSD18540Q5B C86513 has zero JLC stock. Candidate requires pin/pad mapping, gate drive, losses and Q3 inrush/SOA review. Not a released drop-in swap.
@@ -28,14 +28,14 @@ Current STOP=controlledbraking with electronics powered. Dedicated auxiliary reg
 04 | Remove dedicated regulator | R04_AUX_BOTTOM | 0 | C95204 | 10kohm0.1% | R0603 | 1207131 at 2026-12-02T21:25:32.988Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
 04 | Remove dedicated regulator | U04_REG | 0 | C51118 | AP2112K-3.3TRG1 | SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL | 29510 at 2026-12-02T21:25:34.114Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
 04 | Keep / move / place | U04_POR | 1 | C625122 | MCP100T-300I/TT | SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR | 1170 at 2026-12-02T21:25:35.087Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Conditional keep | U04_REF | 1 | C69039 | REF3325AIDBZR | SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR | 11152 at 2026-12-02T21:25:36.712Z | Only if retained source-window comparator needs this reference.
+04 | DNP optional window | U04_REF | 0 | C69039 | REF3325AIDBZR | SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR | 11152 at 2026-12-02T21:25:36.712Z | No REF3325 is present in latestPDF. Do not add unless retaining a reviewed independent analogwindow.
 04 | Remove dedicated regulator | C04_AUX_IN | 0 | C13585 | 10uF50V | C1206 | 2781119 at 2026-12-02T21:25:38.205Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
 04 | Remove dedicated regulator | C04_AUX_BYP | 0 | C14663 | 100nF50V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
 04 | Remove dedicated regulator | C04_AUX_OUT | 0 | C15850 | 10uF25V | C0805 | 4576427 at 2026-12-02T21:25:39.225Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
 04 | Remove dedicated regulator | C04_REG_OUT | 0 | C15850 | 10uF25V | C0805 | 4576427 at 2026-12-02T21:25:39.225Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
 04 | Keep / move / place | C04_POR | 1 | C14663 | 100nF50V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Conditional keep | C04_REF_IN | 1 | C15849 | 1uF50V | C0603 | 13478854 at 2026-12-02T21:25:41.272Z | Only if retained source-window comparator needs this reference.
-04 | Conditional keep | C04_REF_OUT | 1 | C14663 | 100nF50V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | Only if retained source-window comparator needs this reference.
+04 | DNP optional window | C04_REF_IN | 0 | C15849 | 1uF50V | C0603 | 13478854 at 2026-12-02T21:25:41.272Z | No REF3325 is present in latestPDF. Do not add unless retaining a reviewed independent analogwindow.
+04 | DNP optional window | C04_REF_OUT | 0 | C14663 | 100nF50V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | No REF3325 is present in latestPDF. Do not add unless retaining a reviewed independent analogwindow.
 04 | Remove dedicated regulator | C04_REG_IN | 0 | C15850 | 10 µF / 25 V | C0805 | 4576427 at 2026-12-02T21:25:39.225Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
 04 | Per retained IC | Local logic bypass | TBC | C14663 | 100 nF / 50 V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | One local bypass per retained logic/watchdog IC; quantity depends on reduced reviewed circuit.
 04 | Keep; logic review | Retained watchdog / ARM / STOP units | TBC | TBC | Existing devices | Existing/TBC | No fresh stock claim | Keep external watchdog and qualified stop permission on normal rails. Physical fanout and manualrearm firmware remain unfinished.
@@ -48,3 +48,5 @@ Current STOP=controlledbraking with electronics powered. Dedicated auxiliary reg
 14 | Place | R1406 | 1 | C25804 | 10 kΩ / 1% | R0603 | 26671988 at 2026-12-02T21:42:10.296Z |
 14 | Place | R1411 R1412 R1413 | 3 | C25803 | 100 kΩ / 1% | R0603 | 13536095 at 2026-12-02T21:42:08.462Z |
 14 | DNP reservation | J1401 | 0 | C144395 | B4B-XH-A(LF)(SN) | CONN-TH_B4B-XH-A-LF-SN | No fresh stock claim | Unselected lighting interface only; no lighting-load power selected, no stock claim for this historical catalog code.
+09 | Candidate; review required | Optional sensor rail feed links | 3 | C21189 | 0ohm R0603 | R0603 | 10641871 at 2026-12-02T22:47:19.661Z | Connect named ANGLE/IMU/TOF branches from LOGIC_3V3 only after branch current/link-rating and remote capacitance review. Not a fuse or current regulator.
+07 | Candidate; review required | U1 VCAP71 / VCAP106 | 2 | C23630 | 2.2uF /16V X5R C0603 | C0603 | 2152392 at 2026-12-02T22:47:20.664Z | ST internalLDO VCAP candidate. Verify effective2.2uF tolerance and ESR<100mohm; do not connect VCAP to3.3V.

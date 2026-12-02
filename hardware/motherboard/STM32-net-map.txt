@@ -199,8 +199,7 @@ ETH_CABLE_TERM, ETH_SHIELD, RJ4/5, RJ7/8 -> Cable-side Ethernet circuitry
 Wall brick, positive wire  -> J_WALL (+) -> WALL_19V_IN -> F_WALL -> VWALL
 Wall brick, negative wire  -> J_WALL (-) -> board power GND
 J_WALL is the two-wire DC input. Verify polarity at the actual brick leads.
-For an XT30 connection, C431092 is the PCB-side male and C99102 is the
-female plug that goes on the brick's two wires.
+Wall screw terminal: C8465 WJ500V-5.08-2P. Assign 1 WALL_19V_IN, 2 GND.
 In the saved drawing, VWALL is on the input side of F_WALL. When you add
 J_WALL, name that input side WALL_19V_IN and move VWALL to the fused side.
 
@@ -213,8 +212,7 @@ ST package pins and alternate functions:
 https://www.st.com/resource/en/datasheet/stm32h723zg.pdf
 https://github.com/STMicroelectronics/STM32_open_pin_data/tree/7d1f1514ed5583ec5007ad91236b4e1d377295b1/mcu
 EasyEDA cross-sheet ports: https://prodocs.easyeda.com/en/schematic/place-net-port/index.html
-XT30 PCB connector: https://jlcpcb.com/partdetail/Changzhou_AmassElec-XT30PWM/C431092
-XT30 cable plug: https://www.lcsc.com/product-detail/plug_Changzhou-Amass-Elec-XT30U-F_C99102.html
+Wall terminal: https://jlcpcb.com/partdetail/C8465
 
 The board drawing uses the working eight-angle/four-ToF and drive UART scope.
 The accepted sensor ADR and controller ICD still specify the prior counts
@@ -260,8 +258,8 @@ STWDretryHIGH pulses alone never restore motion permission.
 MCU_SAFETY_WDI -> PG9[124] guide reservation, firmware not implemented.
 ESTOP_STATUS -> PF2[12] conditioned physicalSTOP status reservation.
 LOGIC_5V -> conditional LM2903B VCC8 andREF3325 IN1.
-REF3325 OUT2 -> CTRL_REF2V5;GND3 -> GND. Comparator GND4 -> GND.
-MCP100 RESET_N1 -> CTRL_PWR_OK,not wire-OR with other outputs.
+REF3325 OUT2 -> REF_2V5;GND3 -> GND. Comparator GND4 -> GND.
+MCP100 RESET_N1 -> LOGIC_PWR_OK,not wire-OR with other outputs.
 Remove U04_AUX TPS7A1601, its divider/regulator-only caps and U04_REG
 AP2112/regulator-only caps. Keep every retained IC local bypass cap.
 EmergencySTOP never drives U4EN6. Keep the electronics powered to brake.
@@ -271,3 +269,8 @@ Heartbeat expiry, failed condition, buttonSTOP or qualified MCU-watchdog
 loss must stop all4controllers and blockdrive until deliberate rearm.
 Controller fanout/receiver physical pins and manual-rearm firmware remain
 unqualified/unimplemented. See page-04-braking.html andbraking-stop-contract.json.
+
+LATEST 17:40 PDF REVIEW
+current-schematic-review.html / .txt give exact keep/change/missing items.
+U6 VCC/P23LM is LM5176_VCC internal gate bias, not LOGIC_3V3/5V.
+PHY VDDCR is internal 1.2V, not 3.3V. MCU VBAT6 must never use pack VBAT.

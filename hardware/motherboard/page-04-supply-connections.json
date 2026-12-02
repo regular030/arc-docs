@@ -20,7 +20,7 @@
       "code": "C625122",
       "mpn": "MCP100T-300I/TT",
       "pins": {
-        "1 RESET_N": "CTRL_PWR_OK",
+        "1 RESET_N": "LOGIC_PWR_OK",
         "2 VDD": "LOGIC_3V3",
         "3 VSS": "GND"
       }
@@ -31,7 +31,7 @@
       "mpn": "REF3325AIDBZR",
       "pins": {
         "1 IN": "LOGIC_5V",
-        "2 OUT": "CTRL_REF2V5",
+        "2 OUT": "REF_2V5",
         "3 GND": "GND"
       }
     },
@@ -58,7 +58,7 @@
       "code": "C14663",
       "value": "100nF50V",
       "between": [
-        "CTRL_REF2V5",
+        "REF_2V5",
         "GND"
       ]
     }

@@ -7,7 +7,7 @@ harness. The motherboard carries their data/stop reference signals only.
 
 Active references: sync-board-scope.html and finish-wiring.html.
 Native EasyEDA project has NOT been edited by these documentation changes.
-Evidence for existing placements is the supplied 11:53 PDF export. Later
+Latest evidence is the supplied 17:40 PDF export; use current-schematic-review.html. Later
 editor changes need their own exported-netlist/ERC inspection.
 
 01 - REPLACE THE INPUT, NOT THE ENTIRE LOW-VOLTAGE POWER CIRCUIT
@@ -111,7 +111,7 @@ power system remains open. Former motor-power parts/cost guides are archived,
 not a purchasing list for this revised motherboard.
 
 REPLACEMENT WALKTHROUGH (2 December 2026)
-finish-wiring.html contains14 inline wiring/interface diagrams and47 replacement-part entries.
+finish-wiring.html contains14 inline wiring/interface diagrams and49 replacement-part entries.
 replacement-parts.txt / .json include matched EasyEDA device and footprint links where selected.
 Compute target: futureOrinNX40W pluscarrier/peripherals; recorded compute estimates total58W.
 The12V converter must be reviewed for compute plus the cascaded3V3 load, currentlimit and startup.
