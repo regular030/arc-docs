@@ -6,8 +6,9 @@ Find the GPIO name on the symbol and check the physical pad in brackets.
 Example: ETH_REF_CLK -> PA1 [35] means put ETH_REF_CLK on MCU pad 35.
 Reuse the exact names below for the cross-sheet connections. AF identifies
 the firmware alternate function. TX/RX directions are from the motherboard.
-The saved EasyEDA project has these labels on sheets 08 and 09. Sheet 07
-still needs the wiring. The map gives the draft destinations to wire there.
+The merged EasyEDA project has the interface wiring on sheets 07, 08 and 09.
+Sheet 07 still needs MCU power, ground, clock, reset and programming support.
+The map gives the draft destinations and the remaining local support wiring.
 Put the name on the wire and confirm that the actual net has that name
 in EasyEDA's net panel. Check each endpoint after adding the sheet 07 port.
 
@@ -115,10 +116,9 @@ TOF_4_GPIO1       -> TBD          Optional interrupt input, U28
 Each ToF has its own I2C bus. For the polled setup, leave XSHUT and GPIO1
 unwired at the MCU. The sensor board already pulls XSHUT high.
 Contact order on both boards is 1 GND, 2 +3V3, 3 XSHUT, 4 GPIO1, 5 SDA, 6 SCL.
-FIX BEFORE WIRING SHEET 07: U25-U28 pin 6 is currently wired onto the shared
-TOF_3V3 rail. Delete the four long pin-6 wires to that rail. Leave pin 2 on
-TOF_3V3. Give each pin 6 its own short wire to its TOF_n_SCL port, then use
-Highlight Net to verify that each SCL stays separate from 3.3 V and the other SCLs.
+The merged project fixes the earlier ToF clock-to-power short. Each pin 6
+has its own TOF_n_SCL net, and pin 2 carries TOF_3V3. Use Highlight Net to
+confirm those separate connections after any connector edits.
 
 
 07 | LOCAL MCU SUPPORT
@@ -132,7 +132,7 @@ MCU_SWO           -> PB3  [133]  AF0   Optional trace
 MCU_BOOT0         -> BOOT0[138]        Boot strap
 DEBUG_UART_TX     -> PD8  [ 77]  AF7   Optional USART3 TX
 DEBUG_UART_RX     -> PD9  [ 78]  AF7   Optional USART3 RX
-LOGIC_3V3         -> VDD/VDDLDO [17, 30, 39, 52, 62, 72, 84, 108, 121, 144]
+LOGIC_3V3         -> VDD/VDDLDO [17, 30, 39, 52, 62, 72, 84, 108, 121, 131, 144]
 LOGIC_3V3         -> VBAT [6], VDD33USB [95], PDR_ON [143]
 VDDA_MCU          -> VDDA [33]         From the filtered 3.3 V supply
 VREF_MCU          -> VREF+ [32]        From the 3.3 V reference link
@@ -146,6 +146,16 @@ net VBAT from sheet 01 off this pad.
 
 03-06 | RESERVED CONTROLS FOR LATER
 ----------------------------------
+MCU_SAFETY_WDI    -> PG9  [124]  GPIO  Proposed sheet 04 health-loop toggle output
+MCU_POWER_STAGE_OK-> PG14 [129]  GPIO  Proposed upstream power-stage permission
+MCU_MOTION_OK     -> PG10 [125]  GPIO  Proposed post-boot motion permission
+PRECHARGE_READY_N -> PG15 [132]  GPIO  Optional diagnostic; DNP/unused in reduced page03 candidate
+
+These four assignments are additions from the 2026-12-02 wiring worksheet,
+not implemented firmware or edits to the saved schematic. Runtime faults
+must lower and latch BOTH MCU permissions; WDI is fed only by a healthy
+control loop. All GPIO assignments require the final CubeMX/conflict check.
+
 ESTOP_STATUS      -> PF2  [ 12]  GPIO  Conditioned input from sheet 04
 PWR_GOOD          -> PE4  [  3]  GPIO  Conditioned input
 PWR_ALERT_1       -> PE5  [  4]  GPIO  Conditioned input

@@ -1,0 +1,2829 @@
+{
+  "checkedAt": "2026-12-02T16:40:59.135Z",
+  "currency": "USD",
+  "status": "Proposed / TBC cost estimate",
+  "method": "Baseline quantities from page-03-component-connections.json. Price tier selected by total usage of same C-code for one board, or five boards. Normalized component usage cost only; not a checkout quote. preMinPurchaseNum is recorded separately and is not imposed on normalized usage. Stock is canPresaleNumber from live public JLC part page. Excludes PCB, assembly, attrition, extended-part setup fees, minimum purchase or preorder requirements, heatsinks, harnesses, shipping and tax.",
+  "componentCount": 96,
+  "totals": {
+    "oneBoard": 69.41710000000002,
+    "fiveBoardPerBoard": 62.13360000000003,
+    "pcb": 42.240500000000004,
+    "offboard": 27.1766
+  },
+  "blocks": {
+    "Drive switch": {
+      "quantity": 18,
+      "oneBoard": 10.3701,
+      "fiveBoardPerBoard": 9.6211
+    },
+    "Steering switch": {
+      "quantity": 10,
+      "oneBoard": 5.9343,
+      "fiveBoardPerBoard": 5.4279
+    },
+    "Precharge power": {
+      "quantity": 12,
+      "oneBoard": 17.689999999999998,
+      "fiveBoardPerBoard": 17.0263
+    },
+    "Brake clamp": {
+      "quantity": 21,
+      "oneBoard": 24.2508,
+      "fiveBoardPerBoard": 19.1324
+    },
+    "Aux 5V": {
+      "quantity": 6,
+      "oneBoard": 5.9561,
+      "fiveBoardPerBoard": 5.9561
+    },
+    "Reference shared": {
+      "quantity": 3,
+      "oneBoard": 0.7020000000000001,
+      "fiveBoardPerBoard": 0.7020000000000001
+    },
+    "Ready detector": {
+      "quantity": 19,
+      "oneBoard": 0.6939000000000001,
+      "fiveBoardPerBoard": 0.6939000000000001
+    },
+    "Steering fuse and holder": {
+      "quantity": 2,
+      "oneBoard": 1.8944,
+      "fiveBoardPerBoard": 1.8944
+    },
+    "Output connectors": {
+      "quantity": 5,
+      "oneBoard": 1.9255,
+      "fiveBoardPerBoard": 1.6795
+    }
+  },
+  "parts": [
+    {
+      "code": "C8592",
+      "source": "https://jlcpcb.com/partdetail/part/C8592",
+      "description": "BAT54S",
+      "baselineQty": 1,
+      "refs": [
+        "D_SENSE_CLAMP"
+      ],
+      "placement": "PCB",
+      "available": 89746,
+      "preMinPurchaseNum": 499,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 199,
+          "unitPrice": 0.0227
+        },
+        {
+          "minQty": 200,
+          "maxQty": 599,
+          "unitPrice": 0.0181
+        },
+        {
+          "minQty": 600,
+          "maxQty": 2999,
+          "unitPrice": 0.0154
+        },
+        {
+          "minQty": 3000,
+          "maxQty": 8999,
+          "unitPrice": 0.0139
+        },
+        {
+          "minQty": 9000,
+          "maxQty": 20999,
+          "unitPrice": 0.0125
+        },
+        {
+          "minQty": 21000,
+          "maxQty": -1,
+          "unitPrice": 0.0118
+        }
+      ]
+    },
+    {
+      "code": "C10059",
+      "source": "https://jlcpcb.com/partdetail/part/C10059",
+      "description": "STPS30L60CT",
+      "baselineQty": 2,
+      "refs": [
+        "D_PRE_FREE",
+        "D_DUMP_FREE"
+      ],
+      "placement": "PCB",
+      "available": 300,
+      "preMinPurchaseNum": 9,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 1.0126
+        },
+        {
+          "minQty": 10,
+          "maxQty": 49,
+          "unitPrice": 0.8553
+        },
+        {
+          "minQty": 50,
+          "maxQty": 99,
+          "unitPrice": 0.7767
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 0.6997
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 0.6538
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 0.6292
+        }
+      ]
+    },
+    {
+      "code": "C13585",
+      "source": "https://jlcpcb.com/partdetail/part/C13585",
+      "description": "10 µF / 50 V",
+      "baselineQty": 1,
+      "refs": [
+        "C_AUX_IN_BULK"
+      ],
+      "placement": "PCB",
+      "available": 2788097,
+      "preMinPurchaseNum": 85,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 99,
+          "unitPrice": 0.1062
+        },
+        {
+          "minQty": 100,
+          "maxQty": 299,
+          "unitPrice": 0.0834
+        },
+        {
+          "minQty": 300,
+          "maxQty": 1999,
+          "unitPrice": 0.0718
+        },
+        {
+          "minQty": 2000,
+          "maxQty": 3999,
+          "unitPrice": 0.0621
+        },
+        {
+          "minQty": 4000,
+          "maxQty": 9999,
+          "unitPrice": 0.0589
+        },
+        {
+          "minQty": 10000,
+          "maxQty": -1,
+          "unitPrice": 0.0566
+        }
+      ]
+    },
+    {
+      "code": "C13967",
+      "source": "https://jlcpcb.com/partdetail/part/C13967",
+      "description": "470 nF / 50 V",
+      "baselineQty": 3,
+      "refs": [
+        "C_U_DRV_PUMP",
+        "C_U_STEER_PUMP",
+        "C_U_PC_PUMP"
+      ],
+      "placement": "PCB",
+      "available": 817367,
+      "preMinPurchaseNum": 792,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 199,
+          "unitPrice": 0.0169
+        },
+        {
+          "minQty": 200,
+          "maxQty": 599,
+          "unitPrice": 0.0131
+        },
+        {
+          "minQty": 600,
+          "maxQty": 1999,
+          "unitPrice": 0.0114
+        },
+        {
+          "minQty": 2000,
+          "maxQty": 9999,
+          "unitPrice": 0.0083
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 19999,
+          "unitPrice": 0.0078
+        },
+        {
+          "minQty": 20000,
+          "maxQty": -1,
+          "unitPrice": 0.0074
+        }
+      ]
+    },
+    {
+      "code": "C14663",
+      "source": "https://jlcpcb.com/partdetail/part/C14663",
+      "description": "100 nF / 50 V",
+      "baselineQty": 8,
+      "refs": [
+        "C_U_DRV_VS",
+        "C_U_STEER_VS",
+        "C_U_PC_VS",
+        "C_AUX_IN_HF",
+        "C_REF_OUT",
+        "C_CLAMP_VCC",
+        "C_BRAKE_DRV_HF",
+        "C_WIN_VCC"
+      ],
+      "placement": "PCB",
+      "available": 25066200,
+      "preMinPurchaseNum": 2314,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 999,
+          "unitPrice": 0.0051
+        },
+        {
+          "minQty": 1000,
+          "maxQty": 3999,
+          "unitPrice": 0.0039
+        },
+        {
+          "minQty": 4000,
+          "maxQty": 7999,
+          "unitPrice": 0.0033
+        },
+        {
+          "minQty": 8000,
+          "maxQty": 47999,
+          "unitPrice": 0.0029
+        },
+        {
+          "minQty": 48000,
+          "maxQty": 99999,
+          "unitPrice": 0.0025
+        },
+        {
+          "minQty": 100000,
+          "maxQty": -1,
+          "unitPrice": 0.0023
+        }
+      ]
+    },
+    {
+      "code": "C15849",
+      "source": "https://jlcpcb.com/partdetail/part/C15849",
+      "description": "1 µF / 50 V",
+      "baselineQty": 2,
+      "refs": [
+        "C_REF_IN",
+        "C_BRAKE_DRV_BULK"
+      ],
+      "placement": "PCB",
+      "available": 13490990,
+      "preMinPurchaseNum": 1347,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 499,
+          "unitPrice": 0.0087
+        },
+        {
+          "minQty": 500,
+          "maxQty": 1499,
+          "unitPrice": 0.0067
+        },
+        {
+          "minQty": 1500,
+          "maxQty": 3999,
+          "unitPrice": 0.0058
+        },
+        {
+          "minQty": 4000,
+          "maxQty": 23999,
+          "unitPrice": 0.0051
+        },
+        {
+          "minQty": 24000,
+          "maxQty": 47999,
+          "unitPrice": 0.0048
+        },
+        {
+          "minQty": 48000,
+          "maxQty": -1,
+          "unitPrice": 0.0046
+        }
+      ]
+    },
+    {
+      "code": "C15850",
+      "source": "https://jlcpcb.com/partdetail/part/C15850",
+      "description": "10 µF / 25 V",
+      "baselineQty": 1,
+      "refs": [
+        "C_AUX_OUT"
+      ],
+      "placement": "PCB",
+      "available": 4575277,
+      "preMinPurchaseNum": 402,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 199,
+          "unitPrice": 0.0302
+        },
+        {
+          "minQty": 200,
+          "maxQty": 599,
+          "unitPrice": 0.0225
+        },
+        {
+          "minQty": 600,
+          "maxQty": 1999,
+          "unitPrice": 0.0191
+        },
+        {
+          "minQty": 2000,
+          "maxQty": 9999,
+          "unitPrice": 0.0166
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 19999,
+          "unitPrice": 0.0155
+        },
+        {
+          "minQty": 20000,
+          "maxQty": -1,
+          "unitPrice": 0.0149
+        }
+      ]
+    },
+    {
+      "code": "C20526",
+      "source": "https://jlcpcb.com/partdetail/part/C20526",
+      "description": "MMBT3904",
+      "baselineQty": 1,
+      "refs": [
+        "Q_READY"
+      ],
+      "placement": "PCB",
+      "available": 3702643,
+      "preMinPurchaseNum": 1143,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 499,
+          "unitPrice": 0.0104
+        },
+        {
+          "minQty": 500,
+          "maxQty": 2999,
+          "unitPrice": 0.0079
+        },
+        {
+          "minQty": 3000,
+          "maxQty": 5999,
+          "unitPrice": 0.0069
+        },
+        {
+          "minQty": 6000,
+          "maxQty": 23999,
+          "unitPrice": 0.0061
+        },
+        {
+          "minQty": 24000,
+          "maxQty": 50999,
+          "unitPrice": 0.0058
+        },
+        {
+          "minQty": 51000,
+          "maxQty": -1,
+          "unitPrice": 0.0056
+        }
+      ]
+    },
+    {
+      "code": "C21190",
+      "source": "https://jlcpcb.com/partdetail/part/C21190",
+      "description": "1 kΩ",
+      "baselineQty": 1,
+      "refs": [
+        "R_CLAMP_CMD"
+      ],
+      "placement": "PCB",
+      "available": 26389051,
+      "preMinPurchaseNum": 5000,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 999,
+          "unitPrice": 0.0015
+        },
+        {
+          "minQty": 1000,
+          "maxQty": 4999,
+          "unitPrice": 0.0012
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.001
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 49999,
+          "unitPrice": 0.0008
+        },
+        {
+          "minQty": 50000,
+          "maxQty": 50199,
+          "unitPrice": 0.0007
+        },
+        {
+          "minQty": 50200,
+          "maxQty": -1,
+          "unitPrice": 0.0007
+        }
+      ]
+    },
+    {
+      "code": "C22859",
+      "source": "https://jlcpcb.com/partdetail/part/C22859",
+      "description": "10 Ω gate resistor",
+      "baselineQty": 8,
+      "refs": [
+        "R_Q_DRV_IN1_G",
+        "R_Q_DRV_IN2_G",
+        "R_Q_DRV_OUT1_G",
+        "R_Q_DRV_OUT2_G",
+        "R_Q_STEER_IN_G",
+        "R_Q_STEER_OUT_G",
+        "R_Q_PC_IN_G",
+        "R_Q_PC_OUT_G"
+      ],
+      "placement": "PCB",
+      "available": 3474916,
+      "preMinPurchaseNum": 5000,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 199,
+          "unitPrice": 0.0015
+        },
+        {
+          "minQty": 200,
+          "maxQty": 599,
+          "unitPrice": 0.0012
+        },
+        {
+          "minQty": 600,
+          "maxQty": 4999,
+          "unitPrice": 0.001
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0009
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 10039,
+          "unitPrice": 0.0007
+        },
+        {
+          "minQty": 10040,
+          "maxQty": -1,
+          "unitPrice": 0.0007
+        }
+      ]
+    },
+    {
+      "code": "C22939",
+      "source": "https://jlcpcb.com/partdetail/part/C22939",
+      "description": "2.2 Ω",
+      "baselineQty": 2,
+      "refs": [
+        "R_BRAKE_G1",
+        "R_BRAKE_G2"
+      ],
+      "placement": "PCB",
+      "available": 76447,
+      "preMinPurchaseNum": 4297,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 999,
+          "unitPrice": 0.0027
+        },
+        {
+          "minQty": 1000,
+          "maxQty": 4999,
+          "unitPrice": 0.0021
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0018
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 49999,
+          "unitPrice": 0.0016
+        },
+        {
+          "minQty": 50000,
+          "maxQty": 50199,
+          "unitPrice": 0.0014
+        },
+        {
+          "minQty": 50200,
+          "maxQty": -1,
+          "unitPrice": 0.0014
+        }
+      ]
+    },
+    {
+      "code": "C23162",
+      "source": "https://jlcpcb.com/partdetail/part/C23162",
+      "description": "4.7 kΩ",
+      "baselineQty": 1,
+      "refs": [
+        "R_AUX_BLEED"
+      ],
+      "placement": "PCB",
+      "available": 13850556,
+      "preMinPurchaseNum": 5000,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 999,
+          "unitPrice": 0.0017
+        },
+        {
+          "minQty": 1000,
+          "maxQty": 4999,
+          "unitPrice": 0.0014
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0012
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 49999,
+          "unitPrice": 0.001
+        },
+        {
+          "minQty": 50000,
+          "maxQty": 50199,
+          "unitPrice": 0.0009
+        },
+        {
+          "minQty": 50200,
+          "maxQty": -1,
+          "unitPrice": 0.0009
+        }
+      ]
+    },
+    {
+      "code": "C25803",
+      "source": "https://jlcpcb.com/partdetail/part/C25803",
+      "description": "100 kΩ",
+      "baselineQty": 6,
+      "refs": [
+        "R_U_DRV_EN_PD",
+        "R_U_STEER_EN_PD",
+        "R_U_PC_EN_PD",
+        "R_BRAKE_PD1",
+        "R_BRAKE_PD2",
+        "R_READY_BASE_PD"
+      ],
+      "placement": "PCB",
+      "available": 13536475,
+      "preMinPurchaseNum": 4512,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 999,
+          "unitPrice": 0.0026
+        },
+        {
+          "minQty": 1000,
+          "maxQty": 4999,
+          "unitPrice": 0.002
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0017
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 49999,
+          "unitPrice": 0.0013
+        },
+        {
+          "minQty": 50000,
+          "maxQty": 50199,
+          "unitPrice": 0.0012
+        },
+        {
+          "minQty": 50200,
+          "maxQty": -1,
+          "unitPrice": 0.0012
+        }
+      ]
+    },
+    {
+      "code": "C25804",
+      "source": "https://jlcpcb.com/partdetail/part/C25804",
+      "description": "10 kΩ",
+      "baselineQty": 3,
+      "refs": [
+        "R_WIN_PULL",
+        "R_READY_BASE",
+        "R_READY_PULL"
+      ],
+      "placement": "PCB",
+      "available": 26700267,
+      "preMinPurchaseNum": 5000,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 999,
+          "unitPrice": 0.0017
+        },
+        {
+          "minQty": 1000,
+          "maxQty": 4999,
+          "unitPrice": 0.0013
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0012
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 49999,
+          "unitPrice": 0.0011
+        },
+        {
+          "minQty": 50000,
+          "maxQty": 50199,
+          "unitPrice": 0.001
+        },
+        {
+          "minQty": 50200,
+          "maxQty": -1,
+          "unitPrice": 0.001
+        }
+      ]
+    },
+    {
+      "code": "C43491",
+      "source": "https://jlcpcb.com/partdetail/part/C43491",
+      "description": "BZT52C12 / 12 V zener",
+      "baselineQty": 8,
+      "refs": [
+        "D_Q_DRV_IN1_GS",
+        "D_Q_DRV_IN2_GS",
+        "D_Q_DRV_OUT1_GS",
+        "D_Q_DRV_OUT2_GS",
+        "D_Q_STEER_IN_GS",
+        "D_Q_STEER_OUT_GS",
+        "D_Q_PC_IN_GS",
+        "D_Q_PC_OUT_GS"
+      ],
+      "placement": "PCB",
+      "available": 181089,
+      "preMinPurchaseNum": 441,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 499,
+          "unitPrice": 0.0205
+        },
+        {
+          "minQty": 500,
+          "maxQty": 2999,
+          "unitPrice": 0.0163
+        },
+        {
+          "minQty": 3000,
+          "maxQty": 5999,
+          "unitPrice": 0.0136
+        },
+        {
+          "minQty": 6000,
+          "maxQty": 23999,
+          "unitPrice": 0.0122
+        },
+        {
+          "minQty": 24000,
+          "maxQty": 50999,
+          "unitPrice": 0.011
+        },
+        {
+          "minQty": 51000,
+          "maxQty": -1,
+          "unitPrice": 0.0103
+        }
+      ]
+    },
+    {
+      "code": "C69039",
+      "source": "https://jlcpcb.com/partdetail/part/C69039",
+      "description": "REF3325AIDBZR",
+      "baselineQty": 1,
+      "refs": [
+        "U_REF"
+      ],
+      "placement": "PCB",
+      "available": 11152,
+      "preMinPurchaseNum": 17,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 0.6882
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 0.5637
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 0.5014
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 0.4391
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 0.3916
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 0.372
+        }
+      ]
+    },
+    {
+      "code": "C95204",
+      "source": "https://jlcpcb.com/partdetail/part/C95204",
+      "description": "10.0 kΩ / 0.1%",
+      "baselineQty": 5,
+      "refs": [
+        "R_CLAMP_BOTTOM",
+        "R_RAW_ZERO_BOTTOM",
+        "R_BUS_BIASED_BOTTOM",
+        "R_RAW_BIASED_BOTTOM",
+        "R_BUS_ZERO_BOTTOM"
+      ],
+      "placement": "PCB",
+      "available": 1208684,
+      "preMinPurchaseNum": 496,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 199,
+          "unitPrice": 0.023
+        },
+        {
+          "minQty": 200,
+          "maxQty": 599,
+          "unitPrice": 0.0182
+        },
+        {
+          "minQty": 600,
+          "maxQty": 4999,
+          "unitPrice": 0.016
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0139
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 19999,
+          "unitPrice": 0.0133
+        },
+        {
+          "minQty": 20000,
+          "maxQty": -1,
+          "unitPrice": 0.0128
+        }
+      ]
+    },
+    {
+      "code": "C105188",
+      "source": "https://jlcpcb.com/partdetail/part/C105188",
+      "description": "TLV3201AIDBVR",
+      "baselineQty": 1,
+      "refs": [
+        "U_CLAMP"
+      ],
+      "placement": "PCB",
+      "available": 21207,
+      "preMinPurchaseNum": 9,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 1.0322
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 0.8946
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 0.7668
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 0.6702
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 0.6308
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 0.6128
+        }
+      ]
+    },
+    {
+      "code": "C142933",
+      "source": "https://jlcpcb.com/partdetail/part/C142933",
+      "description": "Littelfuse 178.6764.0001 holder",
+      "baselineQty": 1,
+      "refs": [
+        "FH_STEER"
+      ],
+      "placement": "PCB",
+      "available": 1360,
+      "preMinPurchaseNum": 6,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 1.7941
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 1.5467
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 1.3911
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 1.1748
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 1.1027
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 1.0716
+        }
+      ]
+    },
+    {
+      "code": "C149937",
+      "source": "https://jlcpcb.com/partdetail/part/C149937",
+      "description": "499 kΩ / 0.1%",
+      "baselineQty": 1,
+      "refs": [
+        "R_CLAMP_HYST"
+      ],
+      "placement": "PCB",
+      "available": 11,
+      "preMinPurchaseNum": 380,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 199,
+          "unitPrice": 0.03
+        },
+        {
+          "minQty": 200,
+          "maxQty": 599,
+          "unitPrice": 0.0238
+        },
+        {
+          "minQty": 600,
+          "maxQty": 4999,
+          "unitPrice": 0.0204
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0182
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 19999,
+          "unitPrice": 0.0164
+        },
+        {
+          "minQty": 20000,
+          "maxQty": -1,
+          "unitPrice": 0.0155
+        }
+      ]
+    },
+    {
+      "code": "C178942",
+      "source": "https://jlcpcb.com/partdetail/part/C178942",
+      "description": "029707.5WXNV / 7.5 A MINI",
+      "baselineQty": 1,
+      "refs": [
+        "F_STEER"
+      ],
+      "placement": "PLUG-IN / HOLDER",
+      "available": 5164,
+      "preMinPurchaseNum": 118,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 49,
+          "unitPrice": 0.1003
+        },
+        {
+          "minQty": 50,
+          "maxQty": 149,
+          "unitPrice": 0.0769
+        },
+        {
+          "minQty": 150,
+          "maxQty": 499,
+          "unitPrice": 0.0651
+        },
+        {
+          "minQty": 500,
+          "maxQty": 2999,
+          "unitPrice": 0.0562
+        },
+        {
+          "minQty": 3000,
+          "maxQty": 5999,
+          "unitPrice": 0.0492
+        },
+        {
+          "minQty": 6000,
+          "maxQty": -1,
+          "unitPrice": 0.0458
+        }
+      ]
+    },
+    {
+      "code": "C179426",
+      "source": "https://jlcpcb.com/partdetail/part/C179426",
+      "description": "PMEG10010ELRX",
+      "baselineQty": 2,
+      "refs": [
+        "D_AUX_RAW",
+        "D_AUX_BUS"
+      ],
+      "placement": "PCB",
+      "available": 23807,
+      "preMinPurchaseNum": 104,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 49,
+          "unitPrice": 0.1105
+        },
+        {
+          "minQty": 50,
+          "maxQty": 149,
+          "unitPrice": 0.0869
+        },
+        {
+          "minQty": 150,
+          "maxQty": 499,
+          "unitPrice": 0.0749
+        },
+        {
+          "minQty": 500,
+          "maxQty": 2999,
+          "unitPrice": 0.0661
+        },
+        {
+          "minQty": 3000,
+          "maxQty": 5999,
+          "unitPrice": 0.0579
+        },
+        {
+          "minQty": 6000,
+          "maxQty": -1,
+          "unitPrice": 0.0544
+        }
+      ]
+    },
+    {
+      "code": "C326730",
+      "source": "https://jlcpcb.com/partdetail/part/C326730",
+      "description": "1 MΩ / 0.1%",
+      "baselineQty": 4,
+      "refs": [
+        "R_RAW_ZERO_BIAS",
+        "R_BUS_BIASED_BIAS",
+        "R_RAW_BIASED_BIAS",
+        "R_BUS_ZERO_BIAS"
+      ],
+      "placement": "PCB",
+      "available": 21744,
+      "preMinPurchaseNum": 306,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 199,
+          "unitPrice": 0.0363
+        },
+        {
+          "minQty": 200,
+          "maxQty": 599,
+          "unitPrice": 0.0295
+        },
+        {
+          "minQty": 600,
+          "maxQty": 4999,
+          "unitPrice": 0.0259
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0236
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 19999,
+          "unitPrice": 0.0218
+        },
+        {
+          "minQty": 20000,
+          "maxQty": -1,
+          "unitPrice": 0.0207
+        }
+      ]
+    },
+    {
+      "code": "C431092",
+      "source": "https://jlcpcb.com/partdetail/part/C431092",
+      "description": "XT30PW-M30.G.Y",
+      "baselineQty": 5,
+      "refs": [
+        "J_DRIVE_FL",
+        "J_DRIVE_FR",
+        "J_DRIVE_RL",
+        "J_DRIVE_RR",
+        "J_STEER"
+      ],
+      "placement": "PCB",
+      "available": 64732,
+      "preMinPurchaseNum": 27,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 0.3851
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 0.3359
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 0.29
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 0.2638
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 0.2474
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 0.2327
+        }
+      ]
+    },
+    {
+      "code": "C473260",
+      "source": "https://jlcpcb.com/partdetail/part/C473260",
+      "description": "180 kΩ / 0.1%",
+      "baselineQty": 4,
+      "refs": [
+        "R_RAW_ZERO_TOP",
+        "R_BUS_BIASED_TOP",
+        "R_RAW_BIASED_TOP",
+        "R_BUS_ZERO_TOP"
+      ],
+      "placement": "PCB",
+      "available": 685,
+      "preMinPurchaseNum": 139,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 99,
+          "unitPrice": 0.0797
+        },
+        {
+          "minQty": 100,
+          "maxQty": 299,
+          "unitPrice": 0.0653
+        },
+        {
+          "minQty": 300,
+          "maxQty": 999,
+          "unitPrice": 0.058
+        },
+        {
+          "minQty": 1000,
+          "maxQty": 4999,
+          "unitPrice": 0.0526
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0407
+        },
+        {
+          "minQty": 10000,
+          "maxQty": -1,
+          "unitPrice": 0.0386
+        }
+      ]
+    },
+    {
+      "code": "C636891",
+      "source": "https://jlcpcb.com/partdetail/part/C636891",
+      "description": "TC4427EOA",
+      "baselineQty": 1,
+      "refs": [
+        "U_BRAKE_DRV"
+      ],
+      "placement": "PCB",
+      "available": 485,
+      "preMinPurchaseNum": 8,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 1.2518
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 1.0306
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 0.9077
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 0.7701
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 0.7078
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 0.68
+        }
+      ]
+    },
+    {
+      "code": "C882766",
+      "source": "https://jlcpcb.com/partdetail/part/C882766",
+      "description": "CSD18532Q5B",
+      "baselineQty": 10,
+      "refs": [
+        "Q_DRV_IN1",
+        "Q_DRV_IN2",
+        "Q_DRV_OUT1",
+        "Q_DRV_OUT2",
+        "Q_STEER_IN",
+        "Q_STEER_OUT",
+        "Q_PC_IN",
+        "Q_PC_OUT",
+        "Q_BRAKE1",
+        "Q_BRAKE2"
+      ],
+      "placement": "PCB",
+      "available": 959,
+      "preMinPurchaseNum": 4,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 2.3594
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 2.189
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 2.0677
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 1.9563
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 1.9055
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 1.8842
+        }
+      ]
+    },
+    {
+      "code": "C2869804",
+      "source": "https://jlcpcb.com/partdetail/part/C2869804",
+      "description": "LM2903BIDR",
+      "baselineQty": 1,
+      "refs": [
+        "U_WIN"
+      ],
+      "placement": "PCB",
+      "available": 141213,
+      "preMinPurchaseNum": 101,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 49,
+          "unitPrice": 0.1147
+        },
+        {
+          "minQty": 50,
+          "maxQty": 149,
+          "unitPrice": 0.09
+        },
+        {
+          "minQty": 150,
+          "maxQty": 499,
+          "unitPrice": 0.0775
+        },
+        {
+          "minQty": 500,
+          "maxQty": 2499,
+          "unitPrice": 0.0682
+        },
+        {
+          "minQty": 2500,
+          "maxQty": 4999,
+          "unitPrice": 0.0608
+        },
+        {
+          "minQty": 5000,
+          "maxQty": -1,
+          "unitPrice": 0.0571
+        }
+      ]
+    },
+    {
+      "code": "C2872283",
+      "source": "https://jlcpcb.com/partdetail/part/C2872283",
+      "description": "TPS7A1650DGNT",
+      "baselineQty": 1,
+      "refs": [
+        "U_AUX"
+      ],
+      "placement": "PCB",
+      "available": 46,
+      "preMinPurchaseNum": 2,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 5.5936
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 4.7596
+        },
+        {
+          "minQty": 30,
+          "maxQty": 249,
+          "unitPrice": 4.2632
+        },
+        {
+          "minQty": 250,
+          "maxQty": 499,
+          "unitPrice": 3.7618
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 3.5308
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 3.426
+        }
+      ]
+    },
+    {
+      "code": "C2923747",
+      "source": "https://jlcpcb.com/partdetail/part/C2923747",
+      "description": "HoRX 5 Ω / 50 W",
+      "baselineQty": 5,
+      "refs": [
+        "R_DUMP1",
+        "R_DUMP2",
+        "R_DUMP3",
+        "R_DUMP4",
+        "R_DUMP5"
+      ],
+      "placement": "OFF-BOARD",
+      "available": 413,
+      "preMinPurchaseNum": 3,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 3.2867
+        },
+        {
+          "minQty": 10,
+          "maxQty": 31,
+          "unitPrice": 2.343
+        },
+        {
+          "minQty": 32,
+          "maxQty": 95,
+          "unitPrice": 2.0956
+        },
+        {
+          "minQty": 96,
+          "maxQty": 495,
+          "unitPrice": 1.8416
+        },
+        {
+          "minQty": 496,
+          "maxQty": 999,
+          "unitPrice": 1.7286
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 1.6778
+        }
+      ]
+    },
+    {
+      "code": "C2923760",
+      "source": "https://jlcpcb.com/partdetail/part/C2923760",
+      "description": "HoRX 1 Ω / 100 W",
+      "baselineQty": 1,
+      "refs": [
+        "R_PRE"
+      ],
+      "placement": "OFF-BOARD",
+      "available": 9,
+      "preMinPurchaseNum": 1,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 10.7431
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 9.2308
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 8.3101
+        },
+        {
+          "minQty": 100,
+          "maxQty": 101,
+          "unitPrice": 7.5367
+        },
+        {
+          "minQty": 102,
+          "maxQty": 103,
+          "unitPrice": 7.5367
+        },
+        {
+          "minQty": 104,
+          "maxQty": -1,
+          "unitPrice": 7.5367
+        }
+      ]
+    },
+    {
+      "code": "C5219203",
+      "source": "https://jlcpcb.com/partdetail/part/C5219203",
+      "description": "LM74502HQDDFRQ1",
+      "baselineQty": 3,
+      "refs": [
+        "U_DRV",
+        "U_STEER",
+        "U_PC"
+      ],
+      "placement": "PCB",
+      "available": 89,
+      "preMinPurchaseNum": 7,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 1.4877
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 1.2239
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 1.0781
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 0.9143
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 0.8406
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 0.8078
+        }
+      ]
+    },
+    {
+      "code": "C6460576",
+      "source": "https://jlcpcb.com/partdetail/part/C6460576",
+      "description": "60.0 kΩ / 0.1%",
+      "baselineQty": 1,
+      "refs": [
+        "R_CLAMP_TOP"
+      ],
+      "placement": "PCB",
+      "available": 2700,
+      "preMinPurchaseNum": 188,
+      "currency": "USD",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 199,
+          "unitPrice": 0.0481
+        },
+        {
+          "minQty": 200,
+          "maxQty": 599,
+          "unitPrice": 0.0412
+        },
+        {
+          "minQty": 600,
+          "maxQty": 4999,
+          "unitPrice": 0.0372
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0349
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 19999,
+          "unitPrice": 0.033
+        },
+        {
+          "minQty": 20000,
+          "maxQty": -1,
+          "unitPrice": 0.0318
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "code": "C87506",
+      "model": "LM2936HVMAX-5.0/NOPB",
+      "available": 145,
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 2.2758
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 1.9563
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 1.7548
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 1.4976
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 1.4042
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 1.3632
+        }
+      ],
+      "source": "https://jlcpcb.com/partdetail/part/C87506",
+      "currency": "USD",
+      "checkedAt": "2026-12-02T16:41:29.013Z",
+      "status": "Rejected as a default substitution: LM2936 output ESR requirement is not qualified with existing parallel ceramic decoupling on page04; lower50mA limit also requires proof. Not a drop-in replacement."
+    },
+    {
+      "code": "C70331",
+      "model": "LM2936HVMA-5.0/NOPB",
+      "available": 634,
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 3.1507
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 2.7149
+        },
+        {
+          "minQty": 30,
+          "maxQty": 94,
+          "unitPrice": 2.4413
+        },
+        {
+          "minQty": 95,
+          "maxQty": 474,
+          "unitPrice": 2.035
+        },
+        {
+          "minQty": 475,
+          "maxQty": 949,
+          "unitPrice": 1.9088
+        },
+        {
+          "minQty": 950,
+          "maxQty": -1,
+          "unitPrice": 1.8531
+        }
+      ],
+      "source": "https://jlcpcb.com/partdetail/part/C70331",
+      "currency": "USD",
+      "checkedAt": "2026-12-02T16:41:29.014Z",
+      "status": "Rejected as a default substitution: LM2936 output ESR requirement is not qualified with existing parallel ceramic decoupling on page04; lower50mA limit also requires proof. Not a drop-in replacement."
+    },
+    {
+      "code": "C129362",
+      "model": "LM2936MX-5.0/NOPB",
+      "available": 4604,
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 2.2512
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 1.9039
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 1.686
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 1.4631
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 1.3616
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 1.319
+        }
+      ],
+      "source": "https://jlcpcb.com/partdetail/part/C129362",
+      "currency": "USD",
+      "checkedAt": "2026-12-02T16:41:29.014Z",
+      "status": "Rejected as a default substitution: LM2936 output ESR requirement is not qualified with existing parallel ceramic decoupling on page04; lower50mA limit also requires proof. Not a drop-in replacement."
+    },
+    {
+      "code": "C86513",
+      "model": "CSD18540Q5B",
+      "available": 0,
+      "source": "https://jlcpcb.com/partdetail/part/C86513",
+      "checkedAt": "2026-12-02T16:41:30.253Z",
+      "currency": "USD",
+      "status": "Candidate only; not selected. Gate-drive rating, pin map, SOA and thermals require review.",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 2.9721
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 2.6969
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 2.5019
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 2.1398
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 2.0579
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 2.0235
+        }
+      ]
+    },
+    {
+      "code": "C20266281",
+      "model": "AONS66609",
+      "available": 0,
+      "source": "https://jlcpcb.com/partdetail/part/C20266281",
+      "checkedAt": "2026-12-02T16:41:30.957Z",
+      "currency": "USD",
+      "status": "Candidate only; not selected. Gate-drive rating, pin map, SOA and thermals require review.",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 4.1845
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 4.078
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 4.0076
+        },
+        {
+          "minQty": 100,
+          "maxQty": 101,
+          "unitPrice": 3.9371
+        },
+        {
+          "minQty": 102,
+          "maxQty": 103,
+          "unitPrice": 3.9371
+        },
+        {
+          "minQty": 104,
+          "maxQty": -1,
+          "unitPrice": 3.9371
+        }
+      ]
+    },
+    {
+      "code": "C2859753",
+      "model": "TPS7A1650DRBT",
+      "available": 0,
+      "source": "https://jlcpcb.com/partdetail/part/C2859753",
+      "checkedAt": "2026-12-02T16:43:34.866Z",
+      "currency": "USD",
+      "status": "Rejected: no current JLC stock.",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 4.6007
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 4.4778
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 4.3959
+        },
+        {
+          "minQty": 100,
+          "maxQty": 101,
+          "unitPrice": 4.314
+        },
+        {
+          "minQty": 102,
+          "maxQty": 103,
+          "unitPrice": 4.314
+        },
+        {
+          "minQty": 104,
+          "maxQty": -1,
+          "unitPrice": 4.314
+        }
+      ]
+    },
+    {
+      "code": "C3752067",
+      "model": "MAX6769TALD3+",
+      "available": 0,
+      "source": "https://jlcpcb.com/partdetail/part/C3752067",
+      "checkedAt": "2026-12-02T16:43:35.570Z",
+      "currency": "USD",
+      "status": "Rejected: supplied C-code identifies MAX6769TALD3+, not TPS7A1650DRBR; zero stock.",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 2.8148
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 2.8148
+        },
+        {
+          "minQty": 30,
+          "maxQty": 199,
+          "unitPrice": 2.8148
+        },
+        {
+          "minQty": 200,
+          "maxQty": 499,
+          "unitPrice": 1.0896
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 1.0519
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 1.0322
+        }
+      ]
+    },
+    {
+      "code": "C2865275",
+      "model": "TPS7A1601DGNT",
+      "available": 14,
+      "source": "https://jlcpcb.com/partdetail/part/C2865275",
+      "checkedAt": "2026-12-02T16:43:36.323Z",
+      "currency": "USD",
+      "status": "Candidate only; verify package pin map, ceramic stability, thermal limits and 100mA total load. Adjustable type needs feedback components.",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 2.2168
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 2.166
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 2.1316
+        },
+        {
+          "minQty": 100,
+          "maxQty": 101,
+          "unitPrice": 2.0972
+        },
+        {
+          "minQty": 102,
+          "maxQty": 103,
+          "unitPrice": 2.0972
+        },
+        {
+          "minQty": 104,
+          "maxQty": -1,
+          "unitPrice": 2.0972
+        }
+      ]
+    },
+    {
+      "code": "C468238",
+      "model": "TPS7A1650DGNR",
+      "available": 3,
+      "source": "https://jlcpcb.com/partdetail/part/C468238",
+      "checkedAt": "2026-12-02T16:43:37.027Z",
+      "currency": "USD",
+      "status": "Rejected for cost reduction: only3 available and more expensive than baseline fixed5V part.",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 9,
+          "unitPrice": 5.6624
+        },
+        {
+          "minQty": 10,
+          "maxQty": 29,
+          "unitPrice": 4.8432
+        },
+        {
+          "minQty": 30,
+          "maxQty": 99,
+          "unitPrice": 4.3566
+        },
+        {
+          "minQty": 100,
+          "maxQty": 499,
+          "unitPrice": 3.8651
+        },
+        {
+          "minQty": 500,
+          "maxQty": 999,
+          "unitPrice": 3.6373
+        },
+        {
+          "minQty": 1000,
+          "maxQty": -1,
+          "unitPrice": 3.5357
+        }
+      ]
+    },
+    {
+      "code": "C705766",
+      "model": "RT0603BRD0731K6L",
+      "description": "31.6kΩ 0.1% feedback resistor",
+      "source": "https://jlcpcb.com/partdetail/part/C705766",
+      "checkedAt": "2026-12-02T16:45:16.148Z",
+      "currency": "USD",
+      "available": 8710,
+      "status": "Candidate feedback top resistor for TPS7A1601DGNT; bottom10kΩ C95204.",
+      "tiers": [
+        {
+          "minQty": 1,
+          "maxQty": 199,
+          "unitPrice": 0.0394
+        },
+        {
+          "minQty": 200,
+          "maxQty": 599,
+          "unitPrice": 0.0336
+        },
+        {
+          "minQty": 600,
+          "maxQty": 4999,
+          "unitPrice": 0.0305
+        },
+        {
+          "minQty": 5000,
+          "maxQty": 9999,
+          "unitPrice": 0.0287
+        },
+        {
+          "minQty": 10000,
+          "maxQty": 19999,
+          "unitPrice": 0.0271
+        },
+        {
+          "minQty": 20000,
+          "maxQty": -1,
+          "unitPrice": 0.0261
+        }
+      ]
+    }
+  ],
+  "costReducedProposal": {
+    "status": "Proposed / TBC. Smaller single resistor thermal and pulse qualification required. Not a released design.",
+    "description": "Remove four optional MCU ready translator components; replace5dumpresistors by1C2923760; replaceU_AUXbyC2865275; add31.6k/10k0.1% feedback.",
+    "componentCount": 90,
+    "variants": [
+      {
+        "boards": 1,
+        "total": 60.395900000000005,
+        "perBoard": 60.395900000000005,
+        "shortages": [],
+        "lines": [
+          {
+            "code": "C5219203",
+            "perBoard": 3,
+            "quantity": 3,
+            "unitPrice": 1.4877,
+            "extended": 4.4631,
+            "available": 89
+          },
+          {
+            "code": "C13967",
+            "perBoard": 3,
+            "quantity": 3,
+            "unitPrice": 0.0169,
+            "extended": 0.050699999999999995,
+            "available": 817367
+          },
+          {
+            "code": "C14663",
+            "perBoard": 8,
+            "quantity": 8,
+            "unitPrice": 0.0051,
+            "extended": 0.0408,
+            "available": 25066200
+          },
+          {
+            "code": "C25803",
+            "perBoard": 5,
+            "quantity": 5,
+            "unitPrice": 0.0026,
+            "extended": 0.013,
+            "available": 13536475
+          },
+          {
+            "code": "C882766",
+            "perBoard": 10,
+            "quantity": 10,
+            "unitPrice": 2.189,
+            "extended": 21.89,
+            "available": 959
+          },
+          {
+            "code": "C22859",
+            "perBoard": 8,
+            "quantity": 8,
+            "unitPrice": 0.0015,
+            "extended": 0.012,
+            "available": 3474916
+          },
+          {
+            "code": "C43491",
+            "perBoard": 8,
+            "quantity": 8,
+            "unitPrice": 0.0205,
+            "extended": 0.164,
+            "available": 181089
+          },
+          {
+            "code": "C2923760",
+            "perBoard": 2,
+            "quantity": 2,
+            "unitPrice": 10.7431,
+            "extended": 21.4862,
+            "available": 9
+          },
+          {
+            "code": "C10059",
+            "perBoard": 2,
+            "quantity": 2,
+            "unitPrice": 1.0126,
+            "extended": 2.0252,
+            "available": 300
+          },
+          {
+            "code": "C22939",
+            "perBoard": 2,
+            "quantity": 2,
+            "unitPrice": 0.0027,
+            "extended": 0.0054,
+            "available": 76447
+          },
+          {
+            "code": "C179426",
+            "perBoard": 2,
+            "quantity": 2,
+            "unitPrice": 0.1105,
+            "extended": 0.221,
+            "available": 23807
+          },
+          {
+            "code": "C2865275",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 2.2168,
+            "extended": 2.2168,
+            "available": 14
+          },
+          {
+            "code": "C13585",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.1062,
+            "extended": 0.1062,
+            "available": 2788097
+          },
+          {
+            "code": "C15850",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.0302,
+            "extended": 0.0302,
+            "available": 4575277
+          },
+          {
+            "code": "C23162",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.0017,
+            "extended": 0.0017,
+            "available": 13850556
+          },
+          {
+            "code": "C69039",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.6882,
+            "extended": 0.6882,
+            "available": 11152
+          },
+          {
+            "code": "C15849",
+            "perBoard": 2,
+            "quantity": 2,
+            "unitPrice": 0.0087,
+            "extended": 0.0174,
+            "available": 13490990
+          },
+          {
+            "code": "C105188",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 1.0322,
+            "extended": 1.0322,
+            "available": 21207
+          },
+          {
+            "code": "C6460576",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.0481,
+            "extended": 0.0481,
+            "available": 2700
+          },
+          {
+            "code": "C95204",
+            "perBoard": 6,
+            "quantity": 6,
+            "unitPrice": 0.023,
+            "extended": 0.138,
+            "available": 1208684
+          },
+          {
+            "code": "C149937",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.03,
+            "extended": 0.03,
+            "available": 11
+          },
+          {
+            "code": "C8592",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.0227,
+            "extended": 0.0227,
+            "available": 89746
+          },
+          {
+            "code": "C21190",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.0015,
+            "extended": 0.0015,
+            "available": 26389051
+          },
+          {
+            "code": "C636891",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 1.2518,
+            "extended": 1.2518,
+            "available": 485
+          },
+          {
+            "code": "C2869804",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.1147,
+            "extended": 0.1147,
+            "available": 141213
+          },
+          {
+            "code": "C473260",
+            "perBoard": 4,
+            "quantity": 4,
+            "unitPrice": 0.0797,
+            "extended": 0.3188,
+            "available": 685
+          },
+          {
+            "code": "C326730",
+            "perBoard": 4,
+            "quantity": 4,
+            "unitPrice": 0.0363,
+            "extended": 0.1452,
+            "available": 21744
+          },
+          {
+            "code": "C25804",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.0017,
+            "extended": 0.0017,
+            "available": 26700267
+          },
+          {
+            "code": "C142933",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 1.7941,
+            "extended": 1.7941,
+            "available": 1360
+          },
+          {
+            "code": "C178942",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.1003,
+            "extended": 0.1003,
+            "available": 5164
+          },
+          {
+            "code": "C431092",
+            "perBoard": 5,
+            "quantity": 5,
+            "unitPrice": 0.3851,
+            "extended": 1.9255,
+            "available": 64732
+          },
+          {
+            "code": "C705766",
+            "perBoard": 1,
+            "quantity": 1,
+            "unitPrice": 0.0394,
+            "extended": 0.0394,
+            "available": 8710
+          }
+        ]
+      },
+      {
+        "boards": 4,
+        "total": 232.58200000000002,
+        "perBoard": 58.145500000000006,
+        "shortages": [],
+        "lines": [
+          {
+            "code": "C5219203",
+            "perBoard": 3,
+            "quantity": 12,
+            "unitPrice": 1.2239,
+            "extended": 14.6868,
+            "available": 89
+          },
+          {
+            "code": "C13967",
+            "perBoard": 3,
+            "quantity": 12,
+            "unitPrice": 0.0169,
+            "extended": 0.20279999999999998,
+            "available": 817367
+          },
+          {
+            "code": "C14663",
+            "perBoard": 8,
+            "quantity": 32,
+            "unitPrice": 0.0051,
+            "extended": 0.1632,
+            "available": 25066200
+          },
+          {
+            "code": "C25803",
+            "perBoard": 5,
+            "quantity": 20,
+            "unitPrice": 0.0026,
+            "extended": 0.052,
+            "available": 13536475
+          },
+          {
+            "code": "C882766",
+            "perBoard": 10,
+            "quantity": 40,
+            "unitPrice": 2.0677,
+            "extended": 82.708,
+            "available": 959
+          },
+          {
+            "code": "C22859",
+            "perBoard": 8,
+            "quantity": 32,
+            "unitPrice": 0.0015,
+            "extended": 0.048,
+            "available": 3474916
+          },
+          {
+            "code": "C43491",
+            "perBoard": 8,
+            "quantity": 32,
+            "unitPrice": 0.0205,
+            "extended": 0.656,
+            "available": 181089
+          },
+          {
+            "code": "C2923760",
+            "perBoard": 2,
+            "quantity": 8,
+            "unitPrice": 10.7431,
+            "extended": 85.9448,
+            "available": 9
+          },
+          {
+            "code": "C10059",
+            "perBoard": 2,
+            "quantity": 8,
+            "unitPrice": 1.0126,
+            "extended": 8.1008,
+            "available": 300
+          },
+          {
+            "code": "C22939",
+            "perBoard": 2,
+            "quantity": 8,
+            "unitPrice": 0.0027,
+            "extended": 0.0216,
+            "available": 76447
+          },
+          {
+            "code": "C179426",
+            "perBoard": 2,
+            "quantity": 8,
+            "unitPrice": 0.1105,
+            "extended": 0.884,
+            "available": 23807
+          },
+          {
+            "code": "C2865275",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 2.2168,
+            "extended": 8.8672,
+            "available": 14
+          },
+          {
+            "code": "C13585",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.1062,
+            "extended": 0.4248,
+            "available": 2788097
+          },
+          {
+            "code": "C15850",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.0302,
+            "extended": 0.1208,
+            "available": 4575277
+          },
+          {
+            "code": "C23162",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.0017,
+            "extended": 0.0068,
+            "available": 13850556
+          },
+          {
+            "code": "C69039",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.6882,
+            "extended": 2.7528,
+            "available": 11152
+          },
+          {
+            "code": "C15849",
+            "perBoard": 2,
+            "quantity": 8,
+            "unitPrice": 0.0087,
+            "extended": 0.0696,
+            "available": 13490990
+          },
+          {
+            "code": "C105188",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 1.0322,
+            "extended": 4.1288,
+            "available": 21207
+          },
+          {
+            "code": "C6460576",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.0481,
+            "extended": 0.1924,
+            "available": 2700
+          },
+          {
+            "code": "C95204",
+            "perBoard": 6,
+            "quantity": 24,
+            "unitPrice": 0.023,
+            "extended": 0.552,
+            "available": 1208684
+          },
+          {
+            "code": "C149937",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.03,
+            "extended": 0.12,
+            "available": 11
+          },
+          {
+            "code": "C8592",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.0227,
+            "extended": 0.0908,
+            "available": 89746
+          },
+          {
+            "code": "C21190",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.0015,
+            "extended": 0.006,
+            "available": 26389051
+          },
+          {
+            "code": "C636891",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 1.2518,
+            "extended": 5.0072,
+            "available": 485
+          },
+          {
+            "code": "C2869804",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.1147,
+            "extended": 0.4588,
+            "available": 141213
+          },
+          {
+            "code": "C473260",
+            "perBoard": 4,
+            "quantity": 16,
+            "unitPrice": 0.0797,
+            "extended": 1.2752,
+            "available": 685
+          },
+          {
+            "code": "C326730",
+            "perBoard": 4,
+            "quantity": 16,
+            "unitPrice": 0.0363,
+            "extended": 0.5808,
+            "available": 21744
+          },
+          {
+            "code": "C25804",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.0017,
+            "extended": 0.0068,
+            "available": 26700267
+          },
+          {
+            "code": "C142933",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 1.7941,
+            "extended": 7.1764,
+            "available": 1360
+          },
+          {
+            "code": "C178942",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.1003,
+            "extended": 0.4012,
+            "available": 5164
+          },
+          {
+            "code": "C431092",
+            "perBoard": 5,
+            "quantity": 20,
+            "unitPrice": 0.3359,
+            "extended": 6.718,
+            "available": 64732
+          },
+          {
+            "code": "C705766",
+            "perBoard": 1,
+            "quantity": 4,
+            "unitPrice": 0.0394,
+            "extended": 0.1576,
+            "available": 8710
+          }
+        ]
+      },
+      {
+        "boards": 5,
+        "total": 274.0315,
+        "perBoard": 54.8063,
+        "shortages": [
+          {
+            "code": "C2923760",
+            "need": 10,
+            "available": 9,
+            "short": 1
+          }
+        ],
+        "lines": [
+          {
+            "code": "C5219203",
+            "perBoard": 3,
+            "quantity": 15,
+            "unitPrice": 1.2239,
+            "extended": 18.3585,
+            "available": 89
+          },
+          {
+            "code": "C13967",
+            "perBoard": 3,
+            "quantity": 15,
+            "unitPrice": 0.0169,
+            "extended": 0.25349999999999995,
+            "available": 817367
+          },
+          {
+            "code": "C14663",
+            "perBoard": 8,
+            "quantity": 40,
+            "unitPrice": 0.0051,
+            "extended": 0.20400000000000001,
+            "available": 25066200
+          },
+          {
+            "code": "C25803",
+            "perBoard": 5,
+            "quantity": 25,
+            "unitPrice": 0.0026,
+            "extended": 0.065,
+            "available": 13536475
+          },
+          {
+            "code": "C882766",
+            "perBoard": 10,
+            "quantity": 50,
+            "unitPrice": 2.0677,
+            "extended": 103.38499999999999,
+            "available": 959
+          },
+          {
+            "code": "C22859",
+            "perBoard": 8,
+            "quantity": 40,
+            "unitPrice": 0.0015,
+            "extended": 0.06,
+            "available": 3474916
+          },
+          {
+            "code": "C43491",
+            "perBoard": 8,
+            "quantity": 40,
+            "unitPrice": 0.0205,
+            "extended": 0.8200000000000001,
+            "available": 181089
+          },
+          {
+            "code": "C2923760",
+            "perBoard": 2,
+            "quantity": 10,
+            "unitPrice": 9.2308,
+            "extended": 92.308,
+            "available": 9
+          },
+          {
+            "code": "C10059",
+            "perBoard": 2,
+            "quantity": 10,
+            "unitPrice": 0.8553,
+            "extended": 8.552999999999999,
+            "available": 300
+          },
+          {
+            "code": "C22939",
+            "perBoard": 2,
+            "quantity": 10,
+            "unitPrice": 0.0027,
+            "extended": 0.027000000000000003,
+            "available": 76447
+          },
+          {
+            "code": "C179426",
+            "perBoard": 2,
+            "quantity": 10,
+            "unitPrice": 0.1105,
+            "extended": 1.105,
+            "available": 23807
+          },
+          {
+            "code": "C2865275",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 2.2168,
+            "extended": 11.084,
+            "available": 14
+          },
+          {
+            "code": "C13585",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.1062,
+            "extended": 0.531,
+            "available": 2788097
+          },
+          {
+            "code": "C15850",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.0302,
+            "extended": 0.151,
+            "available": 4575277
+          },
+          {
+            "code": "C23162",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.0017,
+            "extended": 0.008499999999999999,
+            "available": 13850556
+          },
+          {
+            "code": "C69039",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.6882,
+            "extended": 3.4410000000000003,
+            "available": 11152
+          },
+          {
+            "code": "C15849",
+            "perBoard": 2,
+            "quantity": 10,
+            "unitPrice": 0.0087,
+            "extended": 0.087,
+            "available": 13490990
+          },
+          {
+            "code": "C105188",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 1.0322,
+            "extended": 5.161,
+            "available": 21207
+          },
+          {
+            "code": "C6460576",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.0481,
+            "extended": 0.2405,
+            "available": 2700
+          },
+          {
+            "code": "C95204",
+            "perBoard": 6,
+            "quantity": 30,
+            "unitPrice": 0.023,
+            "extended": 0.69,
+            "available": 1208684
+          },
+          {
+            "code": "C149937",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.03,
+            "extended": 0.15,
+            "available": 11
+          },
+          {
+            "code": "C8592",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.0227,
+            "extended": 0.1135,
+            "available": 89746
+          },
+          {
+            "code": "C21190",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.0015,
+            "extended": 0.0075,
+            "available": 26389051
+          },
+          {
+            "code": "C636891",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 1.2518,
+            "extended": 6.259,
+            "available": 485
+          },
+          {
+            "code": "C2869804",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.1147,
+            "extended": 0.5735,
+            "available": 141213
+          },
+          {
+            "code": "C473260",
+            "perBoard": 4,
+            "quantity": 20,
+            "unitPrice": 0.0797,
+            "extended": 1.5939999999999999,
+            "available": 685
+          },
+          {
+            "code": "C326730",
+            "perBoard": 4,
+            "quantity": 20,
+            "unitPrice": 0.0363,
+            "extended": 0.726,
+            "available": 21744
+          },
+          {
+            "code": "C25804",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.0017,
+            "extended": 0.008499999999999999,
+            "available": 26700267
+          },
+          {
+            "code": "C142933",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 1.7941,
+            "extended": 8.9705,
+            "available": 1360
+          },
+          {
+            "code": "C178942",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.1003,
+            "extended": 0.5015000000000001,
+            "available": 5164
+          },
+          {
+            "code": "C431092",
+            "perBoard": 5,
+            "quantity": 25,
+            "unitPrice": 0.3359,
+            "extended": 8.397499999999999,
+            "available": 64732
+          },
+          {
+            "code": "C705766",
+            "perBoard": 1,
+            "quantity": 5,
+            "unitPrice": 0.0394,
+            "extended": 0.19699999999999998,
+            "available": 8710
+          }
+        ]
+      }
+    ]
+  }
+}

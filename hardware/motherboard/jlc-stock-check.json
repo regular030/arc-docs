@@ -1,0 +1,299 @@
+{
+  "checkedOn": "2026-12-02",
+  "parts": {
+    "C5219203": {
+      "available": 89,
+      "model": "LM74502HQDDFRQ1",
+      "source": "https://jlcpcb.com/partdetail/part/C5219203"
+    },
+    "C882766": {
+      "available": 951,
+      "model": "CSD18532Q5B",
+      "source": "https://jlcpcb.com/partdetail/part/C882766"
+    },
+    "C10059": {
+      "available": 300,
+      "model": "STPS30L60CT",
+      "source": "https://jlcpcb.com/partdetail/part/C10059"
+    },
+    "C2923760": {
+      "available": 9,
+      "model": "HoRX-100W-1R-1%",
+      "source": "https://jlcpcb.com/partdetail/part/C2923760"
+    },
+    "C178942": {
+      "available": 5164,
+      "model": "029707.5WXNV",
+      "source": "https://jlcpcb.com/partdetail/part/C178942"
+    },
+    "C2923750": {
+      "available": 0,
+      "model": "HoRX-50W-3R-5%",
+      "source": "https://jlcpcb.com/partdetail/part/C2923750"
+    },
+    "C142933": {
+      "available": 1362,
+      "model": "178.6764.0001",
+      "source": "https://jlcpcb.com/partdetail/part/C142933"
+    },
+    "C179426": {
+      "available": 23807,
+      "model": "PMEG10010ELRX",
+      "source": "https://jlcpcb.com/partdetail/part/C179426"
+    },
+    "C2872283": {
+      "available": 46,
+      "model": "TPS7A1650DGNT",
+      "source": "https://jlcpcb.com/partdetail/part/C2872283"
+    },
+    "C105188": {
+      "available": 21186,
+      "model": "TLV3201AIDBVR",
+      "source": "https://jlcpcb.com/partdetail/part/C105188"
+    },
+    "C69039": {
+      "available": 11154,
+      "model": "REF3325AIDBZR",
+      "source": "https://jlcpcb.com/partdetail/part/C69039"
+    },
+    "C636891": {
+      "available": 485,
+      "model": "TC4427EOA",
+      "source": "https://jlcpcb.com/partdetail/part/C636891"
+    },
+    "C2869804": {
+      "available": 141218,
+      "model": "LM2903BIDR",
+      "source": "https://jlcpcb.com/partdetail/part/C2869804"
+    },
+    "C20526": {
+      "available": 3707706,
+      "model": "MMBT3904(RANGE:100-300)",
+      "source": "https://jlcpcb.com/partdetail/part/C20526"
+    },
+    "C8592": {
+      "available": 89756,
+      "model": "BAT54S KL4",
+      "source": "https://jlcpcb.com/partdetail/part/C8592"
+    },
+    "C6460576": {
+      "available": 2720,
+      "model": "RT0603BRD0760KL",
+      "source": "https://jlcpcb.com/partdetail/part/C6460576"
+    },
+    "C149937": {
+      "available": 11,
+      "model": "TR0603B499KP0525Z",
+      "source": "https://jlcpcb.com/partdetail/part/C149937"
+    },
+    "C95204": {
+      "available": 1209441,
+      "model": "RT0603BRD0710KL",
+      "source": "https://jlcpcb.com/partdetail/part/C95204"
+    },
+    "C326730": {
+      "available": 21784,
+      "model": "RT0603BRD071ML",
+      "source": "https://jlcpcb.com/partdetail/part/C326730"
+    },
+    "C473260": {
+      "available": 685,
+      "model": "ERA3AEB184V",
+      "source": "https://jlcpcb.com/partdetail/part/C473260"
+    },
+    "C25804": {
+      "available": 26681826,
+      "model": "0603WAF1002T5E",
+      "source": "https://jlcpcb.com/partdetail/part/C25804"
+    },
+    "C21190": {
+      "available": 26166059,
+      "model": "0603WAF1001T5E",
+      "source": "https://jlcpcb.com/partdetail/part/C21190"
+    },
+    "C25803": {
+      "available": 13549118,
+      "model": "0603WAF1003T5E",
+      "source": "https://jlcpcb.com/partdetail/part/C25803"
+    },
+    "C23162": {
+      "available": 13850876,
+      "model": "0603WAF4701T5E",
+      "source": "https://jlcpcb.com/partdetail/part/C23162"
+    },
+    "C22939": {
+      "available": 76459,
+      "model": "0603WAF220KT5E",
+      "source": "https://jlcpcb.com/partdetail/part/C22939"
+    },
+    "C22859": {
+      "available": 3478348,
+      "model": "0603WAF100JT5E",
+      "source": "https://jlcpcb.com/partdetail/part/C22859"
+    },
+    "C13967": {
+      "available": 817157,
+      "model": "CL21B474KBFNNNE",
+      "source": "https://jlcpcb.com/partdetail/part/C13967"
+    },
+    "C43491": {
+      "available": 181634,
+      "model": "BZT52C12",
+      "source": "https://jlcpcb.com/partdetail/part/C43491"
+    },
+    "C14663": {
+      "available": 25176702,
+      "model": "CC0603KRX7R9BB104",
+      "source": "https://jlcpcb.com/partdetail/part/C14663"
+    },
+    "C15849": {
+      "available": 13514604,
+      "model": "CL10A105KB8NNNC",
+      "source": "https://jlcpcb.com/partdetail/part/C15849"
+    },
+    "C13585": {
+      "available": 2808911,
+      "model": "CL31A106KBHNNNE",
+      "source": "https://jlcpcb.com/partdetail/part/C13585"
+    },
+    "C15850": {
+      "available": 4589726,
+      "model": "CL21A106KAYNNNE",
+      "source": "https://jlcpcb.com/partdetail/part/C15850"
+    },
+    "C431092": {
+      "available": 64729,
+      "model": "XT30PW-M30.G.Y",
+      "source": "https://jlcpcb.com/partdetail/part/C431092"
+    },
+    "C2923747": {
+      "available": 413,
+      "model": "HoRX-50W-5R-5%",
+      "source": "https://jlcpcb.com/partdetail/part/C2923747"
+    },
+    "C144395": {
+      "available": 446288,
+      "model": "B4B-XH-A(LF)(SN)",
+      "source": "https://jlcpcb.com/partdetail/part/C144395"
+    },
+    "C49851": {
+      "available": 45214,
+      "model": "INA226AIDGSR",
+      "source": "https://jlcpcb.com/partdetail/part/C49851"
+    },
+    "C558628": {
+      "available": 14440,
+      "model": "HoLRS3920-5W-1mR-1%",
+      "source": "https://jlcpcb.com/partdetail/part/C558628"
+    },
+    "C2286": {
+      "available": 7294072,
+      "model": "KT-0603R",
+      "source": "https://jlcpcb.com/partdetail/part/C2286"
+    },
+    "C4190": {
+      "available": 2430315,
+      "model": "0603WAF2201T5E",
+      "source": "https://jlcpcb.com/partdetail/part/C4190"
+    },
+    "C689562": {
+      "available": 5,
+      "model": "LTC6810IG-2#3ZZTRPBF",
+      "source": "https://jlcpcb.com/partdetail/part/C689562"
+    },
+    "C22775": {
+      "available": 10567815,
+      "model": "0603WAF1000T5E",
+      "source": "https://jlcpcb.com/partdetail/part/C22775"
+    },
+    "C157991": {
+      "available": 40754,
+      "model": "B5B-XH-A(LF)(SN)",
+      "source": "https://jlcpcb.com/partdetail/part/C157991"
+    },
+    "C57112": {
+      "available": 2489626,
+      "model": "0603B103K500NT",
+      "source": "https://jlcpcb.com/partdetail/part/C57112"
+    },
+    "C7451343": {
+      "available": 10,
+      "model": "LTC6994IS6-1#WTRMPBF",
+      "source": "https://jlcpcb.com/partdetail/part/C7451343"
+    },
+    "C6762": {
+      "available": 1572,
+      "model": "SN74HC74DR",
+      "source": "https://jlcpcb.com/partdetail/part/C6762"
+    },
+    "C1852782": {
+      "available": 770,
+      "model": "STWD100NXWY3F",
+      "source": "https://jlcpcb.com/partdetail/part/C1852782"
+    },
+    "C6820": {
+      "available": 292051,
+      "model": "SN74HC14DR",
+      "source": "https://jlcpcb.com/partdetail/part/C6820"
+    },
+    "C337768": {
+      "available": 54877,
+      "model": "SN74HC08DR",
+      "source": "https://jlcpcb.com/partdetail/part/C337768"
+    },
+    "C51118": {
+      "available": 30443,
+      "model": "AP2112K-3.3TRG1",
+      "source": "https://jlcpcb.com/partdetail/part/C51118"
+    },
+    "C625122": {
+      "available": 1170,
+      "model": "MCP100T-300I/TT",
+      "source": "https://jlcpcb.com/partdetail/part/C625122"
+    },
+    "C6059": {
+      "available": 14573,
+      "model": "74LVC125APW,118",
+      "source": "https://jlcpcb.com/partdetail/part/C6059"
+    },
+    "C158012": {
+      "available": 372652,
+      "model": "B2B-XH-A(LF)(SN)",
+      "source": "https://jlcpcb.com/partdetail/part/C158012"
+    },
+    "C4364118": {
+      "available": 3321,
+      "model": "TXU0304PWR",
+      "source": "https://jlcpcb.com/partdetail/part/C4364118"
+    },
+    "C23147": {
+      "available": 179781,
+      "model": "0603WAF3602T5E",
+      "source": "https://jlcpcb.com/partdetail/part/C23147"
+    },
+    "C23140": {
+      "available": 3647918,
+      "model": "0603WAF330JT5E",
+      "source": "https://jlcpcb.com/partdetail/part/C23140"
+    },
+    "C21189": {
+      "available": 10634008,
+      "model": "0603WAF0000T5E",
+      "source": "https://jlcpcb.com/partdetail/part/C21189"
+    },
+    "C2865275": {
+      "available": 14,
+      "model": "TPS7A1601DGNT",
+      "source": "https://jlcpcb.com/partdetail/part/C2865275",
+      "checkedAt": "2026-12-02T16:43:36.323Z",
+      "status": "Reduced page03 candidate only"
+    },
+    "C705766": {
+      "available": 8710,
+      "model": "RT0603BRD0731K6L",
+      "source": "https://jlcpcb.com/partdetail/part/C705766",
+      "checkedAt": "2026-12-02T16:45:16.148Z",
+      "status": "Reduced page03 candidate only"
+    }
+  }
+}

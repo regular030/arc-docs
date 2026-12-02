@@ -1,0 +1,1845 @@
+{
+  "status": "Proposed / TBC; not a released safety design",
+  "updatedOn": "2026-12-02",
+  "baseline": "page-03-component-connections.json",
+  "componentCount": 90,
+  "removedDiagnostic": [
+    "Q_READY",
+    "R_READY_BASE",
+    "R_READY_BASE_PD",
+    "R_READY_PULL"
+  ],
+  "unchangedPage04Nets": [
+    "DRIVE_SW_EN",
+    "STEER_SW_EN",
+    "DRIVE_PRECHARGE_EN",
+    "WINDOW_OK_5V",
+    "AUX_03_5V",
+    "REF_03_2V5",
+    "GND"
+  ],
+  "notes": [
+    "Native EasyEDA project was not edited.",
+    "Single dump resistor requires pulse/hot-repeat/mounting/sustained-fault qualification.",
+    "Use297J translational at5kg10.9m/s before rotational energy, not old200J as fullcap guarantee.",
+    "Page04 own Q04_PC network remains fitted.",
+    "Two C2923760 perboard: oneprecharge, onedump; stock9 limits4completeboards."
+  ],
+  "components": [
+    {
+      "ref": "U_DRV",
+      "code": "C5219203",
+      "description": "LM74502HQDDFRQ1",
+      "pins": [
+        {
+          "pin": "1 EN/UVLO",
+          "net": "DRIVE_SW_EN"
+        },
+        {
+          "pin": "2 GND",
+          "net": "GND"
+        },
+        {
+          "pin": "3 NC",
+          "net": "NC"
+        },
+        {
+          "pin": "4 VCAP",
+          "net": "U_DRV_VCAP"
+        },
+        {
+          "pin": "5 VS",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "6 GATE",
+          "net": "DRIVE_GATE"
+        },
+        {
+          "pin": "7 OV",
+          "net": "GND"
+        },
+        {
+          "pin": "8 SRC",
+          "net": "DRIVE_FET_SRC"
+        }
+      ],
+      "notes": "H variant; fast turn-on. This controller does not replace a fuse/current limiter.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_U_DRV_PUMP",
+      "code": "C13967",
+      "description": "470 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "U_DRV_VCAP"
+        },
+        {
+          "pin": "2",
+          "net": "MOTOR_BUS_RAW"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_U_DRV_VS",
+      "code": "C14663",
+      "description": "100 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_U_DRV_EN_PD",
+      "code": "C25803",
+      "description": "100 kΩ",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "DRIVE_SW_EN"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_DRV_IN1",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "DRIVE_FET_SRC"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "Q_DRV_IN1_G"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "MOTOR_BUS_RAW"
+        }
+      ],
+      "notes": "Map every exposed drain pad to DRAIN in Footprint Manager. Source is not GND.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_Q_DRV_IN1_G",
+      "code": "C22859",
+      "description": "10 Ω gate resistor",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "DRIVE_GATE"
+        },
+        {
+          "pin": "2",
+          "net": "Q_DRV_IN1_G"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_Q_DRV_IN1_GS",
+      "code": "C43491",
+      "description": "BZT52C12 / 12 V zener",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "Q_DRV_IN1_G"
+        },
+        {
+          "pin": "2 A",
+          "net": "DRIVE_FET_SRC"
+        }
+      ],
+      "notes": "Cathode to gate; anode to the common-source node.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_DRV_IN2",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "DRIVE_FET_SRC"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "Q_DRV_IN2_G"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "MOTOR_BUS_RAW"
+        }
+      ],
+      "notes": "Map every exposed drain pad to DRAIN in Footprint Manager. Source is not GND.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_Q_DRV_IN2_G",
+      "code": "C22859",
+      "description": "10 Ω gate resistor",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "DRIVE_GATE"
+        },
+        {
+          "pin": "2",
+          "net": "Q_DRV_IN2_G"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_Q_DRV_IN2_GS",
+      "code": "C43491",
+      "description": "BZT52C12 / 12 V zener",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "Q_DRV_IN2_G"
+        },
+        {
+          "pin": "2 A",
+          "net": "DRIVE_FET_SRC"
+        }
+      ],
+      "notes": "Cathode to gate; anode to the common-source node.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_DRV_OUT1",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "DRIVE_FET_SRC"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "Q_DRV_OUT1_G"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "DRIVE_BUS_SW"
+        }
+      ],
+      "notes": "Map every exposed drain pad to DRAIN in Footprint Manager. Source is not GND.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_Q_DRV_OUT1_G",
+      "code": "C22859",
+      "description": "10 Ω gate resistor",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "DRIVE_GATE"
+        },
+        {
+          "pin": "2",
+          "net": "Q_DRV_OUT1_G"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_Q_DRV_OUT1_GS",
+      "code": "C43491",
+      "description": "BZT52C12 / 12 V zener",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "Q_DRV_OUT1_G"
+        },
+        {
+          "pin": "2 A",
+          "net": "DRIVE_FET_SRC"
+        }
+      ],
+      "notes": "Cathode to gate; anode to the common-source node.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_DRV_OUT2",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "DRIVE_FET_SRC"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "Q_DRV_OUT2_G"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "DRIVE_BUS_SW"
+        }
+      ],
+      "notes": "Map every exposed drain pad to DRAIN in Footprint Manager. Source is not GND.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_Q_DRV_OUT2_G",
+      "code": "C22859",
+      "description": "10 Ω gate resistor",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "DRIVE_GATE"
+        },
+        {
+          "pin": "2",
+          "net": "Q_DRV_OUT2_G"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_Q_DRV_OUT2_GS",
+      "code": "C43491",
+      "description": "BZT52C12 / 12 V zener",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "Q_DRV_OUT2_G"
+        },
+        {
+          "pin": "2 A",
+          "net": "DRIVE_FET_SRC"
+        }
+      ],
+      "notes": "Cathode to gate; anode to the common-source node.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "U_STEER",
+      "code": "C5219203",
+      "description": "LM74502HQDDFRQ1",
+      "pins": [
+        {
+          "pin": "1 EN/UVLO",
+          "net": "STEER_SW_EN"
+        },
+        {
+          "pin": "2 GND",
+          "net": "GND"
+        },
+        {
+          "pin": "3 NC",
+          "net": "NC"
+        },
+        {
+          "pin": "4 VCAP",
+          "net": "U_STEER_VCAP"
+        },
+        {
+          "pin": "5 VS",
+          "net": "STEER_PWR_IN"
+        },
+        {
+          "pin": "6 GATE",
+          "net": "STEER_GATE"
+        },
+        {
+          "pin": "7 OV",
+          "net": "GND"
+        },
+        {
+          "pin": "8 SRC",
+          "net": "STEER_FET_SRC"
+        }
+      ],
+      "notes": "H variant; fast turn-on. This controller does not replace a fuse/current limiter.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_U_STEER_PUMP",
+      "code": "C13967",
+      "description": "470 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "U_STEER_VCAP"
+        },
+        {
+          "pin": "2",
+          "net": "STEER_PWR_IN"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_U_STEER_VS",
+      "code": "C14663",
+      "description": "100 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "STEER_PWR_IN"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_U_STEER_EN_PD",
+      "code": "C25803",
+      "description": "100 kΩ",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "STEER_SW_EN"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_STEER_IN",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "STEER_FET_SRC"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "Q_STEER_IN_G"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "STEER_PWR_IN"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "STEER_PWR_IN"
+        }
+      ],
+      "notes": "Map every exposed drain pad to DRAIN in Footprint Manager. Source is not GND.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_Q_STEER_IN_G",
+      "code": "C22859",
+      "description": "10 Ω gate resistor",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "STEER_GATE"
+        },
+        {
+          "pin": "2",
+          "net": "Q_STEER_IN_G"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_Q_STEER_IN_GS",
+      "code": "C43491",
+      "description": "BZT52C12 / 12 V zener",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "Q_STEER_IN_G"
+        },
+        {
+          "pin": "2 A",
+          "net": "STEER_FET_SRC"
+        }
+      ],
+      "notes": "Cathode to gate; anode to the common-source node.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_STEER_OUT",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "STEER_FET_SRC"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "Q_STEER_OUT_G"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "STEER_BUS_SW"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "STEER_BUS_SW"
+        }
+      ],
+      "notes": "Map every exposed drain pad to DRAIN in Footprint Manager. Source is not GND.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_Q_STEER_OUT_G",
+      "code": "C22859",
+      "description": "10 Ω gate resistor",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "STEER_GATE"
+        },
+        {
+          "pin": "2",
+          "net": "Q_STEER_OUT_G"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_Q_STEER_OUT_GS",
+      "code": "C43491",
+      "description": "BZT52C12 / 12 V zener",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "Q_STEER_OUT_G"
+        },
+        {
+          "pin": "2 A",
+          "net": "STEER_FET_SRC"
+        }
+      ],
+      "notes": "Cathode to gate; anode to the common-source node.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "U_PC",
+      "code": "C5219203",
+      "description": "LM74502HQDDFRQ1",
+      "pins": [
+        {
+          "pin": "1 EN/UVLO",
+          "net": "DRIVE_PRECHARGE_EN"
+        },
+        {
+          "pin": "2 GND",
+          "net": "GND"
+        },
+        {
+          "pin": "3 NC",
+          "net": "NC"
+        },
+        {
+          "pin": "4 VCAP",
+          "net": "U_PC_VCAP"
+        },
+        {
+          "pin": "5 VS",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "6 GATE",
+          "net": "PRE_GATE"
+        },
+        {
+          "pin": "7 OV",
+          "net": "GND"
+        },
+        {
+          "pin": "8 SRC",
+          "net": "PRE_FET_SRC"
+        }
+      ],
+      "notes": "H variant; fast turn-on. This controller does not replace a fuse/current limiter.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_U_PC_PUMP",
+      "code": "C13967",
+      "description": "470 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "U_PC_VCAP"
+        },
+        {
+          "pin": "2",
+          "net": "MOTOR_BUS_RAW"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_U_PC_VS",
+      "code": "C14663",
+      "description": "100 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_U_PC_EN_PD",
+      "code": "C25803",
+      "description": "100 kΩ",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "DRIVE_PRECHARGE_EN"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_PC_IN",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "PRE_FET_SRC"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "Q_PC_IN_G"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "MOTOR_BUS_RAW"
+        }
+      ],
+      "notes": "Map every exposed drain pad to DRAIN in Footprint Manager. Source is not GND.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_Q_PC_IN_G",
+      "code": "C22859",
+      "description": "10 Ω gate resistor",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "PRE_GATE"
+        },
+        {
+          "pin": "2",
+          "net": "Q_PC_IN_G"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_Q_PC_IN_GS",
+      "code": "C43491",
+      "description": "BZT52C12 / 12 V zener",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "Q_PC_IN_G"
+        },
+        {
+          "pin": "2 A",
+          "net": "PRE_FET_SRC"
+        }
+      ],
+      "notes": "Cathode to gate; anode to the common-source node.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_PC_OUT",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "PRE_FET_SRC"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "Q_PC_OUT_G"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "PRE_R_IN"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "PRE_R_IN"
+        }
+      ],
+      "notes": "Map every exposed drain pad to DRAIN in Footprint Manager. Source is not GND.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_Q_PC_OUT_G",
+      "code": "C22859",
+      "description": "10 Ω gate resistor",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "PRE_GATE"
+        },
+        {
+          "pin": "2",
+          "net": "Q_PC_OUT_G"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_Q_PC_OUT_GS",
+      "code": "C43491",
+      "description": "BZT52C12 / 12 V zener",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "Q_PC_OUT_G"
+        },
+        {
+          "pin": "2 A",
+          "net": "PRE_FET_SRC"
+        }
+      ],
+      "notes": "Cathode to gate; anode to the common-source node.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_PRE",
+      "code": "C2923760",
+      "description": "HoRX 1 Ω / 100 W",
+      "pins": [
+        {
+          "pin": "terminal A",
+          "net": "PRE_R_IN"
+        },
+        {
+          "pin": "terminal B",
+          "net": "DRIVE_BUS_SW"
+        }
+      ],
+      "notes": "External chassis resistor. 16.8 A initial pulse; 100 ms proposed fault timeout; actual capacitance/startup load and thermal mounting TBC.",
+      "placement": "OFF-BOARD"
+    },
+    {
+      "ref": "D_PRE_FREE",
+      "code": "C10059",
+      "description": "STPS30L60CT",
+      "pins": [
+        {
+          "pin": "1 A1, 3 A2",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "2 K, metal tab",
+          "net": "PRE_R_IN"
+        }
+      ],
+      "notes": "Freewheel across R_PRE. Tab is live; isolate from chassis.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_DUMP_FREE",
+      "code": "C10059",
+      "description": "STPS30L60CT",
+      "pins": [
+        {
+          "pin": "1 A1, 3 A2",
+          "net": "DUMP_DRAIN"
+        },
+        {
+          "pin": "2 K, metal tab",
+          "net": "DRIVE_BUS_SW"
+        }
+      ],
+      "notes": "Different orientation/net assignment from D_PRE_FREE.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_BRAKE1",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "GND"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "BRAKE_G1"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "DUMP_DRAIN"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "DUMP_DRAIN"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BRAKE_G1",
+      "code": "C22939",
+      "description": "2.2 Ω",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "BRAKE_DRV_OUT1"
+        },
+        {
+          "pin": "2",
+          "net": "BRAKE_G1"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BRAKE_PD1",
+      "code": "C25803",
+      "description": "100 kΩ",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "BRAKE_G1"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "Q_BRAKE2",
+      "code": "C882766",
+      "description": "CSD18532Q5B",
+      "pins": [
+        {
+          "pin": "1, 2, 3 SOURCE",
+          "net": "GND"
+        },
+        {
+          "pin": "4 GATE",
+          "net": "BRAKE_G2"
+        },
+        {
+          "pin": "5, 6, 7, 8 DRAIN",
+          "net": "DUMP_DRAIN"
+        },
+        {
+          "pin": "9 exposed drain pad (library)",
+          "net": "DUMP_DRAIN"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BRAKE_G2",
+      "code": "C22939",
+      "description": "2.2 Ω",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "BRAKE_DRV_OUT2"
+        },
+        {
+          "pin": "2",
+          "net": "BRAKE_G2"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BRAKE_PD2",
+      "code": "C25803",
+      "description": "100 kΩ",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "BRAKE_G2"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_AUX_RAW",
+      "code": "C179426",
+      "description": "PMEG10010ELRX",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "AUX_LDO_IN"
+        },
+        {
+          "pin": "2 A",
+          "net": "MOTOR_BUS_RAW"
+        }
+      ],
+      "notes": "Cathode/stripe faces AUX_LDO_IN.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_AUX_BUS",
+      "code": "C179426",
+      "description": "PMEG10010ELRX",
+      "pins": [
+        {
+          "pin": "1 K",
+          "net": "AUX_LDO_IN"
+        },
+        {
+          "pin": "2 A",
+          "net": "DRIVE_BUS_SW"
+        }
+      ],
+      "notes": "Cathode/stripe faces AUX_LDO_IN.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "U_AUX",
+      "code": "C2865275",
+      "description": "TPS7A1601DGNT",
+      "pins": [
+        {
+          "pin": "1 OUT",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2 FB",
+          "net": "AUX_FB"
+        },
+        {
+          "pin": "3 PG",
+          "net": "NC"
+        },
+        {
+          "pin": "4 GND",
+          "net": "GND"
+        },
+        {
+          "pin": "5 EN",
+          "net": "AUX_LDO_IN"
+        },
+        {
+          "pin": "6 NC",
+          "net": "NC"
+        },
+        {
+          "pin": "7 DELAY",
+          "net": "NC"
+        },
+        {
+          "pin": "8 IN",
+          "net": "AUX_LDO_IN"
+        },
+        {
+          "pin": "9 exposed pad (library)",
+          "net": "GND"
+        }
+      ],
+      "notes": "Adjustable 60 V / 100 mA candidate. Feedback divider mandatory. Retain local capacitors and pad 9 GND.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_AUX_IN_BULK",
+      "code": "C13585",
+      "description": "10 µF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_LDO_IN"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_AUX_IN_HF",
+      "code": "C14663",
+      "description": "100 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_LDO_IN"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_AUX_OUT",
+      "code": "C15850",
+      "description": "10 µF / 25 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "Keep at least 2.2 µF effective at 5 V.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_AUX_BLEED",
+      "code": "C23162",
+      "description": "4.7 kΩ",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "U_REF",
+      "code": "C69039",
+      "description": "REF3325AIDBZR",
+      "pins": [
+        {
+          "pin": "1 IN",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2 OUT",
+          "net": "REF_03_2V5"
+        },
+        {
+          "pin": "3 GND",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_REF_IN",
+      "code": "C15849",
+      "description": "1 µF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_REF_OUT",
+      "code": "C14663",
+      "description": "100 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "REF_03_2V5"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "U_CLAMP",
+      "code": "C105188",
+      "description": "TLV3201AIDBVR",
+      "pins": [
+        {
+          "pin": "1 OUT",
+          "net": "CLAMP_CMD"
+        },
+        {
+          "pin": "2 GND",
+          "net": "GND"
+        },
+        {
+          "pin": "3 IN+",
+          "net": "CLAMP_SENSE"
+        },
+        {
+          "pin": "4 IN−",
+          "net": "REF_03_2V5"
+        },
+        {
+          "pin": "5 VCC",
+          "net": "AUX_03_5V"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_CLAMP_VCC",
+      "code": "C14663",
+      "description": "100 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_CLAMP_TOP",
+      "code": "C6460576",
+      "description": "60.0 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "2",
+          "net": "CLAMP_SENSE"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_CLAMP_BOTTOM",
+      "code": "C95204",
+      "description": "10.0 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "CLAMP_SENSE"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_CLAMP_HYST",
+      "code": "C149937",
+      "description": "499 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "CLAMP_CMD"
+        },
+        {
+          "pin": "2",
+          "net": "CLAMP_SENSE"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "D_SENSE_CLAMP",
+      "code": "C8592",
+      "description": "BAT54S",
+      "pins": [
+        {
+          "pin": "1 A1",
+          "net": "GND"
+        },
+        {
+          "pin": "2 K2",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "3 K1/A2",
+          "net": "CLAMP_SENSE"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_CLAMP_CMD",
+      "code": "C21190",
+      "description": "1 kΩ",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "CLAMP_CMD"
+        },
+        {
+          "pin": "2",
+          "net": "BRAKE_DRV_IN"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "U_BRAKE_DRV",
+      "code": "C636891",
+      "description": "TC4427EOA",
+      "pins": [
+        {
+          "pin": "1 NC",
+          "net": "NC"
+        },
+        {
+          "pin": "2 IN A",
+          "net": "BRAKE_DRV_IN"
+        },
+        {
+          "pin": "3 GND",
+          "net": "GND"
+        },
+        {
+          "pin": "4 IN B",
+          "net": "BRAKE_DRV_IN"
+        },
+        {
+          "pin": "5 OUT B",
+          "net": "BRAKE_DRV_OUT2"
+        },
+        {
+          "pin": "6 VDD",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "7 OUT A",
+          "net": "BRAKE_DRV_OUT1"
+        },
+        {
+          "pin": "8 NC",
+          "net": "NC"
+        }
+      ],
+      "notes": "Do not join outputs 5 and 7.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_BRAKE_DRV_BULK",
+      "code": "C15849",
+      "description": "1 µF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_BRAKE_DRV_HF",
+      "code": "C14663",
+      "description": "100 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "U_WIN",
+      "code": "C2869804",
+      "description": "LM2903BIDR",
+      "pins": [
+        {
+          "pin": "1 OUT1",
+          "net": "WINDOW_OK_5V"
+        },
+        {
+          "pin": "2 IN1−",
+          "net": "RAW_ZERO"
+        },
+        {
+          "pin": "3 IN1+",
+          "net": "BUS_BIASED"
+        },
+        {
+          "pin": "4 GND",
+          "net": "GND"
+        },
+        {
+          "pin": "5 IN2+",
+          "net": "RAW_BIASED"
+        },
+        {
+          "pin": "6 IN2−",
+          "net": "BUS_ZERO"
+        },
+        {
+          "pin": "7 OUT2",
+          "net": "WINDOW_OK_5V"
+        },
+        {
+          "pin": "8 VCC",
+          "net": "AUX_03_5V"
+        }
+      ],
+      "notes": "Use B variant. The previous LMV393 candidate has unsuitable powered-off input limits.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "C_WIN_VCC",
+      "code": "C14663",
+      "description": "100 nF / 50 V",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_RAW_ZERO_TOP",
+      "code": "C473260",
+      "description": "180 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "2",
+          "net": "RAW_ZERO"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_RAW_ZERO_BOTTOM",
+      "code": "C95204",
+      "description": "10 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "RAW_ZERO"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_RAW_ZERO_BIAS",
+      "code": "C326730",
+      "description": "1 MΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "net": "RAW_ZERO"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BUS_BIASED_TOP",
+      "code": "C473260",
+      "description": "180 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "2",
+          "net": "BUS_BIASED"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BUS_BIASED_BOTTOM",
+      "code": "C95204",
+      "description": "10 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "BUS_BIASED"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BUS_BIASED_BIAS",
+      "code": "C326730",
+      "description": "1 MΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "REF_03_2V5"
+        },
+        {
+          "pin": "2",
+          "net": "BUS_BIASED"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_RAW_BIASED_TOP",
+      "code": "C473260",
+      "description": "180 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "2",
+          "net": "RAW_BIASED"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_RAW_BIASED_BOTTOM",
+      "code": "C95204",
+      "description": "10 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "RAW_BIASED"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_RAW_BIASED_BIAS",
+      "code": "C326730",
+      "description": "1 MΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "REF_03_2V5"
+        },
+        {
+          "pin": "2",
+          "net": "RAW_BIASED"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BUS_ZERO_TOP",
+      "code": "C473260",
+      "description": "180 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "2",
+          "net": "BUS_ZERO"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BUS_ZERO_BOTTOM",
+      "code": "C95204",
+      "description": "10 kΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "BUS_ZERO"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_BUS_ZERO_BIAS",
+      "code": "C326730",
+      "description": "1 MΩ / 0.1%",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "net": "BUS_ZERO"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_WIN_PULL",
+      "code": "C25804",
+      "description": "10 kΩ",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2",
+          "net": "WINDOW_OK_5V"
+        }
+      ],
+      "notes": "",
+      "placement": "PCB"
+    },
+    {
+      "ref": "FH_STEER",
+      "code": "C142933",
+      "description": "Littelfuse 178.6764.0001 holder",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "MOTOR_BUS_RAW"
+        },
+        {
+          "pin": "2",
+          "net": "STEER_PWR_IN"
+        }
+      ],
+      "notes": "Insert F_STEER into this holder; do not place a separate blade-fuse footprint on the PCB.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "F_STEER",
+      "code": "C178942",
+      "description": "029707.5WXNV / 7.5 A MINI",
+      "pins": [
+        {
+          "pin": "blade A",
+          "net": "FH_STEER contact 1"
+        },
+        {
+          "pin": "blade B",
+          "net": "FH_STEER contact 2"
+        }
+      ],
+      "notes": "Replaceable insert, no separate PCB footprint. Fuse/harness qualification TBC.",
+      "placement": "PLUG-IN / HOLDER"
+    },
+    {
+      "ref": "J_DRIVE_FL",
+      "code": "C431092",
+      "description": "XT30PW-M30.G.Y",
+      "pins": [
+        {
+          "pin": "1 negative",
+          "net": "GND"
+        },
+        {
+          "pin": "2 positive",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "3, 4 mounting pads",
+          "net": "NC"
+        }
+      ],
+      "notes": "Follow exact drawing for mounting features. Pads 3 and 4 are not assigned a power/ground net; check the exact connector drawing and continuity before changing this.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "J_DRIVE_FR",
+      "code": "C431092",
+      "description": "XT30PW-M30.G.Y",
+      "pins": [
+        {
+          "pin": "1 negative",
+          "net": "GND"
+        },
+        {
+          "pin": "2 positive",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "3, 4 mounting pads",
+          "net": "NC"
+        }
+      ],
+      "notes": "Follow exact drawing for mounting features. Pads 3 and 4 are not assigned a power/ground net; check the exact connector drawing and continuity before changing this.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "J_DRIVE_RL",
+      "code": "C431092",
+      "description": "XT30PW-M30.G.Y",
+      "pins": [
+        {
+          "pin": "1 negative",
+          "net": "GND"
+        },
+        {
+          "pin": "2 positive",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "3, 4 mounting pads",
+          "net": "NC"
+        }
+      ],
+      "notes": "Follow exact drawing for mounting features. Pads 3 and 4 are not assigned a power/ground net; check the exact connector drawing and continuity before changing this.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "J_DRIVE_RR",
+      "code": "C431092",
+      "description": "XT30PW-M30.G.Y",
+      "pins": [
+        {
+          "pin": "1 negative",
+          "net": "GND"
+        },
+        {
+          "pin": "2 positive",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "3, 4 mounting pads",
+          "net": "NC"
+        }
+      ],
+      "notes": "Follow exact drawing for mounting features. Pads 3 and 4 are not assigned a power/ground net; check the exact connector drawing and continuity before changing this.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "J_STEER",
+      "code": "C431092",
+      "description": "XT30PW-M30.G.Y",
+      "pins": [
+        {
+          "pin": "1 negative",
+          "net": "GND"
+        },
+        {
+          "pin": "2 positive",
+          "net": "STEER_LOAD"
+        },
+        {
+          "pin": "3, 4 mounting pads",
+          "net": "NC"
+        }
+      ],
+      "notes": "Sheet05 inserts R_SHUNT_STEER between STEER_BUS_SW and STEER_LOAD. If monitoring is omitted, document the reviewed bypass instead. Pads 3 and 4 are not assigned a power/ground net; check the exact connector drawing and continuity before changing this.",
+      "placement": "PCB"
+    },
+    {
+      "ref": "R_DUMP1",
+      "code": "C2923760",
+      "description": "HoRX 1 Ω / 100 W",
+      "pins": [
+        {
+          "pin": "terminal A",
+          "net": "DRIVE_BUS_SW"
+        },
+        {
+          "pin": "terminal B",
+          "net": "DUMP_DRAIN"
+        }
+      ],
+      "notes": "Single external pulse-duty candidate, not equivalent continuous power to five50W bank. Qualify full-cap energy, hot repeats, mounting and sustained clamp-on faults.",
+      "placement": "OFF-BOARD"
+    },
+    {
+      "ref": "R_AUX_FB_TOP",
+      "code": "C705766",
+      "description": "31.6 kΩ / 0.1%",
+      "placement": "PCB",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_03_5V"
+        },
+        {
+          "pin": "2",
+          "net": "AUX_FB"
+        }
+      ],
+      "notes": "1.193 V × (1 + 31.6k/10k) = 4.96288 V nominal."
+    },
+    {
+      "ref": "R_AUX_FB_BOTTOM",
+      "code": "C95204",
+      "description": "10.0 kΩ / 0.1%",
+      "placement": "PCB",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "AUX_FB"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ],
+      "notes": "Quiet feedback return, away from brake-current loop."
+    }
+  ],
+  "review": {
+    "status": "Independent analytical review passed as conditional proposal; powered tests and release review pending",
+    "feedbackNominalV": 4.96288,
+    "feedbackBoundV": [
+      4.8525,
+      5.0736
+    ],
+    "brakeOnPowerNominalW": 316.84000000000003,
+    "translationalEnergyAtCapJ": 297.025,
+    "prechargeShortPowerW": 282.24,
+    "prechargeShortEnergyAt100msJ": 28.224000000000004,
+    "notes": [
+      "Bounds include reference,resistor ratio and FB input-current errors; thermal/startup qualification remains open.",
+      "50mA LM2936 default rejected due aggregate parallel-ceramic ESR network and load margin.",
+      "Page04 exact article byte content preserved SHA2565be14a36698cd9f34c54d937df07c48bd72b8e025e8b4ede7d4c0ede36ba8a39"
+    ]
+  }
+}

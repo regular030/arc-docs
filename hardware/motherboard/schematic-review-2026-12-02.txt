@@ -1,0 +1,203 @@
+ARC MOTHERBOARD - REVIEW OF THE 2 DECEMBER 2026 PDF EXPORT
+=======================================================
+Source: SCH_Motherboard_2026-12-02.pdf, 11 PDF pages.
+Reviewed: 2 December 2026.
+Scope: visual inspection of rendered PDF pages, enlarged where needed,
+comparison with the current capture worksheets and manufacturer documents.
+This is not native-netlist/ERC verification or electrical qualification.
+The PDF and native EasyEDA project were not edited.
+
+Use SCHEMATIC SHEET NUMBERS below. The PDF page number is given separately.
+
+PAGE STATUS
+-----------
+Sheet 00 / PDF 1: overview is blank.
+Sheet 01 / PDF 2: input ORing drawn; input protection and RUN latch unfinished.
+Sheet 02 / PDF 3: 12 V, 5 V and 3.3 V circuits drawn; basic topology inspected.
+Sheet 03 / PDF 4: one LM74502H and one MOSFET placed, both unwired.
+Sheet 04 / PDF 5: logic core drawn; major surrounding circuits unfinished.
+Sheet 05 / PDF 6: monitoring is blank.
+Sheet 06 / PDF 7: compute shutdown is blank.
+Sheet 07 / PDF 8: MCU I/O labels drawn; power/reset/debug support unfinished.
+Sheet 08 / PDF 9: Ethernet drawn; part identity and supply/reset checks remain.
+Sheet 09 / PDF 10: drive/steering/sensor connectors consolidated here.
+Sheet 14 / PDF 11: lighting/status sheet is blank.
+
+SHEET 03 - USE THE LOWER-COST DRAFT FROM THE START
+------------------------------------------------
+There is almost no existing circuitry to remove from this exported sheet.
+Use page-03-cost-reduction.html for the proposed 90-part version.
+The US$60.40 figure is the planned page03 component-usage BOM, not the value
+of the two unwired symbols currently placed in this PDF.
+
+Keep the page04 interface:
+  DRIVE_PRECHARGE_EN -> U_PC pin1
+  DRIVE_SW_EN        -> U_DRV pin1
+  STEER_SW_EN        -> U_STEER pin1
+  WINDOW_OK_5V       -> page04 Q04_PC base-resistor input
+  AUX_03_5V, REF_03_2V5, GND
+
+The single 1ohm/100W dump resistor remains a pulse-duty candidate requiring
+mounting, energy, hot-repeat and sustained-fault qualification. It does not
+have the continuous rating of the original five-resistor bank.
+
+SHEET 04 - FIRST CORRECT THE WATCHDOG GATE LABELS
+------------------------------------------------
+Leftmost SN74HC08 (functional reference U04_AND1):
+  Pin12 input: change WD_QUAL_IN -> WD_OK.
+  Pin13 input: keep SAFETY_PWR_OK.
+  Pin11 output: change NET41 -> WD_QUAL_IN.
+
+This implements WD_QUAL_IN = WD_OK AND SAFETY_PWR_OK.
+
+SHEET 04 - FINISH THE SAFETY POWER CONNECTIONS
+---------------------------------------------
+AP2112K-3.3:
+  Pin1 VIN -> AUX_03_5V. It currently reaches only its input capacitor.
+  Pin3 EN  -> AUX_03_5V. It is currently open.
+  Pin2 GND -> GND, already drawn.
+  Pin5 OUT -> SAFETY_3V3, already drawn.
+  Add local 10uF output capacitor from SAFETY_3V3 to GND.
+
+MCP100T-300:
+  Pin1 RESET_N -> SAFETY_PWR_OK. It is currently open.
+  Pin2 VDD     -> SAFETY_3V3, already drawn.
+  Pin3 VSS     -> GND. It is currently open.
+
+SHEET 04 - KEEP THE NPN CIRCUITS, ADD THE COLLECTOR LABELS
+-------------------------------------------------------
+Do not redraw the six NPN emitter/base/resistor networks; their topology
+now matches the worksheet. At each transistor's COLLECTOR / upper10k
+junction, add the following output net label:
+
+  Base-resistor input          Collector output label
+  MCU_SAFETY_WDI               WDI_N_SAFE
+  MCU_POWER_STAGE_OK           STAGE_NOT_OK_SAFE
+  MCU_MOTION_OK                MOTION_NOT_OK_SAFE
+  RAW_SOURCE_OK_5V              SOURCE_INVALID_SAFE
+  STOP_LOOP_OK                 ESTOP_STATUS
+  WINDOW_OK_5V                 PC_NOT_READY_SAFE
+
+Keep the existing pull-up rails: ESTOP_STATUS to LOGIC_3V3; the other five
+collector pull-ups to SAFETY_3V3. The emitter stays directly grounded.
+
+SHEET 04 - WIRE THE WATCHDOG AND TIMERS
+--------------------------------------
+STWD100NXWY3F is still unwired above the sheet border:
+  Pin5 VCC -> SAFETY_3V3, with local100nF to GND.
+  Pin2 GND -> GND.
+  Pin3 EN_N -> GND (enabled).
+  Pin4 WDI -> WDI_N_SAFE.
+  Pin1 WDO_N -> WD_OK; add10k pull-up to SAFETY_3V3.
+
+All five LTC6994 timers currently have only VCC and GND connected.
+IN1, SET3, DIV4 and OUT6 still need their circuit-specific connections.
+Use section H of wiring-03-04-05-14.html for the complete SET/DIV networks.
+Assign each its functional name before wiring:
+  READY qualification
+  Precharge timeout
+  Drive-cut delay
+  Additional steering-cut delay
+  Watchdog qualification
+
+Other unfinished sheet04 blocks:
+  - STOP and ARM connector/resistor/capacitor/protection networks.
+  - Both units of the raw-source window comparator, including supply,
+    dividers, reference and output pull-up. RAW_SOURCE_OK_5V has no source.
+  - PC_TIMEOUT diode/RC hold network feeding TIMEOUT_HOLD.
+  - Three page03 enable interfaces: separate10k series resistors and POR
+    clamp diodes, feeding DRIVE_SW_EN, STEER_SW_EN, DRIVE_PRECHARGE_EN.
+  - Brake buffer output wiring, described next.
+
+SHEETS 04 AND 09 - USE FOUR SEPARATE BRAKE OUTPUT NETS
+----------------------------------------------------
+74LVC125 output pin3  ->100ohm -> A50S_FL_ESTOP_N.
+74LVC125 output pin6  ->100ohm -> A50S_FR_ESTOP_N.
+74LVC125 output pin8  ->100ohm -> A50S_RL_ESTOP_N.
+74LVC125 output pin11 ->100ohm -> A50S_RR_ESTOP_N.
+Each connector-side net gets its own10k pulldown to GND.
+Complete the OE pull-up from the worksheet.
+
+On sheet09, rename the four header pin5 labels. All currently use the old
+shared A50S_ESTOP_N name. Do not connect four buffer outputs together by
+giving them that one global net label.
+The future A50S controller's actual receiver/contact/firmware remains TBC.
+
+SHEET 01 - INPUT PROTECTION AND RUN LATCH ARE NOT FINISHED
+--------------------------------------------------------
+  - The50A0498050.M fuse is floating. XT60 positive goes directly to VBAT.
+    Complete the protected battery/main-fuse path and MOTOR_BUS_RAW feed.
+  - U5SN74HCS74 has only Q2 pin9 ->15k ->LV_RUN_EN connected.
+    Its power and inputs remain open. Finish the previously chosen manual
+    switch or upstream-powered latch; do not treat this as an active latch.
+  - Add the two-wire wall input connector and the input TVS/protection.
+    WALL_19V_IN is before F_WALL; VWALL is the protected side.
+  - LM74800 RTN exposed pin13 is intended to stay floating. Do not ground it.
+
+SHEET 02 - CHECKED CONNECTIONS, NOT A CONVERTER SIGN-OFF
+------------------------------------------------------
+No obvious basic-topology wiring error was found in the inspected paths:
+  - LM5176 feedback280k/20k corresponds to12V nominal.
+    Bootstrap supply/polarity, half bridges and shunt paths look consistent.
+    BIAS24 currently has only a capacitor and no DC supply; it is not using
+    the optional output-powered bias efficiency improvement.
+  - LM5146 feedback10.5k/2k corresponds to5V nominal.
+    LO ->R43 ->low-side gate IS connected. HO, BST-to-SW capacitor, VCC
+    bypass, PGND and both ground pads look consistent.
+  - TPSM863253 VOS7 correctly connects directly to VOUT3.
+    The68k/27k divider belongs to EN6, not output feedback.
+
+Actual component ratings, inductor saturation/ripple, capacitor effective
+capacitance, compensation, thermal layout, load/inrush and fault behavior
+still need review. The PDF alone cannot establish those ratings.
+
+SHEETS 07-09 - COMPLETE THE INTERFACES CONSISTENTLY
+-------------------------------------------------
+  - Keep sheet07 power/reset/debug completion on the remaining-work list.
+    The MCU currently has I/O labels but no completed supply support.
+  - Rear UART names currently use DRIVE_BR_* and DRIVE_BL_* in the drawing,
+    versus DRIVE_RR_* and DRIVE_RL_* in the worksheet. Choose one spelling
+    and apply it consistently to the MCU, headers and firmware map.
+  - Identify the exact U10 Ethernet transformer MPN. "350uH" alone does not
+    establish ratio, isolation rating, pin mapping or footprint suitability.
+  - Verify the actual source feeding ETH_3V3A. This sheet shows consumers
+    and bypass capacitors; its input feed is not established by the PDF.
+  - PHY_NRST has a4.7k pulldown, keeping the PHY reset until the MCU drives
+    HIGH. Confirm that startup behavior is intentional.
+
+Connections that appear consistent in the interface drawings:
+  - Ethernet center taps2and7 ARE connected to ETH_3V3A.
+  - Four49.9ohm terminations,22nF center-tap bypass,75ohm cable network
+    and1nF shield capacitor appear consistent in the inspected drawing.
+  - LAN8742 VDDCR1uF+470pF matches the manufacturer checklist.
+    The10nF supply bypasses are not automatically an error.
+  - Angle pin order:1GND,2CS,3SCK,4MISO,5MOSI,6power.
+  - ToF pin order:1GND,2power,3XSHUT,4GPIO1,5SDA,6SCL.
+  - IMU pin order:1/8GND,2power,3CS,4SCK,5MOSI,6MISO,7DRDY.
+  - Servo header U15 pin1 is grounded in this export.
+
+For future moteus-c1 UART: firmware1.1.2+ supports UART on AUX2, TX=C,
+RX=D. A custom XH header needs an explicitly mapped adapter cable:
+motherboard TX ->c1D/RX; motherboard RX <-c1C/TX; common GND.
+Do not assume an XH cable is mechanically or electrically pin-for-pin.
+
+DRAWING CLEANUP
+---------------
+Give every U?,R?,C?,Q?,D? a unique reference before the next detailed review.
+Move the loose sheet04 parts inside the A3 border or onto a defined sheet.
+The present PDFpage5 is unusually tall because those parts sit above it.
+
+MANUFACTURER SOURCES
+--------------------
+https://www.diodes.com/datasheet/download/AP2112.pdf
+https://ww1.microchip.com/downloads/en/devicedoc/11187f.pdf
+https://www.st.com/resource/en/datasheet/stwd100.pdf
+https://www.analog.com/media/en/technical-documentation/data-sheets/LTC6994-1-6994-2.pdf
+https://assets.nexperia.com/documents/data-sheet/74LVC125A.pdf
+https://www.ti.com/lit/ds/symlink/lm7480-q1.pdf
+https://www.ti.com/lit/ds/symlink/lm5176.pdf
+https://www.ti.com/lit/ds/symlink/lm5146.pdf
+https://www.ti.com/lit/ds/symlink/tpsm863253.pdf
+https://www.st.com/resource/en/datasheet/stm32h723zg.pdf
+https://ww1.microchip.com/downloads/en/DeviceDoc/LAN8742A%20QFN%20Rev%20A%20Schematic%20Checklist.pdf
+https://blog.mjbots.com/2026/08/27/uart-command-and-control-for-moteus/

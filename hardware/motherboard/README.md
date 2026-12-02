@@ -4,9 +4,11 @@
 
 This folder is the working location for the combined motherboard design. The [native Altium scaffold](altium/README.md) and [ARC-Motherboard project](altium/ARC-Motherboard.PrjPcb) contain draft schematic sections and an empty PCB placeholder. Circuit capture and layout remain unfinished; the separate future carrier's [provenance and conversion audit](../orin-carrier/README.md) remain available after its deferred reference CAD was removed.
 
-Import [ARC-Motherboard.epro](easyeda/ARC-Motherboard.epro) via **File → Import → EasyEDA Professional** to open the 2026-11-11 working snapshot. It contains draft power and Ethernet circuitry, the Sync MCU symbol and an empty PCB layout. Input protection and power rails are on separate sheets in this snapshot.
+**Current EasyEDA project, updated 2 December 2026:** download [ARC Motherboard.eprj2](<easyeda/ARC Motherboard.eprj2>) and open it in the EasyEDA Pro desktop client. On GitHub's file page, use **Download raw file**; the browser cannot edit this binary project. Keep the `.eprj2` extension. The project contains 15 schematic sheets and a PCB document; capture and layout remain unfinished. The upload snapshot omits an embedded local account password field while preserving the design tables and the original local working file.
 
-Use [ARC-Motherboard-Template.epro](easyeda/ARC-Motherboard-Template.epro) for a fresh start with 14 blank A3 sheets and an empty PCB. Its sheet 01 combines input protection, ORing and power rails. The [sheet-by-sheet capture guide](sync-mcu-easyeda-guide.md) follows the template numbering and lists the draft interfaces, pins and parts. EasyEDA and Altium are maintained separately.
+Open the [page 03 cost-reduction guide](page-03-cost-reduction.html), [pin-by-pin pages 03/04/05/14](wiring-03-04-05-14.html), [schematic review checklist](schematic-review-2026-12-02.txt), and [STM32 net map](STM32-net-map.txt) beside the editor. The [sheet-by-sheet capture guide](sync-mcu-easyeda-guide.md) records the working eight-angle/four-ToF and drive-UART scope and identifies differences from the recorded system interfaces. The older `.epro` template links are superseded by the current native project. EasyEDA and Altium are maintained separately.
+
+The [personal browser reference](https://arc-motherboard-reference-regular030.brawnyarmadillo1.chatgpt.site) provides the viewable guides and a GitHub project download link. It requires the owner's ChatGPT sign-in. The GitHub project and guides live on `regular030/arc-docs`, branch `codex/feat/easyeda-motherboard`; this working upload does not change the club's main repository.
 
 | Motherboard section | Scope | Design inputs |
 | --- | --- | --- |

@@ -1,0 +1,1289 @@
+{
+  "checkedOn": "2026-12-02",
+  "source": "EasyEDA public component library",
+  "parts": {
+    "C5219203": {
+      "code": "C5219203",
+      "title": "LM74502HQDDFRQ1",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "LM74502HQDDFRQ1",
+      "symbolUuid": "04d0de4dcbf043ac8755f2c4f6e4512e",
+      "symbolUrl": "https://easyeda.com/component/04d0de4dcbf043ac8755f2c4f6e4512e",
+      "footprintUuid": "f29e2adec5a64eb3baacc43bdb8daad0",
+      "footprintName": "SOT-23-8_L2.9-W1.6-P0.65-LS2.8-BR",
+      "footprintUrl": "https://easyeda.com/component/f29e2adec5a64eb3baacc43bdb8daad0",
+      "padNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "8",
+        "7",
+        "6",
+        "5"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C5219203/components"
+    },
+    "C882766": {
+      "code": "C882766",
+      "title": "CSD18532Q5B",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "CSD18532Q5B",
+      "symbolUuid": "766e14fe4ea143c19641369fd4b11701",
+      "symbolUrl": "https://easyeda.com/component/766e14fe4ea143c19641369fd4b11701",
+      "footprintUuid": "145d25f3e3704d779dcd5ce01d7edd59",
+      "footprintName": "SON-8_L5.0-W6.0-P1.27-BL-1",
+      "footprintUrl": "https://easyeda.com/component/145d25f3e3704d779dcd5ce01d7edd59",
+      "padNumbers": [
+        "9",
+        "8",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "8",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "9"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C882766/components"
+    },
+    "C2923760": {
+      "code": "C2923760",
+      "title": "HoRX-100W-1R-1%",
+      "placement": "OFF-BOARD",
+      "libraryFound": false,
+      "footprintName": "No motherboard footprint; chassis-mounted resistor",
+      "sourceUrl": "https://jlcpcb.com/partdetail/part/C2923760"
+    },
+    "C10059": {
+      "code": "C10059",
+      "title": "STPS30L60CT",
+      "manufacturer": "ST(意法半导体)",
+      "manufacturerPart": "STPS30L60CT",
+      "symbolUuid": "090f243a0119805b6e078886dd4ddded",
+      "symbolUrl": "https://easyeda.com/component/090f243a0119805b6e078886dd4ddded",
+      "footprintUuid": "948e610cffd14df79f04c73832b1409b",
+      "footprintName": "TO-220-3_L10.0-W4.5-P2.54-L",
+      "footprintUrl": "https://easyeda.com/component/948e610cffd14df79f04c73832b1409b",
+      "padNumbers": [
+        "2",
+        "3",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C10059/components"
+    },
+    "C2923750": {
+      "code": "C2923750",
+      "error": "Error: No library device",
+      "status": "Obsolete working candidate: zero JLC stock on 2026-12-02",
+      "supersededBy": "C2923747"
+    },
+    "C178942": {
+      "code": "C178942",
+      "title": "029707.5WXNV",
+      "manufacturer": "Littelfuse(美国力特)",
+      "manufacturerPart": "029707.5WXNV",
+      "symbolUuid": "00a3bde7d6754f1bbc40e4acc267b4a6",
+      "symbolUrl": "https://easyeda.com/component/00a3bde7d6754f1bbc40e4acc267b4a6",
+      "footprintUuid": "bf958718f7164184b6dec59b9d71da7b",
+      "footprintName": "FUSE-TH_L10.9-W3.8",
+      "footprintUrl": "https://easyeda.com/component/bf958718f7164184b6dec59b9d71da7b",
+      "padNumbers": [
+        "1",
+        "2"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C178942/components"
+    },
+    "C142933": {
+      "code": "C142933",
+      "title": "178.6764.0001",
+      "manufacturer": "Littelfuse(美国力特)",
+      "manufacturerPart": "178.6764.0001",
+      "symbolUuid": "d66bb53c52ff42c8aeec451a800d22d4",
+      "symbolUrl": "https://easyeda.com/component/d66bb53c52ff42c8aeec451a800d22d4",
+      "footprintUuid": "6edaa27d15674ab89d44134c302382b5",
+      "footprintName": "178.6764.0001",
+      "footprintUrl": "https://easyeda.com/component/6edaa27d15674ab89d44134c302382b5",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C142933/components"
+    },
+    "C179426": {
+      "code": "C179426",
+      "title": "PMEG10010ELRX",
+      "manufacturer": "Nexperia(安世)",
+      "manufacturerPart": "PMEG10010ELRX",
+      "symbolUuid": "2f22a5de79f443d3b95631fc1d166662",
+      "symbolUrl": "https://easyeda.com/component/2f22a5de79f443d3b95631fc1d166662",
+      "footprintUuid": "9a1dcdbe55124b3a9a6968961332b55b",
+      "footprintName": "SOD-123FL_L2.7-W1.8-LS3.8-RD",
+      "footprintUrl": "https://easyeda.com/component/9a1dcdbe55124b3a9a6968961332b55b",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C179426/components"
+    },
+    "C2872283": {
+      "code": "C2872283",
+      "title": "TPS7A1650DGNT",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "TPS7A1650DGNT",
+      "symbolUuid": "c6a47c75af584bb9ab6a8dc66ed34926",
+      "symbolUrl": "https://easyeda.com/component/c6a47c75af584bb9ab6a8dc66ed34926",
+      "footprintUuid": "144b2aaf951745d29cb8b807e9912f46",
+      "footprintName": "MSOP-8_L3.0-W3.0-P0.65-LS4.9-BL-EP-3",
+      "footprintUrl": "https://easyeda.com/component/144b2aaf951745d29cb8b807e9912f46",
+      "padNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "8",
+        "7",
+        "6",
+        "5",
+        "9"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C2872283/components"
+    },
+    "C105188": {
+      "code": "C105188",
+      "title": "TLV3201AIDBVR",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "TLV3201AIDBVR",
+      "symbolUuid": "ea2d9975d7654825b22102e4ef9fa582",
+      "symbolUrl": "https://easyeda.com/component/ea2d9975d7654825b22102e4ef9fa582",
+      "footprintUuid": "e7f085e4f71344109c090040716070ab",
+      "footprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+      "footprintUrl": "https://easyeda.com/component/e7f085e4f71344109c090040716070ab",
+      "padNumbers": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C105188/components"
+    },
+    "C69039": {
+      "code": "C69039",
+      "title": "REF3325AIDBZR",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "REF3325AIDBZR",
+      "symbolUuid": "4261f19cd1c6477d8bba182ac930809f",
+      "symbolUrl": "https://easyeda.com/component/4261f19cd1c6477d8bba182ac930809f",
+      "footprintUuid": "b3b82869fa924bae820e3a6cfb44d689",
+      "footprintName": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+      "footprintUrl": "https://easyeda.com/component/b3b82869fa924bae820e3a6cfb44d689",
+      "padNumbers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C69039/components"
+    },
+    "C636891": {
+      "code": "C636891",
+      "title": "TC4427EOA_C636891",
+      "manufacturer": "MICROCHIP(美国微芯)",
+      "manufacturerPart": "TC4427EOA",
+      "symbolUuid": "069c6798647046f49237e7988a49a637",
+      "symbolUrl": "https://easyeda.com/component/069c6798647046f49237e7988a49a637",
+      "footprintUuid": "b501b0e93a974741bd636c3a3b4377ad",
+      "footprintName": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-TR",
+      "footprintUrl": "https://easyeda.com/component/b501b0e93a974741bd636c3a3b4377ad",
+      "padNumbers": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C636891/components"
+    },
+    "C2869804": {
+      "code": "C2869804",
+      "title": "LM2903BIDR",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "LM2903BIDR",
+      "symbolUuid": "9ff2a8e0d4564e459f1e23c45c83b972",
+      "symbolUrl": "https://easyeda.com/component/9ff2a8e0d4564e459f1e23c45c83b972",
+      "footprintUuid": "806a55eb4d3c40ab838f70f86785d85e",
+      "footprintName": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "footprintUrl": "https://easyeda.com/component/806a55eb4d3c40ab838f70f86785d85e",
+      "padNumbers": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C2869804/components"
+    },
+    "C20526": {
+      "code": "C20526",
+      "title": "MMBT3904",
+      "manufacturer": "CJ(江苏长电/长晶)",
+      "manufacturerPart": "MMBT3904(RANGE:100-300)",
+      "symbolUuid": "f96f91bdb8ffe7f0cee7810889cca21a",
+      "symbolUrl": "https://easyeda.com/component/f96f91bdb8ffe7f0cee7810889cca21a",
+      "footprintUuid": "bade90667a6e4731855e9a223387b8a6",
+      "footprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "footprintUrl": "https://easyeda.com/component/bade90667a6e4731855e9a223387b8a6",
+      "padNumbers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C20526/components"
+    },
+    "C8592": {
+      "code": "C8592",
+      "title": "BAT54S KL4",
+      "manufacturer": "CJ(江苏长电/长晶)",
+      "manufacturerPart": "BAT54S KL4",
+      "symbolUuid": "2e4899f5ce9253c109f3ec86f5330e86",
+      "symbolUrl": "https://easyeda.com/component/2e4899f5ce9253c109f3ec86f5330e86",
+      "footprintUuid": "b3b82869fa924bae820e3a6cfb44d689",
+      "footprintName": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+      "footprintUrl": "https://easyeda.com/component/b3b82869fa924bae820e3a6cfb44d689",
+      "padNumbers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C8592/components"
+    },
+    "C6460576": {
+      "code": "C6460576",
+      "title": "RT0603BRD0760KL",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturerPart": "RT0603BRD0760KL",
+      "symbolUuid": "bde7438c9f984e1590db5c7d071b0699",
+      "symbolUrl": "https://easyeda.com/component/bde7438c9f984e1590db5c7d071b0699",
+      "footprintUuid": "0a585cdb9d7b4a6d8a1dcebaea31d174",
+      "footprintName": "RES-SMD_L1.55-W0.85",
+      "footprintUrl": "https://easyeda.com/component/0a585cdb9d7b4a6d8a1dcebaea31d174",
+      "padNumbers": [
+        "1",
+        "2"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C6460576/components"
+    },
+    "C95204": {
+      "code": "C95204",
+      "title": "RT0603BRD0710KL",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturerPart": "RT0603BRD0710KL",
+      "symbolUuid": "4b1dfedb8a064ce580d79df53972c77a",
+      "symbolUrl": "https://easyeda.com/component/4b1dfedb8a064ce580d79df53972c77a",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C95204/components"
+    },
+    "C149937": {
+      "code": "C149937",
+      "title": "TR0603B499KP0525",
+      "symbolUuid": "bfeab98b83754a57b08eacb2da61076d",
+      "symbolUrl": "https://easyeda.com/component/bfeab98b83754a57b08eacb2da61076d",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "1",
+        "2"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C149937/components"
+    },
+    "C473260": {
+      "code": "C473260",
+      "title": "ERA3AEB184V",
+      "manufacturer": "PANASONIC(松下)",
+      "manufacturerPart": "ERA3AEB184V",
+      "symbolUuid": "af27479952c0419fbeb10354e1cd836f",
+      "symbolUrl": "https://easyeda.com/component/af27479952c0419fbeb10354e1cd836f",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C473260/components"
+    },
+    "C326730": {
+      "code": "C326730",
+      "title": "RT0603BRD071ML",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturerPart": "RT0603BRD071ML",
+      "symbolUuid": "a5676d03e8ef414b89cbb49d374f27f8",
+      "symbolUrl": "https://easyeda.com/component/a5676d03e8ef414b89cbb49d374f27f8",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C326730/components"
+    },
+    "C21190": {
+      "code": "C21190",
+      "title": "0603WAF1001T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1001T5E",
+      "symbolUuid": "597701dbde98d3183fe5df5fb870ec57",
+      "symbolUrl": "https://easyeda.com/component/597701dbde98d3183fe5df5fb870ec57",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C21190/components"
+    },
+    "C25804": {
+      "code": "C25804",
+      "title": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1002T5E",
+      "symbolUuid": "b210af5a1436310a86e8b108e2e5a90b",
+      "symbolUrl": "https://easyeda.com/component/b210af5a1436310a86e8b108e2e5a90b",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C25804/components"
+    },
+    "C25803": {
+      "code": "C25803",
+      "title": "0603WAF1003T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1003T5E",
+      "symbolUuid": "5ff01e5b28266f76e3c6ac889a7fdd07",
+      "symbolUrl": "https://easyeda.com/component/5ff01e5b28266f76e3c6ac889a7fdd07",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C25803/components"
+    },
+    "C23162": {
+      "code": "C23162",
+      "title": "0603WAF4701T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF4701T5E",
+      "symbolUuid": "0e9af40e10eb0954509ee99672d67d03",
+      "symbolUrl": "https://easyeda.com/component/0e9af40e10eb0954509ee99672d67d03",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C23162/components"
+    },
+    "C22859": {
+      "code": "C22859",
+      "title": "0603WAF100JT5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF100JT5E",
+      "symbolUuid": "ef94a8d58c234b61620afe16d965b8a7",
+      "symbolUrl": "https://easyeda.com/component/ef94a8d58c234b61620afe16d965b8a7",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C22859/components"
+    },
+    "C22939": {
+      "code": "C22939",
+      "title": "0603WAF220KT5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF220KT5E",
+      "symbolUuid": "9664661dbbe92480c395d70d40fb07d2",
+      "symbolUrl": "https://easyeda.com/component/9664661dbbe92480c395d70d40fb07d2",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C22939/components"
+    },
+    "C43491": {
+      "code": "C43491",
+      "title": "BZT52C12_C43491",
+      "manufacturer": "CJ(江苏长电/长晶)",
+      "manufacturerPart": "BZT52C12",
+      "symbolUuid": "24906b574eb4c9cbb600fa491c914e70",
+      "symbolUrl": "https://easyeda.com/component/24906b574eb4c9cbb600fa491c914e70",
+      "footprintUuid": "60a676d313ae48718a81c380b73dfe4f",
+      "footprintName": "SOD-123_L2.8-W1.8-LS3.7-RD",
+      "footprintUrl": "https://easyeda.com/component/60a676d313ae48718a81c380b73dfe4f",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C43491/components"
+    },
+    "C13967": {
+      "code": "C13967",
+      "title": "CL21B474KBFNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL21B474KBFNNNE",
+      "symbolUuid": "177c0adc9b5add110f822681f757280d",
+      "symbolUrl": "https://easyeda.com/component/177c0adc9b5add110f822681f757280d",
+      "footprintUuid": "2ee8eb13a0124a108e622ce40c0c25a8",
+      "footprintName": "C0805",
+      "footprintUrl": "https://easyeda.com/component/2ee8eb13a0124a108e622ce40c0c25a8",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C13967/components"
+    },
+    "C14663": {
+      "code": "C14663",
+      "title": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturerPart": "CC0603KRX7R9BB104",
+      "symbolUuid": "154b66255b01a09bf1c88bb1ea89be78",
+      "symbolUrl": "https://easyeda.com/component/154b66255b01a09bf1c88bb1ea89be78",
+      "footprintUuid": "f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C14663/components"
+    },
+    "C15849": {
+      "code": "C15849",
+      "title": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL10A105KB8NNNC",
+      "symbolUuid": "637415f70eb949abfaeba2abe658ee9b",
+      "symbolUrl": "https://easyeda.com/component/637415f70eb949abfaeba2abe658ee9b",
+      "footprintUuid": "f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C15849/components"
+    },
+    "C13585": {
+      "code": "C13585",
+      "title": "CL31A106KBHNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL31A106KBHNNNE",
+      "symbolUuid": "a1d9d2a809498252ebf9336e87d72c00",
+      "symbolUrl": "https://easyeda.com/component/a1d9d2a809498252ebf9336e87d72c00",
+      "footprintUuid": "7bdec8012728462a85919a4d0d033579",
+      "footprintName": "C1206",
+      "footprintUrl": "https://easyeda.com/component/7bdec8012728462a85919a4d0d033579",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C13585/components"
+    },
+    "C15850": {
+      "code": "C15850",
+      "title": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerPart": "CL21A106KAYNNNE",
+      "symbolUuid": "7a0c79967d0e7ae293044fb82790899a",
+      "symbolUrl": "https://easyeda.com/component/7a0c79967d0e7ae293044fb82790899a",
+      "footprintUuid": "2ee8eb13a0124a108e622ce40c0c25a8",
+      "footprintName": "C0805",
+      "footprintUrl": "https://easyeda.com/component/2ee8eb13a0124a108e622ce40c0c25a8",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C15850/components"
+    },
+    "C431092": {
+      "code": "C431092",
+      "title": "XT30PW-M",
+      "manufacturer": "AMASS(艾迈斯)",
+      "manufacturerPart": "XT30PW-M30.G.Y",
+      "symbolUuid": "a5840929b24f4c1eb727ea4219c56c07",
+      "symbolUrl": "https://easyeda.com/component/a5840929b24f4c1eb727ea4219c56c07",
+      "footprintUuid": "baf2517fd99744ddb1d75451575bc1ce",
+      "footprintName": "CONN-TH_XT30PW-M",
+      "footprintUrl": "https://easyeda.com/component/baf2517fd99744ddb1d75451575bc1ce",
+      "padNumbers": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C431092/components"
+    },
+    "C144395": {
+      "code": "C144395",
+      "title": "B4B-XH-A(LF)(SN)",
+      "manufacturer": "JST",
+      "manufacturerPart": "B4B-XH-A(LF)(SN)",
+      "symbolUuid": "56e0f24eac1546d49cbc18d9dc0216e9",
+      "symbolUrl": "https://easyeda.com/component/56e0f24eac1546d49cbc18d9dc0216e9",
+      "footprintUuid": "942ad18d41734ab78ea43df1a79cf33f",
+      "footprintName": "CONN-TH_B4B-XH-A-LF-SN",
+      "footprintUrl": "https://easyeda.com/component/942ad18d41734ab78ea43df1a79cf33f",
+      "padNumbers": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C144395/components"
+    },
+    "C49851": {
+      "code": "C49851",
+      "title": "INA226AIDGSR",
+      "symbolUuid": "587048691be84419bc32dd6c1defb287",
+      "symbolUrl": "https://easyeda.com/component/587048691be84419bc32dd6c1defb287",
+      "footprintUuid": "118a205096a1444195e08feff716c648",
+      "footprintName": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "footprintUrl": "https://easyeda.com/component/118a205096a1444195e08feff716c648",
+      "padNumbers": [],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C49851/components"
+    },
+    "C2286": {
+      "code": "C2286",
+      "title": "KT-0603R",
+      "symbolUuid": "0806368f73e1232ca543f14a515367b4",
+      "symbolUrl": "https://easyeda.com/component/0806368f73e1232ca543f14a515367b4",
+      "footprintUuid": "5294e4298d7a4d9d966148b3893abd7c",
+      "footprintName": "LED-SMD_L1.6-W0.8-R-RD",
+      "footprintUrl": "https://easyeda.com/component/5294e4298d7a4d9d966148b3893abd7c",
+      "padNumbers": [
+        "1",
+        "2"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C2286/components"
+    },
+    "C558628": {
+      "code": "C558628",
+      "title": "HoLRS3920-5W-1mR-1%",
+      "symbolUuid": "df1f9efac7084265ae496987153043f6",
+      "symbolUrl": "https://easyeda.com/component/df1f9efac7084265ae496987153043f6",
+      "footprintUuid": "5d5f1589a0b041ee80c908fbe6e38912",
+      "footprintName": "RES-SMD_L10.0-W5.2",
+      "footprintUrl": "https://easyeda.com/component/5d5f1589a0b041ee80c908fbe6e38912",
+      "padNumbers": [],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C558628/components"
+    },
+    "C689562": {
+      "code": "C689562",
+      "title": "LTC6810IG-2#3ZZTRPBF",
+      "symbolUuid": "fe714f71bb834db99689f9606d4cb7dd",
+      "symbolUrl": "https://easyeda.com/component/fe714f71bb834db99689f9606d4cb7dd",
+      "footprintUuid": "c99b1fb5544f449495754ca093b09502",
+      "footprintName": "SSOP-44_L12.8-W5.3-P0.50-LS7.8-BL",
+      "footprintUrl": "https://easyeda.com/component/c99b1fb5544f449495754ca093b09502",
+      "padNumbers": [],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C689562/components"
+    },
+    "C4190": {
+      "code": "C4190",
+      "title": "0603WAF2201T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF2201T5E",
+      "symbolUuid": "caf0741cbbe68c68867ee13c04b24a47",
+      "symbolUrl": "https://easyeda.com/component/caf0741cbbe68c68867ee13c04b24a47",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C4190/components"
+    },
+    "C157991": {
+      "code": "C157991",
+      "title": "B5B-XH-A (LF)(SN)",
+      "manufacturer": "JST",
+      "manufacturerPart": "B5B-XH-A(LF)(SN)",
+      "symbolUuid": "faa2c89ef44b4088b639bacf1c63ab9e",
+      "symbolUrl": "https://easyeda.com/component/faa2c89ef44b4088b639bacf1c63ab9e",
+      "footprintUuid": "6b0d727fba9849bbb6833ce1a015e582",
+      "footprintName": "CONN-TH_B5B-XH-A-LF-SN",
+      "footprintUrl": "https://easyeda.com/component/6b0d727fba9849bbb6833ce1a015e582",
+      "padNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C157991/components"
+    },
+    "C22775": {
+      "code": "C22775",
+      "title": "0603WAF1000T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF1000T5E",
+      "symbolUuid": "2291b26429a0a53b9787e50172e9245c",
+      "symbolUrl": "https://easyeda.com/component/2291b26429a0a53b9787e50172e9245c",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C22775/components"
+    },
+    "C57112": {
+      "code": "C57112",
+      "title": "0603B103K500NT",
+      "manufacturer": "FH(风华)",
+      "manufacturerPart": "0603B103K500NT",
+      "symbolUuid": "93ebcd6080ba26a913b1eeabcd603876",
+      "symbolUrl": "https://easyeda.com/component/93ebcd6080ba26a913b1eeabcd603876",
+      "footprintUuid": "f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C57112/components"
+    },
+    "C7451343": {
+      "code": "C7451343",
+      "title": "LTC6994IS6-1#WTRMPBF",
+      "manufacturer": "ADI(亚德诺)",
+      "manufacturerPart": "LTC6994IS6-1#WTRMPBF",
+      "symbolUuid": "f82d5c0db1b64865a1b4eb63573e3a28",
+      "symbolUrl": "https://easyeda.com/component/f82d5c0db1b64865a1b4eb63573e3a28",
+      "footprintUuid": "c5533f37e54f4bd0a361fb90c38aa932",
+      "footprintName": "TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+      "footprintUrl": "https://easyeda.com/component/c5533f37e54f4bd0a361fb90c38aa932",
+      "padNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "symbolPinNumbers": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C7451343/components"
+    },
+    "C1852782": {
+      "code": "C1852782",
+      "title": "STWD100NXWY3F",
+      "manufacturer": "ST(意法半导体)",
+      "manufacturerPart": "STWD100NXWY3F",
+      "symbolUuid": "03f4866c537b402b9e2e7a9adcd71024",
+      "symbolUrl": "https://easyeda.com/component/03f4866c537b402b9e2e7a9adcd71024",
+      "footprintUuid": "82dc0bb42e6440dca9b666a7b0ad6e11",
+      "footprintName": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+      "footprintUrl": "https://easyeda.com/component/82dc0bb42e6440dca9b666a7b0ad6e11",
+      "padNumbers": [
+        "5",
+        "4",
+        "1",
+        "3",
+        "2"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C1852782/components"
+    },
+    "C6762": {
+      "code": "C6762",
+      "title": "SN74HC74DR",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "SN74HC74DR",
+      "symbolUuid": "6cce7cb3603ace5395ecbbc2efb6266e",
+      "symbolUrl": "https://easyeda.com/component/6cce7cb3603ace5395ecbbc2efb6266e",
+      "footprintUuid": "0f2364c02f094100b1b3205c9d829099",
+      "footprintName": "SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL",
+      "footprintUrl": "https://easyeda.com/component/0f2364c02f094100b1b3205c9d829099",
+      "padNumbers": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C6762/components"
+    },
+    "C6820": {
+      "code": "C6820",
+      "title": "SN74HC14DR",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "SN74HC14DR",
+      "symbolUuid": "047bca723371b506e380da5cb2ac9ff6",
+      "symbolUrl": "https://easyeda.com/component/047bca723371b506e380da5cb2ac9ff6",
+      "footprintUuid": "0f2364c02f094100b1b3205c9d829099",
+      "footprintName": "SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL",
+      "footprintUrl": "https://easyeda.com/component/0f2364c02f094100b1b3205c9d829099",
+      "padNumbers": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C6820/components"
+    },
+    "C337768": {
+      "code": "C337768",
+      "title": "SN74HC08DR",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "SN74HC08DR",
+      "symbolUuid": "027f8bc954894c719c5a946a839828a0",
+      "symbolUrl": "https://easyeda.com/component/027f8bc954894c719c5a946a839828a0",
+      "footprintUuid": "0f2364c02f094100b1b3205c9d829099",
+      "footprintName": "SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL",
+      "footprintUrl": "https://easyeda.com/component/0f2364c02f094100b1b3205c9d829099",
+      "padNumbers": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C337768/components"
+    },
+    "C51118": {
+      "code": "C51118",
+      "title": "AP2112K-3.3TRG1",
+      "manufacturer": "DIODES(美台)",
+      "manufacturerPart": "AP2112K-3.3TRG1",
+      "symbolUuid": "ed114c3e62d8498cbfcaae87b4acc871",
+      "symbolUrl": "https://easyeda.com/component/ed114c3e62d8498cbfcaae87b4acc871",
+      "footprintUuid": "7ec9305c6bfd40199d1dde43ba8e9df2",
+      "footprintName": "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL",
+      "footprintUrl": "https://easyeda.com/component/7ec9305c6bfd40199d1dde43ba8e9df2",
+      "padNumbers": [
+        "4",
+        "5",
+        "1",
+        "2",
+        "3"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C51118/components"
+    },
+    "C625122": {
+      "code": "C625122",
+      "title": "MCP100T-300I/TT",
+      "manufacturer": "MICROCHIP(美国微芯)",
+      "manufacturerPart": "MCP100T-300I/TT",
+      "symbolUuid": "62541c89d48a4d8487d5c8e7dd9eff9c",
+      "symbolUrl": "https://easyeda.com/component/62541c89d48a4d8487d5c8e7dd9eff9c",
+      "footprintUuid": "bade90667a6e4731855e9a223387b8a6",
+      "footprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "footprintUrl": "https://easyeda.com/component/bade90667a6e4731855e9a223387b8a6",
+      "padNumbers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "symbolPinNumbers": [
+        "3",
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C625122/components"
+    },
+    "C6059": {
+      "code": "C6059",
+      "title": "74LVC125APW,118",
+      "manufacturer": "Nexperia(安世)",
+      "manufacturerPart": "74LVC125APW,118",
+      "symbolUuid": "c974309d07ba128ace019381264fe4a8",
+      "symbolUrl": "https://easyeda.com/component/c974309d07ba128ace019381264fe4a8",
+      "footprintUuid": "80a3980f11914ca3a11dea6a81230c3d",
+      "footprintName": "TSSOP-14_L5.0-W4.4-P0.65-LS6.4-BL",
+      "footprintUrl": "https://easyeda.com/component/80a3980f11914ca3a11dea6a81230c3d",
+      "padNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C6059/components"
+    },
+    "C158012": {
+      "code": "C158012",
+      "title": "B2B-XH-A (LF)(SN)",
+      "manufacturer": "JST",
+      "manufacturerPart": "B2B-XH-A(LF)(SN)",
+      "symbolUuid": "e121d28526db42a1ab28c19b6da8c1fc",
+      "symbolUrl": "https://easyeda.com/component/e121d28526db42a1ab28c19b6da8c1fc",
+      "footprintUuid": "3f20d4fbe7e743aa934c5cd06284db1c",
+      "footprintName": "CONN-TH_B2B-XH-A-LF-SN",
+      "footprintUrl": "https://easyeda.com/component/3f20d4fbe7e743aa934c5cd06284db1c",
+      "padNumbers": [
+        "1",
+        "2"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C158012/components"
+    },
+    "C23147": {
+      "code": "C23147",
+      "title": "0603WAF3602T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF3602T5E",
+      "symbolUuid": "1dba453f609346dd0a770811860e6e81",
+      "symbolUrl": "https://easyeda.com/component/1dba453f609346dd0a770811860e6e81",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C23147/components"
+    },
+    "C4364118": {
+      "code": "C4364118",
+      "title": "TXU0304PWR",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "TXU0304PWR",
+      "symbolUuid": "8bbb01e98ac64b43a32f1ceb3de405f8",
+      "symbolUrl": "https://easyeda.com/component/8bbb01e98ac64b43a32f1ceb3de405f8",
+      "footprintUuid": "80a3980f11914ca3a11dea6a81230c3d",
+      "footprintName": "TSSOP-14_L5.0-W4.4-P0.65-LS6.4-BL",
+      "footprintUrl": "https://easyeda.com/component/80a3980f11914ca3a11dea6a81230c3d",
+      "padNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "symbolPinNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C4364118/components"
+    },
+    "C21189": {
+      "code": "C21189",
+      "title": "0603WAF0000T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF0000T5E",
+      "symbolUuid": "90120144a29f250f52c5fae09d57661e",
+      "symbolUrl": "https://easyeda.com/component/90120144a29f250f52c5fae09d57661e",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C21189/components"
+    },
+    "C23140": {
+      "code": "C23140",
+      "title": "0603WAF330JT5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "0603WAF330JT5E",
+      "symbolUuid": "f1f201526bc029248b694103008e9483",
+      "symbolUrl": "https://easyeda.com/component/f1f201526bc029248b694103008e9483",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "symbolPinNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C23140/components"
+    },
+    "C2923747": {
+      "code": "C2923747",
+      "title": "HoRX-50W-5R-5%",
+      "placement": "OFF-BOARD",
+      "libraryFound": false,
+      "footprintName": "No motherboard footprint; chassis-mounted resistor",
+      "sourceUrl": "https://jlcpcb.com/partdetail/part/C2923747"
+    },
+    "C2865275": {
+      "code": "C2865275",
+      "title": "TPS7A1601DGNT",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "TPS7A1601DGNT",
+      "symbolUuid": "cd4904b336514f5e979feb4c61bba13b",
+      "symbolUrl": "https://easyeda.com/component/cd4904b336514f5e979feb4c61bba13b",
+      "footprintUuid": "4d0521fa38114c64bec68c1cd8a9a7e9",
+      "footprintName": "MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL-EP",
+      "footprintUrl": "https://easyeda.com/component/4d0521fa38114c64bec68c1cd8a9a7e9",
+      "padNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "8",
+        "7",
+        "6",
+        "5",
+        "9"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C2865275/components"
+    },
+    "C705766": {
+      "code": "C705766",
+      "title": "RT0603BRD0731K6L",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturerPart": "RT0603BRD0731K6L",
+      "symbolUuid": "7b599bd36c794c7796cb57230ebdfa3f",
+      "symbolUrl": "https://easyeda.com/component/7b599bd36c794c7796cb57230ebdfa3f",
+      "footprintUuid": "398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "padNumbers": [
+        "2",
+        "1"
+      ],
+      "libraryFound": true,
+      "sourceUrl": "https://easyeda.com/api/products/C705766/components"
+    }
+  }
+}
