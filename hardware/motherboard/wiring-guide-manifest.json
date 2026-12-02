@@ -118,15 +118,21 @@
     "C2923760"
   ],
   "costReduction03": {
-    "status": "Proposed / TBC",
+    "status": "Incomplete working proposal: bulky 100W R_PRE removed by owner; compact inrush and battery-disconnection behavior unresolved",
     "worksheet": "page-03-cost-reduction.html",
     "componentFile": "page-03-reduced-candidate.json",
     "audit": "page-03-cost-audit.json",
     "baselineCount": 96,
-    "proposedCount": 90,
+    "proposedCount": 89,
     "baselineUSD": 69.4171,
-    "proposedUSD": 60.3959,
-    "excluded": "PCB,assembly,setup,attrition,minimum purchases,heatsinks,harnesses,shipping,tax",
-    "maximumCompleteBoardsAtStockCheck": 4
+    "proposedUSD": 49.652800000000006,
+    "excluded": "Compact inrush replacement,TBD fault-design changes,PCB,assembly,setup,attrition,minimum purchases,heatsinks,harnesses,shipping,tax",
+    "maximumCompleteBoardsAtStockCheck": null,
+    "unpricedBlocks": [
+      {
+        "ref": "INRUSH_LIMITER_TBD",
+        "description": "Compact startup-inrush method; parts/values and page04 timing not finalized"
+      }
+    ]
   }
 }

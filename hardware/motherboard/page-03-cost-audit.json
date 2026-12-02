@@ -2825,5 +2825,15 @@
         ]
       }
     ]
+  },
+  "ownerRevision": {
+    "date": "2026-12-02",
+    "removedPart": "R_PRE 1ohm100W",
+    "reason": "Owner space constraint",
+    "pricedCount": 89,
+    "pricedSubtotalUSD": 49.6528,
+    "unpriced": "Compact startup-inrush replacement",
+    "disconnectionBehavior": "Deferred by owner; existing ADR-0012 fault case unresolved",
+    "nativeSchematicEdited": false
   }
 }

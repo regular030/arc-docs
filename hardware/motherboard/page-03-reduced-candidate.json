@@ -1,8 +1,8 @@
 {
-  "status": "Proposed / TBC; not a released safety design",
+  "status": "Incomplete working proposal: bulky 100W R_PRE removed by owner; compact inrush and battery-disconnection behavior unresolved",
   "updatedOn": "2026-12-02",
   "baseline": "page-03-component-connections.json",
-  "componentCount": 90,
+  "componentCount": 89,
   "removedDiagnostic": [
     "Q_READY",
     "R_READY_BASE",
@@ -23,7 +23,9 @@
     "Single dump resistor requires pulse/hot-repeat/mounting/sustained-fault qualification.",
     "Use297J translational at5kg10.9m/s before rotational energy, not old200J as fullcap guarantee.",
     "Page04 own Q04_PC network remains fitted.",
-    "Two C2923760 perboard: oneprecharge, onedump; stock9 limits4completeboards."
+    "Only the separate dump candidate uses C2923760 in this priced subset.",
+    "Normal operation assumes battery connected; ADR-0012 disconnected-pack stop remains unresolved.",
+    "Existing precharge driver/READY/timer circuits are not a completed replacement for the removed R_PRE."
   ],
   "components": [
     {
@@ -773,23 +775,6 @@
       ],
       "notes": "Cathode to gate; anode to the common-source node.",
       "placement": "PCB"
-    },
-    {
-      "ref": "R_PRE",
-      "code": "C2923760",
-      "description": "HoRX 1 Ω / 100 W",
-      "pins": [
-        {
-          "pin": "terminal A",
-          "net": "PRE_R_IN"
-        },
-        {
-          "pin": "terminal B",
-          "net": "DRIVE_BUS_SW"
-        }
-      ],
-      "notes": "External chassis resistor. 16.8 A initial pulse; 100 ms proposed fault timeout; actual capacitance/startup load and thermal mounting TBC.",
-      "placement": "OFF-BOARD"
     },
     {
       "ref": "D_PRE_FREE",
@@ -1841,5 +1826,11 @@
       "50mA LM2936 default rejected due aggregate parallel-ceramic ESR network and load margin.",
       "Page04 exact article byte content preserved SHA2565be14a36698cd9f34c54d937df07c48bd72b8e025e8b4ede7d4c0ede36ba8a39"
     ]
-  }
+  },
+  "unpricedBlocks": [
+    {
+      "ref": "INRUSH_LIMITER_TBD",
+      "description": "Compact startup-inrush method; parts/values and page04 timing not finalized"
+    }
+  ]
 }

@@ -245,3 +245,15 @@ LOGIC_5V -> 2.2kohm (C4190) -> same LED orientation -> GND.
 +12V -> 10kohm (C25804) -> same LED orientation -> GND.
 Optional SAFETY_3V3 -> 1kohm -> its own LED -> GND.
 These indicators do not replace qualified PWR_GOOD or fault detection.
+
+
+FUEL-GAUGE CANDIDATE - RETURN TOPOLOGY HOLD
+-----------------------------------------
+BQ34Z100PWR-R2 C7220642 is a research candidate for voltage/current/SOC.
+It uses low-side sensing, not the high-side INA226 circuit. Splitter pin1
+is physically battery negative. Its final net name and relation to board
+GND depend on that selection. Do not bypass a low-side shunt with another
+battery-negative, motor-return, wall or USB/debug connection. The earlier
+direct-GND mapping applies only to the high-side monitor draft.
+PWR_I2C_SCL / PWR_I2C_SDA remain proposed interface reservations.
+See page-05-monitoring.html#fuel-gauge before completing the pack block.

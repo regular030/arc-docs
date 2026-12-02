@@ -1,0 +1,55 @@
+{
+  "checkedOn": "2026-12-02",
+  "status": "Research candidates, not selected for fabrication",
+  "purpose": "4S pack voltage, signed current and estimated state of charge",
+  "preferredStockedCandidate": "C7220642",
+  "stockDefinition": "JLC available-order quantity from primary product pages; not reserved",
+  "candidates": [
+    {
+      "mpn": "BQ34Z100PWR-R2",
+      "code": "C7220642",
+      "available": 5724,
+      "unitUsdQty1To9": 5.705,
+      "jlcUrl": "https://jlcpcb.com/partdetail/part/C7220642",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/bq34z100-r2.pdf",
+      "configurationReference": "https://www.ti.com/lit/ug/sluuco5a/sluuco5a.pdf",
+      "deviceUrl": "https://easyeda.com/component/84cfe2399c864260a145b4e87ad8a1c5",
+      "footprintUrl": "https://easyeda.com/component/80a3980f11914ca3a11dea6a81230c3d",
+      "footprintName": "TSSOP-14_L5.0-W4.4-P0.65-LS6.4-BL",
+      "notes": "Low-side current sense; multicell input translation; battery chemistry and capacity configuration, learning and calibration required. Not a pin-for-pin INA226 substitute."
+    },
+    {
+      "mpn": "BQ34Z100PWR-G1",
+      "code": "C91302",
+      "available": 4354,
+      "unitUsdQty1To9": 3.1622,
+      "jlcUrl": "https://jlcpcb.com/partdetail/part/C91302",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf",
+      "deviceUrl": "https://easyeda.com/component/84c26de17e0444b1ba7f6b6a39c9bfbf",
+      "footprintUrl": "https://easyeda.com/component/80a3980f11914ca3a11dea6a81230c3d",
+      "footprintName": "TSSOP-14_L5.0-W4.4-P0.65-LS6.4-BL",
+      "notes": "Lower-cost older variant. Standard current configuration supports 32 A; higher current needs reviewed scaling. Low-side sense and battery setup still required."
+    },
+    {
+      "mpn": "MAX17205G+T",
+      "code": "C401140",
+      "available": 30,
+      "unitUsdQty1To9": 5.9802,
+      "jlcUrl": "https://jlcpcb.com/partdetail/part/C401140",
+      "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17201-MAX17215.pdf",
+      "deviceUrl": "https://easyeda.com/component/90d915580cc74509a51afd3d5f60ec3e",
+      "footprintUrl": "https://easyeda.com/component/42e5a21068054d32b48c9a5515d951ba",
+      "footprintName": "TDFN-14_L3.0-W3.0-P0.40-BL-EP",
+      "notes": "Lower characterization effort with ModelGauge EZ. Low-side shunt, proper 4S configuration and pack-change handling still required. Whole-stack 4S measurement does not measure all four cells."
+    }
+  ],
+  "integrationOpenItems": [
+    "Exact pack chemistry, capacity, current limits and pack-swap policy",
+    "Battery-negative versus system-ground topology; wall, USB/debug, motor and splitter returns cannot bypass a low-side shunt",
+    "Shunt value, pulse/continuous current, calibration and current-range scaling",
+    "Manufacturer multicell input/supply circuit, NTC arrangement and off-state drain",
+    "Safe I2C logic levels, power sequencing and unpowered-side behavior",
+    "Retain separate cell measurements required by SYS-32; fuel gauge is not a battery protection circuit",
+    "Decide required pack telemetry rate before duplicating INA226 and fuel gauge"
+  ]
+}
