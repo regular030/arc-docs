@@ -217,3 +217,31 @@ XT30 cable plug: https://www.lcsc.com/product-detail/plug_Changzhou-Amass-Elec-X
 The board drawing uses the working eight-angle/four-ToF and drive UART scope.
 The accepted sensor ADR and controller ICD still specify the prior counts
 and CAN drive commands. Reconcile those interfaces before PCB release.
+
+
+BATTERY SPLITTER - USER-CONFIRMED 2 DECEMBER 2026
+------------------------------------------------
+J_BAT_SPLIT: ZX-XH2.54-4PZZ
+  Pin 1 -> GND
+  Pin 2 -> NC (no-connect marker; no net label)
+  Pin 3 -> NC (no-connect marker; no net label)
+  Pin 4 -> BAT_SPLIT_4S_RAW (raw 4S positive, up to 16.8 V)
+
+This is power only, not a battery-data or balance connector. Do not attach
+pin 4 directly to BAT_V_AIN, an STM32 GPIO/ADC, or the MCU VBAT backup pin.
+Protect/regulate or scale it in the reviewed input/measurement circuit.
+Keep motor current on the rated main battery path. A second battery feed
+must not bypass the pack shunt if total battery current is being measured.
+Connector rating, wire gauge, fuse and the physical pin orientation are TBC.
+
+Sheet05 requirements and first candidate circuit: page-05-monitoring.html.
+Six INA226s and six identical 1mohm shunts are not fixed ARC requirements.
+BAT_V_AIN/BAT_I_AIN remain optional DNP rework reservations.
+
+RAIL-PRESENT LEDs - NO MCU PINS REQUIRED
+--------------------------------------
+LOGIC_3V3 -> 1kohm (C21190) -> LED anode (C2286 pad1); cathode pad2 -> GND.
+LOGIC_5V -> 2.2kohm (C4190) -> same LED orientation -> GND.
++12V -> 10kohm (C25804) -> same LED orientation -> GND.
+Optional SAFETY_3V3 -> 1kohm -> its own LED -> GND.
+These indicators do not replace qualified PWR_GOOD or fault detection.
