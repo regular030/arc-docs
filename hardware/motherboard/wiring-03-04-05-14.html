@@ -511,7 +511,7 @@ header .small{color:#d4e5e9}@media print{header .small{color:#334d58}}
 </tbody></table></div>
 <p class="small">Do not substitute a different LTC6994 suffix, -2 variant, or an arbitrary 74LVC125: edge behavior, footprint and power-off behavior differ. The physical latching NC stop button and NO arm button are off-board assemblies; their chosen contact block/harness still needs confirmation. They do not need a motherboard footprint.</p>
 
-<h3 id="s04-supply">A. Independent safety supply and reset</h3>
+<h3 id="s04-supply">A. Independent safety supply and reset</h3><div class="note" id="s04-current-supply"><strong>This historical table used the former sheet03 feed.</strong> Use the <a href="page-04-supply.html">current sheet04 supply diagram and pin table</a>: LV_OR_RAW beforeRUN → dedicated SAFETY_5V → existingAP2112SAFETY_3V3, plusSAFETY_REF2V5.</div>
 <div class="table-wrap"><table><thead><tr><th>Component / physical pin</th><th>Connection</th></tr></thead><tbody>
 <tr><td>U04_REG AP2112 pin 1 VIN + pin 3 EN</td><td><code>AUX_03_5V</code> from page 03, with 10 µF <code>C15850</code> to GND at the IC.<div class="linkbar"><a href="#fp-C15850">C15850 footprint</a></div></td></tr>
 <tr><td>U04_REG pin 2 GND</td><td>GND.</td></tr>

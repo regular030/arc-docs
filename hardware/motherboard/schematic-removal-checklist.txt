@@ -71,8 +71,10 @@ separate controller-stop interfaces. Their reduced implementation is TBC.
     unchanged with those inputs deleted. Do not tie missing inputs HIGH.
   - T04_WDQUAL is not a motor-power timer: it rejects STWD100 retry pulses.
     Retain it or review a replacement if that watchdog/arm scheme remains.
-  - AP2112 VIN/EN used AUX_03_5V from sheet03. Define a valid replacement
-    supply before removing that source. Do not leave the label unpowered.
+  - AP2112 VIN/EN now use SAFETY_5V from the small supply moved onto04.
+    Wire LV_OR_RAW(beforeRUN) -> TPS7A1601 -> SAFETY_5V, then AP2112
+    -> SAFETY_3V3. Move/retainREF3325 -> SAFETY_REF2V5. Exact pins and
+    values: page-04-supply.html. Do not leave the old AUX label unpowered.
   - Multi-unit HC14/HC08/HC74 packages may contain retained gates. Trace
     each used unit before removing a complete IC, supply or bypass capacitor.
   - Four controller-stop buffer outputs must have four separate net names.

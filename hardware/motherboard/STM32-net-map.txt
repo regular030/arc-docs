@@ -248,3 +248,18 @@ LOGIC_5V -> 2.2kohm C4190 -> same LED orientation -> GND.
 PG4[89] LED_ESTOP, PG5[90] LED_WATCHDOG, PG7[92] LED_PWR_FAULT remain
 status LED reservations. Final status source/meaning follows the reduced
 stop/watchdog interface, not the retired motor-power state machine.
+
+
+SHEET04 SAFETY SUPPLY - BEFORE RUN
+---------------------------------
+LV_OR_RAW -> U04_AUX TPS7A1601 pins8IN+5EN.
+U04_AUX pin1OUT -> SAFETY_5V (~4.963V);pin2FB -> SAFETY_FB.
+31.6kohm C705766: SAFETY_5V -> SAFETY_FB.
+10kohm C95204: SAFETY_FB -> GND. Pins4+EP9GND;3/6/7open.
+SAFETY_5V -> existingAP2112 pins1VIN+3EN;pin5OUT -> SAFETY_3V3.
+REF3325:pin1SAFETY_5V,pin2SAFETY_REF2V5,pin3GND.
+MCP100:pin2SAFETY_3V3,pin3GND,pin1SAFETY_PWR_OK.
+Rename retainedAUX_03_5V -> SAFETY_5V;REF_03_2V5 -> SAFETY_REF2V5.
+These supplies are distinct from LOGIC_5V and LOGIC_3V3. They staylive
+while LV_OR_RAW exists, even if RUN is off. Exactcaps/pins/partrecords:
+page-04-supply.html andpage-04-supply-connections.json.

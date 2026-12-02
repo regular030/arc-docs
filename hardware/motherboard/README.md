@@ -2,6 +2,8 @@
 
 **Owner-confirmed working scope, 2 December 2026:** this is one low-voltage/sync motherboard. A branch of the external battery harness feeds the board; the board still supplies the **12 V Jetson**, STM32, Ethernet PHY and sensors. Motors, motor controllers and servo/steering power stay on the separate heavy-wire harness. This PCB carries controller data and stop/reference signals; it has **no motor power distribution, precharge or braking resistor, motor-bus switch or steering power fuse**.
 
+The [sheet 04 supply wiring](page-04-supply.html) replaces the deleted sheet03 auxiliary feed while preserving the existing AP2112/reference/reset blocks.
+
 Start with the [current scope and removal guide](sync-board-scope.html), [updated wiring workbench](finish-wiring.html) and [text removal checklist](schematic-removal-checklist.txt). The [scope record](motherboard-scope.json) stores the confirmed boundary and open interfaces. The native project has not been edited to apply these changes.
 
 The existing four-pin ZX-XH2.54-4PZZ is **2 A rated**. Its known cable order is 1 GND, 2/3 NC, 4 raw 4S. The owner requests a higher-current connector in similar space because this branch also supplies the Jetson; replacement footprint/cable and branch fuse rating remain under review. Retain wall/battery ORing, the 12 V/5 V/3.3 V converters and their required protection.

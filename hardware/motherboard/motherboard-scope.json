@@ -91,9 +91,10 @@
       "Four separate controller-stop interface reservations"
     ],
     "oldPage04CircuitReusableUnchanged": false,
-    "safetySupply": "Old AUX_03_5V feed disappears with sheet03; replacement/reference supply must be reviewed",
+    "safetySupply": "Defined inpage-04-supply.html: LV_OR_RAW beforeRUN -> TPS7A1601approximately5V SAFETY_5V ->existingAP2112SAFETY_3V3;REF3325SAFETY_REF2V5 retainedforcomparator",
     "externalIndependentTorqueCut": "TBD outside this motherboard; heavy-wire splitter alone does not implement it",
-    "normalUseAssumption": "Battery remains connected, as requested by the owner; disconnected-pack stop case not established"
+    "normalUseAssumption": "Battery remains connected, as requested by the owner; disconnected-pack stop case not established",
+    "safetySupplyGuide": "page-04-supply.html"
   },
   "recordedArchitectureConflicts": [
     "ADR-0042 combined power/sync allocation",

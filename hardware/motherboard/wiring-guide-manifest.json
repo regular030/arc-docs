@@ -7,7 +7,8 @@
     "finish-wiring.html",
     "page-05-monitoring.html",
     "schematic-removal-checklist.txt",
-    "STM32-net-map.txt"
+    "STM32-net-map.txt",
+    "page-04-supply.html"
   ],
   "motorPowerOnBoard": false,
   "motorResistorsOnBoard": false,
@@ -150,5 +151,6 @@
         }
       ]
     }
-  }
+  },
+  "sheet04Supply": "page-04-supply-connections.json"
 }

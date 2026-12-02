@@ -1,0 +1,608 @@
+{
+  "updatedOn": "2026-12-02",
+  "status": "Selected working capture circuit; final safety logic, thermal and partial-power verification remain open",
+  "nativeSchematicEdited": false,
+  "input": {
+    "net": "LV_OR_RAW",
+    "position": "Protected battery/wall ORed rail BEFORE the RUN switch",
+    "voltageBasis": "4S battery or owned19Vwall; input transient/protection coordination remains required"
+  },
+  "outputs": {
+    "SAFETY_5V": {
+      "nominalV": 4.96288,
+      "purpose": "Dedicated low-current safety supply, not main LOGIC_5V"
+    },
+    "SAFETY_3V3": {
+      "nominalV": 3.3,
+      "purpose": "Existing AP2112 powers retained04logic/watchdog"
+    },
+    "SAFETY_REF2V5": {
+      "nominalV": 2.5,
+      "purpose": "REF3325 reference for retainedLM2903Bsourcewindow"
+    },
+    "SAFETY_PWR_OK": {
+      "purpose": "MCP100push-pullreset output, not wired-OR with other status outputs"
+    }
+  },
+  "netRenames": {
+    "AUX_03_5V": "SAFETY_5V",
+    "REF_03_2V5": "SAFETY_REF2V5",
+    "AUX_FB": "SAFETY_FB"
+  },
+  "components": [
+    {
+      "ref": "U04_AUX",
+      "code": "C2865275",
+      "mpn": "TPS7A1601DGNT",
+      "pins": {
+        "1 OUT": "SAFETY_5V",
+        "2 FB": "SAFETY_FB",
+        "3 PG": "NC",
+        "4 GND": "GND",
+        "5 EN": "LV_OR_RAW",
+        "6 NC": "NC",
+        "7 DELAY": "NC",
+        "8 IN": "LV_OR_RAW",
+        "9 EP": "GND"
+      }
+    },
+    {
+      "ref": "R04_AUX_TOP",
+      "code": "C705766",
+      "value": "31.6kohm0.1%",
+      "between": [
+        "SAFETY_5V",
+        "SAFETY_FB"
+      ]
+    },
+    {
+      "ref": "R04_AUX_BOTTOM",
+      "code": "C95204",
+      "value": "10kohm0.1%",
+      "between": [
+        "SAFETY_FB",
+        "GND"
+      ]
+    },
+    {
+      "ref": "U04_REG",
+      "code": "C51118",
+      "mpn": "AP2112K-3.3TRG1",
+      "pins": {
+        "1 VIN": "SAFETY_5V",
+        "2 GND": "GND",
+        "3 EN": "SAFETY_5V",
+        "4 NC": "NC",
+        "5 OUT": "SAFETY_3V3"
+      }
+    },
+    {
+      "ref": "U04_POR",
+      "code": "C625122",
+      "mpn": "MCP100T-300I/TT",
+      "pins": {
+        "1 RESET_N": "SAFETY_PWR_OK",
+        "2 VDD": "SAFETY_3V3",
+        "3 VSS": "GND"
+      }
+    },
+    {
+      "ref": "U04_REF",
+      "code": "C69039",
+      "mpn": "REF3325AIDBZR",
+      "pins": {
+        "1 IN": "SAFETY_5V",
+        "2 OUT": "SAFETY_REF2V5",
+        "3 GND": "GND"
+      }
+    },
+    {
+      "ref": "C04_AUX_IN",
+      "code": "C13585",
+      "value": "10uF50V",
+      "between": [
+        "LV_OR_RAW",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C04_AUX_BYP",
+      "code": "C14663",
+      "value": "100nF50V",
+      "between": [
+        "LV_OR_RAW",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C04_AUX_OUT",
+      "code": "C15850",
+      "value": "10uF25V",
+      "between": [
+        "SAFETY_5V",
+        "GND"
+      ],
+      "note": "At TPSoutput; can serveAPinput onlyif placedclose enough. OtherwiseaddlocalAPinput10uF."
+    },
+    {
+      "ref": "C04_REG_OUT",
+      "code": "C15850",
+      "value": "10uF25V",
+      "between": [
+        "SAFETY_3V3",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C04_POR",
+      "code": "C14663",
+      "value": "100nF50V",
+      "between": [
+        "SAFETY_3V3",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C04_REF_IN",
+      "code": "C15849",
+      "value": "1uF50V",
+      "between": [
+        "SAFETY_5V",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C04_REF_OUT",
+      "code": "C14663",
+      "value": "100nF50V",
+      "between": [
+        "SAFETY_REF2V5",
+        "GND"
+      ]
+    }
+  ],
+  "remainingConstraints": [
+    "Keep SAFETY_3V3 separate from LOGIC_3V3 and SAFETY_5V separate from LOGIC_5V",
+    "TPS100mAis upstream ceiling, not confirmed thermal/load budget;AP600mA ratingdoesnotincreaseit",
+    "Alwayspowered whileeither sourcekeepsLV_OR_RAWalive; RUNoffdoesnotmeanzero battery drain",
+    "Check thermalpad/copper,outputeffectivecapacitance,unpoweredMCU/controllerbackpowerandresetbehavior",
+    "If U04_RAW LM2903B is retained:VCCpin8SAFETY_5V,GNDpin4GND,referencepins2/5SAFETY_REF2V5;oldMOTOR_BUS_RAWsensebecomesprotectedbatteryVBAT,notthe19VORedrail",
+    "No motorpower/precharge/brakingcircuit is restored;reducedstop/armlogicremainsseparate unfinishedwork"
+  ],
+  "stock": {
+    "checkedAt": "2026-12-02T21:25:41.272Z",
+    "definition": "JLC available-order quantity from public primary product page, not library stock; not reserved",
+    "parts": [
+      {
+        "code": "C2865275",
+        "mpn": "TPS7A1601DGNT",
+        "available": 14,
+        "unitUSD": 2.2168,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 9,
+            "unitUSD": 2.2168
+          },
+          {
+            "minQty": 10,
+            "maxQty": 29,
+            "unitUSD": 2.166
+          },
+          {
+            "minQty": 30,
+            "maxQty": 99,
+            "unitUSD": 2.1316
+          },
+          {
+            "minQty": 100,
+            "maxQty": 101,
+            "unitUSD": 2.0972
+          },
+          {
+            "minQty": 102,
+            "maxQty": 103,
+            "unitUSD": 2.0972
+          },
+          {
+            "minQty": 104,
+            "maxQty": -1,
+            "unitUSD": 2.0972
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C2865275",
+        "checkedAt": "2026-12-02T21:25:30.904Z",
+        "deviceUrl": "https://easyeda.com/component/cd4904b336514f5e979feb4c61bba13b",
+        "footprintUrl": "https://easyeda.com/component/4d0521fa38114c64bec68c1cd8a9a7e9",
+        "footprintName": "MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL-EP"
+      },
+      {
+        "code": "C705766",
+        "mpn": "RT0603BRD0731K6L",
+        "available": 8710,
+        "unitUSD": 0.0394,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 199,
+            "unitUSD": 0.0394
+          },
+          {
+            "minQty": 200,
+            "maxQty": 599,
+            "unitUSD": 0.0336
+          },
+          {
+            "minQty": 600,
+            "maxQty": 4999,
+            "unitUSD": 0.0305
+          },
+          {
+            "minQty": 5000,
+            "maxQty": 9999,
+            "unitUSD": 0.0287
+          },
+          {
+            "minQty": 10000,
+            "maxQty": 19999,
+            "unitUSD": 0.0271
+          },
+          {
+            "minQty": 20000,
+            "maxQty": -1,
+            "unitUSD": 0.0261
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C705766",
+        "checkedAt": "2026-12-02T21:25:31.848Z",
+        "deviceUrl": "https://easyeda.com/component/7b599bd36c794c7796cb57230ebdfa3f",
+        "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+        "footprintName": "R0603"
+      },
+      {
+        "code": "C95204",
+        "mpn": "RT0603BRD0710KL",
+        "available": 1207131,
+        "unitUSD": 0.023,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 199,
+            "unitUSD": 0.023
+          },
+          {
+            "minQty": 200,
+            "maxQty": 599,
+            "unitUSD": 0.0182
+          },
+          {
+            "minQty": 600,
+            "maxQty": 4999,
+            "unitUSD": 0.016
+          },
+          {
+            "minQty": 5000,
+            "maxQty": 9999,
+            "unitUSD": 0.0139
+          },
+          {
+            "minQty": 10000,
+            "maxQty": 19999,
+            "unitUSD": 0.0133
+          },
+          {
+            "minQty": 20000,
+            "maxQty": -1,
+            "unitUSD": 0.0128
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C95204",
+        "checkedAt": "2026-12-02T21:25:32.988Z",
+        "deviceUrl": "https://easyeda.com/component/4b1dfedb8a064ce580d79df53972c77a",
+        "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+        "footprintName": "R0603"
+      },
+      {
+        "code": "C51118",
+        "mpn": "AP2112K-3.3TRG1",
+        "available": 29510,
+        "unitUSD": 0.1669,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 49,
+            "unitUSD": 0.1669
+          },
+          {
+            "minQty": 50,
+            "maxQty": 149,
+            "unitUSD": 0.129
+          },
+          {
+            "minQty": 150,
+            "maxQty": 499,
+            "unitUSD": 0.1103
+          },
+          {
+            "minQty": 500,
+            "maxQty": 2999,
+            "unitUSD": 0.0938
+          },
+          {
+            "minQty": 3000,
+            "maxQty": 5999,
+            "unitUSD": 0.0844
+          },
+          {
+            "minQty": 6000,
+            "maxQty": -1,
+            "unitUSD": 0.0818
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C51118",
+        "checkedAt": "2026-12-02T21:25:34.114Z",
+        "deviceUrl": "https://easyeda.com/component/ed114c3e62d8498cbfcaae87b4acc871",
+        "footprintUrl": "https://easyeda.com/component/7ec9305c6bfd40199d1dde43ba8e9df2",
+        "footprintName": "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL"
+      },
+      {
+        "code": "C625122",
+        "mpn": "MCP100T-300I/TT",
+        "available": 1170,
+        "unitUSD": 0.7717,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 9,
+            "unitUSD": 0.7717
+          },
+          {
+            "minQty": 10,
+            "maxQty": 29,
+            "unitUSD": 0.6308
+          },
+          {
+            "minQty": 30,
+            "maxQty": 99,
+            "unitUSD": 0.5604
+          },
+          {
+            "minQty": 100,
+            "maxQty": 499,
+            "unitUSD": 0.4916
+          },
+          {
+            "minQty": 500,
+            "maxQty": 999,
+            "unitUSD": 0.449
+          },
+          {
+            "minQty": 1000,
+            "maxQty": -1,
+            "unitUSD": 0.4277
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C625122",
+        "checkedAt": "2026-12-02T21:25:35.087Z",
+        "deviceUrl": "https://easyeda.com/component/62541c89d48a4d8487d5c8e7dd9eff9c",
+        "footprintUrl": "https://easyeda.com/component/bade90667a6e4731855e9a223387b8a6",
+        "footprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+      },
+      {
+        "code": "C69039",
+        "mpn": "REF3325AIDBZR",
+        "available": 11152,
+        "unitUSD": 0.6882,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 9,
+            "unitUSD": 0.6882
+          },
+          {
+            "minQty": 10,
+            "maxQty": 29,
+            "unitUSD": 0.5637
+          },
+          {
+            "minQty": 30,
+            "maxQty": 99,
+            "unitUSD": 0.5014
+          },
+          {
+            "minQty": 100,
+            "maxQty": 499,
+            "unitUSD": 0.4391
+          },
+          {
+            "minQty": 500,
+            "maxQty": 999,
+            "unitUSD": 0.3916
+          },
+          {
+            "minQty": 1000,
+            "maxQty": -1,
+            "unitUSD": 0.372
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C69039",
+        "checkedAt": "2026-12-02T21:25:36.712Z",
+        "deviceUrl": "https://easyeda.com/component/4261f19cd1c6477d8bba182ac930809f",
+        "footprintUrl": "https://easyeda.com/component/b3b82869fa924bae820e3a6cfb44d689",
+        "footprintName": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
+      },
+      {
+        "code": "C13585",
+        "mpn": "CL31A106KBHNNNE",
+        "available": 2781119,
+        "unitUSD": 0.1062,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 99,
+            "unitUSD": 0.1062
+          },
+          {
+            "minQty": 100,
+            "maxQty": 299,
+            "unitUSD": 0.0834
+          },
+          {
+            "minQty": 300,
+            "maxQty": 1999,
+            "unitUSD": 0.0718
+          },
+          {
+            "minQty": 2000,
+            "maxQty": 3999,
+            "unitUSD": 0.0621
+          },
+          {
+            "minQty": 4000,
+            "maxQty": 9999,
+            "unitUSD": 0.0589
+          },
+          {
+            "minQty": 10000,
+            "maxQty": -1,
+            "unitUSD": 0.0566
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C13585",
+        "checkedAt": "2026-12-02T21:25:38.205Z",
+        "deviceUrl": "https://easyeda.com/component/a1d9d2a809498252ebf9336e87d72c00",
+        "footprintUrl": "https://easyeda.com/component/7bdec8012728462a85919a4d0d033579",
+        "footprintName": "C1206"
+      },
+      {
+        "code": "C15850",
+        "mpn": "CL21A106KAYNNNE",
+        "available": 4576427,
+        "unitUSD": 0.0302,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 199,
+            "unitUSD": 0.0302
+          },
+          {
+            "minQty": 200,
+            "maxQty": 599,
+            "unitUSD": 0.0225
+          },
+          {
+            "minQty": 600,
+            "maxQty": 1999,
+            "unitUSD": 0.0191
+          },
+          {
+            "minQty": 2000,
+            "maxQty": 9999,
+            "unitUSD": 0.0166
+          },
+          {
+            "minQty": 10000,
+            "maxQty": 19999,
+            "unitUSD": 0.0155
+          },
+          {
+            "minQty": 20000,
+            "maxQty": -1,
+            "unitUSD": 0.0149
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C15850",
+        "checkedAt": "2026-12-02T21:25:39.225Z",
+        "deviceUrl": "https://easyeda.com/component/7a0c79967d0e7ae293044fb82790899a",
+        "footprintUrl": "https://easyeda.com/component/2ee8eb13a0124a108e622ce40c0c25a8",
+        "footprintName": "C0805"
+      },
+      {
+        "code": "C14663",
+        "mpn": "CC0603KRX7R9BB104",
+        "available": 25060962,
+        "unitUSD": 0.0051,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 999,
+            "unitUSD": 0.0051
+          },
+          {
+            "minQty": 1000,
+            "maxQty": 3999,
+            "unitUSD": 0.0039
+          },
+          {
+            "minQty": 4000,
+            "maxQty": 7999,
+            "unitUSD": 0.0033
+          },
+          {
+            "minQty": 8000,
+            "maxQty": 47999,
+            "unitUSD": 0.0029
+          },
+          {
+            "minQty": 48000,
+            "maxQty": 99999,
+            "unitUSD": 0.0025
+          },
+          {
+            "minQty": 100000,
+            "maxQty": -1,
+            "unitUSD": 0.0023
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C14663",
+        "checkedAt": "2026-12-02T21:25:40.270Z",
+        "deviceUrl": "https://easyeda.com/component/154b66255b01a09bf1c88bb1ea89be78",
+        "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+        "footprintName": "C0603"
+      },
+      {
+        "code": "C15849",
+        "mpn": "CL10A105KB8NNNC",
+        "available": 13478854,
+        "unitUSD": 0.0087,
+        "tiers": [
+          {
+            "minQty": 1,
+            "maxQty": 499,
+            "unitUSD": 0.0087
+          },
+          {
+            "minQty": 500,
+            "maxQty": 1499,
+            "unitUSD": 0.0067
+          },
+          {
+            "minQty": 1500,
+            "maxQty": 3999,
+            "unitUSD": 0.0058
+          },
+          {
+            "minQty": 4000,
+            "maxQty": 23999,
+            "unitUSD": 0.0051
+          },
+          {
+            "minQty": 24000,
+            "maxQty": 47999,
+            "unitUSD": 0.0048
+          },
+          {
+            "minQty": 48000,
+            "maxQty": -1,
+            "unitUSD": 0.0046
+          }
+        ],
+        "source": "https://jlcpcb.com/partdetail/part/C15849",
+        "checkedAt": "2026-12-02T21:25:41.272Z",
+        "deviceUrl": "https://easyeda.com/component/637415f70eb949abfaeba2abe658ee9b",
+        "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+        "footprintName": "C0603"
+      }
+    ]
+  }
+}
