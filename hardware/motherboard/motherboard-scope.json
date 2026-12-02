@@ -73,7 +73,6 @@
     "VWALL",
     "LV_OR_RAW",
     "LV_RUN_RAW",
-    "LV_RUN_EN",
     "+12V",
     "LOGIC_5V",
     "LOGIC_3V3"
@@ -98,15 +97,20 @@
   },
   "stopFunctions": {
     "retainFunctions": [
-      "Physical stop input/status",
-      "MCU health/watchdog",
-      "Four separate controller-stop interface reservations"
+      "Physical braking STOP",
+      "Jetson/operator heartbeat timeout",
+      "STM32 external watchdog",
+      "Latched stop with deliberate manual re-arm",
+      "Four separate controller-braking interfaces"
     ],
     "oldPage04CircuitReusableUnchanged": false,
-    "safetySupply": "Defined inpage-04-supply.html: LV_OR_RAW beforeRUN -> TPS7A1601approximately5V SAFETY_5V ->existingAP2112SAFETY_3V3;REF3325SAFETY_REF2V5 retainedforcomparator",
-    "externalIndependentTorqueCut": "TBD outside this motherboard; heavy-wire splitter alone does not implement it",
-    "normalUseAssumption": "Battery remains connected, as requested by the owner; disconnected-pack stop case not established",
-    "safetySupplyGuide": "page-04-supply.html"
+    "safetySupply": "Use normal LOGIC_3V3 for retained3.3Vlogic/watchdog/reset; LOGIC_5V for conditional comparator/reference. No dedicated auxiliary regulators.",
+    "safetySupplyGuide": "page-04-braking.html",
+    "wholeBoardOffLatch": false,
+    "stopRemovesElectronicsPower": false,
+    "externalIndependentTorqueCut": "Still unresolved outside motherboard under accepted architecture; not silently waived by powered braking request",
+    "normalUseAssumption": "Battery remains connected; motor/controller power remains available during controlled braking",
+    "implementationContract": "braking-stop-contract.json"
   },
   "recordedArchitectureConflicts": [
     "ADR-0042 combined power/sync allocation",
@@ -138,5 +142,6 @@
     ]
   },
   "replacementGuide": "finish-wiring.html",
-  "replacementParts": "replacement-parts.json"
+  "replacementParts": "replacement-parts.json",
+  "normalBoardEnable": "For current always-powered arrangement U4pin6EN/UVLO -> pin10VS/LV_OR_RAW. Emergency STOP never controls this pin."
 }

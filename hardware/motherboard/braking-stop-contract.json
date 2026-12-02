@@ -1,0 +1,48 @@
+{
+  "updatedOn": "2026-12-02",
+  "status": "Owner-requested working braking-stop architecture; receiver, gate logic and firmware integration not released",
+  "intent": "Emergency STOP, stale Jetson/operator heartbeat, failed operating condition or stalled STM32 requests braking from all drive controllers while electronics and motor-controller power remain available for braking",
+  "scope": {
+    "normalPowerRails": [
+      "LOGIC_3V3",
+      "LOGIC_5V",
+      "+12V"
+    ],
+    "separateSafetyRegulators": false,
+    "wholeBoardUnplugResetLatch": false,
+    "stopDrivesLvRunEnable": false,
+    "normalBoardPower": "U4 EN/UVLO6 tied to VS10/LV_OR_RAW for always-on operation while an input is present; TI9.3.4",
+    "batteryAssumption": "Battery remains connected in normal operating scenario; no motherboard motor-power distribution"
+  },
+  "healthChain": {
+    "jetson": "Fresh validated application/operator heartbeat forwarded through Jetson over existing Ethernet; link-up and ARC_LINK_STATUS do not prove control health",
+    "stm32": "Supervisor evaluates heartbeat freshness, operating conditions and latched manual re-arm",
+    "externalWatchdog": "MCU_SAFETY_WDI toggled only by a healthy supervisor/control loop; external watchdog qualifier directly inhibits controller stop outputs on stall",
+    "physicalButton": "Hardwired NC STOP loop directly inhibits output permission; MCU status observation is additional",
+    "permission": "Run allowed only with healthy physical loop, qualified external watchdog and valid armed supervisor state; exact gate/driver circuit TBC",
+    "outputs": [
+      "A50S_FL_ESTOP_N",
+      "A50S_FR_ESTOP_N",
+      "A50S_RL_ESTOP_N",
+      "A50S_RR_ESTOP_N"
+    ],
+    "restart": "Heartbeat/button restoration alone must not resume motion; require operator re-arm and required checks"
+  },
+  "implementation": {
+    "a50sBraking": "ARC controller routine and hooks exist; selected physical receiver contact/voltage and installed harness remain unqualified",
+    "jetsonHeartbeat": "Current link exchanges1HzLINK_STATUS; required heartbeat forwarding not implemented end-to-end",
+    "stm32Supervisor": "Safety heartbeat and manual re-arm are fail-safe stubs",
+    "stm32Wdi": "PG9/pad124 is reserved in guide; GPIO/toggling not implemented",
+    "currentTrampa": "Installed firmware not qualified by the A50S-target code"
+  },
+  "releaseEvidence": [
+    "Physical STOP causes controlled braking and commands blocked on all4",
+    "Remove Ethernet or stop Jetson control bridge: brake and remain stopped",
+    "Freeze MCU healthy-loop/WDI: external watchdog forces stop without MCU cooperation",
+    "Watchdog retry pulses cannot restore drive permission",
+    "Button/heartbeat recovery alone does not re-arm",
+    "Controller signal power-off/reset/disconnected cable defaults to STOP",
+    "Independent external hardware torque cut remains unresolved per accepted systems records"
+  ],
+  "nativeSchematicEdited": false
+}

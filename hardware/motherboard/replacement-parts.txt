@@ -1,51 +1,50 @@
-ARC MOTHERBOARD — REPLACEMENT PARTS, 2 DECEMBER 2026
-Working guide, NOT final fabrication BOM. HOLD/DNP rows are not a purchase instruction.
-Required battery interface: existing four-pin XH;1GND,2NC,3NC,4raw4S.2A path does not qualify full future NX battery operation.
+ARC MOTHERBOARD — REPLACEMENT PARTS,2DECEMBER2026
+Current STOP=controlledbraking with electronics powered. Dedicated auxiliary regulators and whole-board OFF latch removed. REMOVE/HOLD/DNP rows are not purchase instructions.
 
-01 | Keep required; battery power HOLD | J_BAT_BRANCH | 1 | C7429634 | ZX-XH2.54-4PZZ | CONN-TH_4P-P2.50_4PIN | 1247774 available at 2026-12-02T22:11:42.173Z | MUST mate existing four-pin XH cable.1GND;2/3NC;4BOARD_BAT_IN_RAW before F_BOARD. Existing2A path does not qualify full future NX battery load.
-01 | Keep existing cable; battery power HOLD | Existing four-pin XH cable | 1 | TBC | Existing keyed four-pin XH mating cable | Keep existing / TBC | Stock not checked | Retain pin1GND,2NC,3NC,4raw4S. No XT30U-F battery cable replacement. Verify keying and wire-to-contact order, not left/right from an unverified view.
-01 | Optional proposal | J_WALL | 1 | C431092 | XT30PW-M30.G.Y | CONN-TH_XT30PW-M | 64692 available at 2026-12-02T21:42:02.595Z | Possible two-wire wall connector. Existing rated two-wire connector may be kept. Label BAT and WALL clearly; do not assume pin numbering.
-01 | Keep | U2 | 1 | C2941042 | LM74700QDBVRQ1 | SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL | 3004 available at 2026-12-02T21:42:01.401Z | 
-01 | Keep | U4 | 1 | C3215600 | LM74800QDRRRQ1 | WSON-12_L3.0-W3.0-P0.50-TL-EP-2 | 2403 available at 2026-12-02T21:42:01.097Z | 
-01 | HOLD candidate | Q1 Q2 Q3 | 3 | C882766 | CSD18532Q5B | SON-8_L5.0-W6.0-P1.27-BL-1 | 951 available at 2026-12-02T21:42:02.827Z | Original CSD18540Q5B C86513 has zero JLC stock. Candidate requires pin/pad mapping, gate drive, losses and Q3 inrush/SOA review. Not a released drop-in swap.
-01 | Keep | C7 C8 C9 | 3 | C14663 | 100 nF / 50 V X7R | C0603 | 15463410 available at 2026-12-02T21:42:13.729Z | VCAP-to-ANODE and CAP-to-VS charge-pump capacitors. Keep additional local bypass required by controller/layout.
-01 | Keep | R1 | 1 | C23184 | 49.9 kΩ / 1% | R0603 | 1095541 available at 2026-12-02T21:42:12.629Z | SW4 to OV5 midpoint top resistor.
-01 | Keep | R2 | 1 | C22944 | 2.74 kΩ / 1% | R0603 | 5383 available at 2026-12-02T21:42:14.090Z | OV midpoint to GND.
-01 | Keep | R3 | 1 | C25804 | 10 kΩ / 1% | R0603 | 26671988 available at 2026-12-02T21:42:10.296Z | LV_RUN_EN pulldown; final drive arrangement still open.
-01 | HOLD TBC | F_BOARD | 1 | TBC | TBC | Keep existing / TBC | Stock not checked | Source current rating, harness AWG and/or complete circuit verification still open. No unverified C code or footprint selected.
-01 | HOLD TBC | F_WALL | 1 | TBC | TBC | Keep existing / TBC | Stock not checked | Source current rating, harness AWG and/or complete circuit verification still open. No unverified C code or footprint selected.
-01 | HOLD TBC | TVS_BAT | 1 | TBC | TBC | Keep existing / TBC | Stock not checked | Source current rating, harness AWG and/or complete circuit verification still open. No unverified C code or footprint selected.
-01 | HOLD TBC | TVS_WALL | 1 | TBC | TBC | Keep existing / TBC | Stock not checked | Source current rating, harness AWG and/or complete circuit verification still open. No unverified C code or footprint selected.
-01 | HOLD TBC | U5 latch and R4 drive | 1 | TBC | TBC | Keep existing / TBC | Stock not checked | Source current rating, harness AWG and/or complete circuit verification still open. No unverified C code or footprint selected.
-02 | Keep | 3.3 V module | 1 | C30051679 | TPSM863253RDXR | QFN-7_L4.0-W3.3_TPSM863257RDXR | 5988 available at 2026-12-02T21:42:03.044Z | VIN is regulated +12V, never raw 19V. Shared family footprint name may contain TPSM863257RDXR.
-02 | Keep / place | 3V3 EN upper | 1 | C23231 | 68 kΩ / 1% | R0603 | 758195 available at 2026-12-02T21:52:36.623Z | +12V to EN6.
-02 | Keep / place | 3V3 EN lower | 1 | C22967 | 27 kΩ / 1% | R0603 | 435235 available at 2026-12-02T21:52:36.702Z | EN6 to GND.
-02 | Optional replacement | 3V3 input bulk | 2 | C13585 | 10 µF / 50 V | C1206 | 2781119 available at 2026-12-02T21:25:38.205Z | Keep existing qualified 10 µF input capacitors; this C1206 option may change footprint. Check effective input capacitance.
-02 | Keep / place | 3V3 input bypass | 1 | C14663 | 100 nF / 50 V | C0603 | 15463410 available at 2026-12-02T21:42:13.729Z | 
-02 | Optional replacement | 3V3 output bulk | 2 | C45783 | 22 µF / 25 V X5R | C0805 | 3498548 available at 2026-12-02T21:52:36.627Z | Keep existing qualified output capacitors. C0805 option, not mandatory substitution; effective capacitance and loop stability need compliance with TI.
-02 | Keep existing | LM5176 / LM5146 blocks | TBC | TBC | Existing converters and passives | Keep existing / TBC | Stock not checked | No wholesale replacement BOM. Review existing 12V stage for future NX58W compute plus cascaded3.3V load, current limit and thermal margin.
-04 | Keep / move / place | U04_AUX | 1 | C2865275 | TPS7A1601DGNT | MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL-EP | 14 available at 2026-12-02T21:25:30.904Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Keep / move / place | R04_AUX_TOP | 1 | C705766 | 31.6kohm0.1% | R0603 | 8710 available at 2026-12-02T21:25:31.848Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Keep / move / place | R04_AUX_BOTTOM | 1 | C95204 | 10kohm0.1% | R0603 | 1207131 available at 2026-12-02T21:25:32.988Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Keep / move / place | U04_REG | 1 | C51118 | AP2112K-3.3TRG1 | SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL | 29510 available at 2026-12-02T21:25:34.114Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Keep / move / place | U04_POR | 1 | C625122 | MCP100T-300I/TT | SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR | 1170 available at 2026-12-02T21:25:35.087Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Conditional keep | U04_REF | 1 | C69039 | REF3325AIDBZR | SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR | 11152 available at 2026-12-02T21:25:36.712Z | Only if retained source-window comparator needs this reference.
-04 | Keep / move / place | C04_AUX_IN | 1 | C13585 | 10uF50V | C1206 | 2781119 available at 2026-12-02T21:25:38.205Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Keep / move / place | C04_AUX_BYP | 1 | C14663 | 100nF50V | C0603 | 15463410 available at 2026-12-02T21:42:13.729Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Keep / move / place | C04_AUX_OUT | 1 | C15850 | 10uF25V | C0805 | 4576427 available at 2026-12-02T21:25:39.225Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Keep / move / place | C04_REG_OUT | 1 | C15850 | 10uF25V | C0805 | 4576427 available at 2026-12-02T21:25:39.225Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Keep / move / place | C04_POR | 1 | C14663 | 100nF50V | C0603 | 15463410 available at 2026-12-02T21:42:13.729Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
-04 | Conditional keep | C04_REF_IN | 1 | C15849 | 1uF50V | C0603 | 13478854 available at 2026-12-02T21:25:41.272Z | Only if retained source-window comparator needs this reference.
-04 | Conditional keep | C04_REF_OUT | 1 | C14663 | 100nF50V | C0603 | 15463410 available at 2026-12-02T21:42:13.729Z | Only if retained source-window comparator needs this reference.
-04 | Optional local cap | C04_REG_IN | 1 | C15850 | 10 µF / 25 V | C0805 | 4576427 available at 2026-12-02T21:25:39.225Z | Fit at AP2112 input if not adjacent to TPS output capacitor.
-04 | Per retained IC | Local logic bypass | TBC | C14663 | 100 nF / 50 V | C0603 | 15463410 available at 2026-12-02T21:42:13.729Z | One local bypass per retained logic/watchdog IC; quantity depends on reduced reviewed circuit.
-04 | Keep; logic review | Retained watchdog / ARM / STOP units | TBC | TBC | Existing devices | Keep existing / TBC | Stock not checked | Shared logic packages retained by function. Do not order old full motor-sequencer BOM or treat reduced stop logic as finished.
-05 | HOLD interface | Battery voltage / board-current measurement | TBC | TBC | TBC | Keep existing / TBC | Stock not checked | No selected ADC divider or current IC. Protect unpowered MCU inputs; branch current is not whole-pack current.
-09 | Keep / reconnect | UART and sensor headers | TBC | TBC | Existing JST XH 2.50 mm | Keep existing / TBC | Stock not checked | Keep actual sheet09/10/11/12 matched devices and sensor pinouts; new motor-controller harness pinout depends on future hardware.
-09 | Keep / rewire | PWM servo U15 | 1 | TBC | Existing 3-pin header | Keep existing / TBC | Stock not checked | 1 signal GND;2NC, remove SERVO_VPLUS;3STEER_PWM. Servo power stays external.
-14 | Place | D1401 D1402 D1403 D1404 D1405 D1406 | 6 | C2286 | KT-0603R red LED | LED-SMD_L1.6-W0.8-R-RD | 7288951 available at 2026-12-02T21:42:07.367Z | Exact matched device: anode pad1, cathode pad2; verify physical footprint polarity marks.
-14 | Place | R1401 R1402 R1403 R1404 | 4 | C21190 | 1 kΩ / 1% | R0603 | 26366475 available at 2026-12-02T21:42:04.506Z | 
-14 | Place | R1405 | 1 | C4190 | 2.2 kΩ / 1% | R0603 | 2425911 available at 2026-12-02T21:42:11.081Z | 
-14 | Place | R1406 | 1 | C25804 | 10 kΩ / 1% | R0603 | 26671988 available at 2026-12-02T21:42:10.296Z | 
-14 | Place | R1411 R1412 R1413 | 3 | C25803 | 100 kΩ / 1% | R0603 | 13536095 available at 2026-12-02T21:42:08.462Z | 
-14 | DNP reservation | J1401 | 0 | C144395 | B4B-XH-A(LF)(SN) | CONN-TH_B4B-XH-A-LF-SN | Stock not checked | Unselected lighting interface only; no lighting-load power selected, no stock claim for this historical catalog code.
+01 | Keep required; battery power HOLD | J_BAT_BRANCH | 1 | C7429634 | ZX-XH2.54-4PZZ | CONN-TH_4P-P2.50_4PIN | 1247774 at 2026-12-02T22:11:42.173Z | MUST mate existing four-pin XH cable.1GND;2/3NC;4BOARD_BAT_IN_RAW before F_BOARD. Existing2A path does not qualify full future NX battery load.
+01 | Keep existing cable; battery power HOLD | Existing four-pin XH cable | 1 | TBC | Existing keyed four-pin XH mating cable | Existing/TBC | No fresh stock claim | Retain pin1GND,2NC,3NC,4raw4S. No XT30U-F battery cable replacement. Verify keying and wire-to-contact order, not left/right from an unverified view.
+01 | Optional proposal | J_WALL | 1 | C431092 | XT30PW-M30.G.Y | CONN-TH_XT30PW-M | 64692 at 2026-12-02T21:42:02.595Z | Possible two-wire wall connector. Existing rated two-wire connector may be kept. Label BAT and WALL clearly; do not assume pin numbering.
+01 | Keep | U2 | 1 | C2941042 | LM74700QDBVRQ1 | SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL | 3004 at 2026-12-02T21:42:01.401Z |
+01 | Keep | U4 | 1 | C3215600 | LM74800QDRRRQ1 | WSON-12_L3.0-W3.0-P0.50-TL-EP-2 | 2403 at 2026-12-02T21:42:01.097Z |
+01 | HOLD candidate | Q1 Q2 Q3 | 3 | C882766 | CSD18532Q5B | SON-8_L5.0-W6.0-P1.27-BL-1 | 951 at 2026-12-02T21:42:02.827Z | Original CSD18540Q5B C86513 has zero JLC stock. Candidate requires pin/pad mapping, gate drive, losses and Q3 inrush/SOA review. Not a released drop-in swap.
+01 | Keep | C7 C8 C9 | 3 | C14663 | 100 nF / 50 V X7R | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | VCAP-to-ANODE and CAP-to-VS charge-pump capacitors. Keep additional local bypass required by controller/layout.
+01 | Keep | R1 | 1 | C23184 | 49.9 kΩ / 1% | R0603 | 1095541 at 2026-12-02T21:42:12.629Z | SW4 to OV5 midpoint top resistor.
+01 | Keep | R2 | 1 | C22944 | 2.74 kΩ / 1% | R0603 | 5383 at 2026-12-02T21:42:14.090Z | OV midpoint to GND.
+01 | Remove old EN pulldown | R3 | 0 | C25804 | 10 kΩ / 1% | R0603 | 26671988 at 2026-12-02T21:42:10.296Z | Always-on U4EN6 now connects to VS10. Do not connect emergency STOP to it.
+01 | HOLD TBC | F_BOARD | 1 | TBC | TBC | Existing/TBC | No fresh stock claim | Source current rating, harness AWG and/or complete circuit verification still open. No unverified C code or footprint selected.
+01 | HOLD TBC | F_WALL | 1 | TBC | TBC | Existing/TBC | No fresh stock claim | Source current rating, harness AWG and/or complete circuit verification still open. No unverified C code or footprint selected.
+01 | HOLD TBC | TVS_BAT | 1 | TBC | TBC | Existing/TBC | No fresh stock claim | Source current rating, harness AWG and/or complete circuit verification still open. No unverified C code or footprint selected.
+01 | HOLD TBC | TVS_WALL | 1 | TBC | TBC | Existing/TBC | No fresh stock claim | Source current rating, harness AWG and/or complete circuit verification still open. No unverified C code or footprint selected.
+01 | Remove whole-board OFF latch | U5 latch and R4 drive | 0 | TBC | U5 and R4 | Existing/TBC | No fresh stock claim | Emergency stop is braking with electronics alive; earlier unplug-both board-power latch withdrawn.
+02 | Keep | 3.3 V module | 1 | C30051679 | TPSM863253RDXR | QFN-7_L4.0-W3.3_TPSM863257RDXR | 5988 at 2026-12-02T21:42:03.044Z | VIN is regulated +12V, never raw 19V. Shared family footprint name may contain TPSM863257RDXR.
+02 | Keep / place | 3V3 EN upper | 1 | C23231 | 68 kΩ / 1% | R0603 | 758195 at 2026-12-02T21:52:36.623Z | +12V to EN6.
+02 | Keep / place | 3V3 EN lower | 1 | C22967 | 27 kΩ / 1% | R0603 | 435235 at 2026-12-02T21:52:36.702Z | EN6 to GND.
+02 | Optional replacement | 3V3 input bulk | 2 | C13585 | 10 µF / 50 V | C1206 | 2781119 at 2026-12-02T21:25:38.205Z | Keep existing qualified 10 µF input capacitors; this C1206 option may change footprint. Check effective input capacitance.
+02 | Keep / place | 3V3 input bypass | 1 | C14663 | 100 nF / 50 V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z |
+02 | Optional replacement | 3V3 output bulk | 2 | C45783 | 22 µF / 25 V X5R | C0805 | 3498548 at 2026-12-02T21:52:36.627Z | Keep existing qualified output capacitors. C0805 option, not mandatory substitution; effective capacitance and loop stability need compliance with TI.
+02 | Keep existing | LM5176 / LM5146 blocks | TBC | TBC | Existing converters and passives | Existing/TBC | No fresh stock claim | No wholesale replacement BOM. Review existing 12V stage for future NX58W compute plus cascaded3.3V load, current limit and thermal margin.
+04 | Remove dedicated regulator | U04_AUX | 0 | C2865275 | TPS7A1601DGNT | MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL-EP | 14 at 2026-12-02T21:25:30.904Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
+04 | Remove dedicated regulator | R04_AUX_TOP | 0 | C705766 | 31.6kohm0.1% | R0603 | 8710 at 2026-12-02T21:25:31.848Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
+04 | Remove dedicated regulator | R04_AUX_BOTTOM | 0 | C95204 | 10kohm0.1% | R0603 | 1207131 at 2026-12-02T21:25:32.988Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
+04 | Remove dedicated regulator | U04_REG | 0 | C51118 | AP2112K-3.3TRG1 | SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL | 29510 at 2026-12-02T21:25:34.114Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
+04 | Keep / move / place | U04_POR | 1 | C625122 | MCP100T-300I/TT | SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR | 1170 at 2026-12-02T21:25:35.087Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
+04 | Conditional keep | U04_REF | 1 | C69039 | REF3325AIDBZR | SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR | 11152 at 2026-12-02T21:25:36.712Z | Only if retained source-window comparator needs this reference.
+04 | Remove dedicated regulator | C04_AUX_IN | 0 | C13585 | 10uF50V | C1206 | 2781119 at 2026-12-02T21:25:38.205Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
+04 | Remove dedicated regulator | C04_AUX_BYP | 0 | C14663 | 100nF50V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
+04 | Remove dedicated regulator | C04_AUX_OUT | 0 | C15850 | 10uF25V | C0805 | 4576427 at 2026-12-02T21:25:39.225Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
+04 | Remove dedicated regulator | C04_REG_OUT | 0 | C15850 | 10uF25V | C0805 | 4576427 at 2026-12-02T21:25:39.225Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
+04 | Keep / move / place | C04_POR | 1 | C14663 | 100nF50V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | Reconnect to the inline04 pin table; do not duplicate already placed parts.
+04 | Conditional keep | C04_REF_IN | 1 | C15849 | 1uF50V | C0603 | 13478854 at 2026-12-02T21:25:41.272Z | Only if retained source-window comparator needs this reference.
+04 | Conditional keep | C04_REF_OUT | 1 | C14663 | 100nF50V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | Only if retained source-window comparator needs this reference.
+04 | Remove dedicated regulator | C04_REG_IN | 0 | C15850 | 10 µF / 25 V | C0805 | 4576427 at 2026-12-02T21:25:39.225Z | Removed in powered braking revision. Delete only this functional reference; keep shared-code parts used elsewhere.
+04 | Per retained IC | Local logic bypass | TBC | C14663 | 100 nF / 50 V | C0603 | 15463410 at 2026-12-02T21:42:13.729Z | One local bypass per retained logic/watchdog IC; quantity depends on reduced reviewed circuit.
+04 | Keep; logic review | Retained watchdog / ARM / STOP units | TBC | TBC | Existing devices | Existing/TBC | No fresh stock claim | Keep external watchdog and qualified stop permission on normal rails. Physical fanout and manualrearm firmware remain unfinished.
+05 | HOLD interface | Battery voltage / board-current measurement | TBC | TBC | TBC | Existing/TBC | No fresh stock claim | No selected ADC divider or current IC. Protect unpowered MCU inputs; branch current is not whole-pack current.
+09 | Keep / reconnect | UART and sensor headers | TBC | TBC | Existing JST XH 2.50 mm | Existing/TBC | No fresh stock claim | Keep actual sheet09/10/11/12 matched devices and sensor pinouts; new motor-controller harness pinout depends on future hardware.
+09 | Keep / rewire | PWM servo U15 | 1 | TBC | Existing 3-pin header | Existing/TBC | No fresh stock claim | 1 signal GND;2NC, remove SERVO_VPLUS;3STEER_PWM. Servo power stays external.
+14 | Place | D1401 D1402 D1403 D1404 D1405 D1406 | 6 | C2286 | KT-0603R red LED | LED-SMD_L1.6-W0.8-R-RD | 7288951 at 2026-12-02T21:42:07.367Z | Exact matched device: anode pad1, cathode pad2; verify physical footprint polarity marks.
+14 | Place | R1401 R1402 R1403 R1404 | 4 | C21190 | 1 kΩ / 1% | R0603 | 26366475 at 2026-12-02T21:42:04.506Z |
+14 | Place | R1405 | 1 | C4190 | 2.2 kΩ / 1% | R0603 | 2425911 at 2026-12-02T21:42:11.081Z |
+14 | Place | R1406 | 1 | C25804 | 10 kΩ / 1% | R0603 | 26671988 at 2026-12-02T21:42:10.296Z |
+14 | Place | R1411 R1412 R1413 | 3 | C25803 | 100 kΩ / 1% | R0603 | 13536095 at 2026-12-02T21:42:08.462Z |
+14 | DNP reservation | J1401 | 0 | C144395 | B4B-XH-A(LF)(SN) | CONN-TH_B4B-XH-A-LF-SN | No fresh stock claim | Unselected lighting interface only; no lighting-load power selected, no stock claim for this historical catalog code.

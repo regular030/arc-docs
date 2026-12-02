@@ -4,7 +4,7 @@
 
 The [replacement workbench](finish-wiring.html) now includes inline pin diagrams and a [copyable replacement parts/footprint list](replacement-parts.txt). The confirmed compute target is future Orin NX40W mode plus carrier and peripherals; input fuse/TVS and startup ratings remain TBC.
 
-The [sheet 04 supply wiring](page-04-supply.html) replaces the deleted sheet03 auxiliary feed while preserving the existing AP2112/reference/reset blocks.
+The [powered braking-stop guide](page-04-braking.html) uses the normal logic rails. The dedicated TPS7A1601/AP2112 auxiliary regulators and old whole-board OFF latch are removed. Physical STOP, stale Jetson/operator heartbeat, failed conditions and an external STM32watchdog all request controller braking while electronics remain powered; exact receiver/logic and manualrearm firmware remain unfinished.
 
 Start with the [current scope and removal guide](sync-board-scope.html), [updated wiring workbench](finish-wiring.html) and [text removal checklist](schematic-removal-checklist.txt). The [scope record](motherboard-scope.json) stores the confirmed boundary and open interfaces. The native project has not been edited to apply these changes.
 

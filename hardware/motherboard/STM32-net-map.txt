@@ -185,7 +185,7 @@ VBAT          -> Sheet 01 battery feed
 MOTOR_BUS_RAW -> RETIRED: no motor power feed on this PCB
 LV_OR_RAW     -> Combined battery/wall supply before the run switch
 LV_RUN_RAW    -> Switched supply feeding the board's converters
-LV_RUN_EN     -> U4 LM74800 EN/UVLO pad 6, driven by the RUN/OFF circuit
+LV_RUN_EN     -> RETIRED whole-board STOP label. U4EN6 ties to VS10/LV_OR_RAW.
 +12V          -> Regulated 12 V converter output
 LOGIC_5V      -> Regulated 5 V logic supply
 ANGLE_3V3     -> Angle-sensor header power
@@ -251,16 +251,23 @@ status LED reservations. Final status source/meaning follows the reduced
 stop/watchdog interface, not the retired motor-power state machine.
 
 
-SHEET04 SAFETY SUPPLY - BEFORE RUN
----------------------------------
-LV_OR_RAW -> U04_AUX TPS7A1601 pins8IN+5EN.
-U04_AUX pin1OUT -> SAFETY_5V (~4.963V);pin2FB -> SAFETY_FB.
-31.6kohm C705766: SAFETY_5V -> SAFETY_FB.
-10kohm C95204: SAFETY_FB -> GND. Pins4+EP9GND;3/6/7open.
-SAFETY_5V -> existingAP2112 pins1VIN+3EN;pin5OUT -> SAFETY_3V3.
-REF3325:pin1SAFETY_5V,pin2SAFETY_REF2V5,pin3GND.
-MCP100:pin2SAFETY_3V3,pin3GND,pin1SAFETY_PWR_OK.
-Rename retainedAUX_03_5V -> SAFETY_5V;REF_03_2V5 -> SAFETY_REF2V5.
-These supplies are distinct from LOGIC_5V and LOGIC_3V3. They staylive
-while LV_OR_RAW exists, even if RUN is off. Exactcaps/pins/partrecords:
-page-04-supply.html andpage-04-supply-connections.json.
+SHEET04 — POWERED BRAKING STOP ON NORMAL RAILS
+--------------------------------------------
+LOGIC_3V3 -> retained STWD100 VCC5, MCP100 VDD2, 3.3V logic.
+STWD100 GND2/EN3 -> GND;WDI4 -> reviewed WDI_N_SAFE;WDO1 -> WD_OK.
+WD_OK has10k pullup toLOGIC_3V3 and must feed qualified stop logic;
+STWDretryHIGH pulses alone never restore motion permission.
+MCU_SAFETY_WDI -> PG9[124] guide reservation, firmware not implemented.
+ESTOP_STATUS -> PF2[12] conditioned physicalSTOP status reservation.
+LOGIC_5V -> conditional LM2903B VCC8 andREF3325 IN1.
+REF3325 OUT2 -> CTRL_REF2V5;GND3 -> GND. Comparator GND4 -> GND.
+MCP100 RESET_N1 -> CTRL_PWR_OK,not wire-OR with other outputs.
+Remove U04_AUX TPS7A1601, its divider/regulator-only caps and U04_REG
+AP2112/regulator-only caps. Keep every retained IC local bypass cap.
+EmergencySTOP never drives U4EN6. Keep the electronics powered to brake.
+Fresh Jetson/operator heartbeat travels over existing Ethernet; no extra
+heartbeat connector is required. PHYlink and1HzLINK_STATUS are not health.
+Heartbeat expiry, failed condition, buttonSTOP or qualified MCU-watchdog
+loss must stop all4controllers and blockdrive until deliberate rearm.
+Controller fanout/receiver physical pins and manual-rearm firmware remain
+unqualified/unimplemented. See page-04-braking.html andbraking-stop-contract.json.
