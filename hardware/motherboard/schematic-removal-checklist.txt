@@ -1,0 +1,112 @@
+ARC MOTHERBOARD - OWNER SCOPE CHANGE / SCHEMATIC REMOVAL LIST
+==========================================================
+Updated: 2 December 2026.
+One motherboard still supplies the Jetson, STM32 and sensors.
+Motors, motor controllers and servo/steering power use a separate heavy-wire
+harness. The motherboard carries their data/stop reference signals only.
+
+Active references: sync-board-scope.html and finish-wiring.html.
+Native EasyEDA project has NOT been edited by these documentation changes.
+Evidence for existing placements is the supplied 11:53 PDF export. Later
+editor changes need their own exported-netlist/ERC inspection.
+
+01 - REPLACE THE INPUT, NOT THE ENTIRE LOW-VOLTAGE POWER CIRCUIT
+------------------------------------------------------------
+Remove the PCB XT60/main-50-A motor-feed arrangement and MOTOR_BUS_RAW branch.
+Replace that input with the board-only battery-branch connector.
+Existing cable: ZX-XH2.54-4PZZ, 1 GND, 2/3 NC, 4 raw4S positive.
+Its verified rating is 2 A. A higher-current connector of similar size is
+proposed as XT30PW-M C431092 / cable XT30U-F C99102 (not a drop-in).
+Check greater depth and the entire upstream harness; this branch ALSO
+supplies the Jetson. Do not assume
+the existing 2 A contact or an identical footprint is adequate.
+
+Planned board path:
+  board battery input -> F_BOARD -> protection -> protected VBAT -> ORing
+  two-wire wall positive -> F_WALL -> protected VWALL -> ORing
+  wall negative -> GND
+  ORed LV_OR_RAW -> existing RUN control -> LV_RUN_RAW -> converters
+
+F_BOARD value remains TBD from the complete LV load, cable/contact rating
+and startup current. Do not reuse a 50 A motor fuse for this branch.
+Keep battery/wall ORing, reverse-polarity/TVS protection and RUN control.
+Do NOT delete sheet01's LM74700/LM74800 and their ORing/load-switch FETs
+merely because sheet03's motor power stage is removed.
+
+02 - KEEP THE REGULATORS
+------------------------
+Keep the 12 V Jetson converter, 5 V and 3.3 V regulators and their MOSFETs,
+inductors, bootstrap parts and capacitors. They power this board's real loads.
+Recheck the input connector/fuse/wire and full load/inrush budget.
+
+03 - REMOVE THE MOTOR POWER STAGE FROM THIS PCB
+----------------------------------------------
+In the supplied PDF, sheet03 has only one LM74502H and one MOSFET placed,
+both unwired. Remove those sheet03 parts.
+If you added the former proposal after exporting, also remove:
+  - DRIVE/STEER motor power switches, LM74502H drivers, gate networks.
+  - Motor/steering power output connectors, steering fuse/holder, motor shunts.
+  - R_PRE, precharge driver/FETs/freewheel diode, READY/window comparator.
+  - R_DUMP, brake FETs, clamp comparator/driver/freewheel diode and terminals.
+  - Motor-power-specific AUX/reference circuitry once the sheet04 supply
+    dependencies below have been resolved.
+
+Retired motor nets:
+  MOTOR_BUS_RAW, DRIVE_BUS_SW, STEER_BUS_SW, STEER_LOAD,
+  DRIVE_SW_EN, STEER_SW_EN, DRIVE_PRECHARGE_EN, WINDOW_OK_5V,
+  PRECHARGE_READY_N and their motor gate/sense nodes.
+No precharge resistor, dump resistor or replacement capacitor bank is
+required on THIS PCB for the externally powered motor branch.
+
+04 - SIMPLIFY BY FUNCTION; DO NOT DELETE SHARED LOGIC BLINDLY
+-----------------------------------------------------------
+Remove the READY, precharge-timeout, drive-power-cut and steering-power-cut
+timer blocks (T04_READY, T04_PC, T04_DRIVE, T04_STEER), their SET/DIV parts,
+Q04_PC, PC-timeout hold network, and the three sheet03 enable/clamp paths.
+Remove DRIVE/STEER power-state logic that only controlled the retired stage.
+
+Keep the FUNCTIONS of physical STOP status, MCU watchdog/health and four
+separate controller-stop interfaces. Their reduced implementation is TBC.
+  - Old A50S_RUN_PERMIT depends on MAIN_Q/STEER_Q/READY. It cannot stay
+    unchanged with those inputs deleted. Do not tie missing inputs HIGH.
+  - T04_WDQUAL is not a motor-power timer: it rejects STWD100 retry pulses.
+    Retain it or review a replacement if that watchdog/arm scheme remains.
+  - AP2112 VIN/EN used AUX_03_5V from sheet03. Define a valid replacement
+    supply before removing that source. Do not leave the label unpowered.
+  - Multi-unit HC14/HC08/HC74 packages may contain retained gates. Trace
+    each used unit before removing a complete IC, supply or bypass capacitor.
+  - Four controller-stop buffer outputs must have four separate net names.
+    Their controller contact/firmware behavior remains TBC.
+
+External power management and independent torque-cut behavior still need
+an external design. A wire splitter is distribution, not a timed cutoff.
+
+05 - MONITOR THE RIGHT BRANCH
+-----------------------------
+Battery-side voltage can be measured through protected/scaled sensing.
+A shunt in the motherboard feed reads only Jetson+board+sensor current.
+It does not read motor/servo current flowing through the other harness.
+Do not fit a branch-only BQ34Z100 and call it a whole-pack percentage gauge.
+Whole-pack current/SOC needs a monitor around the whole battery path, or
+an appropriate external telemetry solution. The four-pin input has no data
+contacts and no individual cell taps. Do not repurpose pins2/3 without an
+explicit cable/interface change. External cell telemetry remains unresolved.
+
+09 / 14 / MCU - KEEP THE SIGNAL CIRCUITRY
+---------------------------------------
+Keep UART links, Ethernet, angle/IMU SPI, ToF I2C and sensor supply headers.
+Keep a proper common signal-ground reference to externally powered devices;
+their heavy motor/servo current must return through the external harness.
+Servo PWM/UART is a signal; servo/BEC power does not come from this PCB.
+For the old three-position PWM header, keep signal GND and PWM; remove
+the SERVO_VPLUS power assignment and mark the middle position NC.
+Keep status LEDs and 12V/5V/3V3 rail-present indicators on sheet14.
+Complete MCU supplies, reset, boot, decoupling and SWD support.
+
+DOCUMENT STATUS
+---------------
+This is the owner's current working capture scope. The accepted combined
+power/sync architecture and independent-stop/disconnected-pack requirements
+in systems/ are not silently rewritten. Their allocation to the external
+power system remains open. Former motor-power parts/cost guides are archived,
+not a purchasing list for this revised motherboard.

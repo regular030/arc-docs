@@ -1,5 +1,7 @@
 # ARC motherboard | EasyEDA Pro design guide
 
+> **Owner scope update — 2 December 2026:** motor and servo power now stay on the external harness. This motherboard still powers the Jetson, STM32 and sensors. The motor-power/precharge/clamp sections below are historical and must not be used as the current capture plan. Use [the current scope](sync-board-scope.html), [removal checklist](schematic-removal-checklist.txt) and [updated workbench](finish-wiring.html). Accepted systems architecture reconciliation remains open.
+
 **Working design reference · 2026-11-11 · 14 A3 sheets**
 
 Use this while drawing the combined ARC motherboard in EasyEDA Pro. Sheets **00, 01 and 03–06** cover the power tree, switching, protection and shutdown. Sheet **01** includes the former sheet **02**, and later sheet labels keep their existing numbers. Sheets **07–14** cover the Sync MCU and the vehicle interfaces. The working scope is four drive A50S UARTs, selectable UART or PWM steering hardware, direct Ethernet to the Orin, eight angle ports, two IMU ports, and four ToF ports. The direct ToF draft uses the pull-ups already on each remote board.

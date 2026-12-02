@@ -1,0 +1,48 @@
+{
+  "checkedOn": "2026-12-02",
+  "status": "Proposed compact higher-current input; mechanical fit and entire harness capacity remain TBC",
+  "reason": "The motherboard branch still supplies the Jetson as well as logic/sensors",
+  "existing": {
+    "mpn": "ZX-XH2.54-4PZZ",
+    "code": "C7429634",
+    "ratedCurrentA": 2,
+    "actualPitchMm": 2.5,
+    "bodyMm": {"width": 12.5, "depth": 5.9, "height": 7},
+    "pinout": {"1": "GND", "2": "NC", "3": "NC", "4": "BAT_SPLIT_4S_RAW"},
+    "source": "https://atta.szlcsc.com/upload/public/pdf/source/20260512/44DCAD64372E1BD5858607BB49F0D805.pdf"
+  },
+  "proposed": {
+    "mpn": "XT30PW-M",
+    "manufacturer": "Amass",
+    "pcbCode": "C431092",
+    "pcbAvailableOrderQuantity": 64692,
+    "cableMpn": "XT30U-F",
+    "cableCode": "C99102",
+    "cableAvailableOrderQuantity": 33344,
+    "ratedCurrentA": 15,
+    "instantaneousCurrentA": 30,
+    "manufacturerDrawing": "https://www.triopak.fi/files/product/Amass/XT30PW%20SPEC.pdf",
+    "manufacturerProduct": "https://www.china-amass.net/xt30pw-m-product/",
+    "planOutlineMm": [13.95, 13.3],
+    "bodyThicknessMm": 5,
+    "pinExtensionMm": 2,
+    "deviceUrl": "https://easyeda.com/component/a5840929b24f4c1eb727ea4219c56c07",
+    "footprintUrl": "https://easyeda.com/component/baf2517fd99744ddb1d75451575bc1ce",
+    "footprintName": "CONN-TH_XT30PW-M",
+    "cableDeviceUrl": "https://easyeda.com/component/54690b060cdc47ad95a6d2eb43d7a591",
+    "pcbStockSource": "https://jlcpcb.com/partdetail/part/C431092",
+    "cableStockSource": "https://jlcpcb.com/partdetail/Changzhou_AmassElec-XT30UF/C99102",
+    "polarity": "Use marked positive/negative contacts from the exact device and connector drawing; no inherited four-pin numbering",
+    "positiveNet": "BOARD_BAT_IN_RAW",
+    "negativeNet": "GND"
+  },
+  "constraints": [
+    "Not a drop-in XH footprint or mating cable replacement",
+    "Similar width but greater depth; inspect edge placement and 3D clearance",
+    "Upgrade every current-carrying element in the board branch, including any XH connector at the splitter end",
+    "A remaining 2A contact limits the branch regardless of the new motherboard connector",
+    "Select wire size and F_BOARD only after actual Jetson, carrier, sensors, regulator efficiency and startup current are budgeted",
+    "Stock is available-order quantity at the check, not reserved",
+    "This is a board supply connector; motor/servo power stays outside this PCB"
+  ]
+}

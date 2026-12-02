@@ -1,8 +1,8 @@
 {
   "checkedOn": "2026-12-02",
-  "status": "Research candidates, not selected for fabrication",
+  "status": "External whole-pack research only; not a fuel-gauge block for the motherboard supply branch",
   "purpose": "4S pack voltage, signed current and estimated state of charge",
-  "preferredStockedCandidate": "C7220642",
+  "preferredStockedCandidate": null,
   "stockDefinition": "JLC available-order quantity from primary product pages; not reserved",
   "candidates": [
     {
@@ -44,6 +44,7 @@
     }
   ],
   "integrationOpenItems": [
+    "Current scope: do not fit a motherboard-branch gauge and label it whole-pack state of charge",
     "Exact pack chemistry, capacity, current limits and pack-swap policy",
     "Battery-negative versus system-ground topology; wall, USB/debug, motor and splitter returns cannot bypass a low-side shunt",
     "Shunt value, pulse/continuous current, calibration and current-range scaling",
@@ -51,5 +52,6 @@
     "Safe I2C logic levels, power sequencing and unpowered-side behavior",
     "Retain separate cell measurements required by SYS-32; fuel gauge is not a battery protection circuit",
     "Decide required pack telemetry rate before duplicating INA226 and fuel gauge"
-  ]
+  ],
+  "currentPlacement": "External whole-battery path only if adopted; board branch does not carry motor/servo current"
 }

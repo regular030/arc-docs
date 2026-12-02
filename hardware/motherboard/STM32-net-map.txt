@@ -1,3 +1,7 @@
+OWNER SCOPE UPDATE - 2 DECEMBER 2026
+Motor/servo power is external. Jetson/STM32/sensor supplies remain on board.
+See motherboard-scope.json and schematic-removal-checklist.txt.
+
 ARC MOTHERBOARD | EASYEDA TO STM32 NET MAP
 =========================================
 
@@ -52,8 +56,9 @@ U14 contacts are 1 GND, 2 VESC_COMM_TX, 3 VESC_COMM_RX, 4 unused.
 For PWM, wire PB7 -> STEER_PWM_MCU -> 33 ohms -> STEER_PWM -> U15 pin 3.
 A50S_ESTOP_N goes to the independent stop circuit on sheet 04.
 U15 pin 1 has a ground wire and a no-connect flag in the saved drawing.
-Remove the flag. Route pin 1 SERVO_GND and pin 2 SERVO_VPLUS to the rated BEC.
-Bond SERVO_GND to board GND at the power-return connection for the PWM reference.
+Remove the flag at pin1 and retain its signal-ground reference. In the revised
+scope pin2 stays NC: servo/BEC power goes directly through the external
+harness, not through this motherboard. Keep pin3 STEER_PWM.
 
 
 09 | ANGLE SENSORS
@@ -144,17 +149,14 @@ STM32 pad 6 is called VBAT by ST. Feed it from LOGIC_3V3. Keep the 4S battery
 net VBAT from sheet 01 off this pad.
 
 
-03-06 | RESERVED CONTROLS FOR LATER
-----------------------------------
-MCU_SAFETY_WDI    -> PG9  [124]  GPIO  Proposed sheet 04 health-loop toggle output
-MCU_POWER_STAGE_OK-> PG14 [129]  GPIO  Proposed upstream power-stage permission
-MCU_MOTION_OK     -> PG10 [125]  GPIO  Proposed post-boot motion permission
-PRECHARGE_READY_N -> PG15 [132]  GPIO  Optional diagnostic; DNP/unused in reduced page03 candidate
+04-06 | SYNC / EXTERNAL POWER INTERFACE RESERVATIONS
+--------------------------------------------------
+MCU_SAFETY_WDI    -> PG9  [124]  GPIO  Health-loop/watchdog reservation
+PG14 [129] / PG10 [125] / PG15 [132] -> spare/TBC in revised scope
 
-These four assignments are additions from the 2026-12-02 wiring worksheet,
-not implemented firmware or edits to the saved schematic. Runtime faults
-must lower and latch BOTH MCU permissions; WDI is fed only by a healthy
-control loop. All GPIO assignments require the final CubeMX/conflict check.
+Old MCU_POWER_STAGE_OK, MCU_MOTION_OK and PRECHARGE_READY_N belonged to
+the retired motor-switch proposal; do not implement that logic unchanged.
+External controller-stop/enable behavior and its MCU mapping remain TBC.
 
 ESTOP_STATUS      -> PF2  [ 12]  GPIO  Conditioned input from sheet 04
 PWR_GOOD          -> PE4  [  3]  GPIO  Conditioned input
@@ -180,7 +182,7 @@ POWER, PHY, AND HARDWARE-ONLY NETS
 WALL_19V_IN   -> Planned 19 V DC brick positive input before F_WALL
 VWALL         -> Planned protected wall feed after F_WALL, to wall ORing
 VBAT          -> Sheet 01 battery feed
-MOTOR_BUS_RAW -> Battery-only protected feed for sheet 03
+MOTOR_BUS_RAW -> RETIRED: no motor power feed on this PCB
 LV_OR_RAW     -> Combined battery/wall supply before the run switch
 LV_RUN_RAW    -> Switched supply feeding the board's converters
 LV_RUN_EN     -> U4 LM74800 EN/UVLO pad 6, driven by the RUN/OFF circuit
@@ -219,41 +221,30 @@ The accepted sensor ADR and controller ICD still specify the prior counts
 and CAN drive commands. Reconcile those interfaces before PCB release.
 
 
-BATTERY SPLITTER - USER-CONFIRMED 2 DECEMBER 2026
-------------------------------------------------
-J_BAT_SPLIT: ZX-XH2.54-4PZZ
-  Pin 1 -> GND
-  Pin 2 -> NC (no-connect marker; no net label)
-  Pin 3 -> NC (no-connect marker; no net label)
-  Pin 4 -> BAT_SPLIT_4S_RAW (raw 4S positive, up to 16.8 V)
+BATTERY BRANCH INPUT - CURRENT OWNER SCOPE
+------------------------------------------
+Existing cable ZX-XH2.54-4PZZ: 1 GND, 2 NC, 3 NC, 4 BAT_SPLIT_4S_RAW.
+This is a motherboard supply branch only. It feeds the Jetson, STM32 and
+sensors; motors/controllers/servo power use the external heavy harness.
+Original connector rating is 2 A. Proposed compact replacement is XT30PW-M
+C431092 with cable socket XT30U-F C99102: marked + -> BOARD_BAT_IN_RAW
+-> F_BOARD -> VBAT; marked - -> GND. No inherited four-pin numbering.
+Check its greater depth/3D clearance and upgrade the entire branch harness,
+including any 2 A XH contact at the splitter. Input fuse F_BOARD is TBC.
+Keep 12 V Jetson, LOGIC_5V and LOGIC_3V3 regulators and wall/battery ORing.
+Board GND is the logic/sensor/signal return, not a motor-current return.
 
-This is power only, not a battery-data or balance connector. Do not attach
-pin 4 directly to BAT_V_AIN, an STM32 GPIO/ADC, or the MCU VBAT backup pin.
-Protect/regulate or scale it in the reviewed input/measurement circuit.
-Keep motor current on the rated main battery path. A second battery feed
-must not bypass the pack shunt if total battery current is being measured.
-Connector rating, wire gauge, fuse and the physical pin orientation are TBC.
-
-Sheet05 requirements and first candidate circuit: page-05-monitoring.html.
-Six INA226s and six identical 1mohm shunts are not fixed ARC requirements.
-BAT_V_AIN/BAT_I_AIN remain optional DNP rework reservations.
+PWR_I2C remains an optional LOCAL monitor bus. BAT_I_AIN/board-input shunt
+could measure only motherboard-branch current, not whole-car pack current.
+Whole-pack SOC/cell data requires an external monitor or external telemetry.
+The four-pin power connector has no data or cell-tap contacts.
+CELL_SPI reservations do not represent a selected on-board cell monitor.
 
 RAIL-PRESENT LEDs - NO MCU PINS REQUIRED
 --------------------------------------
-LOGIC_3V3 -> 1kohm (C21190) -> LED anode (C2286 pad1); cathode pad2 -> GND.
-LOGIC_5V -> 2.2kohm (C4190) -> same LED orientation -> GND.
-+12V -> 10kohm (C25804) -> same LED orientation -> GND.
-Optional SAFETY_3V3 -> 1kohm -> its own LED -> GND.
-These indicators do not replace qualified PWR_GOOD or fault detection.
-
-
-FUEL-GAUGE CANDIDATE - RETURN TOPOLOGY HOLD
------------------------------------------
-BQ34Z100PWR-R2 C7220642 is a research candidate for voltage/current/SOC.
-It uses low-side sensing, not the high-side INA226 circuit. Splitter pin1
-is physically battery negative. Its final net name and relation to board
-GND depend on that selection. Do not bypass a low-side shunt with another
-battery-negative, motor-return, wall or USB/debug connection. The earlier
-direct-GND mapping applies only to the high-side monitor draft.
-PWR_I2C_SCL / PWR_I2C_SDA remain proposed interface reservations.
-See page-05-monitoring.html#fuel-gauge before completing the pack block.
+LOGIC_3V3 -> 1kohm C21190 -> LED C2286 pin1/A; pin2/K -> GND.
+LOGIC_5V -> 2.2kohm C4190 -> same LED orientation -> GND.
++12V -> 10kohm C25804 -> same LED orientation -> GND.
+PG4[89] LED_ESTOP, PG5[90] LED_WATCHDOG, PG7[92] LED_PWR_FAULT remain
+status LED reservations. Final status source/meaning follows the reduced
+stop/watchdog interface, not the retired motor-power state machine.

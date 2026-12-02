@@ -1,0 +1,105 @@
+{
+  "updatedOn": "2026-12-02",
+  "status": "Owner-confirmed working capture scope; recorded system architecture reconciliation remains open",
+  "confirmedBy": "Owner conversation on 2026-12-02",
+  "activeGuide": "sync-board-scope.html",
+  "workbench": "finish-wiring.html",
+  "oneMotherboard": true,
+  "boardLoads": [
+    "12 V Jetson supply",
+    "STM32",
+    "Ethernet PHY",
+    "8 angle sensors",
+    "2 IMUs",
+    "4 ToF sensors",
+    "controller data and stop interfaces",
+    "status and rail LEDs"
+  ],
+  "externalHarnessLoads": [
+    "Drive motors",
+    "All drive motor controllers",
+    "Servo or steering motor controller and actuator power"
+  ],
+  "motorPowerOnBoard": false,
+  "motorPrechargeOnBoard": false,
+  "brakeResistorOnBoard": false,
+  "motorBusSwitchOnBoard": false,
+  "batteryInput": {
+    "source": "Low-voltage branch of the external battery harness; not the motor power path",
+    "pack": "4S LiPo; exact model/capacity/current limits TBD",
+    "designRangeV": [
+      12,
+      16.8
+    ],
+    "existingConnector": "ZX-XH2.54-4PZZ",
+    "existingConnectorCode": "C7429634",
+    "existingConnectorRatingA": 2,
+    "existingPitchMm": 2.5,
+    "existingPinout": {
+      "1": "GND",
+      "2": "NC",
+      "3": "NC",
+      "4": "BAT_SPLIT_4S_RAW"
+    },
+    "connectorPlan": "Owner requests similar-space higher-current input; XT30PW-M C431092 / XT30U-F C99102 proposed, mechanical fit and full harness capacity TBC",
+    "connectorRatingSource": "https://atta.szlcsc.com/upload/public/pdf/source/20260512/44DCAD64372E1BD5858607BB49F0D805.pdf",
+    "fuse": "F_BOARD; value TBD from Jetson+board+sensor load, connector, wire and inrush budget",
+    "proposedConnectorRecord": "board-input-connector.json",
+    "proposedPositiveNet": "BOARD_BAT_IN_RAW"
+  },
+  "wallInput": {
+    "retained": true,
+    "voltageV": 19,
+    "wireCount": 2,
+    "nets": [
+      "WALL_19V_IN",
+      "GND"
+    ]
+  },
+  "retainedPowerNets": [
+    "VBAT",
+    "VWALL",
+    "LV_OR_RAW",
+    "LV_RUN_RAW",
+    "LV_RUN_EN",
+    "+12V",
+    "LOGIC_5V",
+    "LOGIC_3V3"
+  ],
+  "retiredMotorPowerNets": [
+    "MOTOR_BUS_RAW",
+    "DRIVE_BUS_SW",
+    "STEER_BUS_SW",
+    "STEER_LOAD",
+    "DRIVE_SW_EN",
+    "STEER_SW_EN",
+    "DRIVE_PRECHARGE_EN",
+    "WINDOW_OK_5V",
+    "PRECHARGE_READY_N"
+  ],
+  "monitoring": {
+    "boardInputVoltage": true,
+    "boardBranchCurrentOnly": "Optional candidate; does not include external motor/servo current",
+    "totalPackCurrentOrFuelGauge": "Requires an external whole-pack measurement or appropriate external telemetry; do not infer it from board-branch current",
+    "existingFourPinData": false,
+    "cellMeasurements": "No cell taps on the four-pin power connector; separate external cell-monitor interface remains TBD"
+  },
+  "stopFunctions": {
+    "retainFunctions": [
+      "Physical stop input/status",
+      "MCU health/watchdog",
+      "Four separate controller-stop interface reservations"
+    ],
+    "oldPage04CircuitReusableUnchanged": false,
+    "safetySupply": "Old AUX_03_5V feed disappears with sheet03; replacement/reference supply must be reviewed",
+    "externalIndependentTorqueCut": "TBD outside this motherboard; heavy-wire splitter alone does not implement it",
+    "normalUseAssumption": "Battery remains connected, as requested by the owner; disconnected-pack stop case not established"
+  },
+  "recordedArchitectureConflicts": [
+    "ADR-0042 combined power/sync allocation",
+    "ADR-0012 independent stop and disconnected-pack braking-energy case",
+    "Related power-rail ICD/BOM/monitor allocation"
+  ],
+  "nativeSchematicEdited": false,
+  "publishedSchematicEvidence": "SCH_Motherboard_2026-12-02.pdf, supplied export at 11:53; newer editor changes not verified"
+}

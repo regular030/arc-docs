@@ -1,5 +1,5 @@
 {
-  "status": "Incomplete working proposal: bulky 100W R_PRE removed by owner; compact inrush and battery-disconnection behavior unresolved",
+  "status": "Archived motor-power proposal; removed from current motherboard scope by owner on 2026-12-02",
   "updatedOn": "2026-12-02",
   "baseline": "page-03-component-connections.json",
   "componentCount": 89,
@@ -1832,5 +1832,7 @@
       "ref": "INRUSH_LIMITER_TBD",
       "description": "Compact startup-inrush method; parts/values and page04 timing not finalized"
     }
-  ]
+  ],
+  "supersededBy": "motherboard-scope.json",
+  "currentPurchasingList": false
 }

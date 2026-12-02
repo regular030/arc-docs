@@ -1,3 +1,11 @@
+SCOPE UPDATE - 2 DECEMBER 2026
+=============================
+The review below describes the earlier combined motor-power proposal.
+Motor/servo power is now external; do NOT complete its sheet03 power stage
+or dependent sheet04 sequencing from this historical review.
+Use schematic-removal-checklist.txt and sync-board-scope.html instead.
+The native schematic was not edited by this documentation update.
+
 ARC MOTHERBOARD - REVIEW OF THE 2 DECEMBER 2026 PDF EXPORT
 =======================================================
 Source: SCH_Motherboard_2026-12-02.pdf, 11 PDF pages.

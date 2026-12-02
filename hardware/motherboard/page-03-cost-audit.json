@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-12-02T16:40:59.135Z",
   "currency": "USD",
-  "status": "Proposed / TBC cost estimate",
+  "status": "Archived motor-power proposal; removed from current motherboard scope by owner on 2026-12-02",
   "method": "Baseline quantities from page-03-component-connections.json. Price tier selected by total usage of same C-code for one board, or five boards. Normalized component usage cost only; not a checkout quote. preMinPurchaseNum is recorded separately and is not imposed on normalized usage. Stock is canPresaleNumber from live public JLC part page. Excludes PCB, assembly, attrition, extended-part setup fees, minimum purchase or preorder requirements, heatsinks, harnesses, shipping and tax.",
   "componentCount": 96,
   "totals": {
@@ -2835,5 +2835,7 @@
     "unpriced": "Compact startup-inrush replacement",
     "disconnectionBehavior": "Deferred by owner; existing ADR-0012 fault case unresolved",
     "nativeSchematicEdited": false
-  }
+  },
+  "supersededBy": "motherboard-scope.json",
+  "currentPurchasingList": false
 }

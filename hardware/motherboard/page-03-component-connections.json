@@ -1,5 +1,5 @@
 {
-  "status": "Proposed / TBC",
+  "status": "Archived motor-power proposal; removed from current motherboard scope by owner on 2026-12-02",
   "updatedOn": "2026-12-02",
   "sheet": "03",
   "components": [
@@ -1907,5 +1907,7 @@
       "notes": "Five identical external resistors in parallel = 1 Ω / 250 W nameplate with required heatsink. Pulse/cooling/sustained-fault qualification TBC.",
       "placement": "OFF-BOARD"
     }
-  ]
+  ],
+  "supersededBy": "motherboard-scope.json",
+  "currentPurchasingList": false
 }
