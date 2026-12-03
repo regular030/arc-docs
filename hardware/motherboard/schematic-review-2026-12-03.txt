@@ -1,0 +1,162 @@
+ARC MOTHERBOARD — 3 DECEMBER 2026 SCHEMATIC REVIEW
+Source: SCH_Motherboard_2026-12-03.pdf; 10 pages; exported 09:40:28 America/Toronto.
+SHA256 2ed17048def3d4acbeca231b5e41b8d2d897606fcfdff2b156f2407dda50d3ab
+Visual PDF review only; no native netlist/ERC/layout or powered hardware sign-off.
+
+ALREADY CHANGED
+- Page 01’s isolated U5/R4 whole-board OFF latch has been removed.
+- The two-wire wall screw terminal has been placed.
+- The required four-pin battery cable order is present: 1 GND, 2/3 NC, 4 raw battery.
+- U4 EN pin 6 remains on LV_OR_RAW, keeping board power available during a stop.
+- U15 servo pin 1 now has its signal GND connection without the old contradictory no-connect marker.
+
+PAGE 04 EXPLANATION
+Page 04 is the car’s motion-permission circuit. A closed normally-closed STOP loop, a running MCU healthy loop and valid application conditions must all be true. A separate ARM press then sets a latch. A fault clears it and sends LOW to four separate controller permission inputs, requesting braking while electronics remain powered. Releasing STOP or restoring heartbeats does not re-arm it.
+
+Current status: The old sequencer is still in the new PDF; the proposed seven-IC normal-rail circuit has not been captured.
+Keep: One HC14, HC08, HC74, STWD100, MCP100, LTC6994-1 and LVC125; local passives from the exact guide.
+Remove: One surplus HC14, two HC08s, one HC74, four timers, six old NPN translators, AP2112 and unused source-window comparator/diode/divider parts.
+Exact wiring: page-04-exact-wiring.html
+
+STATE / RECOVERY
+Power-up, MCU reset, or no healthy application
+  The ready/health chain is not satisfied. ARM stays cleared; controller permissions stay LOW.
+
+Healthy system before ARM
+  Health alone is insufficient. The car remains stopped.
+
+Fresh ARM press while healthy
+  The latch remembers permission. All four independent controller permission signals may become HIGH.
+
+STOP pressed, open STOP cable, stale application heartbeat, or watchdog timeout
+  The latch clears and controller permission becomes LOW to request braking. The Jetson and other electronics remain powered.
+
+STOP released or heartbeat returns
+  The latch remains cleared. Complete the checks and press ARM again.
+
+ARM held while a fault recovers
+  No fresh press edge exists, so it must remain stopped.
+
+Watchdog retry pulse while MCU remains hung
+  The recovery qualifier rejects that short HIGH pulse. Its approximately 197 ms qualification delay applies to recovery, not stopping.
+
+REMAINING WORK
+DEC03-01 | Sheet 00 | Add
+Observed: System overview remains blank.
+Next: Add the actual power/data boundaries and links to the sheet functions. Motor and servo power remain in the external harness.
+
+DEC03-02 | Sheet 01 | Keep
+Observed: The four-pin battery connector, input ORing/protection and always-on U4 EN6 are present. The isolated U5/R4 latch is gone.
+Next: Keep XH pin 1 GND, pins 2/3 NC, pin 4 positive. Keep U4 EN6 on LV_OR_RAW. Do not rebuild sheet 03 or add the old OFF latch.
+
+DEC03-03 | Sheet 01 | Label
+Observed: Battery connector and fuse-input use VBAT; the protected fuse-output node has no distinct label.
+Next: Name connector pin 4 and fuse-input BOARD_BAT_IN_RAW. Name the fuse-output/U2 ANODE6/Q1-source node VBAT. This is a naming correction; the drawing does not show evidence of a fuse bypass.
+
+DEC03-04 | Sheet 01 | Document
+Observed: The added wall terminal is pin 2 positive / pin 1 GND, opposite the earlier guide.
+Next: Keep this actual convention consistently in the drawing, PCB and harness. Name positive terminal pin 2 WALL_19V_IN before F_WALL, and name the protected fuse output VWALL. The two-wire input does not require a third signal.
+
+DEC03-05 | Sheet 01 | Qualify
+Observed: Input fuses still show 0997015.WXN and AF2-10.0V125TM; no input TVS is visible.
+Next: Resolve fuse/TVS/cable/source coordination and Q3 inrush/SOA. Existing 15 A / 10 A markings are not validated for the required 2 A XH path or future full NX load. No new rating is chosen by this review.
+
+DEC03-06 | Sheet 02 | Keep / rename
+Observed: The 12 V, 5 V and 3.3 V converters remain present. LM5176 internal bias is still named VCC / P23LM.
+Next: Keep the converters. Rename the complete U6 pin 23 bias domain LM5176_VCC, including C13, D1/D2 and R5 PGOOD pull-up. It is not LOGIC_3V3 or LOGIC_5V. Do not connect this bias-pulled-up PGOOD node directly to the MCU.
+
+DEC03-07 | Sheet 02 | Keep
+Observed: U29 fixed 3.3 V module connections are consistent with its pin functions.
+Next: VIN1 = +12V; VOUT3 and VOS7 = LOGIC_3V3; PGND4 = GND; SW2 and PG5 NC; EN6 uses the existing 68 kΩ / 27 kΩ divider. Do not add an external inductor or output feedback divider. Keep U8 VCC14 / C41 as its separate internal bias.
+
+DEC03-08 | Sheet 02 | Qualify
+Observed: The 12 V output still has five 4.7 µF capacitors, 23.5 µF nominal.
+Next: Check effective capacitance, loop compensation, startup, Jetson load transients and current/thermal ratings. Verify exact L1/L2, FET and capacitor specifications. The future NX plus carrier/peripherals and cascaded 3.3 V load is not qualified by a simple 5 A assumption.
+
+DEC03-09 | Sheet 04 | Rework
+Observed: The old motor-power sequencer is still exported. The new seven-IC common-rail circuit has not been captured.
+Next: Reuse one HC14, HC08, HC74, STWD100, MCP100, LTC6994-1 and LVC125. Follow the exact page 04 guide, rather than only renaming SAFETY_3V3.
+
+DEC03-10 | Sheet 04 | Remove
+Observed: Two HC74s, two HC14s, three HC08s, five timers, six NPN translators, AP2112 and unused analog/window parts remain.
+Next: Remove one surplus HC74, one HC14, two HC08s, four timers, all six old translator blocks, AP2112 and unused comparator/window parts. Retain only the parts and local passives used by the new circuit.
+
+DEC03-11 | Sheet 04 | Connect
+Observed: Both button headers and all STWD100 pins are open. MCP100 RESET1 and GND3 are open. Timer signal/programming pins and all four LVC125 outputs are open.
+Next: Wire NC STOP, separate NO ARM, POR, watchdog qualifier, manual latch and four separate output paths using the exact pin tables. Use LOGIC_3V3 throughout, with one local 100 nF bypass per retained IC.
+
+DEC03-12 | Sheet 04 | Connect
+Observed: The new MCU ready and health chain is not present. Old MAIN/STEER/READY dependencies remain.
+Next: PG9/pad 124 drives MCU_SAFETY_WDI through 1 kΩ; PG14/pad 129 drives MCU_RUN_OK_RAW through 1 kΩ to MCU_RUN_OK; STOP_LOOP_OK through 1 kΩ goes to ESTOP_STATUS at PF2/pad 12. Wire defaults and gate/latch pins as specified in the exact guide.
+
+DEC03-13 | Sheet 05 | Populate
+Observed: The monitoring sheet is completely blank.
+Next: Capture one common motherboard-feed current monitor, including the Jetson and all board regulators, following the new monitoring guide. No additional battery ADC, per-rail current monitors or fuel-gauge/percentage circuit is needed for the owner’s current scope. External motor/servo current is excluded.
+
+DEC03-14 | Sheet 06 | Populate
+Observed: The compute output/shutdown sheet is completely blank.
+Next: Complete the actual +12V/GND carrier output connector/harness and clean-shutdown interface for the selected carrier. A +12V converter net alone is not a finished Jetson harness. Emergency STOP leaves the computer powered.
+
+DEC03-15 | Sheet 07 | Connect
+Observed: All MCU supply, ground and local support pins remain open.
+Next: Connect all VDD/VSS, VDDA/VSSA/VREF+, backup-domain and USB supplies; add local bypass and separate VCAP capacitors. Complete NRST, BOOT0, SWD and a firmware-supported clock plan. The existing signal labels alone cannot power or program the MCU.
+
+DEC03-16 | Sheet 07 | Connect
+Observed: Page 04, monitoring, LED and ToF control/status GPIO connections remain unfinished.
+Next: Add PF0/10 SDA, PF1/11 SCL and any selected monitor alert; PF2/12 STOP status; PG9/124 WDI; PG14/129 ready; PG4/89, PG5/90, PG7/92 LED signals. Assign the remaining ToF XSHUT/GPIO1 functions explicitly with the firmware map.
+
+DEC03-17 | Sheet 08 | Add
+Observed: ETH_3V3A remains unfed.
+Next: Add a deliberate LOGIC_3V3 feed/filter and bulk. Microchip recommends a ferrite bead with bulk on both sides. Keep a distinct analog rail name behind the feed component.
+
+DEC03-18 | Sheet 08 | Keep / correct old guide
+Observed: C33, C34 and C35 are 10 nF. The earlier instruction to change them all to 100 nF was wrong.
+Next: Keep their 10 nF local bypass values: Microchip’s schematic checklist explicitly supports 0.01 µF or smaller. Add the required bulk. Keep C36 = 1 µF and C37 = 470 pF at VDDCR6, the internal 1.2 V core output, separate from 3.3 V.
+
+DEC03-19 | Sheet 08 | Complete / qualify
+Observed: R29 is a 4.7 kΩ PHY reset pulldown. U10 only shows 350 µH.
+Next: If retaining the pulldown, PE2/pad 1 must actively drive PHY_NRST HIGH after proper startup timing. Confirm the exact transformer MPN, ratio, isolation and pad map. Keep the reviewed straps, MDIO pull-up, 49.9 Ω shunts and separate 75 Ω cable terminations.
+
+DEC03-20 | Sheet 09 | Split
+Observed: All four drive header pin 5 nets still use the shared A50S_ESTOP_N label.
+Next: Use A50S_FL_ESTOP_N on U3, A50S_FR_ESTOP_N on U11, A50S_RR_ESTOP_N on U12 (BR), and A50S_RL_ESTOP_N on U13 (BL). Each comes from its own page 04 output; never join buffer outputs.
+
+DEC03-21 | Sheet 09 | Keep / change
+Observed: U15 pin 1 GND is now cleanly connected, but pin 2 still has SERVO_VPLUS.
+Next: Keep pin 1 signal GND and pin 3 STEER_PWM. Remove SERVO_VPLUS from pin 2 and mark it NC under the external servo/controller power scope.
+
+DEC03-22 | Sheet 09 | Add feeds
+Observed: ANGLE_3V3, IMU_3V3 and TOF_3V3 have no visible LOGIC_3V3 source feeds.
+Next: Add deliberate reviewed feed links/filters and local decoupling. Keep the existing daughterboard connector orders. Distinct supply flags do not connect automatically.
+
+DEC03-23 | Sheet 14 | Wire
+Observed: All six KT-0603R LEDs remain unwired and unannotated.
+Next: Wire three MCU status LEDs and 3.3 V / 5 V / 12 V indicators, each with its own series resistor. Keep unselected lighting loads DNP.
+
+DEC03-24 | Sheet All | Finish
+Observed: Several references remain CN?/P?/F?/U?/R?/C?/Q?/LED?, and loose page 04 objects remain outside the frame.
+Next: Annotate consistently, move retained circuitry inside its frame, and run native netlist/ERC plus footprint/rating/layout checks. Then test supply sequencing, handover, load response and the real controller stop path.
+
+MCU SUPPORT
+VDD | 17, 30, 39, 52, 62, 72, 84, 108, 121, 131, 144 | LOGIC_3V3, with a local 100 nF at each supply and appropriate bulk.
+VSS | 16, 38, 51, 61, 83, 94, 107, 120, 130 | GND.
+VSSA / VDDA / VREF+ | 31 / 33 / 32 | Analog ground and reviewed 3.3 V analog supply/reference with local decoupling.
+VBAT | 6 | Backup-domain supply. Use LOGIC_3V3 per ST when no backup source is fitted. Never connect the raw 4S car net VBAT here.
+VDD33USB / PDR_ON | 95 / 143 | Normal 3.3 V supply and internal POR/PDR scheme, per ST.
+VCAP | 71 and 106 | One 2.2 µF low-ESR capacitor from each pin to GND in internal-LDO mode. No external 3.3 V connection or load.
+NRST / BOOT0 | 25 / 138 | Complete the reset and boot-default networks.
+SWDIO / SWCLK | PA13 / 105; PA14 / 109 | Programming header with GND, 3.3 V reference and NRST.
+HSE, if selected | PH0 / 23; PH1 / 24 | Use the firmware-supported clock scheme; do not add an arbitrary crystal.
+
+CORRECTION
+Keep C33/C34/C35 at 10 nF per Microchip schematic checklist. The prior mandatory 100 nF replacement instruction was wrong. Add the missing feed/filter and bulk instead.
+
+MONITORING SCOPE
+One whole-motherboard current monitor including Jetson; external motors/controllers/servo power excluded. No added battery ADC, per-rail current-monitor array or state-of-charge/fuel-gauge circuit. See page-05-monitoring.html.
+
+PRIMARY SOURCES
+Microchip LAN8742A datasheet DS00001989A https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/DS_LAN8742_00001989A.pdf
+Microchip LAN8742 QFN schematic checklist SC471240 A https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/SupportingCollateral/LAN8742AQFNRevASchematicChecklist.pdf
+STM32H723 datasheet https://www.st.com/resource/en/datasheet/stm32h723zg.pdf
+TPSM863253 datasheet https://www.ti.com/lit/ds/symlink/tpsm863253.pdf
+LM5176 datasheet https://www.ti.com/lit/ds/symlink/lm5176.pdf

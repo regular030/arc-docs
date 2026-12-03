@@ -313,3 +313,13 @@ LATEST 17:40 PDF REVIEW
 current-schematic-review.html / .txt give exact keep/change/missing items.
 U6 VCC/P23LM is LM5176_VCC internal gate bias, not LOGIC_3V3/5V.
 PHY VDDCR is internal 1.2V, not 3.3V. MCU VBAT6 must never use pack VBAT.
+
+3 DECEMBER — CURRENT-ONLY MONITOR, OWNER-CONFIRMED
+Whole motherboard load INCLUDING Jetson; exclude external motor/servo harness.
+PF0 [10] PWR_I2C_SDA -> INA226 U501 pin4. PF1 [11] PWR_I2C_SCL -> U501 pin5.
+One4.7k pull-up from each bus line to LOGIC_3V3. U501 VS6=LOGIC_3V3/GND7.
+ALERT3 remains NC. No PWR_ALERT_1/PWR_GOOD/PWR_FAULT_1 source is generated here.
+Earlier BAT_V_AIN/PB0 and BAT_I_AIN/PB1 reservations are unused for this selected scope.
+One10mOhm shunt after Q3: LV_RUN_RAW -> R501 -> BOARD_PWR_RAW.
+Page02 raw-input feed labels move to BOARD_PWR_RAW; +12V/LOGIC_5V/LOGIC_3V3 load names stay.
+See page-05-monitoring.html and page-05-monitor-connections.json. Native capture/firmware not edited.

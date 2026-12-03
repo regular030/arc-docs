@@ -5,17 +5,17 @@
 </style>
 <h2>02 — keep the three board power rails</h2>
 <p>Keep the existing LM5176 12 V converter, LM5146 5 V converter and TPSM863253 fixed 3.3 V module. Removing the motor-power sheet does not remove the Jetson supply. This panel documents the connections between those blocks and corrects the 3.3 V module wiring; it does not replace the existing 12 V or 5 V power-stage design.</p>
-<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-label="LV_RUN_RAW supplies LM5176 twelve volt converter and separate LM5146 five volt converter. Twelve volts powers Jetson and TPSM863253 three point three volt module.">
+<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-label="BOARD_PWR_RAW supplies LM5176 twelve volt converter and separate LM5146 five volt converter. Twelve volts powers Jetson and TPSM863253 three point three volt module.">
 <text x="30" y="35" class="title">Rail connections after the sheet 01 RUN switch</text>
-<text x="30" y="105" class="net">LV_RUN_RAW</text><path d="M155 120H245M195 120V355H245" class="wire"/><circle cx="195" cy="120" r="5" class="dot"/>
+<text x="30" y="105" class="net">BOARD_PWR_RAW</text><path d="M155 120H245M195 120V355H245" class="wire"/><circle cx="195" cy="120" r="5" class="dot"/>
 <rect x="245" y="80" width="240" height="95" rx="8" class="box"/><text x="267" y="109" font-weight="700">KEEP LM5176</text><text x="267" y="136">12 V buck-boost converter</text><text x="267" y="159" class="small">power stage / current limit review</text><path d="M485 120H715M620 120V260H715" class="wire"/><circle cx="620" cy="120" r="5" class="dot"/><text x="530" y="100" class="net">+12V</text>
 <rect x="715" y="80" width="350" height="95" rx="8" class="box"/><text x="738" y="110" font-weight="700">JETSON + CARRIER LOADS</text><text x="738" y="138">NX, carrier, NVMe, Wi-Fi, cooler</text><text x="738" y="160" class="small">12 V output wiring / connector still needs rating check</text>
 <rect x="715" y="215" width="350" height="95" rx="8" class="box"/><text x="738" y="245" font-weight="700">TPSM863253RDXR · C30051679</text><text x="738" y="273">+12V in → LOGIC_3V3 out</text><text x="738" y="296" class="small">STM32 + PHY + sensors + logic</text>
 <rect x="245" y="315" width="240" height="95" rx="8" class="box"/><text x="267" y="345" font-weight="700">KEEP LM5146</text><text x="267" y="373">Separate 5 V buck converter</text><text x="267" y="397" class="small">existing power stage retained</text><path d="M485 355H715" class="wire"/><text x="530" y="335" class="net">LOGIC_5V</text><rect x="715" y="330" width="350" height="75" rx="8" class="box"/><text x="738" y="359">Board 5 V loads / reserved connectors</text><text x="738" y="384" class="small">Does not feed motors or steering power</text>
-<text x="30" y="459" font-weight="700">The 3.3 V module takes regulated +12V, never the 19 V wall rail.</text><text x="30" y="483" class="small">The TPSM863253 has a 17 V maximum recommended input; LV_RUN_RAW can be approximately 19 V on wall power.</text>
+<text x="30" y="459" font-weight="700">The 3.3 V module takes regulated +12V, never the 19 V wall rail.</text><text x="30" y="483" class="small">The TPSM863253 has a 17 V maximum recommended input; BOARD_PWR_RAW can be approximately 19 V on wall power.</text>
 </svg></div>
 <ol>
-<li><code>LV_RUN_RAW</code> from Q3’s source → existing LM5176 input and existing LM5146 input. Keep each converter’s local input capacitors on its own correct input net.</li>
+<li><code>BOARD_PWR_RAW</code> from Q3’s source → existing LM5176 input and existing LM5146 input. Keep each converter’s local input capacitors on its own correct input net.</li>
 <li>LM5176 output → <code>+12V</code>. This supplies the Jetson branch and TPSM863253 pin 1. Keep the exact same <code>+12V</code> label everywhere that is intentionally on this rail.</li>
 <li>LM5146 output → <code>LOGIC_5V</code>. Use this label on the 5 V feedback divider and output capacitors, as in the existing schematic.</li>
 <li>TPSM863253 output → <code>LOGIC_3V3</code>. Keep analog/sensor supply filters downstream where already specified. All three converter ground references join board <code>GND</code>.</li>

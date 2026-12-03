@@ -1,0 +1,31 @@
+PAGE 05 — WHOLE MOTHERBOARD CURRENT, INCLUDING JETSON
+3 December 2026. Proposed wiring; native CAD not edited.
+
+Page01: leave Q3 output/U4 OUT9 named LV_RUN_RAW. Do not connect monitor to U4 EN6/STOP.
+Page05: LV_RUN_RAW → R501 → BOARD_PWR_RAW. Never put both labels on the same wire.
+Page02: replace every raw-input LV_RUN_RAW label with BOARD_PWR_RAW, including LM5176 input/filter/enable network and LM5146 input/enable network. Keep their required input capacitors on the load side.
+Keep +12V → Jetson and TPSM863253 VIN unchanged; keep LOGIC_5V and LOGIC_3V3 load labels unchanged.
+Page07: PF0/pad10 PWR_I2C_SDA; PF1/pad11 PWR_I2C_SCL. Configure I2C2 with open-drain GPIO and normal3.3V domain.
+No BAT_V_AIN/BAT_I_AIN ADC circuit, fuel gauge, second monitor or extra alert wiring is required for this selected scope.
+
+U501 INA226AIDGSR C49851
+1 A1 → GND
+2 A0 → GND
+3 ALERT → NC — Leave unconnected; firmware polls current over I2C
+4 SDA → PWR_I2C_SDA — STM32 PF0 / pad 10; one 4.7 kΩ pull-up to LOGIC_3V3
+5 SCL → PWR_I2C_SCL — STM32 PF1 / pad 11; one 4.7 kΩ pull-up to LOGIC_3V3
+6 VS → LOGIC_3V3 — 100 nF directly to pin 7/GND
+7 GND → GND
+8 VBUS → BOARD_PWR_RAW — Direct load-side voltage input; no divider, no separate battery-sense block
+9 IN− → BOARD_I_SENSE_N — Through 10 Ω R503 to the load-side shunt pad
+10 IN+ → BOARD_I_SENSE_P — Through 10 Ω R502 to the source-side shunt pad
+
+R501 10 mΩ / 1% / 1 W C844901: LV_RUN_RAW ↔ BOARD_PWR_RAW; The only bridge carrying load current; wide power copper, Kelvin sense taps
+R502 10 Ω C22859: LV_RUN_RAW ↔ BOARD_I_SENSE_P; Sense trace only; tap source pad of R501
+R503 10 Ω C22859: BOARD_PWR_RAW ↔ BOARD_I_SENSE_N; Sense trace only; tap load pad of R501
+C501 100 nF / 50 V C14663: BOARD_I_SENSE_P ↔ BOARD_I_SENSE_N; Differential filter, directly between U501 pins 10 and 9; neither end goes to GND
+C502 100 nF / 50 V C14663: LOGIC_3V3 ↔ GND; Local supply bypass at U501 pins 6/7
+R504 4.7 kΩ C23162: LOGIC_3V3 ↔ PWR_I2C_SCL; One shared pull-up on the local monitor bus
+R505 4.7 kΩ C23162: LOGIC_3V3 ↔ PWR_I2C_SDA; One shared pull-up on the local monitor bus
+
+Calibration0x0800; signedcurrentregister0x04 *0.00025A. Address0x40. See HTML for layout, ratings and stock sources.

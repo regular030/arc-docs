@@ -1,0 +1,351 @@
+{
+  "reviewedOn": "2026-12-02",
+  "source": {
+    "file": "SCH_Motherboard_2026-12-02.pdf",
+    "exportLocalTime": "2026-12-02 17:40:25 America/Toronto",
+    "pdfPages": 10,
+    "sha256": "b6367eafb619c5aaf1f3cc36c0d783c56b578eb5fb96061ccd6fed04f090cad3"
+  },
+  "scope": "Visual review of the 10-page PDF plus datasheet comparison; native wiring not edited; no ERC, layout or load-test sign-off.",
+  "rails": [
+    [
+      "BOARD_BAT_IN_RAW",
+      "Raw 4S before F_BOARD",
+      "Rename the connector pin4 and input side of the battery fuse to this. Current PDF calls both VBAT."
+    ],
+    [
+      "VBAT",
+      "Protected 4S after F_BOARD",
+      "Put this name after the fuse, at U2 ANODE / battery FET source. Never connect this pack rail to STM32 VBAT pin 6."
+    ],
+    [
+      "WALL_19V_IN / VWALL",
+      "19V before / after F_WALL",
+      "New screw-terminal pin1 before fuse; protected VWALL after it. Pin 2 GND."
+    ],
+    [
+      "LV_OR_RAW",
+      "Battery/wall ORed raw voltage",
+      "Keep. U4 EN pin 6 is already connected here; do not change it to a logic rail."
+    ],
+    [
+      "LV_RUN_RAW",
+      "Q3 protected output, still raw voltage",
+      "Keep. This is not 12 V or 5 V."
+    ],
+    [
+      "+12V",
+      "U6 LM5176 regulated 12 V",
+      "Keep for Jetson and U29 VIN pin 1."
+    ],
+    [
+      "LOGIC_5V",
+      "U8 LM5146 regulated 5 V after L2",
+      "Keep separate from 3.3 V and internal VCC rails."
+    ],
+    [
+      "LOGIC_3V3",
+      "U29 TPSM863253 regulated 3.3 V",
+      "Feeds MCU VDD, retained sheet 04 logic and reviewed sensor/PHY distribution."
+    ],
+    [
+      "ANGLE_3V3 / IMU_3V3 / TOF_3V3",
+      "Named 3.3 V distribution branches",
+      "Keep names if separated by feed links/filters. Their source feed is missing in this PDF."
+    ],
+    [
+      "ETH_3V3A",
+      "PHY analog 3.3 V branch",
+      "Keep the name; add a deliberate LOGIC_3V3 feed/filter and local caps."
+    ],
+    [
+      "LM5176_VCC",
+      "U6 internal gate-driver bias domain",
+      "Rename generic VCC/P23LM together. Do not replace with LOGIC_3V3/5V."
+    ],
+    [
+      "LM5146_VCC",
+      "U8 internal gate-driver bias domain",
+      "Optional unique label on VCC pin 14. Keep C41; never join to other VCC domains."
+    ],
+    [
+      "PHY_VDDCR",
+      "LAN8742A internal 1.2 V core output",
+      "Keep C36/C37 at U9 pin 6. Never connect to 3.3 V."
+    ],
+    [
+      "LOGIC_PWR_OK",
+      "MCP100 reset/status OUTPUT",
+      "Rename SAFETY_PWR_OK and all its retained consumers together. It is not a power rail."
+    ],
+    [
+      "REF_2V5",
+      "Optional 2.5 V reference",
+      "Only retain/add if an actual analog voltage-window function is selected. Never rename it to 3.3 V."
+    ]
+  ],
+  "issues": [
+    {
+      "sheet": "00",
+      "action": "ADD",
+      "where": "System overview",
+      "what": "Currently blank. Add the actual battery/wall → raw OR/protection → 12 V / 5 V / 3.3 V diagram, external motor-power boundary and links to stop/heartbeat functions."
+    },
+    {
+      "sheet": "01",
+      "action": "KEEP",
+      "where": "U2/U4/Q1/Q2/Q3,R1/R2,C7/C8/C9",
+      "what": "Keep the input ORing/protection topology. U4 pin 6 is already on LV_OR_RAW and R3 is already removed. Sheet 03 is already gone; do not rebuild it."
+    },
+    {
+      "sheet": "01",
+      "action": "REMOVE",
+      "where": "Unwired U5 and R4=15kΩ",
+      "what": "Delete the isolated whole-board OFF-latch proposal and obsolete LV_RUN_EN label. It no longer performs the requested emergency braking function."
+    },
+    {
+      "sheet": "01",
+      "action": "CHANGE",
+      "where": "CN? four-pin battery input and battery fuse",
+      "what": "Keep the exact XH C7429634,pin 1 GND, pins 2/3 NC, pin 4 raw 4S. Rename raw input BOARD_BAT_IN_RAW; name the fused side VBAT. Mark pins 2/3 NC and annotate connector/fuse designators."
+    },
+    {
+      "sheet": "01",
+      "action": "ADD",
+      "where": "J_WALL",
+      "what": "Use a 2-position screw terminal C8465: pin 1 WALL_19V_IN→F_WALL→VWALL; pin 2 GND. The wall connector is not present in this PDF."
+    },
+    {
+      "sheet": "01",
+      "action": "REVIEW",
+      "where": "Existing 0997015.WXN / AF2-10.0V125TM fuses; missing TVS",
+      "what": "Do not accept existing 15 A / 10 A ratings as validated for this branch. The 2 A XH path cannot support the full future NX load. Fuses/TVS and cable coordination remain TBC; no TVS is shown."
+    },
+    {
+      "sheet": "02",
+      "action": "KEEP",
+      "where": "U6 LM5176, U8 LM5146, U29 TPSM863253",
+      "what": "Visible converter interconnects are largely consistent with the controller pin functions. Keep power FETs, shunts, bootstrap, feedback and compensation networks; they are board regulators, not the deleted motor-power stage."
+    },
+    {
+      "sheet": "02",
+      "action": "CHANGE",
+      "where": "U6 VCC/P23LM domain",
+      "what": "Rename the complete internal bias domain LM5176_VCC, including both aliases, C13, D1/D2 bootstrap feed and R5 PGOOD pullup. Do not connect R5’s existing PGOOD node directly to 3.3 V STM32."
+    },
+    {
+      "sheet": "02",
+      "action": "KEEP",
+      "where": "U8 VCC pin 14 / C41; U29 pin map",
+      "what": "U8 VCC is a separate internal bias output. U29 VIN pin 1=+12V,VOUT pin 3 / VOS pin 7=LOGIC_3V3,PGND pin 4 → GND,SW pin 2 / PG pin 5 NC,EN pin 6 = 68k / 27k divider. Do not add an external inductor/output-divider or rewire its correct input."
+    },
+    {
+      "sheet": "02",
+      "action": "REVIEW",
+      "where": "12 V output C27–C31 and compensation",
+      "what": "Only 5 × 4.7 µF = 23.5 µF nominal is shown. The copied TI 12 V / 6 A example uses a much larger output bank. Recalculate effective capacitance, loop stability and Jetson transient response; do not assume the copied compensation is validated or blindly add the example bulk."
+    },
+    {
+      "sheet": "02",
+      "action": "REVIEW",
+      "where": "L1/L2, capacitors, power FET substitutions/current limits",
+      "what": "Printed inductance alone is insufficient. Verify exact parts, Isat/RMS, DCR, voltage/DC bias/ripple and thermal margin. The future NX load exceeds a simple 5 A / 12 V budget once carrier/peripherals/cascaded 3.3 V loads are counted."
+    },
+    {
+      "sheet": "04",
+      "action": "REMOVE",
+      "where": "AP2112 at right + regulator-only capacitors",
+      "what": "The input is not fed and EN is floating in this PDF. Remove the obsolete regulator before connecting retained consumers to LOGIC_3V3. Do not parallel it with U29 by renaming outputs. TPS7A1601 is not placed: do not add the retired proposal."
+    },
+    {
+      "sheet": "04",
+      "action": "CHANGE",
+      "where": "Retained supply/reset labels",
+      "what": "SAFETY_3V3→LOGIC_3V3; retained 5 V auxiliary consumers→LOGIC_5V; SAFETY_PWR_OK→LOGIC_PWR_OK. Keep local IC bypass. REF_2V5 stays 2.5 V if actually required."
+    },
+    {
+      "sheet": "04",
+      "action": "REMOVE",
+      "where": "Old READY / precharge / DRIVE cut / STEER cut functions",
+      "what": "Remove functions based on MAIN_Q,STEER_Q,READY_QUAL,PC_NOT_TIMEOUT,PRECHARGE_EN_LOGIC,POWER_STAGE_RUNNING and the old motor switch enables. The upper-left HC74 also contains retained ARM / STOP logic: do not delete its whole package blindly."
+    },
+    {
+      "sheet": "04",
+      "action": "REVIEW",
+      "where": "Five LTC6994 timers, HC08/HC14/HC74 network",
+      "what": "All five timers have IN/OUT/SET/DIV floating; only supplies are wired. None is identified as WDQUAL in the PDF. Remove four motor-power timer functions and rewire one watchdog qualifier plus one HC14/HC08/HC74 network using page-04-exact-wiring.html and page-04-exact-connections.json. The independently reviewed internal proposal is defined; native capture, bench tests and receiving-controller qualification remain open. Do not tie missing old permission inputs HIGH."
+    },
+    {
+      "sheet": "04",
+      "action": "CONNECT",
+      "where": "STWD100 above the A3 frame",
+      "what": "Currently wholly unwired in the PDF. Proposed wiring: pin 5 VCC→LOGIC_3V3; pins 2 GND / 3 EN_N→GND; pin 4 WDI→MCU_SAFETY_WDI_SENSE from PG9/pad124 through 1 kOhm, with 10 kOhm pulldown; pin 1 WDO_N→WD_OK with 10 kOhm pullup and 100 nF local bypass. Remove the old NPN WDI translator. Use the defined POR-gated qualifier and stop logic in page-04-exact-wiring.html; retry-HIGH pulses must not restore permission."
+    },
+    {
+      "sheet": "04",
+      "action": "CONNECT",
+      "where": "MCP100, placed NPNs, 74LVC125",
+      "what": "MCP100 VSS pin 3 / RESET pin 1 are open in the PDF: connect pin 3 GND, pin 2 LOGIC_3V3, pin 1 LOGIC_PWR_OK. All six placed NPN collectors lack outgoing connections/labels; remove these former safety-domain translators for the common-3.3-V proposal. LVC125 Y pins3/6/8/11 are open: wire four separate outputs, each through 100 Ohm with connector-side 10 kOhm pulldown, never tied together. HEALTH_OK inversion drives all /OE inputs with a 10 kOhm pullup. Exact internal gates/defaults are now proposed in page-04-exact-connections.json; startup, receiver and bench qualification remain open."
+    },
+    {
+      "sheet": "04",
+      "action": "CONNECT",
+      "where": "NC STOP and ARM headers; STM32 health/heartbeat",
+      "what": "Two 2-pin headers are unwired in the PDF. Capture the defined NC STOP and NO ARM circuits in page-04-exact-wiring.html. STOP_LOOP_OK→1 kOhm→ESTOP_STATUS PF2/pad12 is healthy HIGH/stopped LOW; MCU_SAFETY_WDI is PG9/pad124; proposed MCU_RUN_OK_RAW PG14/pad129→1 kOhm→MCU_RUN_OK has 10 kOhm pulldown. Existing Ethernet carries fresh application heartbeat; no extra connector. Manual re-arm/heartbeat/WDI firmware and actual-controller input integration remain unfinished."
+    },
+    {
+      "sheet": "04",
+      "action": "DO NOT ADD",
+      "where": "Loose LM2903B / absent REF3325",
+      "what": "Comparator above the frame is not wired as a working window checker; no REF3325 is present. Remove / leave DNP if it served only retired stage window. Do not add a reference just because the old guide listed one. Retaining a voltage window requires a deliberate 5 V powered design/threshold review."
+    },
+    {
+      "sheet": "05",
+      "action": "MISSING",
+      "where": "Battery/rail monitoring sheet",
+      "what": "Blank. Choose minimum actual board diagnostics; a board-branch current monitor does not measure motors or whole-pack SOC. No direct raw battery → STM32 ADC connection. Input scaling/off-state protection and any monitor IC remain TBC."
+    },
+    {
+      "sheet": "06",
+      "action": "MISSING",
+      "where": "Compute output/shutdown sheet",
+      "what": "Blank. The 12 V converter output alone is not a completed Jetson harness. Add the reviewed 12 V / GND output interface for the actual carrier, load budget and required clean shutdown/control. Do not route emergency STOP to an abrupt Jetson power cut."
+    },
+    {
+      "sheet": "07",
+      "action": "CONNECT",
+      "where": "U1 all VDD/VSS/analog/USB supplies",
+      "what": "All these supply pins are currently open. Complete power/ground, local bypass, VCAP, backup domain, reset, boot and SWD before treating the signal wiring as usable. See exact pin checklist below."
+    },
+    {
+      "sheet": "07",
+      "action": "CONNECT",
+      "where": "Stop/status/LED/control reservations",
+      "what": "PF2 ESTOP_STATUS, PG9 MCU_SAFETY_WDI and PG4/PG5/PG7 LED labels are not connected in this PDF. Check GPIO assignment/firmware for every still-open ToF XSHUT / GPIO1 and any arming output; do not invent a working pin map from unassigned labels."
+    },
+    {
+      "sheet": "08",
+      "action": "ADD",
+      "where": "LOGIC_3V3→ETH_3V3A source feed",
+      "what": "No feed is shown. Keep a distinct ETH_3V3A rail behind a reviewed filter/link. Supply flags with different names do not join themselves."
+    },
+    {
+      "sheet": "08",
+      "action": "KEEP",
+      "where": "C33/C34/C35",
+      "what": "Correction issued 3 December 2026: keep the existing 10 nF local bypass capacitors. Microchip’s LAN8742 schematic checklist specifies 0.01 µF or smaller at VDDIO, VDD1A and VDD2A. The earlier instruction to replace these with 100 nF is withdrawn. Complete the missing analog supply feed and bulk instead. Keep C36 = 1 µF / C37 = 470 pF on VDDCR pin 6, not 3.3 V; retain the MDIO pullup and configuration straps.",
+      "source": {
+        "title": "Microchip LAN8742 QFN schematic checklist, page 6",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/SupportingCollateral/LAN8742AQFNRevASchematicChecklist.pdf"
+      }
+    },
+    {
+      "sheet": "08",
+      "action": "REVIEW",
+      "where": "PHY_NRST/R29 and U10",
+      "what": "R29 is a 4.7k reset pulldown, not MDIO. STM32 must actively drive reset HIGH; open-drain reset needs a pullup. U10 only prints 350 µH: verify the actual Ethernet 1:1 transformer MPN / pin map. Keep 49.9 Ω / 75 Ω terminations and high-voltage C3 unless exact part review changes them."
+    },
+    {
+      "sheet": "09",
+      "action": "CHANGE",
+      "where": "Four motor connector pin5 STOP labels",
+      "what": "All four currently use A50S_ESTOP_N. For the planned four driver outputs rename separately A50S_FL_ESTOP_N,A50S_FR_ESTOP_N,A50S_RL_ESTOP_N,A50S_RR_ESTOP_N; qualify actual controller contact/level/brake firmware before cable release."
+    },
+    {
+      "sheet": "09",
+      "action": "CHANGE",
+      "where": "U15 Trampa servo header",
+      "what": "Pin 1 GND signal reference stays. Remove SERVO_VPLUS from pin 2 and mark NC. Pin 3 STEER_PWM stays. Servo/controller load power comes through external harness."
+    },
+    {
+      "sheet": "09",
+      "action": "ADD",
+      "where": "ANGLE_3V3 / IMU_3V3 / TOF_3V3 source feeds",
+      "what": "Header pinouts match the stated daughterboard order, but their named 3.3 V rails have no source feed in this PDF. Connect each from LOGIC_3V3 by a reviewed link/filter; C21189 is an optional 0 Ω link candidate with checked stock, not proof of branch current rating."
+    },
+    {
+      "sheet": "14",
+      "action": "ADD",
+      "where": "Six unwired KT-0603R LEDs",
+      "what": "Wire three MCU status LEDs and three 3.3 V / 5 V / 12 V rail indicators using the existing sheet 14 guide. Include each series resistor; no LED directly across a supply. Unselected lighting driver/header stays DNP."
+    },
+    {
+      "sheet": "ALL",
+      "action": "FINISH",
+      "where": "Annotation, sheet frame, netlist/ERC and layout",
+      "what": "Most sheet 04 parts and some sheet 01/14 parts still have U?/R?/C?/Q?/LED?. Assign unique designators; move retained objects inside the A3 frame. Export a fresh netlist/ERC and check all cross-sheet nets, power pin mapping, footprints/ratings and PCB return/current layout. This review does not certify fabrication readiness."
+    }
+  ],
+  "mcuPowerPins": [
+    [
+      "VDD",
+      "17,30,39,52,62,72,84,108,121,131,144",
+      "LOGIC_3V3 with local 100 nF at each supply and appropriate bulk."
+    ],
+    [
+      "VSS",
+      "16,38,51,61,83,94,107,120,130",
+      "GND."
+    ],
+    [
+      "VSSA",
+      "31",
+      "Analog ground return to GND with suitable layout."
+    ],
+    [
+      "VDDA / VREF+",
+      "33 / 32",
+      "Reviewed analog 3.3 V supply/reference connection and local decoupling; not raw battery."
+    ],
+    [
+      "VBAT",
+      "6",
+      "Backup-domain supply. If no separate backup source, connect per ST recommendation to VDD / LOGIC_3V3 with decoupling. NEVER the raw 4S net VBAT."
+    ],
+    [
+      "VDD33USB",
+      "95",
+      "Supply per ST even when USB is unused; not the USB 5 V VBUS."
+    ],
+    [
+      "PDR_ON",
+      "143",
+      "Tie appropriately for normal internal POR/PDR operation; do not leave floating."
+    ],
+    [
+      "VCAP",
+      "71 and106",
+      "Internal LDO mode: one 2.2 µF low-ESR capacitor per pin to GND per ST; no external 3.3 V load here. Candidate C23630 requires an effective capacitance / ESR check."
+    ],
+    [
+      "NRST / BOOT0",
+      "25 / 138",
+      "Complete reset and boot-default network."
+    ],
+    [
+      "SWDIO / SWCLK",
+      "PA13/pad105 / PA14/pad109",
+      "Add a programming header with GND, 3.3 V reference and NRST."
+    ],
+    [
+      "MCU clock",
+      "PH0/pad23,PH1/pad24 if HSE is selected",
+      "Select a firmware-supported clock source; do not add a crystal blindly."
+    ]
+  ],
+  "page04Paragraph": "This sheet provides the intended emergency-stop and watchdog interface for the car. A healthy normally closed stop loop, fresh Jetson application/operator heartbeat received over Ethernet, valid operating conditions and a qualified external watchdog monitoring the STM32 control loop are required to permit motion. Pressing STOP, opening the stop loop, losing a heartbeat, failing a required condition or losing the STM32 watchdog pulses requests controlled braking at all four drive controllers and blocks further drive commands. The Jetson, STM32, sensors and motor-controller power remain available during braking. Motion stays inhibited until the required checks pass and the operator deliberately re-arms the system; restoring power, releasing the button or receiving heartbeats alone must not restart the car.",
+  "nativeSnapshot": {
+    "path": "easyeda/ARC Motherboard.eprj2",
+    "bytes": 5750784,
+    "sha256": "ceaeff8fc6ee05d549a929726693c914532e95570368baf6849487099d79e647",
+    "status": "Owner saved file uploaded without circuit edits; SQLite quick_check ok; PDF review is not native ERC"
+  },
+  "guidanceCorrections": [
+    {
+      "issuedOn": "2026-12-03",
+      "where": "C33/C34/C35",
+      "note": "Recommendations corrected after manufacturer checklist verification; reviewed source remains the 2 December PDF.",
+      "source": "https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/SupportingCollateral/LAN8742AQFNRevASchematicChecklist.pdf"
+    }
+  ]
+}

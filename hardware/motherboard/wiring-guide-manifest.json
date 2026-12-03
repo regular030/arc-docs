@@ -1,5 +1,5 @@
 {
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-03",
   "status": "Current owner sync/LV scope; motor-power inventory archived",
   "scope": "motherboard-scope.json",
   "activeGuides": [
@@ -23,7 +23,11 @@
     "page-04-exact-connections.json",
     "page-04-exact-parts.json",
     "page-04-logic-verification.txt",
-    "remaining-sheets-wiring.html"
+    "remaining-sheets-wiring.html",
+    "page-05-monitoring.txt",
+    "page-05-monitor-connections.json",
+    "page-05-monitor-review.txt",
+    "schematic-review-2026-12-03.html"
   ],
   "motorPowerOnBoard": false,
   "motorResistorsOnBoard": false,
@@ -172,5 +176,7 @@
   "sheet04Braking": "page-04-braking.html",
   "archivedAuxiliarySupply": "page-04-supply.html",
   "latestSchematic": "SCH_Motherboard_2026-12-02.pdf",
-  "page04InternalCircuit": "Concrete independently reviewed proposal; native capture, physical tests and receiver qualification unfinished"
+  "page04InternalCircuit": "Concrete independently reviewed proposal; native capture, physical tests and receiver qualification unfinished",
+  "currentReview": "current-schematic-review.html",
+  "monitoring": "One whole-motherboard feed current monitor, including Jetson; no pack gauge/extra battery ADC"
 }

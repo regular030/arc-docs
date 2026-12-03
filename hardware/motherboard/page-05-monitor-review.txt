@@ -1,0 +1,60 @@
+INDEPENDENT REVIEW — SINGLE MOTHERBOARD INPUT MONITOR
+3 December 2026
+
+Verdict
+The proposed circuit is consistent with the current primary INA226 datasheet for a single on-board measurement of the load current, load-side input voltage and input power feeding the Jetson and motherboard converters. It is suitable as a concrete schematic-entry proposal. It does not qualify the input connector, fuse, shunt temperature, PCB power routing or actual transient environment. No native CAD or firmware was changed by this review.
+
+Primary references
+TI INA226 SBOS547C, revised August2026:
+https://www.ti.com/lit/ds/symlink/ina226.pdf
+Pin table4-1, filtering6.4.2/Figure6-3, calibration6.5, address table6-2, power supply8.3 and Kelvin layout8.4.
+Vishay WSL datasheet30100, revised20November2026:
+https://www.vishay.com/docs/30100/wsl.pdf
+The WSL2512 family includes the proposed10mΩ1%1W shunt; actual dissipation/derating and layout still need application verification. JLC code/stock identity is separately checked by the parent task.
+
+Package/pin review — INA226AIDGSR, DGS/VSSOP10
+1 A1 ->GND
+2 A0 ->GND
+3 ALERT ->NC with an explicit no-connect marker; firmware polls I2C. No PE5 wire or alert pull-up.
+4 SDA ->PWR_I2C_SDA, PF0/pad10,4.7k pull-up toLOGIC_3V3
+5 SCL ->PWR_I2C_SCL, PF1/pad11,4.7k pull-up toLOGIC_3V3
+6 VS ->LOGIC_3V3, with local100nF directly to pin7/GND
+7 GND ->GND
+8 VBUS ->BOARD_PWR_RAW directly, sensed at the load side of the shunt
+9 IN- ->10Ω ->Kelvin load-side shunt pad/BOARD_PWR_RAW
+10 IN+ ->10Ω ->Kelvin source-side shunt pad/LV_RUN_RAW
+100nF differential capacitor directly between chip-side IN+10 and IN-9.
+These physical pins agree with TI table4-1. STM32 reservations agree with the existing local net map; actual firmware AF/bus setup remains to implement.
+
+Measurement path
+Page01 Q3 output remains LV_RUN_RAW. The10mΩ shunt is the sole operating-load power bridge from LV_RUN_RAW to new BOARD_PWR_RAW. All page02 converter input supply and enable/divider/bias/capacitor feeds formerly on LV_RUN_RAW must use BOARD_PWR_RAW. In particular, include the LM5176 input network as well as LM5146 input network. The3.3V converter remains downstream of the regulated12V supply and is therefore measured through the12V converter input. No motor or servo power is routed into this shunt.
+Do not leave any old LV_RUN_RAW power label attached to a page02 load-side feed: a same-name net bypasses the shunt without an obvious drawn wire. Do not rename page01 Q3/LM74800 source/protection nodes to the load-side name.
+This captures the downstream operating loads and converter losses. Tiny protection-controller current or leakage drawn upstream of the shunt is outside this load measurement; do not describe it as a whole-pack current monitor. No battery state-of-charge or separate ADC divider is implied.
+
+Direct VBUS / sequencing
+Direct VBUS8 ->BOARD_PWR_RAW is appropriate. TI's example places VBUS at the load side, and its layout calls for connection to the power rail. Keep VBUS on the unfiltered load rail rather than the IN- chip node behind its10Ω resistor, so VBUS input current does not create an avoidable differential-sense error.
+The analog inputs and VBUS can see the specified0–36V bus with VS off: TI6.3.1 states independent sequencing and8.3 explicitly permits the full input range regardless of supply power. This removes the powered-off ADC-divider issue from this proposal.
+Digital pins are a separate matter: SCL absolute maximum follows VS+0.3V. Supplying the INA226 and both bus pull-ups from the same LOGIC_3V3 domain as the STM32 is appropriate; do not add5V or an independently always-on bus pull-up. Software GPIO configuration must remain open-drain and must not drive the bus HIGH through a separate supply.
+
+Filter / digital pull-ups
+Two equal10Ω resistors and0.1µF differential capacitance match TI6.4.2's low-resistance filter guidance (10Ω or less and0.1–1µF). The differential RC time constant is nominal20Ω*100nF=2µs, pole approximately79.6kHz. Place these at the INA input pins, with Kelvin traces from shunt pads. Do not insert the10Ω resistors in the actual board power path.
+4.7k pull-ups are a reasonable local-bus starting choice. Verify real bus capacitance/rise time at the selected I2C speed; do not duplicate pull-ups unnecessarily if the same monitor bus is expanded.
+ALERT is an optional open-drain output and may remain unconnected when unused (TI layout Figure8-4 explicitly permits this). Add a no-connect marker at pin3. Poll measurements/status over I2C instead. No alert pull-up, PE5 wire or alert-dependent protection is fitted.
+
+Address and calibration arithmetic
+A1=GND,A0=GND gives7-bit0x40. Do not confuse this with an8-bit address byte including R/W.
+Rshunt=0.010Ω. Current_LSB=0.000250A/bit.
+CAL=0.00512/(0.000250*0.010)=2048=0x0800, written to register05h.
+Power_LSB=25*Current_LSB=0.00625W/bit.
+Shunt-voltage LSB=2.5µV; bus-voltage LSB=1.25mV.
+Positive signed-current register maximum32767*0.000250=8.19175A; negative minimum-8.192A. This is the measurement full scale, not an approved continuous branch current or connector rating.
+At5A the nominal shunt drop is50mV and dissipation0.25W. At8A it is80mV and0.64W. Near positive full scale it is about0.671W. The1W nameplate requires its specified ambient/termination/PCB conditions and derating; verify thermal rise and startup/inrush pulse energy. The1% shunt tolerance dominates the ideal IC gain accuracy until calibrated against a known load.
+Read current/power only after calibration is written; both registers otherwise remain zero. Select conversion/averaging settings for the actual telemetry rate and observe stale/error status; no firmware was implemented in this review.
+
+Limits remaining
+Keep the upstream page01 transient/fuse/connector review open. INA recommended bus range is0–36V; its40V absolute maximum is not a normal operating target. The filter resistors do not eliminate the need to control supply/harness transients.
+The required existing2A XH cable still does not qualify the future full NX-plus-peripherals battery load. Choosing an8.19A measurement span must not imply that the cable, fuse or PCB is approved for that current.
+The monitor is telemetry only. It does not implement emergency stopping, a power disconnect, battery protection or whole-pack percentage.
+
+Final simplified inventory:8 placements across5 unique JLC codes:1 INA226,1 shunt,2 matching10ohm filters,2 matching4.7k I2C pull-ups,2 matching100nF capacitors (differential filter and VS bypass). ALERT is NC. No separate voltage sensor, battery percentage gauge or ADC divider is added. VBUS8 remains directly on BOARD_PWR_RAW as the INA226's native bus input.
+

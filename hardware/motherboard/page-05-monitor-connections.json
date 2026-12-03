@@ -1,0 +1,245 @@
+{
+  "updatedOn": "2026-12-03",
+  "status": "Concrete proposed current-only capture circuit; independent design review complete, native capture and hardware verification pending",
+  "ownerScope": "Whole motherboard input including Jetson, MCU, PHY and remote sensor supply loads; excludes externally powered motor/servo branches",
+  "nativeSchematicEdited": false,
+  "location": "After Q3 protected output and before both raw-input converters on page 02",
+  "sourceNet": "LV_RUN_RAW",
+  "loadNet": "BOARD_PWR_RAW",
+  "note": "Input protection controller quiescent currents and Q3 losses are upstream of the measurement; the indicated value is total downstream load-feed current",
+  "supply": "LOGIC_3V3",
+  "monitor": {
+    "ref": "U501",
+    "code": "C49851",
+    "mpn": "INA226AIDGSR",
+    "address7bit": "0x40",
+    "pins": [
+      {
+        "pin": 1,
+        "name": "A1",
+        "net": "GND"
+      },
+      {
+        "pin": 2,
+        "name": "A0",
+        "net": "GND"
+      },
+      {
+        "pin": 3,
+        "name": "ALERT",
+        "net": "NC",
+        "note": "Leave unconnected; firmware polls current over I2C"
+      },
+      {
+        "pin": 4,
+        "name": "SDA",
+        "net": "PWR_I2C_SDA",
+        "note": "STM32 PF0 / pad 10; one 4.7 kΩ pull-up to LOGIC_3V3"
+      },
+      {
+        "pin": 5,
+        "name": "SCL",
+        "net": "PWR_I2C_SCL",
+        "note": "STM32 PF1 / pad 11; one 4.7 kΩ pull-up to LOGIC_3V3"
+      },
+      {
+        "pin": 6,
+        "name": "VS",
+        "net": "LOGIC_3V3",
+        "note": "100 nF directly to pin 7/GND"
+      },
+      {
+        "pin": 7,
+        "name": "GND",
+        "net": "GND"
+      },
+      {
+        "pin": 8,
+        "name": "VBUS",
+        "net": "BOARD_PWR_RAW",
+        "note": "Direct load-side voltage input; no divider, no separate battery-sense block"
+      },
+      {
+        "pin": 9,
+        "name": "IN−",
+        "net": "BOARD_I_SENSE_N",
+        "note": "Through 10 Ω R503 to the load-side shunt pad"
+      },
+      {
+        "pin": 10,
+        "name": "IN+",
+        "net": "BOARD_I_SENSE_P",
+        "note": "Through 10 Ω R502 to the source-side shunt pad"
+      }
+    ]
+  },
+  "passives": [
+    {
+      "ref": "R501",
+      "code": "C844901",
+      "value": "10 mΩ / 1% / 1 W",
+      "a": "LV_RUN_RAW",
+      "b": "BOARD_PWR_RAW",
+      "use": "The only bridge carrying load current; wide power copper, Kelvin sense taps"
+    },
+    {
+      "ref": "R502",
+      "code": "C22859",
+      "value": "10 Ω",
+      "a": "LV_RUN_RAW",
+      "b": "BOARD_I_SENSE_P",
+      "use": "Sense trace only; tap source pad of R501"
+    },
+    {
+      "ref": "R503",
+      "code": "C22859",
+      "value": "10 Ω",
+      "a": "BOARD_PWR_RAW",
+      "b": "BOARD_I_SENSE_N",
+      "use": "Sense trace only; tap load pad of R501"
+    },
+    {
+      "ref": "C501",
+      "code": "C14663",
+      "value": "100 nF / 50 V",
+      "a": "BOARD_I_SENSE_P",
+      "b": "BOARD_I_SENSE_N",
+      "use": "Differential filter, directly between U501 pins 10 and 9; neither end goes to GND"
+    },
+    {
+      "ref": "C502",
+      "code": "C14663",
+      "value": "100 nF / 50 V",
+      "a": "LOGIC_3V3",
+      "b": "GND",
+      "use": "Local supply bypass at U501 pins 6/7"
+    },
+    {
+      "ref": "R504",
+      "code": "C23162",
+      "value": "4.7 kΩ",
+      "a": "LOGIC_3V3",
+      "b": "PWR_I2C_SCL",
+      "use": "One shared pull-up on the local monitor bus"
+    },
+    {
+      "ref": "R505",
+      "code": "C23162",
+      "value": "4.7 kΩ",
+      "a": "LOGIC_3V3",
+      "b": "PWR_I2C_SDA",
+      "use": "One shared pull-up on the local monitor bus"
+    }
+  ],
+  "parts": [
+    {
+      "code": "C49851",
+      "mpn": "INA226AIDGSR",
+      "title": "INA226AIDGSR",
+      "manufacturer": "TI(德州仪器)",
+      "available": 42162,
+      "source": "https://jlcpcb.com/partdetail/part/C49851",
+      "checkedAt": "2026-12-03T14:45:22.164Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/587048691be84419bc32dd6c1defb287",
+      "footprintUrl": "https://easyeda.com/component/118a205096a1444195e08feff716c648",
+      "footprintName": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "libraryFound": true,
+      "quantity": 1
+    },
+    {
+      "code": "C844901",
+      "mpn": "WSL2512R0100FEA",
+      "title": "WSL2512R0100FEA",
+      "manufacturer": "VISHAY(威世)",
+      "available": 16234,
+      "source": "https://jlcpcb.com/partdetail/part/C844901",
+      "checkedAt": "2026-12-03T14:45:22.085Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/fc89f3a6fea14feb823237da54e7d43c",
+      "footprintUrl": "https://easyeda.com/component/fb95bdea7e4c47178f8936f7bcf0994e",
+      "footprintName": "R2512",
+      "libraryFound": true,
+      "quantity": 1
+    },
+    {
+      "code": "C22859",
+      "mpn": "0603WAF100JT5E",
+      "title": "0603WAF100JT5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "available": 3389412,
+      "source": "https://jlcpcb.com/partdetail/part/C22859",
+      "checkedAt": "2026-12-03T14:45:23.532Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/ef94a8d58c234b61620afe16d965b8a7",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "quantity": 2
+    },
+    {
+      "code": "C14663",
+      "mpn": "CC0603KRX7R9BB104",
+      "title": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "available": 14866960,
+      "source": "https://jlcpcb.com/partdetail/part/C14663",
+      "checkedAt": "2026-12-03T14:45:23.607Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/154b66255b01a09bf1c88bb1ea89be78",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "libraryFound": true,
+      "quantity": 2
+    },
+    {
+      "code": "C23162",
+      "mpn": "0603WAF4701T5E",
+      "title": "0603WAF4701T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "available": 13218315,
+      "source": "https://jlcpcb.com/partdetail/part/C23162",
+      "checkedAt": "2026-12-03T14:45:23.605Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/0e9af40e10eb0954509ee99672d67d03",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "quantity": 2
+    }
+  ],
+  "firmware": {
+    "currentLSB_A": 0.00025,
+    "shuntOhms": 0.01,
+    "calibrationRegister": "0x05",
+    "calibrationValue": 2048,
+    "calibrationHex": "0x0800",
+    "currentRegister": "0x04",
+    "currentRegisterType": "signed 16-bit",
+    "currentFormula": "current_A = signed(current_register) * 0.00025",
+    "positiveFullScaleA": 8.19175,
+    "negativeFullScaleA": -8.192,
+    "alert": "Not connected; no automatic current-limit/shutdown is implemented",
+    "note": "Program calibration after every power-up; nominal zero current/power registers before calibration are not evidence of zero load. Poll a completed conversion; sampling rate and thresholds remain firmware choices."
+  },
+  "crossSheetEdits": [
+    "Page01: leave Q3 output/U4 OUT9 named LV_RUN_RAW. Do not connect monitor to U4 EN6/STOP.",
+    "Page05: LV_RUN_RAW → R501 → BOARD_PWR_RAW. Never put both labels on the same wire.",
+    "Page02: replace every raw-input LV_RUN_RAW label with BOARD_PWR_RAW, including LM5176 input/filter/enable network and LM5146 input/enable network. Keep their required input capacitors on the load side.",
+    "Keep +12V → Jetson and TPSM863253 VIN unchanged; keep LOGIC_5V and LOGIC_3V3 load labels unchanged.",
+    "Page07: PF0/pad10 PWR_I2C_SDA; PF1/pad11 PWR_I2C_SCL. Configure I2C2 with open-drain GPIO and normal3.3V domain.",
+    "No BAT_V_AIN/BAT_I_AIN ADC circuit, fuel gauge, second monitor or extra alert wiring is required for this selected scope."
+  ],
+  "checks": [
+    "All converter/Jetson load current crosses R501; no parallel LV_RUN_RAW feed bypasses it",
+    "Kelvin taps touch R501 pads, not remote power pours; input10Ω resistors carry sense current only",
+    "Measure against a meter at controlled load; check sign and calibration before trusting telemetry",
+    "At2A drop20mV/loss40mW; at6A drop60mV/loss360mW; measurement full scale8.19A is not a connector/fuse/PCB rating",
+    "Verify shunt temperature derating, PCB current routing, input transients below36V operation and full input protection separately",
+    "Normal source handover must preserve rails; the monitor reports either active source, never whole-pack motor current"
+  ],
+  "primarySources": [
+    "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+    "https://www.vishay.com/docs/30100/wsl.pdf"
+  ]
+}
