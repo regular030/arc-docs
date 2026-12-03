@@ -1,6 +1,6 @@
 # ARC motherboard
 
-**Website: changes only.** The [remaining-change checklist](changes-only.html) follows the 3 December 11:56 PDF (9 sheets) and displays its current sheet numbers. Completed HC14/HC74 rework and Ethernet-bead placement are omitted. Add USB-C ROM DFU on STM32 sheet 06 with [exact connections](usb-c-programming-connections.json) and [stocked JLC parts / EasyEDA footprints](usb-c-programming-parts.json). Jetson screw terminal C8465 goes on converter sheet 03. Native EasyEDA wiring remains to apply; the earlier 11:30 BOM is not a fresh export. Generate the page with build-changes-only.cjs.
+**Website: changes only.** The [remaining-change checklist](changes-only.html) follows the 3 December 13:23 PDF (9 sheets). Current sheet 08 is left unchanged at the owner’s request. Fix the reversed RESET network and D5’s open supply pins first, then finish STOP/ARM, current-shunt/load routing, MCU endpoint labels and the Jetson terminal. Completed USB data/CC/BOOT/SWD, Ethernet bulk capacitors and LED pulldowns are omitted. Native wiring remains to apply.
 
 **Current-only monitoring:** [one whole-motherboard feed monitor](page-05-monitoring.html), including Jetson: eight placements and five stocked JLC codes. No battery gauge or extra battery ADC. [Exact connections](page-05-monitor-connections.json).
 
