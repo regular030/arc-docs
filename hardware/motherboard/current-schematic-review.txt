@@ -1,53 +1,55 @@
-CURRENT REVIEW — 3 December2026,11:29PDF/11:30BOM
+CURRENT REVIEW - 3 December 2026, 11:56 PDF (9 pages) + proposed USB-C ROM DFU
 
-00 | 00-overview | Add the power/data overview and sheet references.
+01 | 00-overview | Add the power/data overview and sheet references.
 
-01 | 01-battery-labels | Rename the battery connector pin 4 and fuse-input node BOARD_BAT_IN_RAW. Label the fuse-output / U2 ANODE pin 6 / Q1 source node VBAT.
+02 | 01-battery-labels | Rename the battery connector pin 4 and fuse-input node BOARD_BAT_IN_RAW. Label the fuse-output / U2 ANODE pin 6 / Q1 source node VBAT.
 
-01 | 01-wall-labels | Name wall terminal pin 2 WALL_19V_IN before the fuse. Name the protected fuse-output node VWALL. Record this pin 2 positive / pin 1 GND convention on the harness and PCB.
+02 | 01-wall-labels | Name wall terminal pin 2 WALL_19V_IN before the fuse. Name the protected fuse-output node VWALL. Record this pin 2 positive / pin 1 GND convention on the harness and PCB.
 
-01 | 01-protection-review | Resolve input fuse and TVS ratings against the actual cable, source and required 2 A XH path. Verify Q3 inrush/SOA before choosing any further component values.
+02 | 01-protection-review | Resolve input fuse and TVS ratings against the actual cable, source and required 2 A XH path. Verify Q3 inrush/SOA before choosing any further component values.
 
-02 | 02-monitor-feed | Change every page 02 raw-input LV_RUN_RAW label to BOARD_PWR_RAW, including each input capacitor/filter and enable network feeding LM5176 and LM5146. These loads must all be downstream of page 05 R501.
+03 | 02-monitor-feed | On converter PDF page 03, change every raw-input LV_RUN_RAW label to BOARD_PWR_RAW, including each input capacitor/filter, enable network and bridge feed for LM5176 and LM5146. These loads must all be downstream of current-monitor page 05 shunt R68.
 
-02 | 02-bias-label | Rename the complete U6 pin 23 VCC / P23LM bias domain LM5176_VCC, including C13, D1/D2 and the R5 PGOOD pull-up. Do not route the existing bias-pulled-up PGOOD node directly to an STM32 pin.
+03 | 02-bias-label | Rename the complete U6 pin 23 VCC / P23LM bias domain LM5176_VCC, including C13, D1/D2 and the R5 PGOOD pull-up. Do not route the existing bias-pulled-up PGOOD node directly to an STM32 pin.
 
-02 | 02-rating-review | Verify effective 12 V output capacitance, compensation, startup/load transients and FET/inductor/current/thermal ratings for the selected Jetson load. The current drawing has five 4.7 µF output capacitors; no replacement values have been released.
+03 | 02-rating-review | Verify effective 12 V output capacitance, compensation, startup/load transients and FET/inductor/current/thermal ratings for the selected Jetson load. The current drawing has five 4.7 µF output capacitors; no replacement values have been released.
 
-02 | 02-jetson-terminal | Add J_JETSON_PWR using the two-position screw terminal C8465. Connect pin 2 to +12V and pin 1 to GND, matching the wall terminal convention. This is the Jetson power output; page 06 is removed from this guide.
+03 | 02-jetson-terminal | On converter PDF page 03, add J_JETSON_PWR using the two-position screw terminal C8465. Connect pin 2 to +12V and pin 1 to GND, matching the wall terminal convention. The former dedicated Jetson interface page is already deleted.
 
-04 | 04-hc14-critical | Remove the HC14 output-to-rail wires: pins 2, 4 and 10 must not be tied to LOGIC_3V3, and pin 12 must not be grounded. Rewire the STOP / ARM / HEALTH signals below. Ground unused inputs 9 / 13; mark unused outputs 8 / 12 NC.
+04 | 04-buttons | Add two headers: one for a normally-closed STOP loop and one for a separate normally-open ARM button. Both headers and their resistor/filter networks are absent from the current PDF; place and wire them as shown below.
 
-04 | 04-hc74-rewire | Replace the old HC74 ARM / MAIN sequencing connections with this manual-ARM latch. Wire CLR1 to HEALTH_OK, D1 and PRE1 high, CLK1 to ARM_CLOCK and Q1 to ARM_Q. Set the unused half to the defaults shown in the pin table.
+04 | 04-watchdog-input | Move MCU_SAFETY_WDI_SENSE and R59 10 kΩ to the U31 WDI pin 4 side of existing R4 1 kΩ. Name the MCU side MCU_SAFETY_WDI. Add 100 nF directly between U31 pins 5 and 2.
 
-04 | 04-buttons | Wire the two existing headers as a normally-closed STOP loop and a separate normally-open ARM button. Add the resistor and filter networks below; the headers themselves are already placed.
-
-04 | 04-watchdog-input | Move MCU_SAFETY_WDI_SENSE and its 10 kΩ pulldown to the WDI pin 4 side of the existing 1 kΩ resistor. Name the MCU side MCU_SAFETY_WDI. Add 100 nF directly between watchdog pins 5 and 2.
-
-04 | 04-output-defaults | Add a 10 kΩ pulldown from each of the four connector-side STOP nets to GND. Add a 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3. The four 100 Ω output resistors and matching FL / FR / BR / BL names are already present.
+04 | 04-output-defaults | Add a 10 kΩ pulldown from each of the four connector-side STOP nets to GND. Add a 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3. Existing output resistors R64 / R63 / R62 / R3 and their FL / FR / BR / BL names are already correct.
 
 04 | 04-mcu-interface | Add PG14/pad 129 readiness through 1 kΩ to MCU_RUN_OK, with a 10 kΩ pulldown. Add STOP_LOOP_OK through 1 kΩ to ESTOP_STATUS at PF2/pad 12. Connect MCU_SAFETY_WDI to PG9/pad 124 using the corrected watchdog network.
 
-04 | 04-remove-leftover-window | Remove the unused comparator/diode/divider remnants. Reuse the loose100nF for a needed bypass/filter and10uF for the specified page-entry bulk if suitable. Do not repeat instructions to remove already absent surplus ICs, NPN blocks or AP2112. Move the retained button/network circuitry inside the frame and annotate references.
-
 04 | 04-integration | After capture/ERC, implement and bench-test STM32 readiness/watchdog/re-arm behavior, controller receiver levels/defaults, STOP/ARM bounce, held ARM and frozen watchdog cases. Electronics remain powered during the stop.
 
-05 | 05-power-path | Add BOARD_PWR_RAW directly to the LOAD pad of the 10 mΩ shunt: the bottom-right shunt node that feeds IN− through the lower 10 Ω sense resistor. VBUS pin 8 already has a separate BOARD_PWR_RAW flag. Use that same load net for every page 02 raw-input converter feed. Keep LV_RUN_RAW only on the source side; neither 10 Ω resistor carries load current.
+05 | 05-power-path | Add BOARD_PWR_RAW directly to the LOAD pad of R68, the 10 mΩ shunt: the bottom-right shunt node that feeds U38 IN− pin 9 through lower sense resistor R66 10 Ω. U38 VBUS pin 8 already has a separate BOARD_PWR_RAW flag. Use this load net for every converter PDF page 03 raw-input feed. Keep LV_RUN_RAW only on the source side; neither sense resistor R65 / R66 carries load current.
 
 05 | 05-firmware | Implement I2C polling and calibration: address0x40, write0x0800 to calibration register0x05, read signed current register0x04 ×0.00025A. Compare against a meter at controlled load.
 
-07 | 07-analog | Connect VDDA pin 33 and VREF+ pin 32 to LOGIC_3V3, VSSA pin 31 to GND. Add one shared 1 µF + 100 nF parallel pair from the joined analog supply/reference node to GND, close to these pins (ST figure 39).
+06 | 07-analog | Connect VDDA pin 33 and VREF+ pin 32 to LOGIC_3V3, VSSA pin 31 to GND. Add one shared 1 µF + 100 nF parallel pair from the joined analog supply/reference node to GND, close to these pins (ST figure 39).
 
-07 | 07-support | Add reset, boot defaults and a SWD header. Finish the power-monitor, STOP/readiness, LED and ToF control/status GPIO mapping.
+06 | 07-usb-port | Add J_USB C165948 and USBLC6-2SC6 C7519. Join A7/B7 to D− and A6/B6 to D+. Route through the two ESD channels to U1 PA11 / pin 103 (USB_DM) and PA12 / pin 104 (USB_DP). Fit a separate 5.1 kΩ pulldown on each CC pin. Wire USB_VBUS_5V only to ESD pin 5 and its 100 nF cap; keep it separate from the motherboard supply rails.
 
-07 | 07-clock | Confirm the firmware-supported clock scheme before adding an HSE crystal or associated values.
+06 | 07-usb-boot | Add two small C720477 buttons. BOOT joins LOGIC_3V3 to MCU_BOOT0 / U1 pin 138; add 10 kΩ from MCU_BOOT0 to GND. RESET joins MCU_NRST / pin 25 to GND; add 10 kΩ to LOGIC_3V3 and 100 nF to GND. Both buttons are momentary normally open.
 
-08 | 08-feed | Add FB801 using ferrite bead C85840 between LOGIC_3V3 and ETH_3V3A. Add one 10 µF / 25 V capacitor C15850 from each side of the bead to the same GND: two capacitors total. The existing local PHY capacitors remain in place.
+06 | 07-usb-supply | Add a local 1 µF C15849 + 100 nF C14663 parallel pair from U1 VDD33USB pin 95 to GND. Pin 95 is already fed by LOGIC_3V3; put the pair beside it during layout. Reuse an existing 100 nF only if it can be moved here without removing another required local bypass.
 
-08 | 08-reset | Configure PE2/pad1 to actively drive PHY_NRST HIGH after the required startup interval; the existing reset pulldown cannot be released by an open-drain-only output.
+06 | 07-usb-test | Validate ROM DFU with the car stopped: power the board normally, connect a USB data cable, hold BOOT, tap RESET, then release BOOT. Use STM32CubeProgrammer USB to upload. With BOOT released, reset to run the application. The watchdog/run permission stays stopped during programming.
 
-08 | 08-magnetics | The BOM identifies U10 as KMS1102N, JLC C19725172. Verify this exact transformer’s winding/pad map, ratio and isolation against the schematic symbol and PCB footprint.
+06 | 07-support | Expose MCU_SWDIO (PA13 / 105), MCU_SWCLK (PA14 / 109), MCU_NRST (25), LOGIC_3V3 reference and GND as recovery/debug pads. Finish the power-monitor, STOP/readiness, LED and ToF control/status GPIO mapping.
 
-09 | 09-sensor-feeds | Add deliberate supply feeds/links and decoupling from LOGIC_3V3 to ANGLE_3V3, IMU_3V3 and TOF_3V3.
+06 | 07-clock | Confirm the application firmware clock scheme before adding an HSE crystal. ROM USB DFU uses HSI48 + CRS and needs no extra crystal solely for programming.
 
-14 | 14-status | Add one 100 kΩ pulldown C25803 from the GPIO side of each of the three status-LED series resistors to GND: three pulldowns total. Wire LED_ESTOP to PG4 / pad 89, LED_WATCHDOG to PG5 / pad 90, and LED_PWR_FAULT to PG7 / pad 92. The six LED series paths and rail indicators are already wired.
+07 | 08-feed | Keep the already-wired BLM21PG221SN1D bead between LOGIC_3V3 and ETH_3V3A; annotate its remaining L? reference. Add one 10 µF / 25 V capacitor C15850 from each side of the bead to the same GND: two capacitors total. Keep the existing local PHY capacitors.
+
+07 | 08-reset | Configure PE2/pad1 to actively drive PHY_NRST HIGH after the required startup interval; the existing reset pulldown cannot be released by an open-drain-only output.
+
+07 | 08-magnetics | The BOM identifies U10 as KMS-1102NL, JLC C19725172. Verify this exact transformer's winding/pad map, ratio and isolation against the schematic symbol and PCB footprint.
+
+08 | 09-sensor-feeds | Add deliberate supply feeds/links and decoupling from LOGIC_3V3 to ANGLE_3V3, IMU_3V3 and TOF_3V3.
+
+09 | 14-status | Add one 100 kΩ pulldown C25803 from the GPIO side of each of the three status-LED series resistors to GND: three pulldowns total. Wire LED_ESTOP to PG4 / pad 89, LED_WATCHDOG to PG5 / pad 90, and LED_PWR_FAULT to PG7 / pad 92. The six LED series paths and rail indicators are already wired.

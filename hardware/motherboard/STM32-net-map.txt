@@ -1,3 +1,12 @@
+USB-C ADDITION - 3 DECEMBER 2026, 11:56 PDF
+Current PDF sheet numbers: MCU06 / Ethernet07 / connectors08 / LEDs09.
+Original section headings below retain earlier numbering for reference.
+USB_DM -> PA11 [103], USB_DP -> PA12 [104], through USBLC6-2SC6 C7519.
+MCU_BOOT0 -> BOOT0 [138], MCU_NRST -> NRST [25].
+USB-C C165948, separate 5.1k CC1/CC2 pulldowns, external board power.
+USB_VBUS_5V never joins LOGIC_5V / LOGIC_3V3. PA9/PA10 drive UART stays.
+See usb-c-programming-connections.json for exact connector/ESD/BOOT/RESET pins.
+
 OWNER SCOPE UPDATE - 2 DECEMBER 2026
 Motor/servo power is external. Jetson/STM32/sensor supplies remain on board.
 See motherboard-scope.json and schematic-removal-checklist.txt.

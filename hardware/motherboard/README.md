@@ -1,12 +1,12 @@
 # ARC motherboard
 
-**Website: changes only.** The [remaining-change checklist](changes-only.html) now follows the 3 December 11:29 PDF and 11:30 BOM. The selected Ethernet feed is C85840 with two C15850 capacitors. Page06 is removed from the plan; the Jetson screw terminal C8465 is on page02. Completed work is omitted from the live site. Generate it with the local build-changes-only.cjs script; earlier guides remain repository references.
+**Website: changes only.** The [remaining-change checklist](changes-only.html) follows the 3 December 11:56 PDF (9 sheets) and displays its current sheet numbers. Completed HC14/HC74 rework and Ethernet-bead placement are omitted. Add USB-C ROM DFU on STM32 sheet 06 with [exact connections](usb-c-programming-connections.json) and [stocked JLC parts / EasyEDA footprints](usb-c-programming-parts.json). Jetson screw terminal C8465 goes on converter sheet 03. Native EasyEDA wiring remains to apply; the earlier 11:30 BOM is not a fresh export. Generate the page with build-changes-only.cjs.
 
 **Current-only monitoring:** [one whole-motherboard feed monitor](page-05-monitoring.html), including Jetson: eight placements and five stocked JLC codes. No battery gauge or extra battery ADC. [Exact connections](page-05-monitor-connections.json).
 
 **Wire page 04 first:** use the [exact stop/watchdog/ARM wiring guide](page-04-exact-wiring.html), with [copyable connection data](page-04-exact-connections.json) and [parts and footprints](page-04-exact-parts.json). The internal circuit is an independently reviewed proposal; capture, bench tests, controller receiving inputs and firmware integration remain to verify. Then use the [remaining sheets wiring guide](remaining-sheets-wiring.html).
 
-**Latest 3 December schematic review:** [what changed and what remains](current-schematic-review.html), [reviewed PDF](SCH_Motherboard_2026-12-03.pdf). Page04 is still the old sequencer in this export; the exact proposed guide still needs applying. The native EasyEDA file was not edited by this review.
+**Latest 3 December schematic review:** [what changed and what remains](current-schematic-review.html), [reviewed PDF](SCH_Motherboard_2026-12-03.pdf). The latest export includes the corrected HC14/HC74 logic. Remaining STOP inputs/defaults and MCU interfaces are listed in the current checklist. The native EasyEDA file was not edited by this review.
 
 **Owner-confirmed working scope, 2 December 2026:** this is one low-voltage/sync motherboard. A branch of the external battery harness feeds the board; the board still supplies the **12 V Jetson**, STM32, Ethernet PHY and sensors. Motors, motor controllers and servo/steering power stay on the separate heavy-wire harness. This PCB carries controller data and stop/reference signals; it has **no motor power distribution, precharge or braking resistor, motor-bus switch or steering power fuse**.
 

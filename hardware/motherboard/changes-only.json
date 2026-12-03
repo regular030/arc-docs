@@ -1,8 +1,8 @@
 {
-  "basis": "SCH_Motherboard_2026-12-03.pdf, exported 11:29:34 America/Toronto; BOM export file timestamp 11:30:13 America/Toronto",
+  "basis": "SCH_Motherboard_2026-12-03.pdf, exported 11:56:18 America/Toronto; 9 PDF pages. Earlier BOM export file timestamp 11:30:13 America/Toronto was not re-exported with this PDF.",
   "intro": "Make only the changes below. Wiring diagrams show the replacement connections; correctly completed work is omitted.",
   "excludedFromMainView": [
-    "U5/R4 removal: already completed",
+    "Obsolete shutdown latch and its output resistor: removed in an earlier revision.",
     "Wall terminal placement: already completed",
     "Required XH connector placement/order: already present",
     "U15 servo ground no-connect correction: already completed",
@@ -13,10 +13,14 @@
     "Page04 surplus logic/timers, all6 NPN blocks andAP2112 have been removed; HC08/MCP100/LTC6994 are visibly wired.",
     "INA226 eight-part placement and differential filter are already captured; only missing load-net connectivity remains.",
     "MCU digital supplies/grounds, VBAT, USB supply, PDR_ON, bothVCAP capacitors and the bypass bank are now wired.",
-    "Four STOP nets are separate and consistent FL/FR/BR/BL on pages04/09; preserve those names.",
+    "Four STOP nets are separate and consistent FL/FR/BR/BL on current PDF pages04/08; preserve those names.",
     "U15 servo pin2 is now NC.",
     "All6 LED series paths/cathode grounds and the3 rail indicators are wired.",
-    "Page06 is removed from this guide at the owner’s request; Jetson output terminal is added on page02."
+    "HC14 U33 output-to-rail shorts and STOP / ARM / HEALTH pin map: corrected in the 11:56 PDF.",
+    "HC74 U32 manual-ARM latch and spare-half defaults: corrected in the 11:56 PDF.",
+    "Old comparator/diode/divider remnants and loose page 04 parts: removed; retained circuitry is annotated and inside the frame.",
+    "BLM21PG221SN1D Ethernet bead is already placed between LOGIC_3V3 and ETH_3V3A; only the two side bulk capacitors and bead annotation remain.",
+    "Former dedicated Jetson interface page is deleted in the current 9-page PDF; add its power output terminal on converter PDF page 03."
   ],
   "sections": [
     {
@@ -33,9 +37,10 @@
       "diagrams": [
         {
           "id": "overview-boundary",
-          "notes": "Battery and wall feed board protection, then R501 current shunt, then motherboard regulators. Jetson power belongs downstream. Motors and servo power branch off through the separate external harness. Show Ethernet/data and four stop signals separately from power."
+          "notes": "Battery and wall feed board protection, then current-monitor page 05 shunt R68, then motherboard regulators. Jetson power belongs downstream. Motors and servo power branch off through the separate external harness. Show Ethernet/data and four stop signals separately from power."
         }
-      ]
+      ],
+      "pdfSheet": "01"
     },
     {
       "sheet": "01",
@@ -65,7 +70,8 @@
           "id": "input-labels",
           "notes": "Existing XH pin4 → BOARD_BAT_IN_RAW → existing F_BOARD → VBAT → existing battery protection. Existing wall pin2 → WALL_19V_IN → existing F_WALL → VWALL → existing wall protection. Wall pin1 → GND. Draw fuse as existing, rating under review. Do not instruct replacement of already-correct connectors."
         }
-      ]
+      ],
+      "pdfSheet": "02"
     },
     {
       "sheet": "02",
@@ -74,7 +80,7 @@
         {
           "id": "02-monitor-feed",
           "kind": "wire",
-          "text": "Change every page 02 raw-input LV_RUN_RAW label to BOARD_PWR_RAW, including each input capacitor/filter and enable network feeding LM5176 and LM5146. These loads must all be downstream of page 05 R501.",
+          "text": "On converter PDF page 03, change every raw-input LV_RUN_RAW label to BOARD_PWR_RAW, including each input capacitor/filter, enable network and bridge feed for LM5176 and LM5146. These loads must all be downstream of current-monitor page 05 shunt R68.",
           "diagram": "common-current-feed"
         },
         {
@@ -91,7 +97,7 @@
         {
           "id": "02-jetson-terminal",
           "kind": "wire",
-          "text": "Add J_JETSON_PWR using the two-position screw terminal C8465. Connect pin 2 to +12V and pin 1 to GND, matching the wall terminal convention. This is the Jetson power output; page 06 is removed from this guide.",
+          "text": "On converter PDF page 03, add J_JETSON_PWR using the two-position screw terminal C8465. Connect pin 2 to +12V and pin 1 to GND, matching the wall terminal convention. The former dedicated Jetson interface page is already deleted.",
           "diagram": "jetson-terminal",
           "parts": [
             {
@@ -105,7 +111,7 @@
       "diagrams": [
         {
           "id": "common-current-feed",
-          "notes": "Reuse the page 05 Q3/LV_RUN_RAW → R501 10 mΩ → BOARD_PWR_RAW → both raw-input converters diagram. Show +12V still feeding Jetson and the 3.3 V module."
+          "notes": "Show protected Q3/LV_RUN_RAW → existing page 05 shunt R68 10 mΩ → BOARD_PWR_RAW → both raw-input converters on PDF page 03. Show +12V still feeding Jetson and the 3.3 V module."
         },
         {
           "id": "bias-domain-rename",
@@ -113,47 +119,34 @@
         },
         {
           "id": "jetson-terminal",
-          "notes": "Show +12V to J_JETSON_PWR pin2 and GND to pin1. Screw terminal C8465. This carries Jetson output power on page02; do not create page06 or add an unselected shutdown interface."
+          "notes": "On converter PDF page 03, show +12V to J_JETSON_PWR pin 2 and GND to pin 1. Screw terminal C8465. The former dedicated Jetson page has already been deleted; do not recreate it."
         }
-      ]
+      ],
+      "pdfSheet": "03"
     },
     {
       "sheet": "04",
       "title": "Correct the remaining STOP / watchdog / ARM wiring",
       "tasks": [
         {
-          "id": "04-hc14-critical",
-          "kind": "wire",
-          "priority": "critical",
-          "text": "Remove the HC14 output-to-rail wires: pins 2, 4 and 10 must not be tied to LOGIC_3V3, and pin 12 must not be grounded. Rewire the STOP / ARM / HEALTH signals below. Ground unused inputs 9 / 13; mark unused outputs 8 / 12 NC.",
-          "diagram": "hc14-rewire"
-        },
-        {
-          "id": "04-hc74-rewire",
-          "kind": "wire",
-          "priority": "required",
-          "text": "Replace the old HC74 ARM / MAIN sequencing connections with this manual-ARM latch. Wire CLR1 to HEALTH_OK, D1 and PRE1 high, CLK1 to ARM_CLOCK and Q1 to ARM_Q. Set the unused half to the defaults shown in the pin table.",
-          "diagram": "hc74-rewire"
-        },
-        {
           "id": "04-buttons",
           "kind": "wire",
           "priority": "required",
-          "text": "Wire the two existing headers as a normally-closed STOP loop and a separate normally-open ARM button. Add the resistor and filter networks below; the headers themselves are already placed.",
+          "text": "Add two headers: one for a normally-closed STOP loop and one for a separate normally-open ARM button. Both headers and their resistor/filter networks are absent from the current PDF; place and wire them as shown below.",
           "diagram": "stop-and-arm"
         },
         {
           "id": "04-watchdog-input",
           "kind": "wire",
           "priority": "required",
-          "text": "Move MCU_SAFETY_WDI_SENSE and its 10 kΩ pulldown to the WDI pin 4 side of the existing 1 kΩ resistor. Name the MCU side MCU_SAFETY_WDI. Add 100 nF directly between watchdog pins 5 and 2.",
+          "text": "Move MCU_SAFETY_WDI_SENSE and R59 10 kΩ to the U31 WDI pin 4 side of existing R4 1 kΩ. Name the MCU side MCU_SAFETY_WDI. Add 100 nF directly between U31 pins 5 and 2.",
           "diagram": "watchdog-series-side"
         },
         {
           "id": "04-output-defaults",
           "kind": "wire",
           "priority": "required",
-          "text": "Add a 10 kΩ pulldown from each of the four connector-side STOP nets to GND. Add a 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3. The four 100 Ω output resistors and matching FL / FR / BR / BL names are already present.",
+          "text": "Add a 10 kΩ pulldown from each of the four connector-side STOP nets to GND. Add a 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3. Existing output resistors R64 / R63 / R62 / R3 and their FL / FR / BR / BL names are already correct.",
           "diagram": "four-stop-output-pulldowns"
         },
         {
@@ -164,12 +157,6 @@
           "diagram": "stop-mcu-interfaces"
         },
         {
-          "id": "04-remove-leftover-window",
-          "kind": "remove",
-          "priority": "cleanup",
-          "text": "Remove the unused comparator/diode/divider remnants. Reuse the loose100nF for a needed bypass/filter and10uF for the specified page-entry bulk if suitable. Do not repeat instructions to remove already absent surplus ICs, NPN blocks or AP2112. Move the retained button/network circuitry inside the frame and annotate references."
-        },
-        {
           "id": "04-integration",
           "kind": "verify",
           "priority": "required",
@@ -178,24 +165,16 @@
       ],
       "diagrams": [
         {
-          "id": "hc14-rewire",
-          "notes": "Remove the erroneous HC14 output-to-rail wires and obsolete gate labels, then apply the full U401 pin map. Pin1 STOP_SENSE;2 STOP_PRESSED ->3;4 STOP_LOOP_OK;5 ARM_RAW;6 ARM_CLOCK;7 GND;8 NC;9 GND;10 BRAKE_DISABLE;11 HEALTH_OK;12 NC;13 GND;14 LOGIC_3V3. Outputs2/4/10 must not be strapped to3V3; output12 must not be grounded."
-        },
-        {
-          "id": "hc74-rewire",
-          "notes": "Pin1 CLR_N=HEALTH_OK;2D=LOGIC_3V3;3CLK=ARM_CLOCK;4PRE_N=LOGIC_3V3;5Q=ARM_Q;6QbarNC. Spare half:13CLR_N GND;12D GND;11CLK GND;10PRE_N3V3;9Q/8QbarNC. Keep14VCC3V3/7GND. Do not gate the ARM clock with health."
-        },
-        {
           "id": "stop-and-arm",
-          "notes": "Wire J401.1 STOP_SEND/J401.2 STOP_RETURN to the external NC STOP:3V3 ->1k ->STOP_SEND ->NC contact ->STOP_RETURN ->1k ->STOP_SENSE, with10k and100nF toGND. ARM: J402.1 GND/J402.2 ARM_RETURN; ARM_RAW10k to3V3,1uF toGND, and1k toARM_RETURN; externalNO ARM joins headerpins1/2. Use the one-inverter HC14 press-edge map."
+          "notes": "Add two headers, proposed J401 and J402. J401.1 STOP_SEND/J401.2 STOP_RETURN go to the external NC STOP: 3V3 ->1k ->STOP_SEND ->NC contact ->STOP_RETURN ->1k ->STOP_SENSE, with10k and100nF toGND. ARM: J402.1 GND/J402.2 ARM_RETURN; ARM_RAW10k to3V3,1uF toGND, and1k toARM_RETURN; externalNO ARM joins headerpins1/2. Use the already-correct one-inverter HC14 press-edge map."
         },
         {
           "id": "watchdog-series-side",
-          "notes": "Use MCU_SAFETY_WDI on the STM32/MCU side of the1k. Put MCU_SAFETY_WDI_SENSE and the10k pulldown on the IC side, directly at WDI pin4. Add100nF fromVS5 toGND2. Preserve the completed WD_OK pull-up, supply and grounds."
+          "notes": "Keep MCU_SAFETY_WDI on the STM32 side of R4 1k. Put MCU_SAFETY_WDI_SENSE and R59 10k on the U31 IC side, directly at WDI pin4. Add100nF fromU31 VCC5 toGND2. Preserve completed R55 WD_OK pull-up, supply and grounds."
         },
         {
           "id": "four-stop-output-pulldowns",
-          "notes": "Add one10k from each connector-side STOP net toGND and one10k fromBRAKE_DISABLE toLOGIC_3V3. Preserve the existing consistent FL/FR/BR/BL labels: BR=rear-right/RR and BL=rear-left/RL. Page04 Y3FL->U3.5,Y6FR->U11.5,Y11BR->U12.5,Y8BL->U13.5 match page09. No rear-net renaming is needed. Do not join four outputs."
+          "notes": "Add one10k from each connector-side STOP net toGND and one10k fromBRAKE_DISABLE toLOGIC_3V3. Preserve the existing consistent FL/FR/BR/BL labels: BR=rear-right/RR and BL=rear-left/RL. Page04 Y3FL->U3.5,Y6FR->U11.5,Y11BR->U12.5,Y8BL->U13.5 match current PDF page08. No rear-net renaming is needed. Do not join four outputs."
         },
         {
           "id": "stop-mcu-interfaces",
@@ -218,8 +197,10 @@
         "oneKAlreadyPlaced": 1,
         "oneKNewToPlace": 5,
         "hundredOhmAlreadyPlaced": 4,
-        "headersAlreadyPlaced": 2
-      }
+        "headersAlreadyPlaced": 0,
+        "headersNewToPlace": 2
+      },
+      "pdfSheet": "04"
     },
     {
       "sheet": "05",
@@ -228,7 +209,7 @@
         {
           "id": "05-power-path",
           "kind": "wire",
-          "text": "Add BOARD_PWR_RAW directly to the LOAD pad of the 10 mΩ shunt: the bottom-right shunt node that feeds IN− through the lower 10 Ω sense resistor. VBUS pin 8 already has a separate BOARD_PWR_RAW flag. Use that same load net for every page 02 raw-input converter feed. Keep LV_RUN_RAW only on the source side; neither 10 Ω resistor carries load current.",
+          "text": "Add BOARD_PWR_RAW directly to the LOAD pad of R68, the 10 mΩ shunt: the bottom-right shunt node that feeds U38 IN− pin 9 through lower sense resistor R66 10 Ω. U38 VBUS pin 8 already has a separate BOARD_PWR_RAW flag. Use this load net for every converter PDF page 03 raw-input feed. Keep LV_RUN_RAW only on the source side; neither sense resistor R65 / R66 carries load current.",
           "diagram": "monitor-load-label"
         },
         {
@@ -241,13 +222,14 @@
       "diagrams": [
         {
           "id": "monitor-load-label",
-          "notes": "The monitor IC, filter, pull-ups and shunt are already placed. Show only the missing BOARD_PWR_RAW label at the bottom-right LOAD pad of the10mohm shunt and the connection to the converter loads. VBUS8 already uses BOARD_PWR_RAW as a separate net; IN-9 stays behind its10ohm filter. Do not imply VBUS8 and filteredIN- are currently shorted."
+          "notes": "Existing U38 INA226, R65/R66 10ohm filter, C65 differential100nF, C64 supply bypass, R67/R69 I2C pull-ups and R68 shunt are already placed. Show only the missing BOARD_PWR_RAW label at the bottom-right LOAD pad of R68 and feed to converter loads on PDF page03. VBUS8 already uses BOARD_PWR_RAW separately; IN-9 stays behind R66. Do not imply VBUS8 and filteredIN- are shorted."
         }
-      ]
+      ],
+      "pdfSheet": "05"
     },
     {
       "sheet": "07",
-      "title": "Finish the MCU analog supply and support",
+      "title": "Add USB-C programming and finish MCU support",
       "tasks": [
         {
           "id": "07-analog",
@@ -256,15 +238,38 @@
           "diagram": "mcu-analog"
         },
         {
+          "id": "07-usb-port",
+          "kind": "wire",
+          "text": "Add J_USB C165948 and USBLC6-2SC6 C7519. Join A7/B7 to D− and A6/B6 to D+. Route through the two ESD channels to U1 PA11 / pin 103 (USB_DM) and PA12 / pin 104 (USB_DP). Fit a separate 5.1 kΩ pulldown on each CC pin. Wire USB_VBUS_5V only to ESD pin 5 and its 100 nF cap; keep it separate from the motherboard supply rails.",
+          "diagram": "usb-port"
+        },
+        {
+          "id": "07-usb-boot",
+          "kind": "wire",
+          "text": "Add two small C720477 buttons. BOOT joins LOGIC_3V3 to MCU_BOOT0 / U1 pin 138; add 10 kΩ from MCU_BOOT0 to GND. RESET joins MCU_NRST / pin 25 to GND; add 10 kΩ to LOGIC_3V3 and 100 nF to GND. Both buttons are momentary normally open.",
+          "diagram": "usb-boot-reset"
+        },
+        {
+          "id": "07-usb-supply",
+          "kind": "wire",
+          "text": "Add a local 1 µF C15849 + 100 nF C14663 parallel pair from U1 VDD33USB pin 95 to GND. Pin 95 is already fed by LOGIC_3V3; put the pair beside it during layout. Reuse an existing 100 nF only if it can be moved here without removing another required local bypass.",
+          "diagram": "usb-local-supply"
+        },
+        {
+          "id": "07-usb-test",
+          "kind": "verify",
+          "text": "Validate ROM DFU with the car stopped: power the board normally, connect a USB data cable, hold BOOT, tap RESET, then release BOOT. Use STM32CubeProgrammer USB to upload. With BOOT released, reset to run the application. The watchdog/run permission stays stopped during programming."
+        },
+        {
           "id": "07-support",
           "kind": "wire",
-          "text": "Add reset, boot defaults and a SWD header. Finish the power-monitor, STOP/readiness, LED and ToF control/status GPIO mapping.",
+          "text": "Expose MCU_SWDIO (PA13 / 105), MCU_SWCLK (PA14 / 109), MCU_NRST (25), LOGIC_3V3 reference and GND as recovery/debug pads. Finish the power-monitor, STOP/readiness, LED and ToF control/status GPIO mapping.",
           "diagram": "mcu-support"
         },
         {
           "id": "07-clock",
           "kind": "pending",
-          "text": "Confirm the firmware-supported clock scheme before adding an HSE crystal or associated values."
+          "text": "Confirm the application firmware clock scheme before adding an HSE crystal. ROM USB DFU uses HSI48 + CRS and needs no extra crystal solely for programming."
         }
       ],
       "diagrams": [
@@ -275,28 +280,44 @@
         {
           "id": "mcu-support",
           "notes": "Use existing remaining-sheets exact reset/boot/SWD instructions and the explicit interface map. Monitor usesPF0/10SDA,PF1/11SCL only—no monitoralert. STOPPF2/12,WDI PG9/124,readyPG14/129; LEDsPG4/89,PG5/90,PG7/92. ToFXSHUT/GPIO1unassignedGPIOs stay pending, do not fabricatepins."
+        },
+        {
+          "id": "usb-port",
+          "source": "usb-c-programming-connections.json"
+        },
+        {
+          "id": "usb-boot-reset",
+          "source": "usb-c-programming-connections.json"
+        },
+        {
+          "id": "usb-local-supply",
+          "source": "usb-c-programming-connections.json"
         }
-      ]
+      ],
+      "pdfSheet": "06"
     },
     {
       "sheet": "08",
-      "title": "Feed the Ethernet analog rail",
+      "title": "Add bulk capacitors beside the Ethernet bead",
       "tasks": [
         {
           "id": "08-feed",
           "kind": "wire",
-          "text": "Add FB801 using ferrite bead C85840 between LOGIC_3V3 and ETH_3V3A. Add one 10 µF / 25 V capacitor C15850 from each side of the bead to the same GND: two capacitors total. The existing local PHY capacitors remain in place.",
+          "text": "Keep the already-wired BLM21PG221SN1D bead between LOGIC_3V3 and ETH_3V3A; annotate its remaining L? reference. Add one 10 µF / 25 V capacitor C15850 from each side of the bead to the same GND: two capacitors total. Keep the existing local PHY capacitors.",
           "diagram": "phy-feed",
           "parts": [
-            {
-              "code": "C85840",
-              "quantity": 1,
-              "use": "FB801: LOGIC_3V3 to ETH_3V3A"
-            },
             {
               "code": "C15850",
               "quantity": 2,
               "use": "10uF25V bulk: one toGND on each bead side"
+            }
+          ],
+          "existingParts": [
+            {
+              "code": "C85840",
+              "mpn": "BLM21PG221SN1D",
+              "quantity": 1,
+              "use": "Already placed LOGIC_3V3 to ETH_3V3A bead; annotate, do not add a duplicate"
             }
           ]
         },
@@ -314,9 +335,10 @@
       "diagrams": [
         {
           "id": "phy-feed",
-          "notes": "LOGIC_3V3 → FB801 C85840 → ETH_3V3A. One10uF25V C15850 to sameGND on each side; two total. Keep existing localPHYbypass. Feed parts are selected, not TBC."
+          "notes": "Existing LOGIC_3V3 → BLM21PG221SN1D bead → ETH_3V3A is context only. Annotate L?. Add one10uF25V C15850 to the sameGND on each bead side; two total. Keep existing localPHYbypass."
         }
-      ]
+      ],
+      "pdfSheet": "07"
     },
     {
       "sheet": "09",
@@ -334,7 +356,8 @@
           "id": "sensor-feed-links",
           "notes": "Reuse sensor branch supply feed diagram. Exactfeed0Ωorfilter choice mustkeepapplicationratingqualification; don't re-showalready-correctdaughterboardpinorders asworkleft."
         }
-      ]
+      ],
+      "pdfSheet": "08"
     },
     {
       "sheet": "14",
@@ -359,26 +382,46 @@
           "id": "status-pulldowns",
           "notes": "Show only the three100kGPIO-side pulldowns and LED net→MCU mappings PG4/89,PG5/90,PG7/92. Existing1kseriesresistors/LEDs/GND are context, not new parts; railLED paths are completed."
         }
-      ]
+      ],
+      "pdfSheet": "09"
     }
   ],
   "finalChecks": [
-    "Annotate every remaining placeholder reference and move retained circuitry inside its sheet frame.",
+    "Annotate the remaining Ethernet-bead L? reference and any newly placed parts before the next BOM/netlist export.",
     "Run native netlist/ERC and check actual component-to-footprint pin mapping.",
     "Verify current delivery, thermal behavior, supply handover and load response.",
     "Implement the new current-monitor and STOP/health firmware interfaces, then test the actual controller stop path."
   ],
   "source": {
     "pdf": "SCH_Motherboard_2026-12-03.pdf",
-    "pdfExportLocalTime": "2026-12-03 11:29:34 America/Toronto",
-    "pdfSha256": "3cfa85b46c605fa6ba10383a3d5bb8555337c966030ed9bc6a4b1bbd90bfa181",
+    "pdfExportLocalTime": "2026-12-03 11:56:18 America/Toronto",
+    "pdfSha256": "d63cb9b135c3246dbcce59d5d3fc85937d08b09b4552f338ba8793f6cd5be177",
     "bom": "BOM_ARC Motherboard_Motherboard_2026-12-03.xlsx",
     "bomFileLocalTime": "2026-12-03 11:30:13 America/Toronto",
-    "nativeSchematicEdited": false
+    "nativeSchematicEdited": false,
+    "pdfFileLocalTime": "2026-12-03 11:56:22 America/Toronto",
+    "pdfPages": 9,
+    "pdfFileBytes": 1057808,
+    "bomReviewedWithPriorPdf": "11:29:34 PDF / 11:30:13 BOM; current visual delta uses the 11:56 PDF only"
   },
   "ownerDecisions": {
-    "jetsonOutput": "Page02 screw terminal J_JETSON_PWR C8465; pin2+12V,pin1GND",
-    "page06": "Removed from changes guide; native CAD not edited",
-    "rearStopNames": "Preserve A50S_BR_ESTOP_N and A50S_BL_ESTOP_N; match both sheets, do not rename toRR/RL"
+    "jetsonOutput": "Converter PDF page 03 screw terminal J_JETSON_PWR C8465; pin 2 +12V, pin 1 GND",
+    "page06": "Former dedicated Jetson interface page deleted from the current PDF; add Jetson output terminal on converter PDF page 03. Native CAD was not edited by this review.",
+    "rearStopNames": "Preserve A50S_BR_ESTOP_N and A50S_BL_ESTOP_N; match both sheets, do not rename toRR/RL",
+    "usbProgramming": "USB-C, externally powered, factory ROM DFU via PA11 / 103 and PA12 / 104; preserve motor UART PA9 / PA10. BOOT/RESET buttons and SWD recovery."
+  },
+  "sheetNumbering": {
+    "note": "Legacy sheet/task IDs remain stable for links. pdfSheet is the current PDF sheet number after the deleted dedicated Jetson page and renumbering.",
+    "legacyToPdf": {
+      "14": "09",
+      "00": "01",
+      "01": "02",
+      "02": "03",
+      "04": "04",
+      "05": "05",
+      "07": "06",
+      "08": "07",
+      "09": "08"
+    }
   }
 }

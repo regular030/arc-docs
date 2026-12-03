@@ -1,0 +1,301 @@
+{
+  "device": "U1 STM32H723ZGT6, LQFP144",
+  "purpose": "USB-C firmware upload through the factory STM32 ROM DFU bootloader",
+  "scope": "Externally powered motherboard. USB does not supply the Jetson or motherboard rails. Native EasyEDA capture remains to do.",
+  "connector": {
+    "ref": "J_USB",
+    "code": "C165948",
+    "mpn": "TYPE-C-31-M-12",
+    "pins": [
+      {
+        "pin": "A7 + B7",
+        "name": "DN1 + DN2",
+        "net": "USB_CONN_DM",
+        "to": "Join these two contacts; USBLC6 pin 1"
+      },
+      {
+        "pin": "A6 + B6",
+        "name": "DP1 + DP2",
+        "net": "USB_CONN_DP",
+        "to": "Join these two contacts; USBLC6 pin 3"
+      },
+      {
+        "pin": "A5",
+        "name": "CC1",
+        "net": "USB_CC1",
+        "to": "Separate 5.1 kΩ to GND"
+      },
+      {
+        "pin": "B5",
+        "name": "CC2",
+        "net": "USB_CC2",
+        "to": "Separate 5.1 kΩ to GND; do not join CC1"
+      },
+      {
+        "pin": "A4B9 + B4A9",
+        "name": "VBUS grouped contacts",
+        "net": "USB_VBUS_5V",
+        "to": "USBLC6 pin 5 and local 100 nF to GND only"
+      },
+      {
+        "pin": "A1B12 + B1A12",
+        "name": "GND grouped contacts",
+        "net": "GND",
+        "to": "Board GND"
+      },
+      {
+        "pin": "1, 2, 3, 4",
+        "name": "EH / shell pads",
+        "net": "GND",
+        "to": "Short local shell return into board GND at connector"
+      },
+      {
+        "pin": "A8 + B8",
+        "name": "SBU1 + SBU2",
+        "net": "NC",
+        "to": "Separate NC markers; leave unconnected"
+      }
+    ]
+  },
+  "esd": {
+    "ref": "U_USB_ESD",
+    "code": "C7519",
+    "mpn": "USBLC6-2SC6",
+    "pins": [
+      {
+        "pin": "1",
+        "name": "I/O1 connector side",
+        "net": "USB_CONN_DM",
+        "to": "J_USB A7 + B7"
+      },
+      {
+        "pin": "6",
+        "name": "I/O1 MCU side",
+        "net": "USB_DM",
+        "to": "U1 PA11 / physical pin 103"
+      },
+      {
+        "pin": "3",
+        "name": "I/O2 connector side",
+        "net": "USB_CONN_DP",
+        "to": "J_USB A6 + B6"
+      },
+      {
+        "pin": "4",
+        "name": "I/O2 MCU side",
+        "net": "USB_DP",
+        "to": "U1 PA12 / physical pin 104"
+      },
+      {
+        "pin": "2",
+        "name": "GND",
+        "net": "GND",
+        "to": "Short local ground return"
+      },
+      {
+        "pin": "5",
+        "name": "VBUS",
+        "net": "USB_VBUS_5V",
+        "to": "Connector VBUS; not LOGIC_3V3"
+      }
+    ],
+    "note": "Pins 1/6 are internally the same protected channel; pins 3/4 are the other channel. Input/output net labels distinguish route sides. Do not bridge D+ and D−. Place beside the connector."
+  },
+  "passives": [
+    {
+      "ref": "R_USB_CC1",
+      "value": "5.1 kΩ, 1%",
+      "code": "C23186",
+      "a": "USB_CC1",
+      "b": "GND"
+    },
+    {
+      "ref": "R_USB_CC2",
+      "value": "5.1 kΩ, 1%",
+      "code": "C23186",
+      "a": "USB_CC2",
+      "b": "GND"
+    },
+    {
+      "ref": "C_USB_VBUS",
+      "value": "100 nF",
+      "code": "C14663",
+      "a": "USB_VBUS_5V",
+      "b": "GND"
+    },
+    {
+      "ref": "R_BOOT",
+      "value": "10 kΩ",
+      "code": "C25804",
+      "a": "MCU_BOOT0",
+      "b": "GND"
+    },
+    {
+      "ref": "R_NRST",
+      "value": "10 kΩ",
+      "code": "C25804",
+      "a": "LOGIC_3V3",
+      "b": "MCU_NRST"
+    },
+    {
+      "ref": "C_NRST",
+      "value": "100 nF",
+      "code": "C14663",
+      "a": "MCU_NRST",
+      "b": "GND"
+    },
+    {
+      "ref": "C_USB_3V3_BULK",
+      "value": "1 µF",
+      "code": "C15849",
+      "a": "LOGIC_3V3 at U1 pin 95",
+      "b": "GND"
+    },
+    {
+      "ref": "C_USB_3V3_LOCAL",
+      "value": "100 nF",
+      "code": "C14663",
+      "a": "LOGIC_3V3 at U1 pin 95",
+      "b": "GND"
+    }
+  ],
+  "buttons": [
+    {
+      "ref": "SW_BOOT",
+      "code": "C720477",
+      "pin1": "LOGIC_3V3",
+      "pin2": "MCU_BOOT0 / U1 physical pin 138",
+      "contact": "Momentary normally open"
+    },
+    {
+      "ref": "SW_RESET",
+      "code": "C720477",
+      "pin1": "MCU_NRST / U1 physical pin 25",
+      "pin2": "GND",
+      "contact": "Momentary normally open"
+    }
+  ],
+  "mcu": [
+    {
+      "pin": "PA11 / 103",
+      "net": "USB_DM",
+      "to": "USBLC6 pin 6"
+    },
+    {
+      "pin": "PA12 / 104",
+      "net": "USB_DP",
+      "to": "USBLC6 pin 4"
+    },
+    {
+      "pin": "BOOT0 / 138",
+      "net": "MCU_BOOT0",
+      "to": "10 kΩ to GND and BOOT button to LOGIC_3V3"
+    },
+    {
+      "pin": "NRST / 25",
+      "net": "MCU_NRST",
+      "to": "10 kΩ to LOGIC_3V3, 100 nF to GND, RESET button to GND; also SWD reset pad"
+    },
+    {
+      "pin": "VDD33USB / 95",
+      "net": "LOGIC_3V3",
+      "to": "Already supplied; add local 1 µF + 100 nF pair to GND beside pin"
+    },
+    {
+      "pin": "PA9 / 101",
+      "net": "DRIVE_FL_TX",
+      "to": "Existing UART stays; no USB VBUS connection"
+    },
+    {
+      "pin": "PA10 / 102",
+      "net": "DRIVE_FL_RX",
+      "to": "Existing UART stays; no USB ID connection"
+    }
+  ],
+  "swdRecovery": [
+    {
+      "pin": "PA13 / 105",
+      "net": "MCU_SWDIO"
+    },
+    {
+      "pin": "PA14 / 109",
+      "net": "MCU_SWCLK"
+    },
+    {
+      "pin": "NRST / 25",
+      "net": "MCU_NRST"
+    },
+    {
+      "pin": "Reference",
+      "net": "LOGIC_3V3"
+    },
+    {
+      "pin": "Return",
+      "net": "GND"
+    }
+  ],
+  "programmingSteps": [
+    "Keep the car stopped and run permission disabled. Supply the motherboard from its normal battery/wall input; connect a USB data cable from J_USB to the PC.",
+    "Hold BOOT, press and release RESET while still holding BOOT, then release BOOT. This samples BOOT0 high at reset.",
+    "Open STM32CubeProgrammer, select USB, refresh and connect to the STM32 DFU device. Upload the firmware image using its documented target address; USB DFU itself needs no application bootloader.",
+    "With BOOT released, tap RESET to start the application. A fresh normal ARM sequence is still required before motion."
+  ],
+  "notes": [
+    "H723 names the peripheral USB OTG HS, but PA11/PA12 use its embedded full-speed PHY. No external ULPI PHY is needed.",
+    "ROM DFU uses HSI48 + CRS; no extra HSE crystal is required solely for programming. Application clock selection remains a separate task.",
+    "Do not add a 1.5 kΩ D+ pull-up or mandatory 22 Ω data resistors; the embedded PHY handles these functions.",
+    "Factory BOOT_ADD1=0x1FF0 selects system memory when BOOT0 is high. Factory BOOT_ADD0=0x0800 selects application flash when low. If previously changed, recover the boot-address settings through SWD. No routine security/option-byte changes are needed.",
+    "This port is for ROM DFU upload. Runtime USB/CDC would additionally need a protected VBUS detector and application attach handling; PA9 remains assigned to the motor UART.",
+    "Route D+/D− as a short 90 Ω differential pair over continuous ground. Join duplicated USB-C data contacts close to the receptacle; put ESD at the entry. Keep away from switching nodes. Verify stackup and layout before fabrication."
+  ],
+  "sources": [
+    {
+      "title": "ST STM32H723 datasheet DS13313",
+      "url": "https://www.st.com/resource/en/datasheet/stm32h723zg.pdf"
+    },
+    {
+      "title": "ST ROM bootloader AN2606, Rev 71 section 62",
+      "url": "https://www.st.com/resource/en/application_note/an2606-introduction-to-system-memory-boot-mode-on-stm32-mcus-stmicroelectronics.pdf"
+    },
+    {
+      "title": "ST H723 hardware AN5419, supply and boot tables",
+      "url": "https://www.st.com/resource/en/application_note/an5419-getting-started-with-stm32h723733-stm32h725735-and-stm32h730-mcu-hardware-development-stmicroelectronics.pdf"
+    },
+    {
+      "title": "ST USB hardware AN4879",
+      "url": "https://www.st.com/resource/en/application_note/an4879-introduction-to-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.pdf"
+    },
+    {
+      "title": "ST USBLC6-2 datasheet",
+      "url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+    },
+    {
+      "title": "ST moderator confirms H723 ROM DFU does not use PA9 VBUS",
+      "url": "https://community.st.com/stm32-mcus-products-25/stm32h723-with-inverting-vbus-detector-rom-dfu-bootloader-compatibility-169265"
+    },
+    {
+      "title": "HRO TYPE-C-31-M-12 drawing",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948"
+    }
+  ],
+  "review": {
+    "date": "2026-12-03",
+    "status": "Independent ST bootloader review and connector / ESD hardware review passed; native capture and bench enumeration still to do.",
+    "sourcesVerified": [
+      "DS13313",
+      "AN2606 Rev71 section62",
+      "AN5419",
+      "AN4879",
+      "USBLC6-2 datasheet",
+      "HRO connector drawing"
+    ],
+    "preservedNets": [
+      "DRIVE_FL_TX on PA9",
+      "DRIVE_FL_RX on PA10",
+      "MCU_SWDIO",
+      "MCU_SWCLK",
+      "MCU_BOOT0",
+      "MCU_NRST"
+    ]
+  }
+}

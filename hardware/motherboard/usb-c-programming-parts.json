@@ -1,0 +1,496 @@
+{
+  "checkedAt": "2026-12-03T17:03:46.270Z",
+  "title": "USB-C programming parts: live JLC stock and matching EasyEDA libraries",
+  "schematicBaseline": {
+    "file": "SCH_Motherboard_2026-12-03.pdf",
+    "sha256": "d63cb9b135c3246dbcce59d5d3fc85937d08b09b4552f338ba8793f6cd5be177",
+    "actualMcuSheet": "06",
+    "legacyGuideMcuSheet": "07",
+    "observed": "BOOT0 pad 138 and NRST pad 25 are open. VDD33USB pad 95 is connected to LOGIC_3V3, but there is no explicitly local 100 nF plus 1 uF pair. C66 through C76 are eleven 100 nF capacitors in a separate generic bypass bank."
+  },
+  "stockDefinition": "Available is the JLC canPresaleNumber available-order quantity returned by the live JLC product page. It is not the separate EasyEDA or LCSC stock figure. Stock is a snapshot, is not reserved and must be checked again before ordering.",
+  "quantityDefinition": "Quantity is the total required for the USB-C, BOOT, RESET and local VDD33USB additions, per board. References are suggested new names; annotate to unused reference numbers in EasyEDA.",
+  "existingResourcesToReuse": [
+    {
+      "item": "LOGIC_3V3 supply",
+      "action": "Keep the existing supply and existing VDD33USB pad 95 connection. Do not add a separate regulator for USB programming."
+    },
+    {
+      "item": "Existing 100 nF bypass capacitors",
+      "action": "Keep enough local decoupling on the MCU supply pins. A matching capacitor may satisfy a new placement if it is moved beside that exact pin; do not count the remote generic bank as an already local VDD33USB pair."
+    }
+  ],
+  "parts": [
+    {
+      "code": "C165948",
+      "mpn": "TYPE-C-31-M-12",
+      "title": "TYPE-C-31-M-12",
+      "manufacturer": "韩国韩荣",
+      "quantity": 1,
+      "available": 352742,
+      "source": "https://jlcpcb.com/partdetail/part/C165948",
+      "checkedAt": "2026-12-03T17:03:44.259Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/df8405e2fa0e40a984c435ad4c8d5cf3",
+      "footprintUrl": "https://easyeda.com/component/d556fcebb18d4647a249a7d49ea0c41d",
+      "footprintName": "USB-C_SMD-TYPE-C-31-M-12_1",
+      "libraryFound": true,
+      "libraryPins": [
+        {
+          "pad": "A1B12",
+          "name": "GND"
+        },
+        {
+          "pad": "A4B9",
+          "name": "VBUS"
+        },
+        {
+          "pad": "B8",
+          "name": "SBU2"
+        },
+        {
+          "pad": "A5",
+          "name": "CC1"
+        },
+        {
+          "pad": "B7",
+          "name": "DN2"
+        },
+        {
+          "pad": "A6",
+          "name": "DP1"
+        },
+        {
+          "pad": "A7",
+          "name": "DN1"
+        },
+        {
+          "pad": "B6",
+          "name": "DP2"
+        },
+        {
+          "pad": "A8",
+          "name": "SBU1"
+        },
+        {
+          "pad": "B5",
+          "name": "CC2"
+        },
+        {
+          "pad": "B4A9",
+          "name": "VBUS"
+        },
+        {
+          "pad": "B1A12",
+          "name": "GND"
+        },
+        {
+          "pad": "4",
+          "name": "EH"
+        },
+        {
+          "pad": "3",
+          "name": "EH"
+        },
+        {
+          "pad": "2",
+          "name": "EH"
+        },
+        {
+          "pad": "1",
+          "name": "EH"
+        }
+      ],
+      "name": "USB-C programming receptacle",
+      "value": "USB 2.0 device port, 16 contacts",
+      "action": "Add",
+      "placements": [
+        {
+          "reference": "J_USB",
+          "quantity": 1,
+          "connection": "See the connector pin table; keep USB_VBUS separate from board supply rails."
+        }
+      ],
+      "stockStatus": "In stock at check time",
+      "librarySource": "https://easyeda.com/api/products/C165948/components"
+    },
+    {
+      "code": "C7519",
+      "mpn": "USBLC6-2SC6",
+      "title": "USBLC6-2SC6",
+      "manufacturer": "ST(意法半导体)",
+      "quantity": 1,
+      "available": 9688,
+      "source": "https://jlcpcb.com/partdetail/part/C7519",
+      "checkedAt": "2026-12-03T17:03:44.467Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/500a3f7114117ba365957f7c04b0814c",
+      "footprintUrl": "https://easyeda.com/component/9a066f903e65476fa74739d5e9b0ceb9",
+      "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "libraryFound": true,
+      "libraryPins": [
+        {
+          "pad": "1",
+          "name": "1"
+        },
+        {
+          "pad": "2",
+          "name": "2"
+        },
+        {
+          "pad": "3",
+          "name": "3"
+        },
+        {
+          "pad": "4",
+          "name": "4"
+        },
+        {
+          "pad": "5",
+          "name": "5"
+        },
+        {
+          "pad": "6",
+          "name": "6"
+        }
+      ],
+      "name": "USB D+ and D- ESD protection",
+      "value": "USBLC6-2SC6, SOT-23-6",
+      "action": "Add",
+      "placements": [
+        {
+          "reference": "D_USB",
+          "quantity": 1,
+          "connection": "Pin 1 connector D+, pin 6 MCU D+; pin 3 connector D-, pin 4 MCU D-; pin 2 GND; pin 5 USB_VBUS."
+        }
+      ],
+      "stockStatus": "In stock at check time",
+      "librarySource": "https://easyeda.com/api/products/C7519/components"
+    },
+    {
+      "code": "C23186",
+      "mpn": "0603WAF5101T5E",
+      "title": "0603WAF5101T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "quantity": 2,
+      "available": 14239746,
+      "source": "https://jlcpcb.com/partdetail/part/C23186",
+      "checkedAt": "2026-12-03T17:03:44.354Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/faac4ade3bc4e3dd5ad2239bdc7375c1",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "libraryPins": [
+        {
+          "pad": "2",
+          "name": "2"
+        },
+        {
+          "pad": "1",
+          "name": "1"
+        }
+      ],
+      "name": "USB-C CC pull-down resistors",
+      "value": "5.1 kohm, 1%, 0603",
+      "action": "Add",
+      "placements": [
+        {
+          "reference": "R_CC1",
+          "quantity": 1,
+          "connection": "CC1 / A5 to GND."
+        },
+        {
+          "reference": "R_CC2",
+          "quantity": 1,
+          "connection": "CC2 / B5 to GND. Separate from CC1."
+        }
+      ],
+      "stockStatus": "In stock at check time",
+      "librarySource": "https://easyeda.com/api/products/C23186/components"
+    },
+    {
+      "code": "C14663",
+      "mpn": "CC0603KRX7R9BB104",
+      "title": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "quantity": 3,
+      "available": 14874291,
+      "source": "https://jlcpcb.com/partdetail/part/C14663",
+      "checkedAt": "2026-12-03T17:03:45.116Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/154b66255b01a09bf1c88bb1ea89be78",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "libraryFound": true,
+      "libraryPins": [
+        {
+          "pad": "1",
+          "name": "1"
+        },
+        {
+          "pad": "2",
+          "name": "2"
+        }
+      ],
+      "name": "USB, reset and USB supply capacitors",
+      "value": "100 nF, 50 V, X7R, 0603",
+      "action": "Add three placements; reuse a matching existing capacitor only if moved to the stated local position",
+      "placements": [
+        {
+          "reference": "C_USB_VBUS",
+          "quantity": 1,
+          "connection": "USB_VBUS to GND beside connector / ESD array."
+        },
+        {
+          "reference": "C_NRST",
+          "quantity": 1,
+          "connection": "NRST to GND beside MCU reset pin."
+        },
+        {
+          "reference": "C_VDD33USB_100N",
+          "quantity": 1,
+          "connection": "MCU VDD33USB / pad 95 to GND, close to pad 95."
+        }
+      ],
+      "stockStatus": "In stock at check time",
+      "librarySource": "https://easyeda.com/api/products/C14663/components"
+    },
+    {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "title": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "quantity": 1,
+      "available": 11196534,
+      "source": "https://jlcpcb.com/partdetail/part/C15849",
+      "checkedAt": "2026-12-03T17:03:45.057Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/637415f70eb949abfaeba2abe658ee9b",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "libraryFound": true,
+      "libraryPins": [
+        {
+          "pad": "2",
+          "name": "2"
+        },
+        {
+          "pad": "1",
+          "name": "1"
+        }
+      ],
+      "name": "USB supply bulk decoupling capacitor",
+      "value": "1 uF, 50 V, X5R, 0603",
+      "action": "Add",
+      "placements": [
+        {
+          "reference": "C_VDD33USB_1U",
+          "quantity": 1,
+          "connection": "MCU VDD33USB / pad 95 to GND, close to pad 95, in parallel with local 100 nF."
+        }
+      ],
+      "stockStatus": "In stock at check time",
+      "librarySource": "https://easyeda.com/api/products/C15849/components"
+    },
+    {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "title": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "quantity": 2,
+      "available": 40989076,
+      "source": "https://jlcpcb.com/partdetail/part/C25804",
+      "checkedAt": "2026-12-03T17:03:45.198Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/b210af5a1436310a86e8b108e2e5a90b",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "libraryPins": [
+        {
+          "pad": "2",
+          "name": "2"
+        },
+        {
+          "pad": "1",
+          "name": "1"
+        }
+      ],
+      "name": "BOOT0 and reset bias resistors",
+      "value": "10 kohm, 1%, 0603",
+      "action": "Add",
+      "placements": [
+        {
+          "reference": "R_BOOT0",
+          "quantity": 1,
+          "connection": "BOOT0 / pad 138 to GND."
+        },
+        {
+          "reference": "R_NRST",
+          "quantity": 1,
+          "connection": "NRST / pad 25 to LOGIC_3V3."
+        }
+      ],
+      "stockStatus": "In stock at check time",
+      "librarySource": "https://easyeda.com/api/products/C25804/components"
+    },
+    {
+      "code": "C720477",
+      "mpn": "TS-1088-AR02016",
+      "title": "TS-1088-AR02016",
+      "manufacturer": "XUNPU(讯普)",
+      "quantity": 2,
+      "available": 520228,
+      "source": "https://jlcpcb.com/partdetail/part/C720477",
+      "checkedAt": "2026-12-03T17:03:46.270Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/2cbbccf860a84ef9a9976b6bb9db0243",
+      "footprintUrl": "https://easyeda.com/component/6200581e048848138c6a279857b8523f",
+      "footprintName": "SW-SMD_L3.9-W3.0-P4.45",
+      "libraryFound": true,
+      "libraryPins": [
+        {
+          "pad": "2",
+          "name": "2"
+        },
+        {
+          "pad": "1",
+          "name": "1"
+        }
+      ],
+      "name": "BOOT and RESET pushbuttons",
+      "value": "Normally open, momentary, two contacts; 3.9 mm x 3.0 mm body, 2.0 mm height",
+      "action": "Add",
+      "placements": [
+        {
+          "reference": "SW_BOOT",
+          "quantity": 1,
+          "connection": "Pad 1 to LOGIC_3V3; pad 2 to BOOT0. Contacts close only while pressed."
+        },
+        {
+          "reference": "SW_RESET",
+          "quantity": 1,
+          "connection": "Pad 1 to NRST; pad 2 to GND. Contacts close only while pressed."
+        }
+      ],
+      "contactVerification": {
+        "status": "Verified against official EasyEDA symbol and XUNPU manufacturer circuit diagram",
+        "electricalPads": [
+          "1",
+          "2"
+        ],
+        "grouping": "Two independent terminals; normally open between 1 and 2, closed while pressed. No permanently paired extra terminals.",
+        "polarity": "Non-polarized; pad 1 and pad 2 may be interchanged for these circuits.",
+        "manufacturerDrawing": "https://datasheet.lcsc.com/datasheet/pdf/0475ac02febf455ca9ddcfb380b0df0d.pdf?productCode=C720477"
+      },
+      "stockStatus": "In stock at check time",
+      "librarySource": "https://easyeda.com/api/products/C720477/components"
+    }
+  ],
+  "alternatives": [
+    {
+      "code": "C318884",
+      "mpn": "TS-1187A-B-A-B",
+      "title": "TS-1187A-B-A-B",
+      "manufacturer": "XKB Connection(中国星坤)",
+      "quantity": 0,
+      "available": 436828,
+      "source": "https://jlcpcb.com/partdetail/part/C318884",
+      "checkedAt": "2026-12-03T17:03:45.766Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/584d673271dd43738fb1ad2dd2772015",
+      "footprintUrl": "https://easyeda.com/component/5b5b16d7faee41f894243f3dab7ab98e",
+      "footprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "libraryFound": true,
+      "libraryPins": [
+        {
+          "pad": "2",
+          "name": "B"
+        },
+        {
+          "pad": "1",
+          "name": "A"
+        },
+        {
+          "pad": "4",
+          "name": "D"
+        },
+        {
+          "pad": "3",
+          "name": "C"
+        }
+      ],
+      "selected": false,
+      "quantityIfSubstituted": 2,
+      "action": "Fallback only. Do not place in addition to C720477.",
+      "substitutionNote": "Larger four-pad button with a different footprint. The preferred C720477 is in stock, has two electrical pads, and its contact pinout is verified. The fallback contact grouping has not been independently verified for this change, so do not reuse the two-pad wiring table on this four-pad alternative."
+    }
+  ],
+  "connectorPinMap": {
+    "GND": [
+      "A1B12",
+      "B1A12"
+    ],
+    "USB_VBUS": [
+      "A4B9",
+      "B4A9"
+    ],
+    "CC1": [
+      "A5"
+    ],
+    "CC2": [
+      "B5"
+    ],
+    "USB_DP": [
+      "A6",
+      "B6"
+    ],
+    "USB_DM": [
+      "A7",
+      "B7"
+    ],
+    "noConnect": [
+      "A8",
+      "B8"
+    ],
+    "shellGnd": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "reviewNotes": [
+    "USB_VBUS is the PC 5 V rail for interface protection only. It does not power LOGIC_5V, LOGIC_3V3, the Jetson or motherboard converters.",
+    "No external 22 ohm series data resistors and no external 1.5 kohm D+ pull-up are needed for the embedded STM32H723 full-speed PHY, per ST AN4879.",
+    "STM32H723 ROM DFU does not require a VBUS sense connection. Leave the existing PA9 drive UART assignment unchanged. USB_VBUS goes to connector-local protection and its capacitor only.",
+    "Official EasyEDA device and footprint links were checked independently for every listed part. Place the device entry, which includes the symbol and linked footprint; a footprint link alone places no schematic symbol."
+  ],
+  "sources": [
+    {
+      "url": "https://www.st.com/resource/en/application_note/an4879-usb-hardware-and-pcb-guidelines-stmicroelectronics.pdf",
+      "supports": "Embedded FS PHY impedance matching, local ESD placement and self-powered USB guidance."
+    },
+    {
+      "url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+      "supports": "USBLC6-2SC6 exact pinout and USB_VBUS connection."
+    },
+    {
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948",
+      "supports": "HRO USB-C connector manufacturer pin drawing."
+    },
+    {
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/0475ac02febf455ca9ddcfb380b0df0d.pdf?productCode=C720477",
+      "supports": "XUNPU two-terminal normally-open button contact diagram."
+    },
+    {
+      "url": "https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf",
+      "supports": "AN2606 Rev 71 section 62 / Table 143: STM32H723 USB ROM DFU uses PA11 and PA12 with HSI48 plus CRS; no VBUS pin is listed."
+    },
+    {
+      "url": "https://community.st.com/stm32-mcus-products-25/stm32h723-with-inverting-vbus-detector-rom-dfu-bootloader-compatibility-169265",
+      "supports": "ST moderator confirms STM32H723 USB ROM DFU needs no VBUS sensing."
+    }
+  ]
+}
