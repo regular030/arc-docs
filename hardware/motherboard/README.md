@@ -1,6 +1,6 @@
 # ARC motherboard
 
-**Website: changes only.** The [remaining-change checklist](changes-only.html) follows the 3 December 13:23 PDF (9 sheets). Current sheet 08 is left unchanged at the owner’s request. Fix the reversed RESET network and D5’s open supply pins first, then finish STOP/ARM, current-shunt/load routing, MCU endpoint labels and the Jetson terminal. Completed USB data/CC/BOOT/SWD, Ethernet bulk capacitors and LED pulldowns are omitted. Native wiring remains to apply.
+**Website: changes only.** The [remaining-change checklist](changes-only.html) follows the 3 December 13:59 PDF. Finish the existing STOP/ARM headers and filters, safety MCU interfaces/defaults and the current-shunt/load routing. USB RESET/ESD, monitor I²C, status LED endpoints and the Jetson terminal are now placed. Fix duplicated C56/C57 references and annotate new parts. Current sheet08 remains unchanged; native wiring is yours to apply.
 
 **Current-only monitoring:** [one whole-motherboard feed monitor](page-05-monitoring.html), including Jetson: eight placements and five stocked JLC codes. No battery gauge or extra battery ADC. [Exact connections](page-05-monitor-connections.json).
 

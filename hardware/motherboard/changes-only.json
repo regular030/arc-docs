@@ -1,5 +1,5 @@
 {
-  "basis": "SCH_Motherboard_2026-12-03.pdf, exported 13:23:15 America/Toronto; 9 PDF pages. Earlier 11:30 BOM is not a fresh export for this PDF.",
+  "basis": "SCH_Motherboard_2026-12-03.pdf, exported 13:59:33 America/Toronto; 9 PDF pages. Completed wiring is omitted; current PDF08 stays unchanged.",
   "intro": "Make only the changes below. Wiring diagrams show the replacement connections; correctly completed work is omitted.",
   "excludedFromMainView": [
     "Obsolete shutdown latch and its output resistor: removed in an earlier revision.",
@@ -26,7 +26,10 @@
     "VDDA / VREF+ / VSSA wiring is complete. One existing C56/C57 local bypass pair cannot serve both analog and USB locations.",
     "Ethernet bead L3 and both bulk capacitors C80/C81 are now complete.",
     "Status LED pulldowns R76 / R77 / R78 are now complete.",
-    "ToF XSHUT / GPIO1 remain intentionally unused at the MCU for the already recorded separate-I2C / polled configuration."
+    "ToF XSHUT / GPIO1 remain intentionally unused at the MCU for the already recorded separate-I2C / polled configuration.",
+    "13:59 PDF: RESET network/capacitor, D5 supply pins, extra local bypass pair, monitor I2C endpoints and LED endpoints now wired.",
+    "Jetson terminal now placed on input PDF02, pin2 +12V/pin1GND. Annotate P?; no need to move it to converter sheet03.",
+    "Both STOP/ARM headers, their three 1k resistors and ARM10k pull-up are now present. Reuse them; only finish their names/filters."
   ],
   "sections": [
     {
@@ -99,19 +102,6 @@
           "id": "02-rating-review",
           "kind": "verify",
           "text": "Verify effective 12 V output capacitance, compensation, startup/load transients and FET/inductor/current/thermal ratings for the selected Jetson load. The current drawing has five 4.7 µF output capacitors; no replacement values have been released."
-        },
-        {
-          "id": "02-jetson-terminal",
-          "kind": "wire",
-          "text": "On converter PDF page 03, add J_JETSON_PWR using the two-position screw terminal C8465. Connect pin 2 to +12V and pin 1 to GND, matching the wall terminal convention. The former dedicated Jetson interface page is already deleted.",
-          "diagram": "jetson-terminal",
-          "parts": [
-            {
-              "code": "C8465",
-              "quantity": 1,
-              "use": "J_JETSON_PWR: pin 2 +12V, pin 1 GND"
-            }
-          ]
         }
       ],
       "diagrams": [
@@ -138,8 +128,8 @@
           "id": "04-buttons",
           "kind": "wire",
           "priority": "required",
-          "text": "Add two headers: one for a normally-closed STOP loop and one for a separate normally-open ARM button. Both headers and their resistor/filter networks are absent from the current PDF; place and wire them as shown below.",
-          "diagram": "stop-and-arm"
+          "text": "Finish the two existing STOP / ARM headers. STOP pin 1 goes through its existing 1 kΩ to LOGIC_3V3; pin 2 goes through its existing 1 kΩ to STOP_SENSE / U33 pin 1. ARM pin 1 stays GND; pin 2 goes through its existing 1 kΩ to ARM_RAW / U33 pin 5. Put STOP_SEND, STOP_RETURN and ARM_RETURN on the connector sides. Add the missing filters shown below.",
+          "diagram": "stop-header-finish"
         },
         {
           "id": "04-watchdog-input",
@@ -188,23 +178,19 @@
         }
       ],
       "partsDelta": {
-        "tenKFinishedQuantity": 10,
-        "tenKAlreadyPlaced": 2,
-        "tenKNewToPlace": 8,
-        "tenKNewUses": [
-          "STOP sense pulldown",
-          "ARM pull-up",
-          "MCU_RUN_OK pulldown",
-          "BRAKE_DISABLE pull-up",
-          "four connector-side output pulldowns"
-        ],
-        "tenKExistingAction": "WD_OK pull-up already correct; WDI pulldown exists but move it to IC side of1k",
-        "oneKFinishedQuantity": 6,
-        "oneKAlreadyPlaced": 1,
-        "oneKNewToPlace": 5,
-        "hundredOhmAlreadyPlaced": 4,
-        "headersAlreadyPlaced": 0,
-        "headersNewToPlace": 2
+        "newHeaders": 0,
+        "existingHeaders": 2,
+        "existingButtonOneK": 3,
+        "existingArmPullupTenK": 1,
+        "newStopSenseTenK": 1,
+        "newStopFilter100nF": 1,
+        "newArmFilter1uF": 1,
+        "remainingPage04NewParts": {
+          "oneK": 2,
+          "tenK": 7,
+          "hundredNf": 2,
+          "oneUf": 1
+        }
       },
       "pdfSheet": "04"
     },
@@ -235,38 +221,12 @@
     },
     {
       "sheet": "07",
-      "title": "Correct RESET and finish the USB / MCU connections",
+      "title": "Confirm application clocks and test USB programming",
       "tasks": [
-        {
-          "id": "07-reset-fix",
-          "kind": "wire",
-          "priority": "critical",
-          "text": "Correct the existing RESET network. Disconnect SW2 pin 2 from LOGIC_3V3 and connect it to GND. Disconnect R58’s lower end from GND and connect it to LOGIC_3V3. Keep the shared NRST node on U1 pin 25. Add 100 nF C14663 from NRST to GND.",
-          "diagram": "reset-correction"
-        },
-        {
-          "id": "07-usb-esd",
-          "kind": "wire",
-          "priority": "required",
-          "text": "Wire the two open D5 supply pins: pin 2 to GND, pin 5 to VBUS_USBC. The USB connector, CC resistors and D+/D− data paths are already connected. Use the existing VBUS_USBC name; keep USB 5 V separate from the motherboard rails.",
-          "diagram": "usb-esd-rails"
-        },
-        {
-          "id": "07-usb-supply",
-          "kind": "wire",
-          "text": "Provide two separate local 1 µF + 100 nF bypass pairs: one for VDDA/VREF+ and one for VDD33USB. Only one pair, C56/C57, is currently placed. Allocate C56/C57 to the analog pins and add one 1 µF C15849 + 100 nF C14663 pair beside VDD33USB pin 95.",
-          "diagram": "usb-local-supply"
-        },
         {
           "id": "07-usb-test",
           "kind": "verify",
           "text": "Validate ROM DFU with the car stopped: power the board normally, connect a USB data cable, hold BOOT, tap RESET, then release BOOT. Use STM32CubeProgrammer USB to upload. With BOOT released, reset to run the application. The watchdog/run permission stays stopped during programming."
-        },
-        {
-          "id": "07-support",
-          "kind": "wire",
-          "text": "Add the remaining current-monitor labels at the MCU: PWR_I2C_SDA on PF0 / pad 10 and PWR_I2C_SCL on PF1 / pad 11. The five SWD test points are already wired. STOP and LED endpoints are listed with those circuits below.",
-          "diagram": "mcu-monitor-signals"
         },
         {
           "id": "07-clock",
@@ -320,25 +280,6 @@
         }
       ],
       "pdfSheet": "07"
-    },
-    {
-      "sheet": "14",
-      "title": "Connect the three status LED nets at the MCU",
-      "tasks": [
-        {
-          "id": "14-status",
-          "kind": "wire",
-          "text": "Add LED_ESTOP to U1 PG4 / pad 89, LED_WATCHDOG to PG5 / pad 90, and LED_PWR_FAULT to PG7 / pad 92. Existing LED paths, rail indicators and R76 / R77 / R78 100 kΩ pulldowns are now placed; add only these three MCU net labels.",
-          "diagram": "status-mcu-labels"
-        }
-      ],
-      "diagrams": [
-        {
-          "id": "status-pulldowns",
-          "notes": "Show only the three100kGPIO-side pulldowns and LED net→MCU mappings PG4/89,PG5/90,PG7/92. Existing1kseriesresistors/LEDs/GND are context, not new parts; railLED paths are completed."
-        }
-      ],
-      "pdfSheet": "09"
     }
   ],
   "finalChecks": [
@@ -349,18 +290,18 @@
   ],
   "source": {
     "pdf": "SCH_Motherboard_2026-12-03.pdf",
-    "pdfExportLocalTime": "2026-12-03 13:23:15 America/Toronto",
-    "pdfSha256": "55181ed6896c56d2fa07eed929e19b9dd4246d5c1f8189ad0bdebb637fc7bae7",
+    "pdfExportLocalTime": "2026-12-03 13:59:33 America/Toronto",
+    "pdfSha256": "82b09655aa6abb8c4c630376034d88cdb86713d008312b5b3b0f29176d39e78e",
     "bom": "BOM_ARC Motherboard_Motherboard_2026-12-03.xlsx",
     "bomFileLocalTime": "2026-12-03 11:30:13 America/Toronto",
     "nativeSchematicEdited": false,
-    "pdfFileLocalTime": "2026-12-03 13:23:20 America/Toronto",
+    "pdfFileLocalTime": "2026-12-03 13:59:36 America/Toronto",
     "pdfPages": 9,
-    "pdfFileBytes": 1118476,
-    "bomReviewedWithPriorPdf": "11:29:34 PDF / 11:30:13 BOM; current visual delta uses the 11:56 PDF only"
+    "pdfFileBytes": 1145454,
+    "bomReviewedWithPriorPdf": "11:30 BOM predates the current PDF; no fresh BOM or stock poll was supplied."
   },
   "ownerDecisions": {
-    "jetsonOutput": "Converter PDF page 03 screw terminal J_JETSON_PWR C8465; pin 2 +12V, pin 1 GND",
+    "jetsonOutput": "Existing P? terminal on input PDF02: pin2 +12V, pin1 GND. Annotate; leave its location as drawn.",
     "page06": "Former dedicated Jetson interface page deleted from the current PDF; add Jetson output terminal on converter PDF page 03. Native CAD was not edited by this review.",
     "rearStopNames": "Preserve A50S_BR_ESTOP_N and A50S_BL_ESTOP_N; match both sheets, do not rename toRR/RL",
     "usbProgramming": "USB-C, externally powered, factory ROM DFU via PA11 / 103 and PA12 / 104; preserve motor UART PA9 / PA10. BOOT/RESET buttons and SWD recovery.",
@@ -386,12 +327,12 @@
       {
         "net": "ARM_RAW",
         "pin": "U33.5",
-        "fix": "Add the ARM header/button and pull-up/filter network."
+        "fix": "Rename the existing ARM resistor/pull-up node ARM_RAW, keep ARM_RETURN on connector side, add1uF toGND."
       },
       {
         "net": "STOP_SENSE",
         "pin": "U33.1",
-        "fix": "Add the NC STOP loop/header and bias/filter network."
+        "fix": "Correct existing STOPheader supply/sense labels; add10k and100nF fromSTOP_SENSE toGND."
       },
       {
         "net": "MCU_RUN_OK",
@@ -415,5 +356,10 @@
       "TOF_4_GPIO1"
     ],
     "tofBasis": "STM32-net-map.txt already specifies separate I2C buses with polling and XSHUT pulled high on remote sensor boards; these eight nets need no invented MCU assignment."
-  }
+  },
+  "annotationFindings": [
+    "C56 occurs twice; assign separate unique reference numbers.",
+    "C57 occurs twice; assign separate unique reference numbers.",
+    "RESET capacitor C?, Jetson terminal P?, new CN? and R? references need annotation."
+  ]
 }

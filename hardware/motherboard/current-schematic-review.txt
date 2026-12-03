@@ -1,4 +1,4 @@
-CURRENT REVIEW - 3 December 2026, 13:23 PDF
+CURRENT REVIEW - 3 December 2026, 13:59 PDF
 
 01 | 00-overview | Add the power/data overview and sheet references.
 
@@ -14,9 +14,7 @@ CURRENT REVIEW - 3 December 2026, 13:23 PDF
 
 03 | 02-rating-review | Verify effective 12 V output capacitance, compensation, startup/load transients and FET/inductor/current/thermal ratings for the selected Jetson load. The current drawing has five 4.7 µF output capacitors; no replacement values have been released.
 
-03 | 02-jetson-terminal | On converter PDF page 03, add J_JETSON_PWR using the two-position screw terminal C8465. Connect pin 2 to +12V and pin 1 to GND, matching the wall terminal convention. The former dedicated Jetson interface page is already deleted.
-
-04 | 04-buttons | Add two headers: one for a normally-closed STOP loop and one for a separate normally-open ARM button. Both headers and their resistor/filter networks are absent from the current PDF; place and wire them as shown below.
+04 | 04-buttons | Finish the two existing STOP / ARM headers. STOP pin 1 goes through its existing 1 kΩ to LOGIC_3V3; pin 2 goes through its existing 1 kΩ to STOP_SENSE / U33 pin 1. ARM pin 1 stays GND; pin 2 goes through its existing 1 kΩ to ARM_RAW / U33 pin 5. Put STOP_SEND, STOP_RETURN and ARM_RETURN on the connector sides. Add the missing filters shown below.
 
 04 | 04-watchdog-input | Move MCU_SAFETY_WDI_SENSE and R59 10 kΩ to the U31 WDI pin 4 side of existing R4 1 kΩ. Name the MCU side MCU_SAFETY_WDI. Add 100 nF directly between U31 pins 5 and 2.
 
@@ -30,15 +28,7 @@ CURRENT REVIEW - 3 December 2026, 13:23 PDF
 
 05 | 05-firmware | Implement I2C polling and calibration: address0x40, write0x0800 to calibration register0x05, read signed current register0x04 ×0.00025A. Compare against a meter at controlled load.
 
-06 | 07-reset-fix | Correct the existing RESET network. Disconnect SW2 pin 2 from LOGIC_3V3 and connect it to GND. Disconnect R58’s lower end from GND and connect it to LOGIC_3V3. Keep the shared NRST node on U1 pin 25. Add 100 nF C14663 from NRST to GND.
-
-06 | 07-usb-esd | Wire the two open D5 supply pins: pin 2 to GND, pin 5 to VBUS_USBC. The USB connector, CC resistors and D+/D− data paths are already connected. Use the existing VBUS_USBC name; keep USB 5 V separate from the motherboard rails.
-
-06 | 07-usb-supply | Provide two separate local 1 µF + 100 nF bypass pairs: one for VDDA/VREF+ and one for VDD33USB. Only one pair, C56/C57, is currently placed. Allocate C56/C57 to the analog pins and add one 1 µF C15849 + 100 nF C14663 pair beside VDD33USB pin 95.
-
 06 | 07-usb-test | Validate ROM DFU with the car stopped: power the board normally, connect a USB data cable, hold BOOT, tap RESET, then release BOOT. Use STM32CubeProgrammer USB to upload. With BOOT released, reset to run the application. The watchdog/run permission stays stopped during programming.
-
-06 | 07-support | Add the remaining current-monitor labels at the MCU: PWR_I2C_SDA on PF0 / pad 10 and PWR_I2C_SCL on PF1 / pad 11. The five SWD test points are already wired. STOP and LED endpoints are listed with those circuits below.
 
 06 | 07-clock | Confirm the application firmware clock scheme before adding an HSE crystal. ROM USB DFU uses HSI48 + CRS and needs no extra crystal solely for programming.
 
@@ -46,6 +36,7 @@ CURRENT REVIEW - 3 December 2026, 13:23 PDF
 
 07 | 08-magnetics | The BOM identifies U10 as KMS-1102NL, JLC C19725172. Verify this exact transformer's winding/pad map, ratio and isolation against the schematic symbol and PCB footprint.
 
-09 | 14-status | Add LED_ESTOP to U1 PG4 / pad 89, LED_WATCHDOG to PG5 / pad 90, and LED_PWR_FAULT to PG7 / pad 92. Existing LED paths, rail indicators and R76 / R77 / R78 100 kΩ pulldowns are now placed; add only these three MCU net labels.
-
-ToF XSHUT/GPIO1 warnings: intentional for the recorded polling setup; sheet08 unchanged.
+ANNOTATION
+C56 occurs twice; assign separate unique reference numbers.
+C57 occurs twice; assign separate unique reference numbers.
+RESET capacitor C?, Jetson terminal P?, new CN? and R? references need annotation.
