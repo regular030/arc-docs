@@ -57,4 +57,3 @@ The required existing2A XH cable still does not qualify the future full NX-plus-
 The monitor is telemetry only. It does not implement emergency stopping, a power disconnect, battery protection or whole-pack percentage.
 
 Final simplified inventory:8 placements across5 unique JLC codes:1 INA226,1 shunt,2 matching10ohm filters,2 matching4.7k I2C pull-ups,2 matching100nF capacitors (differential filter and VS bypass). ALERT is NC. No separate voltage sensor, battery percentage gauge or ADC divider is added. VBUS8 remains directly on BOARD_PWR_RAW as the INA226's native bus input.
-
