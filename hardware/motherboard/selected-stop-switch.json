@@ -5,17 +5,35 @@
   "listingTitle": "FILN 16mm Metal Emergency Stop Switch 1NO 1NC 3 Pin Push to Stop Twist to Release Latching Button Switch",
   "selectedVariantObserved": "Red 16mm Twist",
   "listingVerification": "Visible listing title and expanded merchant description checked in browser; specifies 3-pin 1NO + 1NC and latching push-to-stop, twist-to-release. Numeric physical terminal positions are not verified.",
-  "role": "External STOP loop contact, connected to the motherboard STOP header. The ARM button remains separate.",
+  "role": "One physical STOP / twist-release ARM switch, using both NC and NO contacts.",
   "connections": [
-    {"headerPin": "STOP header pin 1", "headerNet": "STOP_SEND", "switchTerminal": "C / COM"},
-    {"headerPin": "STOP header pin 2", "headerNet": "STOP_RETURN", "switchTerminal": "NC (normally closed)"},
-    {"headerPin": "No board connection", "headerNet": "Unused", "switchTerminal": "NO (normally open)"}
+    {
+      "headerPin": "J_ESTOP pin 1",
+      "headerNet": "STOP_SEND",
+      "switchTerminal": "C / COM"
+    },
+    {
+      "headerPin": "J_ESTOP pin 2",
+      "headerNet": "STOP_RETURN",
+      "switchTerminal": "NC (normally closed)"
+    },
+    {
+      "headerPin": "J_ESTOP pin 3",
+      "headerNet": "ESTOP_NO_RETURN",
+      "switchTerminal": "NO (normally open)"
+    }
   ],
   "behavior": [
-    "Released: COM to NC is closed; STOP loop can be healthy.",
-    "Pressed and latched: COM to NC opens; run permission is removed.",
-    "Twist to release: contact closes again, but the separate ARM press is still required after all health conditions recover."
+    "Power-up with the button already released: Stopped until a press-and-twist cycle after health checks",
+    "Button pressed: NC opens and removes health/run permission; NO closes and pulls the filtered NO sense high, driving ARM_CLOCK low",
+    "Button twisted to release: NC closes; NO opens. The NO filter discharges and U33 pin 6 produces the rising ARM_CLOCK edge",
+    "Release edge while HEALTH_OK is valid: U32 captures ARM_Q high; RUN_PERMIT can return. Releasing the knob can permit motion",
+    "Watchdog/readiness fault, or missing STOP loop: Outputs disabled and U32 clears. Health recovery alone does not create a new arming edge",
+    "Switch unplugged and reconnected while released: NC loop interrupts health; NO stays low, so reconnecting alone does not create an ARM_CLOCK edge",
+    "Release before health is ready, or excessive contact-transfer gap: Arming edge can be ignored; remain stopped and repeat the press-and-twist cycle after readiness"
   ],
-  "identification": "Use the actual C/COM, NC and NO markings. With the switch disconnected, verify continuity between COM and NC when released, and open circuit when pressed. Do not infer terminal numbers or positions from an unrelated switch picture.",
-  "powerBoundary": "Both wires are STOP-loop signals. Neither header pin is GND; no motor or Jetson load current passes through this button."
+  "identification": "With the switch disconnected, identify C/COM, NC and NO by markings and continuity. Released: COM-NC closed / COM-NO open. Pressed: COM-NC open / COM-NO closed. Physical switch terminal numbers remain unverified.",
+  "powerBoundary": "All three button conductors are control-loop signals. No switch contact is GND; motor and Jetson load current stay outside the button.",
+  "workingVariant": "One latching physical E-stop. Twisting to release requests hardware arming. No separate ARM button or software ARM command in this variant.",
+  "requirementDifference": "This prototype differs from accepted ADR-0039, ADR-0052 and ADR-0055, which still require operator software re-arm. Accepted system records and the released software contract are unchanged; reconciliation remains open."
 }

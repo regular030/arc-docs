@@ -1,4 +1,6 @@
-CURRENT REVIEW - 3 December 2026, 14:12 PDF
+ONE-BUTTON WORKING PROTOTYPE - 3 December2026
+One latching physical E-stop. Twisting to release requests hardware arming. No separate ARM button or software ARM command in this variant.
+This prototype differs from accepted ADR-0039, ADR-0052 and ADR-0055, which still require operator software re-arm. Accepted system records and the released software contract are unchanged; reconciliation remains open.
 
 01 | 00-overview | Add the power/data overview and sheet references.
 
@@ -14,7 +16,9 @@ CURRENT REVIEW - 3 December 2026, 14:12 PDF
 
 03 | 02-rating-review | Verify effective 12 V output capacitance, compensation, startup/load transients and FET/inductor/current/thermal ratings for the selected Jetson load. The current drawing has five 4.7 µF output capacitors; no replacement values have been released.
 
-04 | 04-buttons | Finish the local STOP / ARM filters. Add 10 kΩ and 100 nF from STOP_SENSE to GND. At the ARM header, rename the resistor / pull-up junction from ARM_RETURN to ARM_RAW so it joins U33 pin 5, and add 1 µF from ARM_RAW to GND. Keep ARM_RETURN on the connector side of the 1 kΩ resistor. STOP supply / sense wiring is now correct.
+04 | 04-one-button-remove | Remove the lower separate ARM 2-pin header and its GND lead. Replace the upper STOP 2-pin header with one 3-pin J_ESTOP C144394. Reuse the three existing 1 kΩ resistors and the former ARM 10 kΩ resistor; remove its old 3V3 connection and old ARM_RETURN / ARM_RAW labels.
+
+04 | 04-buttons | Wire the same physical E-stop with three conductors: J_ESTOP pin 1 STOP_SEND to COM, pin 2 STOP_RETURN to NC, pin 3 ESTOP_NO_RETURN to NO. Reuse the former ARM input network for the NO contact: 1 kΩ to ESTOP_NO_SENSE / U33 pin 5, with 10 kΩ and 1 µF to GND. Keep the NC STOP filter shown below. Twisting to release generates the arming edge; no ARM packet is used.
 
 04 | 04-watchdog-input | Move MCU_SAFETY_WDI_SENSE and R59 10 kΩ to the U31 WDI pin 4 side of existing R4 1 kΩ. Name the MCU side MCU_SAFETY_WDI. Add 100 nF directly between U31 pins 5 and 2.
 
@@ -22,7 +26,7 @@ CURRENT REVIEW - 3 December 2026, 14:12 PDF
 
 04 | 04-mcu-interface | Add PG14/pad 129 readiness through 1 kΩ to MCU_RUN_OK, with a 10 kΩ pulldown. Add STOP_LOOP_OK through 1 kΩ to ESTOP_STATUS at PF2/pad 12. Connect MCU_SAFETY_WDI to PG9/pad 124 using the corrected watchdog network.
 
-04 | 04-integration | After capture/ERC, implement and bench-test STM32 readiness/watchdog/re-arm behavior, controller receiver levels/defaults, STOP/ARM bounce, held ARM and frozen watchdog cases. Electronics remain powered during the stop.
+04 | 04-integration | Validate the one-button prototype with drive outputs observed and wheels unloaded: startup stays stopped; press stops; a healthy twist-release arms; watchdog/readiness loss stops; health recovery and released-switch unplug/replug do not re-arm. Measure NC/NO transfer, bounce, ARM_CLOCK and HEALTH_OK timing. Readiness/watchdog firmware and actual controller inputs still require implementation and verification.
 
 05 | 05-power-path | Add BOARD_PWR_RAW directly to the LOAD pad of R68, the 10 mΩ shunt: the bottom-right shunt node that feeds U38 IN− pin 9 through lower sense resistor R66 10 Ω. U38 VBUS pin 8 already has a separate BOARD_PWR_RAW flag. Use this load net for every converter PDF page 03 raw-input feed. Keep LV_RUN_RAW only on the source side; neither sense resistor R65 / R66 carries load current.
 

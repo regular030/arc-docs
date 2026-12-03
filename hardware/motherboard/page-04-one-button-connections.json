@@ -1,0 +1,276 @@
+{
+  "status": "Owner-requested prototype variant; logical review completed, physical timing and controller qualification still required",
+  "ownerDecision": "One latching physical E-stop. Twisting to release requests hardware arming. No separate ARM button or software ARM command in this variant.",
+  "basis": "SCH_Motherboard_2026-12-03.pdf, 14:12:55 export; native schematic is not edited by this guide",
+  "requirementDifference": "This prototype differs from accepted ADR-0039, ADR-0052 and ADR-0055, which still require operator software re-arm. Accepted system records and the released software contract are unchanged; reconciliation remains open.",
+  "connector": {
+    "ref": "J_ESTOP",
+    "code": "C144394",
+    "mpn": "B3B-XH-A(LF)(SN)",
+    "pins": [
+      {
+        "pin": 1,
+        "net": "STOP_SEND",
+        "button": "C / COM",
+        "boardConnection": "LOGIC_3V3 through the existing STOP-send 1 kΩ"
+      },
+      {
+        "pin": 2,
+        "net": "STOP_RETURN",
+        "button": "NC (normally closed)",
+        "boardConnection": "Existing 1 kΩ to STOP_SENSE / U33 pin 1"
+      },
+      {
+        "pin": 3,
+        "net": "ESTOP_NO_RETURN",
+        "button": "NO (normally open)",
+        "boardConnection": "Reused former ARM 1 kΩ to ESTOP_NO_SENSE / U33 pin 5"
+      }
+    ],
+    "note": "These are board connector pin numbers, not unverified terminal numbers on the purchased switch. Follow C/COM, NC and NO switch markings. Use a three-conductor cable; no button contact is board GND."
+  },
+  "remove": [
+    "Remove the lower, separate 2-pin ARM header CN? and its pin-1 GND wire. No second physical ARM button is used.",
+    "Replace the upper 2-pin STOP header CN? with the one 3-pin J_ESTOP header. Reconnect the existing STOP_SEND and STOP_RETURN nets to pins 1 and 2.",
+    "Remove all old ARM_RETURN labels. Remove the old ARM_RAW label at U33 pin 5 and use ESTOP_NO_SENSE instead.",
+    "Disconnect the former ARM 10 kΩ resistor from LOGIC_3V3; reuse it as the ESTOP_NO_SENSE pulldown to GND."
+  ],
+  "rewire": [
+    {
+      "ref": "Existing STOP-send 1 kΩ",
+      "a": "LOGIC_3V3",
+      "b": "STOP_SEND / J_ESTOP pin 1",
+      "action": "Reuse existing correct path"
+    },
+    {
+      "ref": "Existing STOP-return 1 kΩ",
+      "a": "STOP_RETURN / J_ESTOP pin 2",
+      "b": "STOP_SENSE / U33 pin 1",
+      "action": "Reuse existing correct path"
+    },
+    {
+      "ref": "STOP bias 10 kΩ",
+      "a": "STOP_SENSE",
+      "b": "GND",
+      "action": "Add C25804 if still absent"
+    },
+    {
+      "ref": "STOP filter 100 nF",
+      "a": "STOP_SENSE",
+      "b": "GND",
+      "action": "Add C14663 if still absent"
+    },
+    {
+      "ref": "Former ARM series 1 kΩ",
+      "a": "ESTOP_NO_RETURN / J_ESTOP pin 3",
+      "b": "ESTOP_NO_SENSE / U33 pin 5",
+      "action": "Reuse C21190; this now senses the same E-stop's NO contact"
+    },
+    {
+      "ref": "Former ARM 10 kΩ pull-up",
+      "a": "ESTOP_NO_SENSE",
+      "b": "GND",
+      "action": "Reuse C25804 as a pulldown; remove its old 3V3 connection"
+    },
+    {
+      "ref": "Release filter 1 µF",
+      "a": "ESTOP_NO_SENSE",
+      "b": "GND",
+      "action": "Add or reuse C15849; prototype delay must be measured"
+    }
+  ],
+  "retainedPins": [
+    {
+      "ref": "U33",
+      "pin": 1,
+      "name": "1A",
+      "net": "STOP_SENSE"
+    },
+    {
+      "ref": "U33",
+      "pin": 2,
+      "name": "1Y",
+      "net": "STOP_PRESSED"
+    },
+    {
+      "ref": "U33",
+      "pin": 3,
+      "name": "2A",
+      "net": "STOP_PRESSED"
+    },
+    {
+      "ref": "U33",
+      "pin": 4,
+      "name": "2Y",
+      "net": "STOP_LOOP_OK"
+    },
+    {
+      "ref": "U33",
+      "pin": 5,
+      "name": "3A",
+      "net": "ESTOP_NO_SENSE"
+    },
+    {
+      "ref": "U33",
+      "pin": 6,
+      "name": "3Y",
+      "net": "ARM_CLOCK"
+    },
+    {
+      "ref": "U33",
+      "pin": 10,
+      "name": "5Y",
+      "net": "BRAKE_DISABLE"
+    },
+    {
+      "ref": "U33",
+      "pin": 11,
+      "name": "5A",
+      "net": "HEALTH_OK"
+    },
+    {
+      "ref": "U32",
+      "pin": 1,
+      "name": "1CLR_N",
+      "net": "HEALTH_OK"
+    },
+    {
+      "ref": "U32",
+      "pin": 2,
+      "name": "1D",
+      "net": "LOGIC_3V3"
+    },
+    {
+      "ref": "U32",
+      "pin": 3,
+      "name": "1CLK",
+      "net": "ARM_CLOCK"
+    },
+    {
+      "ref": "U32",
+      "pin": 4,
+      "name": "1PRE_N",
+      "net": "LOGIC_3V3"
+    },
+    {
+      "ref": "U32",
+      "pin": 5,
+      "name": "1Q",
+      "net": "ARM_Q"
+    },
+    {
+      "ref": "U34",
+      "pin": 8,
+      "name": "3Y",
+      "net": "HEALTH_OK"
+    },
+    {
+      "ref": "U34",
+      "pin": 11,
+      "name": "4Y",
+      "net": "RUN_PERMIT"
+    },
+    {
+      "ref": "U34",
+      "pin": 12,
+      "name": "4A",
+      "net": "ARM_Q"
+    },
+    {
+      "ref": "U34",
+      "pin": 13,
+      "name": "4B",
+      "net": "HEALTH_OK"
+    },
+    {
+      "ref": "U37",
+      "pin": "1,4,10,13",
+      "name": "OE_N",
+      "net": "BRAKE_DISABLE"
+    },
+    {
+      "ref": "U37",
+      "pin": "2,5,9,12",
+      "name": "A",
+      "net": "RUN_PERMIT"
+    }
+  ],
+  "keep": [
+    "Retain U30, U31, U32, U33, U34, U35 and U37 with their normal LOGIC_3V3 supply and bypass.",
+    "Keep U34 health gates, U32 HEALTH_OK asynchronous clear, and U37's independent health-controlled enables. Do not tie ARM_Q high or clock U32 from HEALTH_OK.",
+    "Retain all previously specified unused HC14/HC74 pin defaults; the spare HC74 half stays unused.",
+    "Keep the pending watchdog R4/R59 correction, U31 100 nF bypass, MCU ready/status networks, output pulldown correction and BRAKE_DISABLE pull-up."
+  ],
+  "behavior": [
+    {
+      "state": "Power-up with the button already released",
+      "result": "Stopped until a press-and-twist cycle after health checks"
+    },
+    {
+      "state": "Button pressed",
+      "result": "NC opens and removes health/run permission; NO closes and pulls the filtered NO sense high, driving ARM_CLOCK low"
+    },
+    {
+      "state": "Button twisted to release",
+      "result": "NC closes; NO opens. The NO filter discharges and U33 pin 6 produces the rising ARM_CLOCK edge"
+    },
+    {
+      "state": "Release edge while HEALTH_OK is valid",
+      "result": "U32 captures ARM_Q high; RUN_PERMIT can return. Releasing the knob can permit motion"
+    },
+    {
+      "state": "Watchdog/readiness fault, or missing STOP loop",
+      "result": "Outputs disabled and U32 clears. Health recovery alone does not create a new arming edge"
+    },
+    {
+      "state": "Switch unplugged and reconnected while released",
+      "result": "NC loop interrupts health; NO stays low, so reconnecting alone does not create an ARM_CLOCK edge"
+    },
+    {
+      "state": "Release before health is ready, or excessive contact-transfer gap",
+      "result": "Arming edge can be ignored; remain stopped and repeat the press-and-twist cycle after readiness"
+    }
+  ],
+  "timing": {
+    "prototypeValues": "10 kΩ + 1 µF at ESTOP_NO_SENSE; 10 ms nominal open-contact discharge time constant, not a guaranteed arming delay",
+    "requiredMeasurement": "Measure NC closure/bounce and HEALTH_OK recovery before the rising ARM_CLOCK edge; satisfy HC74 clear recovery/removal and input timing over supply, temperature and capacitor bias/tolerance.",
+    "boundary": "The retail switch listing supplies no guaranteed NC/NO transfer-time bound. A late NC make can miss the arming edge and leave the circuit stopped. Bench qualification is required before treating this circuit as verified.",
+    "diagnostics": "The NO witness rejects a simple released-switch unplug/replug sequence. This is not a full dual-channel diagnostic circuit; contact contradictions, shorts and safety certification are not established.",
+    "shortFaultLimit": "A short that holds the NC signal healthy can defeat the physical STOP; the model explicitly exposes this limitation. This prototype does not establish single-fault tolerance or a safety rating.",
+    "startupMask": "Keep POR/watchdog startup masking active until the NO filter and ARM_CLOCK settle. Event-level tests assume this masking; verify real power ramps and supply sequencing on the bench."
+  },
+  "firmware": "No ARC_REARM message is used in this prototype. STM32 still must implement actual readiness/condition checks and watchdog feeding. MCU_RUN_OK must represent readiness independently of software-arm state; current fail-safe firmware stubs remain unchanged.",
+  "partsDelta": {
+    "newThreePinHeaders": 1,
+    "removeTwoPinHeaders": 2,
+    "reuseOneK": 3,
+    "reuseTenK": 1,
+    "page04RemainingNew": {
+      "oneK": 2,
+      "tenK": 3,
+      "hundredNf": 2,
+      "oneUf": 1
+    },
+    "newLogicICs": 0
+  },
+  "sources": [
+    {
+      "title": "Owner-selected FILN latching 1NO/1NC switch",
+      "url": "https://www.aliexpress.com/item/1005013036005930.html"
+    },
+    {
+      "title": "TI SN74HC14 Schmitt inverter",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc14.pdf"
+    },
+    {
+      "title": "TI SN74HC74 rising-edge flip-flop with asynchronous clear",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc74.pdf"
+    }
+  ],
+  "validation": {
+    "logicalTests": 20,
+    "result": "pass",
+    "independentReview": "passed with explicit analog/contact/startup and short-fault limits",
+    "physicalQualification": "open"
+  }
+}

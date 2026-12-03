@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-03T21:20:03.012Z",
+  "stockDefinition": "JLC canPresaleNumber live available-order quantity; snapshot, not reserved.",
+  "scope": "Remaining new page04 parts for the owner-requested one-button prototype, against the14:12PDF. Quantities exclude reused parts; stock is not reserved.",
+  "parts": [
+    {
+      "code": "C144394",
+      "mpn": "B3B-XH-A(LF)(SN)",
+      "manufacturer": "JST",
+      "available": 45393,
+      "source": "https://jlcpcb.com/partdetail/part/C144394",
+      "checkedAt": "2026-12-03T21:19:09.880Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/f8c2129f3dff40c090840f2a45351855",
+      "footprintUrl": "https://easyeda.com/component/93641161140644d3b6efa92fc2464ef4",
+      "footprintName": "CONN-TH_3P-P2.50_A2501WV2-3P",
+      "libraryFound": true,
+      "quantity": 1,
+      "symbolPins": [
+        {
+          "number": "1",
+          "name": "1"
+        },
+        {
+          "number": "2",
+          "name": "2"
+        },
+        {
+          "number": "3",
+          "name": "3"
+        }
+      ],
+      "use": "Replace STOP 2-pin header with one 3-pin XH header; remove the separate ARM 2-pin header.",
+      "symbolPinOrderNote": "Official library symbol contacts are numbered 1, 2, 3. Assign harness functions by actual pad number; no claim is made about unverified physical button terminal numbers.",
+      "reuseQuantity": 0
+    },
+    {
+      "code": "C21190",
+      "mpn": "0603WAF1001T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "available": 25752125,
+      "source": "https://jlcpcb.com/partdetail/0603WAF1001T5E/C21190",
+      "checkedAt": "2026-12-03T21:20:03.011Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/597701dbde98d3183fe5df5fb870ec57",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "quantity": 2,
+      "reuseQuantity": 3
+    },
+    {
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "available": 40944849,
+      "source": "https://jlcpcb.com/partdetail/part/C25804",
+      "checkedAt": "2026-12-03T21:19:09.330Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/b210af5a1436310a86e8b108e2e5a90b",
+      "footprintUrl": "https://easyeda.com/component/398691f1f785460098bbe5ee6590333c",
+      "footprintName": "R0603",
+      "libraryFound": true,
+      "quantity": 3,
+      "reuseQuantity": 1
+    },
+    {
+      "code": "C14663",
+      "mpn": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "available": 14814393,
+      "source": "https://jlcpcb.com/partdetail/part/C14663",
+      "checkedAt": "2026-12-03T21:19:10.569Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/154b66255b01a09bf1c88bb1ea89be78",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "libraryFound": true,
+      "quantity": 2,
+      "reuseQuantity": 0
+    },
+    {
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "available": 11166443,
+      "source": "https://jlcpcb.com/partdetail/part/C15849",
+      "checkedAt": "2026-12-03T21:19:10.668Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/637415f70eb949abfaeba2abe658ee9b",
+      "footprintUrl": "https://easyeda.com/component/f8151fdc728a41ebbc304e11d39e5437",
+      "footprintName": "C0603",
+      "libraryFound": true,
+      "quantity": 1,
+      "reuseQuantity": 0
+    }
+  ],
+  "connectorSpecifications": {
+    "pitchMm": 2.5,
+    "positions": 3,
+    "mounting": "Straight / top-entry through-hole JST XH header",
+    "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/51bbcb0476af7caf7f697437212da775.pdf?productCode=C144394"
+  }
+}

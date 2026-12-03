@@ -238,7 +238,7 @@
     "Keep the car stopped and run permission disabled. Supply the motherboard from its normal battery/wall input; connect a USB data cable from J_USB to the PC.",
     "Hold BOOT, press and release RESET while still holding BOOT, then release BOOT. This samples BOOT0 high at reset.",
     "Open STM32CubeProgrammer, select USB, refresh and connect to the STM32 DFU device. Upload the firmware image using its documented target address; USB DFU itself needs no application bootloader.",
-    "With BOOT released, tap RESET to start the application. A fresh normal ARM sequence is still required before motion."
+    "With BOOT released, tap RESET to start the application. Keep the E-stop pressed during programming. After application health is valid, a deliberate press-and-twist release arms this one-button prototype."
   ],
   "notes": [
     "H723 names the peripheral USB OTG HS, but PA11/PA12 use its embedded full-speed PHY. No external ULPI PHY is needed.",

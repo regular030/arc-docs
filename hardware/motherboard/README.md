@@ -1,12 +1,12 @@
 # ARC motherboard
 
-**Website: changes only.** The [remaining-change checklist](changes-only.html) follows the 3 December 14:12 PDF. STOP supply/sense wiring is complete; add its filter and finish ARM_RAW. Move one duplicated BR pulldown to BL, add the output-enable pull-up, finish watchdog/MCU interfaces and route converter power through the current shunt. Native wiring remains yours to apply; current sheet08 is unchanged.
+**Website: changes only.** The [remaining-change checklist](changes-only.html) now gives exact removals and rewiring for the owner-requested one-button prototype: one FILN latching STOP, twist release for hardware arming, no software ARM command. [Connection data](page-04-one-button-connections.json), [stocked parts and footprints](page-04-one-button-parts.json), and [20 event-level tests](page-04-one-button-logic.test.cjs). Physical timing/controller qualification remains open. Current sheet08 is unchanged.
 
 **Current-only monitoring:** [one whole-motherboard feed monitor](page-05-monitoring.html), including Jetson: eight placements and five stocked JLC codes. No battery gauge or extra battery ADC. [Exact connections](page-05-monitor-connections.json).
 
-**Selected external STOP button:** the owner’s [FILN 16 mm, 3-pin 1NO/1NC latching switch](https://www.aliexpress.com/item/1005013036005930.html) uses COM → STOP header pin 1 / STOP_SEND and NC → pin 2 / STOP_RETURN; NO is unused. [Recorded wiring and contact check](selected-stop-switch.json). Twist release restores the contact; the separate ARM action remains required.
+**Selected external STOP button:** the owner’s [FILN 16 mm, 3-pin 1NO/1NC latching switch](https://www.aliexpress.com/item/1005013036005930.html) now uses COM, NC and NO. Replace the two old 2-pin headers with one C144394 3-pin XH: 1 STOP_SEND/COM, 2 STOP_RETURN/NC, 3 ESTOP_NO_RETURN/NO. [Exact recorded wiring](page-04-one-button-connections.json). Press stops; a qualified twist-release arms. No separate ARM button or packet is used in this prototype.
 
-**Wire page 04 first:** use the [exact stop/watchdog/ARM wiring guide](page-04-exact-wiring.html), with [copyable connection data](page-04-exact-connections.json) and [parts and footprints](page-04-exact-parts.json). The internal circuit is an independently reviewed proposal; capture, bench tests, controller receiving inputs and firmware integration remain to verify. Then use the [remaining sheets wiring guide](remaining-sheets-wiring.html).
+**Wire page 04 first:** use the current [one-button checklist](changes-only.html) and [exact connection data](page-04-one-button-connections.json). Older page-04-exact guides and tests describe the archived two-button baseline. The new proposal retains U30–U37 health/watchdog/latch circuitry and requires physical timing, startup, cable and controller checks.
 
 **Latest 3 December schematic review:** [what changed and what remains](current-schematic-review.html), [reviewed PDF](SCH_Motherboard_2026-12-03.pdf). The latest export includes the corrected HC14/HC74 logic. Remaining STOP inputs/defaults and MCU interfaces are listed in the current checklist. The native EasyEDA file was not edited by this review.
 
@@ -14,7 +14,7 @@
 
 The [replacement workbench](finish-wiring.html) now includes inline pin diagrams and a [copyable replacement parts/footprint list](replacement-parts.txt). The confirmed compute target is future Orin NX40W mode plus carrier and peripherals; input fuse/TVS and startup ratings remain TBC.
 
-The [powered braking-stop overview](page-04-braking.html) explains the normal-rail architecture. The dedicated TPS7A1601/AP2112 auxiliary regulators and old whole-board OFF latch are removed in the proposed wiring. Physical STOP, stale Jetson/operator heartbeat, failed conditions and an external STM32 watchdog request controller braking while electronics remain powered. The [exact internal circuit](page-04-exact-wiring.html) is now defined; controller receiver qualification and manual re-arm firmware remain unfinished.
+The normal-rail STOP keeps electronics powered and requests controller braking. The owner-requested prototype re-arms through the same physical E-stop’s NO contact after twist release, subject to health. This differs from accepted ADR-0039, ADR-0052 and ADR-0055 and the software ARC_REARM contract; those records remain unchanged. Readiness/watchdog firmware and receiving-controller qualification remain unfinished.
 
 Start with the [current scope and removal guide](sync-board-scope.html), [updated wiring workbench](finish-wiring.html) and [text removal checklist](schematic-removal-checklist.txt). The [scope record](motherboard-scope.json) stores the confirmed boundary and open interfaces. The native project has not been edited to apply these changes.
 
