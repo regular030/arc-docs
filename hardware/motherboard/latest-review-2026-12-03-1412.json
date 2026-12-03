@@ -1,0 +1,177 @@
+{
+  "reviewedOn": "2026-12-03",
+  "source": {
+    "pdf": "SCH_Motherboard_2026-12-03.pdf",
+    "pdfExportLocalTime": "2026-12-03 14:12:55 America/Toronto",
+    "pdfSha256": "aeb2393b41c431a683786603a99b5224671488e03feb0e07feb266d231cce438",
+    "bom": "BOM_ARC Motherboard_Motherboard_2026-12-03.xlsx",
+    "bomFileLocalTime": "2026-12-03 11:30:13 America/Toronto",
+    "nativeSchematicEdited": false,
+    "pdfFileLocalTime": "2026-12-03 14:12:59 America/Toronto",
+    "pdfPages": 9,
+    "pdfFileBytes": 1150569,
+    "bomReviewedWithPriorPdf": "11:30 BOM predates the current PDF; no fresh BOM or stock poll was supplied."
+  },
+  "scope": "Visual review of the current PDF against the 13:59 checklist; no native netlist/ERC or bench tests. No native CAD edits.",
+  "completed": [
+    "STOP header supply and sense connections",
+    "Four output pulldown placements; one still wired to wrong output"
+  ],
+  "newCorrection": "Both right-hand pulldowns land on BR. Move one to BL; no BR/BL short is shown.",
+  "annotationFindings": [
+    "C56 occurs twice; assign separate unique reference numbers.",
+    "C57 occurs twice; assign separate unique reference numbers.",
+    "RESET capacitor C?, Jetson terminal P?, new CN? and R? references need annotation."
+  ],
+  "ownerDecisions": {
+    "jetsonOutput": "Existing P? terminal on input PDF02: pin2 +12V, pin1 GND. Annotate; leave its location as drawn.",
+    "page06": "Former dedicated Jetson interface page deleted from the current PDF; add Jetson output terminal on converter PDF page 03. Native CAD was not edited by this review.",
+    "rearStopNames": "Preserve A50S_BR_ESTOP_N and A50S_BL_ESTOP_N; match both sheets, do not rename toRR/RL",
+    "usbProgramming": "USB-C, externally powered, factory ROM DFU via PA11 / 103 and PA12 / 104; preserve motor UART PA9 / PA10. BOOT/RESET buttons and SWD recovery.",
+    "sheet08": "Leave current PDF08 connector sheet as-is; omit its pending feed/link changes from this website."
+  },
+  "issues": [
+    {
+      "id": "00-overview",
+      "pdfSheet": "01",
+      "kind": "document",
+      "change": "Add the power/data overview and sheet references."
+    },
+    {
+      "id": "01-battery-labels",
+      "pdfSheet": "02",
+      "kind": "rename",
+      "change": "Rename the battery connector pin 4 and fuse-input node BOARD_BAT_IN_RAW. Label the fuse-output / U2 ANODE pin 6 / Q1 source node VBAT."
+    },
+    {
+      "id": "01-wall-labels",
+      "pdfSheet": "02",
+      "kind": "rename",
+      "change": "Name wall terminal pin 2 WALL_19V_IN before the fuse. Name the protected fuse-output node VWALL. Record this pin 2 positive / pin 1 GND convention on the harness and PCB."
+    },
+    {
+      "id": "01-protection-review",
+      "pdfSheet": "02",
+      "kind": "pending",
+      "change": "Resolve input fuse and TVS ratings against the actual cable, source and required 2 A XH path. Verify Q3 inrush/SOA before choosing any further component values."
+    },
+    {
+      "id": "02-monitor-feed",
+      "pdfSheet": "03",
+      "kind": "wire",
+      "change": "On converter PDF page 03, change every raw-input LV_RUN_RAW label to BOARD_PWR_RAW, including each input capacitor/filter, enable network and bridge feed for LM5176 and LM5146. These loads must all be downstream of current-monitor page 05 shunt R68."
+    },
+    {
+      "id": "02-bias-label",
+      "pdfSheet": "03",
+      "kind": "rename",
+      "change": "Rename the complete U6 pin 23 VCC / P23LM bias domain LM5176_VCC, including C13, D1/D2 and the R5 PGOOD pull-up. Do not route the existing bias-pulled-up PGOOD node directly to an STM32 pin."
+    },
+    {
+      "id": "02-rating-review",
+      "pdfSheet": "03",
+      "kind": "verify",
+      "change": "Verify effective 12 V output capacitance, compensation, startup/load transients and FET/inductor/current/thermal ratings for the selected Jetson load. The current drawing has five 4.7 µF output capacitors; no replacement values have been released."
+    },
+    {
+      "id": "04-buttons",
+      "pdfSheet": "04",
+      "kind": "wire",
+      "change": "Finish the local STOP / ARM filters. Add 10 kΩ and 100 nF from STOP_SENSE to GND. At the ARM header, rename the resistor / pull-up junction from ARM_RETURN to ARM_RAW so it joins U33 pin 5, and add 1 µF from ARM_RAW to GND. Keep ARM_RETURN on the connector side of the 1 kΩ resistor. STOP supply / sense wiring is now correct."
+    },
+    {
+      "id": "04-watchdog-input",
+      "pdfSheet": "04",
+      "kind": "wire",
+      "change": "Move MCU_SAFETY_WDI_SENSE and R59 10 kΩ to the U31 WDI pin 4 side of existing R4 1 kΩ. Name the MCU side MCU_SAFETY_WDI. Add 100 nF directly between U31 pins 5 and 2."
+    },
+    {
+      "id": "04-output-defaults",
+      "pdfSheet": "04",
+      "kind": "wire",
+      "change": "Move one of the two right-hand 10 kΩ pulldown connections from A50S_BR_ESTOP_N to A50S_BL_ESTOP_N. Both currently land on BR; BL has none. Reuse the placed resistor. Add the missing 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3."
+    },
+    {
+      "id": "04-mcu-interface",
+      "pdfSheet": "04",
+      "kind": "wire",
+      "change": "Add PG14/pad 129 readiness through 1 kΩ to MCU_RUN_OK, with a 10 kΩ pulldown. Add STOP_LOOP_OK through 1 kΩ to ESTOP_STATUS at PF2/pad 12. Connect MCU_SAFETY_WDI to PG9/pad 124 using the corrected watchdog network."
+    },
+    {
+      "id": "04-integration",
+      "pdfSheet": "04",
+      "kind": "verify",
+      "change": "After capture/ERC, implement and bench-test STM32 readiness/watchdog/re-arm behavior, controller receiver levels/defaults, STOP/ARM bounce, held ARM and frozen watchdog cases. Electronics remain powered during the stop."
+    },
+    {
+      "id": "05-power-path",
+      "pdfSheet": "05",
+      "kind": "wire",
+      "change": "Add BOARD_PWR_RAW directly to the LOAD pad of R68, the 10 mΩ shunt: the bottom-right shunt node that feeds U38 IN− pin 9 through lower sense resistor R66 10 Ω. U38 VBUS pin 8 already has a separate BOARD_PWR_RAW flag. Use this load net for every converter PDF page 03 raw-input feed. Keep LV_RUN_RAW only on the source side; neither sense resistor R65 / R66 carries load current."
+    },
+    {
+      "id": "05-firmware",
+      "pdfSheet": "05",
+      "kind": "verify",
+      "change": "Implement I2C polling and calibration: address0x40, write0x0800 to calibration register0x05, read signed current register0x04 ×0.00025A. Compare against a meter at controlled load."
+    },
+    {
+      "id": "07-usb-test",
+      "pdfSheet": "06",
+      "kind": "verify",
+      "change": "Validate ROM DFU with the car stopped: power the board normally, connect a USB data cable, hold BOOT, tap RESET, then release BOOT. Use STM32CubeProgrammer USB to upload. With BOOT released, reset to run the application. The watchdog/run permission stays stopped during programming."
+    },
+    {
+      "id": "07-clock",
+      "pdfSheet": "06",
+      "kind": "pending",
+      "change": "Confirm the application firmware clock scheme before adding an HSE crystal. ROM USB DFU uses HSI48 + CRS and needs no extra crystal solely for programming."
+    },
+    {
+      "id": "08-reset",
+      "pdfSheet": "07",
+      "kind": "verify",
+      "change": "Configure PE2/pad1 to actively drive PHY_NRST HIGH after the required startup interval; the existing reset pulldown cannot be released by an open-drain-only output."
+    },
+    {
+      "id": "08-magnetics",
+      "pdfSheet": "07",
+      "kind": "verify",
+      "change": "The BOM identifies U10 as KMS-1102NL, JLC C19725172. Verify this exact transformer's winding/pad map, ratio and isolation against the schematic symbol and PCB footprint."
+    }
+  ],
+  "warningReview": {
+    "singlePinMeaning": "The label reaches only one component pin; a matching label alone does not supply a second endpoint.",
+    "required": [
+      {
+        "net": "ARM_RAW",
+        "pin": "U33.5",
+        "fix": "Rename the existing ARM resistor/pull-up node ARM_RAW, keep ARM_RETURN on connector side, add1uF toGND."
+      },
+      {
+        "net": "MCU_RUN_OK",
+        "pin": "U34.10",
+        "fix": "PG14/129 ->1k ->MCU_RUN_OK, 10k toGND."
+      },
+      {
+        "net": "BOARD_PWR_RAW",
+        "pin": "U38.8",
+        "fix": "Label R68 load pad BOARD_PWR_RAW and use it for all converter raw feeds."
+      }
+    ],
+    "intentional": [
+      "TOF_1_XSHUT",
+      "TOF_1_GPIO1",
+      "TOF_2_XSHUT",
+      "TOF_2_GPIO1",
+      "TOF_3_XSHUT",
+      "TOF_3_GPIO1",
+      "TOF_4_XSHUT",
+      "TOF_4_GPIO1"
+    ],
+    "tofBasis": "STM32-net-map.txt already specifies separate I2C buses with polling and XSHUT pulled high on remote sensor boards; these eight nets need no invented MCU assignment.",
+    "resolvedConnectivity": [
+      "STOP_SENSE now joins the return-side 1k resistor to U33.1; its bias/filter parts still need adding."
+    ]
+  }
+}

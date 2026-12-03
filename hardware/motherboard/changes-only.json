@@ -1,5 +1,5 @@
 {
-  "basis": "SCH_Motherboard_2026-12-03.pdf, exported 13:59:33 America/Toronto; 9 PDF pages. Completed wiring is omitted; current PDF08 stays unchanged.",
+  "basis": "SCH_Motherboard_2026-12-03.pdf, exported 14:12:55 America/Toronto; 9 PDF pages. Current PDF08 stays unchanged.",
   "intro": "Make only the changes below. Wiring diagrams show the replacement connections; correctly completed work is omitted.",
   "excludedFromMainView": [
     "Obsolete shutdown latch and its output resistor: removed in an earlier revision.",
@@ -29,7 +29,9 @@
     "ToF XSHUT / GPIO1 remain intentionally unused at the MCU for the already recorded separate-I2C / polled configuration.",
     "13:59 PDF: RESET network/capacitor, D5 supply pins, extra local bypass pair, monitor I2C endpoints and LED endpoints now wired.",
     "Jetson terminal now placed on input PDF02, pin2 +12V/pin1GND. Annotate P?; no need to move it to converter sheet03.",
-    "Both STOP/ARM headers, their three 1k resistors and ARM10k pull-up are now present. Reuse them; only finish their names/filters."
+    "Both STOP/ARM headers, their three 1k resistors and ARM10k pull-up are now present. Reuse them; only finish their names/filters.",
+    "14:12 PDF: STOP header supply / sense wiring now correct. Both headers and the three 1k resistors are already placed.",
+    "14:12 PDF: four output 10k pulldowns are placed; move a duplicated BR connection to BL instead of adding another resistor."
   ],
   "sections": [
     {
@@ -128,8 +130,8 @@
           "id": "04-buttons",
           "kind": "wire",
           "priority": "required",
-          "text": "Finish the two existing STOP / ARM headers. STOP pin 1 goes through its existing 1 kΩ to LOGIC_3V3; pin 2 goes through its existing 1 kΩ to STOP_SENSE / U33 pin 1. ARM pin 1 stays GND; pin 2 goes through its existing 1 kΩ to ARM_RAW / U33 pin 5. Put STOP_SEND, STOP_RETURN and ARM_RETURN on the connector sides. Add the missing filters shown below.",
-          "diagram": "stop-header-finish"
+          "text": "Finish the local STOP / ARM filters. Add 10 kΩ and 100 nF from STOP_SENSE to GND. At the ARM header, rename the resistor / pull-up junction from ARM_RETURN to ARM_RAW so it joins U33 pin 5, and add 1 µF from ARM_RAW to GND. Keep ARM_RETURN on the connector side of the 1 kΩ resistor. STOP supply / sense wiring is now correct.",
+          "diagram": "stop-header-filters"
         },
         {
           "id": "04-watchdog-input",
@@ -142,7 +144,7 @@
           "id": "04-output-defaults",
           "kind": "wire",
           "priority": "required",
-          "text": "Add a 10 kΩ pulldown from each of the four connector-side STOP nets to GND. Add a 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3. Existing output resistors R64 / R63 / R62 / R3 and their FL / FR / BR / BL names are already correct.",
+          "text": "Move one of the two right-hand 10 kΩ pulldown connections from A50S_BR_ESTOP_N to A50S_BL_ESTOP_N. Both currently land on BR; BL has none. Reuse the placed resistor. Add the missing 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3.",
           "diagram": "four-stop-output-pulldowns"
         },
         {
@@ -187,10 +189,13 @@
         "newArmFilter1uF": 1,
         "remainingPage04NewParts": {
           "oneK": 2,
-          "tenK": 7,
+          "tenK": 3,
           "hundredNf": 2,
-          "oneUf": 1
-        }
+          "oneUf": 1,
+          "headers": 0
+        },
+        "outputPulldownsAlreadyPlaced": 4,
+        "outputPulldownAction": "Move one duplicated BR branch to BL; do not add a fifth output pulldown."
       },
       "pdfSheet": "04"
     },
@@ -290,14 +295,14 @@
   ],
   "source": {
     "pdf": "SCH_Motherboard_2026-12-03.pdf",
-    "pdfExportLocalTime": "2026-12-03 13:59:33 America/Toronto",
-    "pdfSha256": "82b09655aa6abb8c4c630376034d88cdb86713d008312b5b3b0f29176d39e78e",
+    "pdfExportLocalTime": "2026-12-03 14:12:55 America/Toronto",
+    "pdfSha256": "aeb2393b41c431a683786603a99b5224671488e03feb0e07feb266d231cce438",
     "bom": "BOM_ARC Motherboard_Motherboard_2026-12-03.xlsx",
     "bomFileLocalTime": "2026-12-03 11:30:13 America/Toronto",
     "nativeSchematicEdited": false,
-    "pdfFileLocalTime": "2026-12-03 13:59:36 America/Toronto",
+    "pdfFileLocalTime": "2026-12-03 14:12:59 America/Toronto",
     "pdfPages": 9,
-    "pdfFileBytes": 1145454,
+    "pdfFileBytes": 1150569,
     "bomReviewedWithPriorPdf": "11:30 BOM predates the current PDF; no fresh BOM or stock poll was supplied."
   },
   "ownerDecisions": {
@@ -330,11 +335,6 @@
         "fix": "Rename the existing ARM resistor/pull-up node ARM_RAW, keep ARM_RETURN on connector side, add1uF toGND."
       },
       {
-        "net": "STOP_SENSE",
-        "pin": "U33.1",
-        "fix": "Correct existing STOPheader supply/sense labels; add10k and100nF fromSTOP_SENSE toGND."
-      },
-      {
         "net": "MCU_RUN_OK",
         "pin": "U34.10",
         "fix": "PG14/129 ->1k ->MCU_RUN_OK, 10k toGND."
@@ -355,7 +355,10 @@
       "TOF_4_XSHUT",
       "TOF_4_GPIO1"
     ],
-    "tofBasis": "STM32-net-map.txt already specifies separate I2C buses with polling and XSHUT pulled high on remote sensor boards; these eight nets need no invented MCU assignment."
+    "tofBasis": "STM32-net-map.txt already specifies separate I2C buses with polling and XSHUT pulled high on remote sensor boards; these eight nets need no invented MCU assignment.",
+    "resolvedConnectivity": [
+      "STOP_SENSE now joins the return-side 1k resistor to U33.1; its bias/filter parts still need adding."
+    ]
   },
   "annotationFindings": [
     "C56 occurs twice; assign separate unique reference numbers.",

@@ -2,28 +2,22 @@
   "reviewedOn": "2026-12-03",
   "source": {
     "pdf": "SCH_Motherboard_2026-12-03.pdf",
-    "pdfExportLocalTime": "2026-12-03 13:59:33 America/Toronto",
-    "pdfSha256": "82b09655aa6abb8c4c630376034d88cdb86713d008312b5b3b0f29176d39e78e",
+    "pdfExportLocalTime": "2026-12-03 14:12:55 America/Toronto",
+    "pdfSha256": "aeb2393b41c431a683786603a99b5224671488e03feb0e07feb266d231cce438",
     "bom": "BOM_ARC Motherboard_Motherboard_2026-12-03.xlsx",
     "bomFileLocalTime": "2026-12-03 11:30:13 America/Toronto",
     "nativeSchematicEdited": false,
-    "pdfFileLocalTime": "2026-12-03 13:59:36 America/Toronto",
+    "pdfFileLocalTime": "2026-12-03 14:12:59 America/Toronto",
     "pdfPages": 9,
-    "pdfFileBytes": 1145454,
+    "pdfFileBytes": 1150569,
     "bomReviewedWithPriorPdf": "11:30 BOM predates the current PDF; no fresh BOM or stock poll was supplied."
   },
-  "scope": "Visual review against all relevant pages; no native netlist/ERC or bench tests. Native CAD not edited.",
-  "completedTaskIds": [
-    "07-reset-fix",
-    "07-usb-esd",
-    "07-usb-supply",
-    "07-support",
-    "14-status",
-    "02-jetson-terminal"
+  "scope": "Visual review of the current PDF against the 13:59 checklist; no native netlist/ERC or bench tests. No native CAD edits.",
+  "completed": [
+    "STOP header supply and sense connections",
+    "Four output pulldown placements; one still wired to wrong output"
   ],
-  "partiallyCompleted": [
-    "04-buttons"
-  ],
+  "newCorrection": "Both right-hand pulldowns land on BR. Move one to BL; no BR/BL short is shown.",
   "annotationFindings": [
     "C56 occurs twice; assign separate unique reference numbers.",
     "C57 occurs twice; assign separate unique reference numbers.",
@@ -83,7 +77,7 @@
       "id": "04-buttons",
       "pdfSheet": "04",
       "kind": "wire",
-      "change": "Finish the two existing STOP / ARM headers. STOP pin 1 goes through its existing 1 kΩ to LOGIC_3V3; pin 2 goes through its existing 1 kΩ to STOP_SENSE / U33 pin 1. ARM pin 1 stays GND; pin 2 goes through its existing 1 kΩ to ARM_RAW / U33 pin 5. Put STOP_SEND, STOP_RETURN and ARM_RETURN on the connector sides. Add the missing filters shown below."
+      "change": "Finish the local STOP / ARM filters. Add 10 kΩ and 100 nF from STOP_SENSE to GND. At the ARM header, rename the resistor / pull-up junction from ARM_RETURN to ARM_RAW so it joins U33 pin 5, and add 1 µF from ARM_RAW to GND. Keep ARM_RETURN on the connector side of the 1 kΩ resistor. STOP supply / sense wiring is now correct."
     },
     {
       "id": "04-watchdog-input",
@@ -95,7 +89,7 @@
       "id": "04-output-defaults",
       "pdfSheet": "04",
       "kind": "wire",
-      "change": "Add a 10 kΩ pulldown from each of the four connector-side STOP nets to GND. Add a 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3. Existing output resistors R64 / R63 / R62 / R3 and their FL / FR / BR / BL names are already correct."
+      "change": "Move one of the two right-hand 10 kΩ pulldown connections from A50S_BR_ESTOP_N to A50S_BL_ESTOP_N. Both currently land on BR; BL has none. Reuse the placed resistor. Add the missing 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3."
     },
     {
       "id": "04-mcu-interface",
@@ -155,11 +149,6 @@
         "fix": "Rename the existing ARM resistor/pull-up node ARM_RAW, keep ARM_RETURN on connector side, add1uF toGND."
       },
       {
-        "net": "STOP_SENSE",
-        "pin": "U33.1",
-        "fix": "Correct existing STOPheader supply/sense labels; add10k and100nF fromSTOP_SENSE toGND."
-      },
-      {
         "net": "MCU_RUN_OK",
         "pin": "U34.10",
         "fix": "PG14/129 ->1k ->MCU_RUN_OK, 10k toGND."
@@ -180,6 +169,9 @@
       "TOF_4_XSHUT",
       "TOF_4_GPIO1"
     ],
-    "tofBasis": "STM32-net-map.txt already specifies separate I2C buses with polling and XSHUT pulled high on remote sensor boards; these eight nets need no invented MCU assignment."
+    "tofBasis": "STM32-net-map.txt already specifies separate I2C buses with polling and XSHUT pulled high on remote sensor boards; these eight nets need no invented MCU assignment.",
+    "resolvedConnectivity": [
+      "STOP_SENSE now joins the return-side 1k resistor to U33.1; its bias/filter parts still need adding."
+    ]
   }
 }

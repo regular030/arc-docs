@@ -1,4 +1,4 @@
-CURRENT REVIEW - 3 December 2026, 13:59 PDF
+CURRENT REVIEW - 3 December 2026, 14:12 PDF
 
 01 | 00-overview | Add the power/data overview and sheet references.
 
@@ -14,11 +14,11 @@ CURRENT REVIEW - 3 December 2026, 13:59 PDF
 
 03 | 02-rating-review | Verify effective 12 V output capacitance, compensation, startup/load transients and FET/inductor/current/thermal ratings for the selected Jetson load. The current drawing has five 4.7 µF output capacitors; no replacement values have been released.
 
-04 | 04-buttons | Finish the two existing STOP / ARM headers. STOP pin 1 goes through its existing 1 kΩ to LOGIC_3V3; pin 2 goes through its existing 1 kΩ to STOP_SENSE / U33 pin 1. ARM pin 1 stays GND; pin 2 goes through its existing 1 kΩ to ARM_RAW / U33 pin 5. Put STOP_SEND, STOP_RETURN and ARM_RETURN on the connector sides. Add the missing filters shown below.
+04 | 04-buttons | Finish the local STOP / ARM filters. Add 10 kΩ and 100 nF from STOP_SENSE to GND. At the ARM header, rename the resistor / pull-up junction from ARM_RETURN to ARM_RAW so it joins U33 pin 5, and add 1 µF from ARM_RAW to GND. Keep ARM_RETURN on the connector side of the 1 kΩ resistor. STOP supply / sense wiring is now correct.
 
 04 | 04-watchdog-input | Move MCU_SAFETY_WDI_SENSE and R59 10 kΩ to the U31 WDI pin 4 side of existing R4 1 kΩ. Name the MCU side MCU_SAFETY_WDI. Add 100 nF directly between U31 pins 5 and 2.
 
-04 | 04-output-defaults | Add a 10 kΩ pulldown from each of the four connector-side STOP nets to GND. Add a 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3. Existing output resistors R64 / R63 / R62 / R3 and their FL / FR / BR / BL names are already correct.
+04 | 04-output-defaults | Move one of the two right-hand 10 kΩ pulldown connections from A50S_BR_ESTOP_N to A50S_BL_ESTOP_N. Both currently land on BR; BL has none. Reuse the placed resistor. Add the missing 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3.
 
 04 | 04-mcu-interface | Add PG14/pad 129 readiness through 1 kΩ to MCU_RUN_OK, with a 10 kΩ pulldown. Add STOP_LOOP_OK through 1 kΩ to ESTOP_STATUS at PF2/pad 12. Connect MCU_SAFETY_WDI to PG9/pad 124 using the corrected watchdog network.
 
@@ -35,8 +35,3 @@ CURRENT REVIEW - 3 December 2026, 13:59 PDF
 07 | 08-reset | Configure PE2/pad1 to actively drive PHY_NRST HIGH after the required startup interval; the existing reset pulldown cannot be released by an open-drain-only output.
 
 07 | 08-magnetics | The BOM identifies U10 as KMS-1102NL, JLC C19725172. Verify this exact transformer's winding/pad map, ratio and isolation against the schematic symbol and PCB footprint.
-
-ANNOTATION
-C56 occurs twice; assign separate unique reference numbers.
-C57 occurs twice; assign separate unique reference numbers.
-RESET capacitor C?, Jetson terminal P?, new CN? and R? references need annotation.

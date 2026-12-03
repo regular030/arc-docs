@@ -1,6 +1,6 @@
 # ARC motherboard
 
-**Website: changes only.** The [remaining-change checklist](changes-only.html) follows the 3 December 13:59 PDF. Finish the existing STOP/ARM headers and filters, safety MCU interfaces/defaults and the current-shunt/load routing. USB RESET/ESD, monitor I²C, status LED endpoints and the Jetson terminal are now placed. Fix duplicated C56/C57 references and annotate new parts. Current sheet08 remains unchanged; native wiring is yours to apply.
+**Website: changes only.** The [remaining-change checklist](changes-only.html) follows the 3 December 14:12 PDF. STOP supply/sense wiring is complete; add its filter and finish ARM_RAW. Move one duplicated BR pulldown to BL, add the output-enable pull-up, finish watchdog/MCU interfaces and route converter power through the current shunt. Native wiring remains yours to apply; current sheet08 is unchanged.
 
 **Current-only monitoring:** [one whole-motherboard feed monitor](page-05-monitoring.html), including Jetson: eight placements and five stocked JLC codes. No battery gauge or extra battery ADC. [Exact connections](page-05-monitor-connections.json).
 
