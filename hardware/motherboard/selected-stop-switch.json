@@ -1,0 +1,21 @@
+{
+  "selectedBy": "Owner",
+  "selectedOn": "2026-12-03",
+  "source": "https://www.aliexpress.com/item/1005013036005930.html",
+  "listingTitle": "FILN 16mm Metal Emergency Stop Switch 1NO 1NC 3 Pin Push to Stop Twist to Release Latching Button Switch",
+  "selectedVariantObserved": "Red 16mm Twist",
+  "listingVerification": "Visible listing title and expanded merchant description checked in browser; specifies 3-pin 1NO + 1NC and latching push-to-stop, twist-to-release. Numeric physical terminal positions are not verified.",
+  "role": "External STOP loop contact, connected to the motherboard STOP header. The ARM button remains separate.",
+  "connections": [
+    {"headerPin": "STOP header pin 1", "headerNet": "STOP_SEND", "switchTerminal": "C / COM"},
+    {"headerPin": "STOP header pin 2", "headerNet": "STOP_RETURN", "switchTerminal": "NC (normally closed)"},
+    {"headerPin": "No board connection", "headerNet": "Unused", "switchTerminal": "NO (normally open)"}
+  ],
+  "behavior": [
+    "Released: COM to NC is closed; STOP loop can be healthy.",
+    "Pressed and latched: COM to NC opens; run permission is removed.",
+    "Twist to release: contact closes again, but the separate ARM press is still required after all health conditions recover."
+  ],
+  "identification": "Use the actual C/COM, NC and NO markings. With the switch disconnected, verify continuity between COM and NC when released, and open circuit when pressed. Do not infer terminal numbers or positions from an unrelated switch picture.",
+  "powerBoundary": "Both wires are STOP-loop signals. Neither header pin is GND; no motor or Jetson load current passes through this button."
+}

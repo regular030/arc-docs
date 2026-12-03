@@ -4,6 +4,7 @@ const data=json('changes-only.json'),stop=json('page-04-exact-connections.json')
 const feed=json('ethernet-feed-parts.json').parts.filter(p=>p.code==='C15850').map(p=>({...p,quantity:p.code==='C85840'?1:2}));
 const jetsonTerminal=json('jetson-terminal-part.json').parts.map(p=>({...p,quantity:1}));
 const usb=json('usb-c-programming-connections.json'),usbParts=json('usb-c-programming-parts.json');
+const selectedStop=json('selected-stop-switch.json');
 const E=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const code=s=>'<code>'+E(s)+'</code>',cp=s=>'<button type="button" class="copy" data-copy="'+E(s)+'" aria-label="Copy '+E(s)+'">'+E(s)+'</button>';
 const table=(heads,rows)=>'<div class="table-scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -84,6 +85,7 @@ if(t.id==='07-analog')out+=table(['Pin / part','Connection'],[['VDDA 33 + VREF+ 
 if(t.id==='08-feed')out+=partRows(feed)+'<p class="small">Add only these two bulk capacitors; the selected bead is already wired. JLC capacitor stock snapshot, 3 December: '+feed[0].available.toLocaleString()+'.</p>';
 if(t.id==='02-jetson-terminal')out+=partRows(jetsonTerminal)+'<p class="small">2 positions, 5.08 mm pitch. Mark pin 2 +12V and pin 1 GND on the board/harness. JLC snapshot: '+jetsonTerminal[0].available.toLocaleString()+' available. Converter and cable current ratings still require verification.</p>';
 if(t.id==='04-buttons')out+=table(['Existing header · annotate','Library code','Pin 1','Pin 2'],stop.connectors.map(j=>[j.ref,cp(j.part),code(j.pins[0].net),code(j.pins[1].net)]));
+if(t.id==='04-buttons')out+='<h4>Selected physical STOP button</h4><p><a href="'+E(selectedStop.source)+'">'+E(selectedStop.listingTitle)+'</a></p>'+table(['Board connection','Net','Button terminal'],selectedStop.connections.map(p=>[E(p.headerPin),code(p.headerNet),E(p.switchTerminal)]))+'<p>'+E(selectedStop.powerBoundary)+'</p><p>'+E(selectedStop.identification)+'</p><p>Press to stop; twist to release. Releasing the STOP does not re-arm the car: use the separate ARM button after health conditions recover.</p>';
 if(t.id==='04-mcu')out+=table(['Net','STM32','Connection'],stop.mcu.map(m=>[code(m.net),m.gpio+' / '+m.pad,E(m.connection)]));
 if(t.id==='07-power')out+=detail('Every supply and VCAP pin',mcuPower);
 if(t.id==='07-support')out+=table(['Existing net','MCU pin','Other endpoint'],[['PWR_I2C_SDA','PF0 / 10','U38 INA226 pin 4'],['PWR_I2C_SCL','PF1 / 11','U38 INA226 pin 5']]);

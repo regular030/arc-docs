@@ -1,6 +1,7 @@
 {
   "basis": "SCH_Motherboard_2026-12-03.pdf, exported 14:12:55 America/Toronto; 9 PDF pages. Current PDF08 stays unchanged.",
   "intro": "Make only the changes below. Wiring diagrams show the replacement connections; correctly completed work is omitted.",
+  "selectedStopSwitchSource": "selected-stop-switch.json",
   "excludedFromMainView": [
     "Obsolete shutdown latch and its output resistor: removed in an earlier revision.",
     "Wall terminal placement: already completed",

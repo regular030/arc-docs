@@ -4,6 +4,8 @@
 
 **Current-only monitoring:** [one whole-motherboard feed monitor](page-05-monitoring.html), including Jetson: eight placements and five stocked JLC codes. No battery gauge or extra battery ADC. [Exact connections](page-05-monitor-connections.json).
 
+**Selected external STOP button:** the owner’s [FILN 16 mm, 3-pin 1NO/1NC latching switch](https://www.aliexpress.com/item/1005013036005930.html) uses COM → STOP header pin 1 / STOP_SEND and NC → pin 2 / STOP_RETURN; NO is unused. [Recorded wiring and contact check](selected-stop-switch.json). Twist release restores the contact; the separate ARM action remains required.
+
 **Wire page 04 first:** use the [exact stop/watchdog/ARM wiring guide](page-04-exact-wiring.html), with [copyable connection data](page-04-exact-connections.json) and [parts and footprints](page-04-exact-parts.json). The internal circuit is an independently reviewed proposal; capture, bench tests, controller receiving inputs and firmware integration remain to verify. Then use the [remaining sheets wiring guide](remaining-sheets-wiring.html).
 
 **Latest 3 December schematic review:** [what changed and what remains](current-schematic-review.html), [reviewed PDF](SCH_Motherboard_2026-12-03.pdf). The latest export includes the corrected HC14/HC74 logic. Remaining STOP inputs/defaults and MCU interfaces are listed in the current checklist. The native EasyEDA file was not edited by this review.
