@@ -1,6 +1,6 @@
 # ARC motherboard
 
-**Website: changes only.** The [remaining-change checklist](changes-only.html) is based on the 3 December PDF and includes wiring diagrams beside changed connections. Completed work and historical alternatives are omitted from the live site. Generate it with `node hardware/motherboard/build-changes-only.cjs`; the older guides below remain repository references.
+**Website: changes only.** The [remaining-change checklist](changes-only.html) now follows the 3 December 11:29 PDF and 11:30 BOM. The selected Ethernet feed is C85840 with two C15850 capacitors. Page06 is removed from the plan; the Jetson screw terminal C8465 is on page02. Completed work is omitted from the live site. Generate it with the local build-changes-only.cjs script; earlier guides remain repository references.
 
 **Current-only monitoring:** [one whole-motherboard feed monitor](page-05-monitoring.html), including Jetson: eight placements and five stocked JLC codes. No battery gauge or extra battery ADC. [Exact connections](page-05-monitor-connections.json).
 

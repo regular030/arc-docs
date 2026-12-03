@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-03T16:38:11.735Z",
+  "definition": "JLC canPresaleNumber available-order quantity, not EasyEDA/LCSC stock; not reserved",
+  "parts": [
+    {
+      "code": "C8465",
+      "mpn": "WJ500V-5.08-2P",
+      "title": "WJ500V-5.08-2P-14-00A",
+      "manufacturer": "KANGNEX(康奈克斯电气)",
+      "available": 205185,
+      "source": "https://jlcpcb.com/partdetail/part/C8465",
+      "checkedAt": "2026-12-03T16:38:11.733Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/0cdb1cb49c9de4de639ad6555a869608",
+      "footprintUrl": "https://easyeda.com/component/2127145c93364200a59baa001c0fca39",
+      "footprintName": "CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "libraryFound": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-03T16:32:55.598Z",
+  "definition": "JLC canPresaleNumber available-order quantity, not EasyEDA/LCSC stock; not reserved",
+  "parts": [
+    {
+      "code": "C85840",
+      "mpn": "BLM21PG221SN1D",
+      "title": "BLM21PG221SN1D",
+      "manufacturer": "muRata(村田)",
+      "available": 629938,
+      "source": "https://jlcpcb.com/partdetail/part/C85840",
+      "checkedAt": "2026-12-03T16:32:55.219Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/96fded47fcd7090abe7c9628e7fc1917",
+      "footprintUrl": "https://easyeda.com/component/bcc8ca20dcc84ccfa139b07aa569efaf",
+      "footprintName": "L0805",
+      "libraryFound": true,
+      "quantity": 1
+    },
+    {
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "title": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "available": 5458169,
+      "source": "https://jlcpcb.com/partdetail/part/C15850",
+      "checkedAt": "2026-12-03T16:32:55.588Z",
+      "jlcHttp": 200,
+      "deviceUrl": "https://easyeda.com/component/7a0c79967d0e7ae293044fb82790899a",
+      "footprintUrl": "https://easyeda.com/component/2ee8eb13a0124a108e622ce40c0c25a8",
+      "footprintName": "C0805",
+      "libraryFound": true,
+      "quantity": 2
+    }
+  ],
+  "use": "LAN8742 analog supply only: LOGIC_3V3 -> FB801 -> ETH_3V3A; one 10uF capacitor to GND on each side",
+  "primarySources": [
+    "https://www.murata.com/en-us/products/en-us/products/productdata/8796738977822/ENFA0005.pdf",
+    "https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/SupportingCollateral/LAN8742AQFNRevASchematicChecklist.pdf"
+  ]
+}

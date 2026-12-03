@@ -1,0 +1,18 @@
+INDEPENDENT REVIEW — ETHERNET 3.3 V FEED
+3 December 2026
+
+The proposed BLM21PG221SN1D (JLC C85840) plus two CL21A106KAYNNNE 10 uF / 25 V X5R capacitors (JLC C15850) is a reasonable concrete schematic-entry selection for the LAN8742 analog supply branch.
+
+Place the non-polar 0805 ferrite in series from LOGIC_3V3 to ETH_3V3A. Place one 10 uF capacitor to GND immediately before the bead, and one to GND on the ETH_3V3A side. Keep the existing local 10 nF pin capacitors and the separate VDDCR 1.2 V bypass network. The bead does not replace bypass capacitors.
+
+Murata's official component list identifies BLM21PG221SN1 as 220 ohms at 100 MHz, maximum 0.045 ohm DC resistance, 2000 mA rating, 2012 metric / 0805 inch. The 220 ohm figure is a high-frequency impedance, not a 220 ohm DC series resistor. Apply temperature/current derating from the exact product specification. This is a PHY-branch bead, not a qualification of the full motherboard power path.
+
+Microchip's LAN8742 QFN schematic checklist page 6 requires the analog supplies to use a 3.3 V rail created through a ferrite bead and calls for bulk capacitance on both sides. Page 17 identifies 4.7–22 uF bulk per power plane, so nominal10uF is within the recommended range. Samsung's manufacturer model list identifies CL21A106KAYNNN as 10 uF, +/-10%, X5R, 25 V, 0805; the specified E suffix is packaging.
+
+Keep the feed physically local to the PHY, use short ground returns, and check actual effective capacitance, supply startup/ripple, current and any filter resonance on the prototype. This review accepts the part/wiring proposal; it does not certify the PCB's EMC, layout or measured supply response. Inventory was checked separately by the parent; this review makes no additional stock reservation or quantity claim.
+
+Primary sources:
+https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-fb-s-2602.ashx?cvid=20260515010000000000&la=en-sg
+https://www.murata.com/en-eu/api/pdfdownloadapi?cate=cgsubChipFerriBead&partno=BLM21PG221SN1D
+https://ww1.microchip.com/downloads/en/DeviceDoc/LAN8742A%20QFN%20Rev%20A%20Schematic%20Checklist.pdf
+https://product.samsungsem.com/resources/file/support/software_library/Samsung_SIMPLIS_Simple_Intr_list_V1.pdf
