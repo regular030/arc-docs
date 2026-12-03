@@ -1,5 +1,5 @@
 {
-  "basis": "SCH_Motherboard_2026-12-03.pdf, exported 14:12:55 America/Toronto; 9 PDF pages. Current PDF08 stays unchanged.",
+  "basis": "SCH_Motherboard_2026-12-03.pdf, exported 16:52:48 America/Toronto; 9 PDF pages. Existing net names retained; cosmetic rename tasks removed.",
   "intro": "Make only the changes below. Wiring diagrams show the replacement connections; correctly completed work is omitted.",
   "selectedStopSwitchSource": "selected-stop-switch.json",
   "excludedFromMainView": [
@@ -34,7 +34,11 @@
     "14:12 PDF: STOP header supply / sense wiring now correct. Both headers and the three 1k resistors are already placed.",
     "14:12 PDF: four output 10k pulldowns are placed; move a duplicated BR connection to BL instead of adding another resistor.",
     "Superseded physical ARM button/header and its old pull-up-to3V3 circuit; replaced by the same E-stop’s NO release-sense input.",
-    "Software ARM is not used in this owner-requested prototype; readiness/watchdog firmware is still required."
+    "Software ARM is not used in this owner-requested prototype; readiness/watchdog firmware is still required.",
+    "Owner refuses cosmetic net renaming: removed raw/protected-input and LM5176 VCC/P23LM rename cards.",
+    "16:52: one-button connector and matching sense ports captured; no STOP_SEND / STOP_RETURN / ESTOP_NO_RETURN labels are required on the existing unlabeled wires.",
+    "16:52: all four FL/FR/BR/BL output pulldowns now correct.",
+    "16:52: MCU capacitors now uniquely C56/C83 and C57/C84; reset capacitor C82 and Jetson terminal P2 annotated."
   ],
   "sections": [
     {
@@ -58,20 +62,8 @@
     },
     {
       "sheet": "01",
-      "title": "Separate raw and protected input labels",
+      "title": "Verify input protection ratings",
       "tasks": [
-        {
-          "id": "01-battery-labels",
-          "kind": "rename",
-          "text": "Rename the battery connector pin 4 and fuse-input node BOARD_BAT_IN_RAW. Label the fuse-output / U2 ANODE pin 6 / Q1 source node VBAT.",
-          "diagram": "battery-labels"
-        },
-        {
-          "id": "01-wall-labels",
-          "kind": "rename",
-          "text": "Name wall terminal pin 2 WALL_19V_IN before the fuse. Name the protected fuse-output node VWALL. Record this pin 2 positive / pin 1 GND convention on the harness and PCB.",
-          "diagram": "wall-labels"
-        },
         {
           "id": "01-protection-review",
           "kind": "pending",
@@ -89,20 +81,8 @@
     },
     {
       "sheet": "02",
-      "title": "Route converter inputs through the current shunt",
+      "title": "Verify converter output and thermal ratings",
       "tasks": [
-        {
-          "id": "02-monitor-feed",
-          "kind": "wire",
-          "text": "On converter PDF page 03, change every raw-input LV_RUN_RAW label to BOARD_PWR_RAW, including each input capacitor/filter, enable network and bridge feed for LM5176 and LM5146. These loads must all be downstream of current-monitor page 05 shunt R68.",
-          "diagram": "common-current-feed"
-        },
-        {
-          "id": "02-bias-label",
-          "kind": "rename",
-          "text": "Rename the complete U6 pin 23 VCC / P23LM bias domain LM5176_VCC, including C13, D1/D2 and the R5 PGOOD pull-up. Do not route the existing bias-pulled-up PGOOD node directly to an STM32 pin.",
-          "diagram": "bias-domain-rename"
-        },
         {
           "id": "02-rating-review",
           "kind": "verify",
@@ -127,42 +107,35 @@
     },
     {
       "sheet": "04",
-      "title": "Rewire page 04 for one STOP / twist-release button",
+      "title": "Finish the missing parts and connections · keep your net names",
       "tasks": [
-        {
-          "id": "04-one-button-remove",
-          "kind": "remove",
-          "priority": "required",
-          "text": "Remove the lower separate ARM 2-pin header and its GND lead. Replace the upper STOP 2-pin header with one 3-pin J_ESTOP C144394. Reuse the three existing 1 kΩ resistors and the former ARM 10 kΩ resistor; remove its old 3V3 connection and old ARM_RETURN / ARM_RAW labels.",
-          "diagram": "one-stop-remove"
-        },
         {
           "id": "04-buttons",
           "kind": "wire",
           "priority": "required",
-          "text": "Wire the same physical E-stop with three conductors: J_ESTOP pin 1 STOP_SEND to COM, pin 2 STOP_RETURN to NC, pin 3 ESTOP_NO_RETURN to NO. Reuse the former ARM input network for the NO contact: 1 kΩ to ESTOP_NO_SENSE / U33 pin 5, with 10 kΩ and 1 µF to GND. Keep the NC STOP filter shown below. Twisting to release generates the arming edge; no ARM packet is used.",
-          "diagram": "one-stop-connect"
+          "text": "The 3-pin E-stop and matching STOP_SENSE / ESTOP_NO_SENSE connections are now present. Add the missing parallel networks: STOP_SENSE → 10 kΩ and 100 nF to GND; ESTOP_NO_SENSE → 10 kΩ and 1 µF to GND. Keep all current net names.",
+          "diagram": "sense-filters-current"
         },
         {
           "id": "04-watchdog-input",
           "kind": "wire",
           "priority": "required",
-          "text": "Move MCU_SAFETY_WDI_SENSE and R59 10 kΩ to the U31 WDI pin 4 side of existing R4 1 kΩ. Name the MCU side MCU_SAFETY_WDI. Add 100 nF directly between U31 pins 5 and 2.",
-          "diagram": "watchdog-series-side"
+          "text": "Move R59’s top connection to the U31 pin 4 side of R4. Keep the existing MCU_SAFETY_WDI_SENSE name on R4’s MCU side and connect that side to U1 PG9 / pad 124. Add 100 nF directly between U31 pins 5 and 2.",
+          "diagram": "watchdog-current"
         },
         {
           "id": "04-output-defaults",
           "kind": "wire",
           "priority": "required",
-          "text": "Move one of the two right-hand 10 kΩ pulldown connections from A50S_BR_ESTOP_N to A50S_BL_ESTOP_N. Both currently land on BR; BL has none. Reuse the placed resistor. Add the missing 10 kΩ pull-up from BRAKE_DISABLE to LOGIC_3V3.",
-          "diagram": "four-stop-output-pulldowns"
+          "text": "Correct the existing centre R86 below U37: it connects BRAKE_DISABLE / U37 pin 10 to GND. Move its GND end to LOGIC_3V3 so it becomes the required pull-up. The four controller-output pulldowns are now correct; no new output-default resistor is needed.",
+          "diagram": "oe-pullup-current"
         },
         {
           "id": "04-mcu-interface",
           "kind": "wire",
           "priority": "required",
-          "text": "Add PG14/pad 129 readiness through 1 kΩ to MCU_RUN_OK, with a 10 kΩ pulldown. Add STOP_LOOP_OK through 1 kΩ to ESTOP_STATUS at PF2/pad 12. Connect MCU_SAFETY_WDI to PG9/pad 124 using the corrected watchdog network.",
-          "diagram": "stop-mcu-interfaces"
+          "text": "Finish the three physical MCU paths: PG9 / 124 to the MCU side of R4 using existing MCU_SAFETY_WDI_SENSE; PG14 / 129 through 1 kΩ to existing MCU_RUN_OK / U34.10, with 10 kΩ to GND; U33.4 STOP_LOOP_OK through 1 kΩ to PF2 / 12. No new net names are required.",
+          "diagram": "mcu-current"
         },
         {
           "id": "04-integration",
@@ -194,16 +167,19 @@
         }
       ],
       "partsDelta": {
-        "newThreePinHeaders": 1,
-        "removeTwoPinHeaders": 2,
-        "reuseOneK": 3,
-        "reuseTenK": 1,
-        "page04RemainingNew": {
+        "newHeader": 0,
+        "existingThreePinHeader": 1,
+        "existingSeriesOneK": 3,
+        "remainingNew": {
           "oneK": 2,
           "tenK": 3,
           "hundredNf": 2,
           "oneUf": 1
         },
+        "existingResistorCorrections": [
+          "Move centre BRAKE_DISABLE R86 end from GND to LOGIC_3V3",
+          "Move R59 top to U31 side of R4"
+        ],
         "newLogicICs": 0
       },
       "pdfSheet": "04",
@@ -216,8 +192,8 @@
         {
           "id": "05-power-path",
           "kind": "wire",
-          "text": "Add BOARD_PWR_RAW directly to the LOAD pad of R68, the 10 mΩ shunt: the bottom-right shunt node that feeds U38 IN− pin 9 through lower sense resistor R66 10 Ω. U38 VBUS pin 8 already has a separate BOARD_PWR_RAW flag. Use this load net for every converter PDF page 03 raw-input feed. Keep LV_RUN_RAW only on the source side; neither sense resistor R65 / R66 carries load current.",
-          "diagram": "monitor-load-label"
+          "text": "Route the board supply in series: Q3 output → R68 source pad → R68 load pad → every raw converter input feed on sheet 03. Connect U38 VBUS pin 8 directly to R68’s load pad. Keep VIN− behind R66; neither 10 Ω filter resistor carries load current. Keep your chosen net names, but remove the old raw bypass connection: the two R68 ends cannot share one global LV_RUN_RAW net.",
+          "diagram": "current-shunt-series"
         },
         {
           "id": "05-firmware",
@@ -298,32 +274,32 @@
     }
   ],
   "finalChecks": [
-    "Annotate the remaining Ethernet-bead L? reference and any newly placed parts before the next BOM/netlist export.",
-    "Run native netlist/ERC and check actual component-to-footprint pin mapping.",
-    "Verify current delivery, thermal behavior, supply handover and load response.",
-    "Implement the new current-monitor and STOP/health firmware interfaces, then test the actual controller stop path."
+    "Run component annotation for R79×3, R86×2 and U?; this changes component references, not signal-net names.",
+    "Run native netlist/ERC and footprint checks.",
+    "Verify actual switch transfer, latch startup/release timing, watchdog/readiness firmware and receiving-controller stop behavior."
   ],
   "source": {
     "pdf": "SCH_Motherboard_2026-12-03.pdf",
-    "pdfExportLocalTime": "2026-12-03 14:12:55 America/Toronto",
-    "pdfSha256": "aeb2393b41c431a683786603a99b5224671488e03feb0e07feb266d231cce438",
+    "pdfExportLocalTime": "2026-12-03 16:52:48 America/Toronto",
+    "pdfSha256": "953cfec3d17d6d683eb25cf4c3ee39ea4e85c3d8debbf301b2e721b49be05260",
     "bom": "BOM_ARC Motherboard_Motherboard_2026-12-03.xlsx",
     "bomFileLocalTime": "2026-12-03 11:30:13 America/Toronto",
     "nativeSchematicEdited": false,
-    "pdfFileLocalTime": "2026-12-03 14:12:59 America/Toronto",
+    "pdfFileLocalTime": "2026-12-03 16:52:51 America/Toronto",
     "pdfPages": 9,
-    "pdfFileBytes": 1150569,
+    "pdfFileBytes": 1146956,
     "bomReviewedWithPriorPdf": "11:30 BOM predates the current PDF; no fresh BOM or stock poll was supplied."
   },
   "ownerDecisions": {
-    "jetsonOutput": "Existing P? terminal on input PDF02: pin2 +12V, pin1 GND. Annotate; leave its location as drawn.",
+    "jetsonOutput": "P2 on input sheet02, pin2 +12V / pin1GND, placed and annotated.",
     "page06": "Former dedicated Jetson interface page deleted from the current PDF; add Jetson output terminal on converter PDF page 03. Native CAD was not edited by this review.",
     "rearStopNames": "Preserve A50S_BR_ESTOP_N and A50S_BL_ESTOP_N; match both sheets, do not rename toRR/RL",
     "usbProgramming": "USB-C, externally powered, factory ROM DFU via PA11 / 103 and PA12 / 104; preserve motor UART PA9 / PA10. BOOT/RESET buttons and SWD recovery.",
     "sheet08": "Leave current PDF08 connector sheet as-is; omit its pending feed/link changes from this website.",
     "stopMode": "One latching physical E-stop. Twisting to release requests hardware arming. No separate ARM button or software ARM command in this variant.",
     "softwareRearm": "No software ARC_REARM in this working prototype. Accepted systems contracts remain unchanged.",
-    "externalButton": "Use all three COM/NC/NO terminals of the selected FILN switch, on C144394 3-pin XH."
+    "externalButton": "Use all three COM/NC/NO terminals of the selected FILN switch, on C144394 3-pin XH.",
+    "netNames": "Keep the owner’s existing net names. No cosmetic renames; actual connections and shunt source/load separation still required."
   },
   "sheetNumbering": {
     "note": "Legacy sheet/task IDs remain stable for links. pdfSheet is the current PDF sheet number after the deleted dedicated Jetson page and renumbering.",
@@ -370,9 +346,9 @@
     "retiredArmNet": "Remove ARM_RAW / ARM_RETURN; ESTOP_NO_RETURN / ESTOP_NO_SENSE now connect the physical switch NO contact to U33.5."
   },
   "annotationFindings": [
-    "C56 occurs twice; assign separate unique reference numbers.",
-    "C57 occurs twice; assign separate unique reference numbers.",
-    "RESET capacitor C?, Jetson terminal P?, new CN? and R? references need annotation."
+    "R79 appears on three separate 1k resistors; run component annotation to give each a unique reference.",
+    "R86 appears on the centre OE resistor and the right BL pulldown; give them separate references.",
+    "The new 3-pin connector is U?; annotate it. Net names remain unchanged."
   ],
   "workingVariant": {
     "title": "Owner-requested one-button prototype",

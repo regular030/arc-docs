@@ -1,6 +1,6 @@
 # ARC motherboard
 
-**Website: changes only.** The [remaining-change checklist](changes-only.html) now gives exact removals and rewiring for the owner-requested one-button prototype: one FILN latching STOP, twist release for hardware arming, no software ARM command. [Connection data](page-04-one-button-connections.json), [stocked parts and footprints](page-04-one-button-parts.json), and [20 event-level tests](page-04-one-button-logic.test.cjs). Physical timing/controller qualification remains open. Current sheet08 is unchanged.
+**Website: changes only.** The [remaining-change checklist](changes-only.html) follows the 3 December16:52PDF and keeps the owner’s existing net names. Cosmetic rename cards are removed. The one-button connector and four output pulldowns are complete. Add the two input filter/bias networks; correct centre R86 and watchdog R59; finish three MCU paths and series shunt routing. Native CAD remains yours to edit.
 
 **Current-only monitoring:** [one whole-motherboard feed monitor](page-05-monitoring.html), including Jetson: eight placements and five stocked JLC codes. No battery gauge or extra battery ADC. [Exact connections](page-05-monitor-connections.json).
 

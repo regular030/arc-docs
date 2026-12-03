@@ -1,0 +1,129 @@
+{
+  "reviewedOn": "2026-12-03",
+  "source": {
+    "pdf": "SCH_Motherboard_2026-12-03.pdf",
+    "pdfExportLocalTime": "2026-12-03 16:52:48 America/Toronto",
+    "pdfSha256": "953cfec3d17d6d683eb25cf4c3ee39ea4e85c3d8debbf301b2e721b49be05260",
+    "bom": "BOM_ARC Motherboard_Motherboard_2026-12-03.xlsx",
+    "bomFileLocalTime": "2026-12-03 11:30:13 America/Toronto",
+    "nativeSchematicEdited": false,
+    "pdfFileLocalTime": "2026-12-03 16:52:51 America/Toronto",
+    "pdfPages": 9,
+    "pdfFileBytes": 1146956,
+    "bomReviewedWithPriorPdf": "11:30 BOM predates the current PDF; no fresh BOM or stock poll was supplied."
+  },
+  "scope": "Visual16:52PDF review; existing-net-name policy retained; no native CAD/netlist or hardware tests.",
+  "completed": [
+    "3pin onebutton connector and both U33 sense labels",
+    "Four separate controller output pulldowns",
+    "C56/C83,C57/C84,C82 and P2 annotation"
+  ],
+  "removedCosmeticTasks": [
+    "01-battery-labels",
+    "01-wall-labels",
+    "02-bias-label"
+  ],
+  "annotationFindings": [
+    "R79 appears on three separate 1k resistors; run component annotation to give each a unique reference.",
+    "R86 appears on the centre OE resistor and the right BL pulldown; give them separate references.",
+    "The new 3-pin connector is U?; annotate it. Net names remain unchanged."
+  ],
+  "ownerDecisions": {
+    "jetsonOutput": "P2 on input sheet02, pin2 +12V / pin1GND, placed and annotated.",
+    "page06": "Former dedicated Jetson interface page deleted from the current PDF; add Jetson output terminal on converter PDF page 03. Native CAD was not edited by this review.",
+    "rearStopNames": "Preserve A50S_BR_ESTOP_N and A50S_BL_ESTOP_N; match both sheets, do not rename toRR/RL",
+    "usbProgramming": "USB-C, externally powered, factory ROM DFU via PA11 / 103 and PA12 / 104; preserve motor UART PA9 / PA10. BOOT/RESET buttons and SWD recovery.",
+    "sheet08": "Leave current PDF08 connector sheet as-is; omit its pending feed/link changes from this website.",
+    "stopMode": "One latching physical E-stop. Twisting to release requests hardware arming. No separate ARM button or software ARM command in this variant.",
+    "softwareRearm": "No software ARC_REARM in this working prototype. Accepted systems contracts remain unchanged.",
+    "externalButton": "Use all three COM/NC/NO terminals of the selected FILN switch, on C144394 3-pin XH.",
+    "netNames": "Keep the owner’s existing net names. No cosmetic renames; actual connections and shunt source/load separation still required."
+  },
+  "issues": [
+    {
+      "id": "00-overview",
+      "pdfSheet": "01",
+      "kind": "document",
+      "change": "Add the power/data overview and sheet references."
+    },
+    {
+      "id": "01-protection-review",
+      "pdfSheet": "02",
+      "kind": "pending",
+      "change": "Resolve input fuse and TVS ratings against the actual cable, source and required 2 A XH path. Verify Q3 inrush/SOA before choosing any further component values."
+    },
+    {
+      "id": "02-rating-review",
+      "pdfSheet": "03",
+      "kind": "verify",
+      "change": "Verify effective 12 V output capacitance, compensation, startup/load transients and FET/inductor/current/thermal ratings for the selected Jetson load. The current drawing has five 4.7 µF output capacitors; no replacement values have been released."
+    },
+    {
+      "id": "04-buttons",
+      "pdfSheet": "04",
+      "kind": "wire",
+      "change": "The 3-pin E-stop and matching STOP_SENSE / ESTOP_NO_SENSE connections are now present. Add the missing parallel networks: STOP_SENSE → 10 kΩ and 100 nF to GND; ESTOP_NO_SENSE → 10 kΩ and 1 µF to GND. Keep all current net names."
+    },
+    {
+      "id": "04-watchdog-input",
+      "pdfSheet": "04",
+      "kind": "wire",
+      "change": "Move R59’s top connection to the U31 pin 4 side of R4. Keep the existing MCU_SAFETY_WDI_SENSE name on R4’s MCU side and connect that side to U1 PG9 / pad 124. Add 100 nF directly between U31 pins 5 and 2."
+    },
+    {
+      "id": "04-output-defaults",
+      "pdfSheet": "04",
+      "kind": "wire",
+      "change": "Correct the existing centre R86 below U37: it connects BRAKE_DISABLE / U37 pin 10 to GND. Move its GND end to LOGIC_3V3 so it becomes the required pull-up. The four controller-output pulldowns are now correct; no new output-default resistor is needed."
+    },
+    {
+      "id": "04-mcu-interface",
+      "pdfSheet": "04",
+      "kind": "wire",
+      "change": "Finish the three physical MCU paths: PG9 / 124 to the MCU side of R4 using existing MCU_SAFETY_WDI_SENSE; PG14 / 129 through 1 kΩ to existing MCU_RUN_OK / U34.10, with 10 kΩ to GND; U33.4 STOP_LOOP_OK through 1 kΩ to PF2 / 12. No new net names are required."
+    },
+    {
+      "id": "04-integration",
+      "pdfSheet": "04",
+      "kind": "verify",
+      "change": "Validate the one-button prototype with drive outputs observed and wheels unloaded: startup stays stopped; press stops; a healthy twist-release arms; watchdog/readiness loss stops; health recovery and released-switch unplug/replug do not re-arm. Measure NC/NO transfer, bounce, ARM_CLOCK and HEALTH_OK timing. Readiness/watchdog firmware and actual controller inputs still require implementation and verification."
+    },
+    {
+      "id": "05-power-path",
+      "pdfSheet": "05",
+      "kind": "wire",
+      "change": "Route the board supply in series: Q3 output → R68 source pad → R68 load pad → every raw converter input feed on sheet 03. Connect U38 VBUS pin 8 directly to R68’s load pad. Keep VIN− behind R66; neither 10 Ω filter resistor carries load current. Keep your chosen net names, but remove the old raw bypass connection: the two R68 ends cannot share one global LV_RUN_RAW net."
+    },
+    {
+      "id": "05-firmware",
+      "pdfSheet": "05",
+      "kind": "verify",
+      "change": "Implement I2C polling and calibration: address0x40, write0x0800 to calibration register0x05, read signed current register0x04 ×0.00025A. Compare against a meter at controlled load."
+    },
+    {
+      "id": "07-usb-test",
+      "pdfSheet": "06",
+      "kind": "verify",
+      "change": "Validate ROM DFU with the car stopped: power the board normally, connect a USB data cable, hold BOOT, tap RESET, then release BOOT. Use STM32CubeProgrammer USB to upload. With BOOT released, reset to run the application. The watchdog/run permission stays stopped during programming."
+    },
+    {
+      "id": "07-clock",
+      "pdfSheet": "06",
+      "kind": "pending",
+      "change": "Confirm the application firmware clock scheme before adding an HSE crystal. ROM USB DFU uses HSI48 + CRS and needs no extra crystal solely for programming."
+    },
+    {
+      "id": "08-reset",
+      "pdfSheet": "07",
+      "kind": "verify",
+      "change": "Configure PE2/pad1 to actively drive PHY_NRST HIGH after the required startup interval; the existing reset pulldown cannot be released by an open-drain-only output."
+    },
+    {
+      "id": "08-magnetics",
+      "pdfSheet": "07",
+      "kind": "verify",
+      "change": "The BOM identifies U10 as KMS-1102NL, JLC C19725172. Verify this exact transformer's winding/pad map, ratio and isolation against the schematic symbol and PCB footprint."
+    }
+  ],
+  "physicalNamingLimit": "Current names are arbitrary, but labels connect sheets: R68 source/load nodes must remain distinct actual nets."
+}

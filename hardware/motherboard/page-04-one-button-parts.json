@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-12-03T21:20:03.012Z",
   "stockDefinition": "JLC canPresaleNumber live available-order quantity; snapshot, not reserved.",
-  "scope": "Remaining new page04 parts for the owner-requested one-button prototype, against the14:12PDF. Quantities exclude reused parts; stock is not reserved.",
+  "scope": "Remaining new parts on page04 against16:52PDF; stock snapshot retained from the earlier same-day live check, not re-polled.",
   "parts": [
     {
       "code": "C144394",
@@ -15,7 +15,7 @@
       "footprintUrl": "https://easyeda.com/component/93641161140644d3b6efa92fc2464ef4",
       "footprintName": "CONN-TH_3P-P2.50_A2501WV2-3P",
       "libraryFound": true,
-      "quantity": 1,
+      "quantity": 0,
       "symbolPins": [
         {
           "number": "1",
@@ -30,9 +30,9 @@
           "name": "3"
         }
       ],
-      "use": "Replace STOP 2-pin header with one 3-pin XH header; remove the separate ARM 2-pin header.",
+      "use": "Already placed in the16:52PDF; no duplicate header.",
       "symbolPinOrderNote": "Official library symbol contacts are numbered 1, 2, 3. Assign harness functions by actual pad number; no claim is made about unverified physical button terminal numbers.",
-      "reuseQuantity": 0
+      "reuseQuantity": 1
     },
     {
       "code": "C21190",
@@ -62,7 +62,8 @@
       "footprintName": "R0603",
       "libraryFound": true,
       "quantity": 3,
-      "reuseQuantity": 1
+      "reuseQuantity": 0,
+      "use": "New: STOPsense, NOsense and MCUready pulldowns. Rewire existing centre OE resistor instead of buying another."
     },
     {
       "code": "C14663",
