@@ -1,5 +1,7 @@
 # ARC motherboard
 
+**Website: changes only.** The [remaining-change checklist](changes-only.html) is based on the 3 December PDF and includes wiring diagrams beside changed connections. Completed work and historical alternatives are omitted from the live site. Generate it with `node hardware/motherboard/build-changes-only.cjs`; the older guides below remain repository references.
+
 **Current-only monitoring:** [one whole-motherboard feed monitor](page-05-monitoring.html), including Jetson: eight placements and five stocked JLC codes. No battery gauge or extra battery ADC. [Exact connections](page-05-monitor-connections.json).
 
 **Wire page 04 first:** use the [exact stop/watchdog/ARM wiring guide](page-04-exact-wiring.html), with [copyable connection data](page-04-exact-connections.json) and [parts and footprints](page-04-exact-parts.json). The internal circuit is an independently reviewed proposal; capture, bench tests, controller receiving inputs and firmware integration remain to verify. Then use the [remaining sheets wiring guide](remaining-sheets-wiring.html).
