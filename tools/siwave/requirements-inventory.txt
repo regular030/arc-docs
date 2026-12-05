@@ -1,0 +1,2 @@
+# Optional only for reading the encrypted saved EasyEDA V3 SQLite histories.
+cryptography>=43,<51

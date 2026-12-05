@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "ansys_version": "2026.1",
+  "notes": [
+    "Template only: no simulation has been performed.",
+    "Names/pins checked against the saved EasyEDA inventory; verify them again after Altium/EDB conversion.",
+    "Port impedance 100 ohm is the nominal differential Ethernet reference, not a measured result.",
+    "PHY-side and cable-side routing remain separate. No ideal transformer bridge is inserted."
+  ],
+  "stackup": {
+    "confirmed": false,
+    "reference": "",
+    "layers": []
+  },
+  "cases": [
+    {
+      "name": "ethernet_phy_tx",
+      "enabled": true,
+      "analysis": "syz",
+      "description": "Balanced two-port routing channel; excludes active devices and transformer winding behavior.",
+      "sweep_hz": {
+        "start": null,
+        "stop": null,
+        "step": null
+      },
+      "ports": [
+        {
+          "positive": {
+            "component": "U9",
+            "pins": [
+              "21"
+            ],
+            "net": "ETH_TX_P"
+          },
+          "negative": {
+            "component": "U9",
+            "pins": [
+              "20"
+            ],
+            "net": "ETH_TX_N"
+          },
+          "impedance_ohm": 100
+        },
+        {
+          "positive": {
+            "component": "U10",
+            "pins": [
+              "1"
+            ],
+            "net": "ETH_TX_P"
+          },
+          "negative": {
+            "component": "U10",
+            "pins": [
+              "3"
+            ],
+            "net": "ETH_TX_N"
+          },
+          "impedance_ohm": 100
+        }
+      ]
+    },
+    {
+      "name": "ethernet_phy_rx",
+      "enabled": true,
+      "analysis": "syz",
+      "description": "Balanced two-port routing channel; excludes active devices and transformer winding behavior.",
+      "sweep_hz": {
+        "start": null,
+        "stop": null,
+        "step": null
+      },
+      "ports": [
+        {
+          "positive": {
+            "component": "U9",
+            "pins": [
+              "23"
+            ],
+            "net": "ETH_RX_P"
+          },
+          "negative": {
+            "component": "U9",
+            "pins": [
+              "22"
+            ],
+            "net": "ETH_RX_N"
+          },
+          "impedance_ohm": 100
+        },
+        {
+          "positive": {
+            "component": "U10",
+            "pins": [
+              "6"
+            ],
+            "net": "ETH_RX_P"
+          },
+          "negative": {
+            "component": "U10",
+            "pins": [
+              "8"
+            ],
+            "net": "ETH_RX_N"
+          },
+          "impedance_ohm": 100
+        }
+      ]
+    },
+    {
+      "name": "ethernet_cable_tx",
+      "enabled": true,
+      "analysis": "syz",
+      "description": "Balanced two-port routing channel; excludes active devices and transformer winding behavior.",
+      "sweep_hz": {
+        "start": null,
+        "stop": null,
+        "step": null
+      },
+      "ports": [
+        {
+          "positive": {
+            "component": "U10",
+            "pins": [
+              "16"
+            ],
+            "net": "KETH_TX_P"
+          },
+          "negative": {
+            "component": "U10",
+            "pins": [
+              "14"
+            ],
+            "net": "KETH_TX_N"
+          },
+          "impedance_ohm": 100
+        },
+        {
+          "positive": {
+            "component": "RJ1",
+            "pins": [
+              "1"
+            ],
+            "net": "KETH_TX_P"
+          },
+          "negative": {
+            "component": "RJ1",
+            "pins": [
+              "2"
+            ],
+            "net": "KETH_TX_N"
+          },
+          "impedance_ohm": 100
+        }
+      ]
+    },
+    {
+      "name": "ethernet_cable_rx",
+      "enabled": true,
+      "analysis": "syz",
+      "description": "Balanced two-port routing channel; excludes active devices and transformer winding behavior.",
+      "sweep_hz": {
+        "start": null,
+        "stop": null,
+        "step": null
+      },
+      "ports": [
+        {
+          "positive": {
+            "component": "U10",
+            "pins": [
+              "11"
+            ],
+            "net": "KETH_RX_P"
+          },
+          "negative": {
+            "component": "U10",
+            "pins": [
+              "9"
+            ],
+            "net": "KETH_RX_N"
+          },
+          "impedance_ohm": 100
+        },
+        {
+          "positive": {
+            "component": "RJ1",
+            "pins": [
+              "3"
+            ],
+            "net": "KETH_RX_P"
+          },
+          "negative": {
+            "component": "RJ1",
+            "pins": [
+              "6"
+            ],
+            "net": "KETH_RX_N"
+          },
+          "impedance_ohm": 100
+        }
+      ]
+    },
+    {
+      "name": "jetson_12v_copper",
+      "enabled": false,
+      "analysis": "dcir",
+      "scope": "single_rail_copper",
+      "passive_models_reviewed": false,
+      "description": "Copper voltage drop from the converter output capacitor to the Jetson jack. Does not simulate the converter, input connector, cable, carrier, or entire supply path.",
+      "source": {
+        "positive": {
+          "component": "C27",
+          "pins": [
+            "2"
+          ],
+          "net": "+12V"
+        },
+        "negative": {
+          "component": "C27",
+          "pins": [
+            "1"
+          ],
+          "net": "GND"
+        },
+        "voltage_v": 12
+      },
+      "loads": [
+        {
+          "positive": {
+            "component": "DC1",
+            "pins": [
+              "1"
+            ],
+            "net": "+12V"
+          },
+          "negative": {
+            "component": "DC1",
+            "pins": [
+              "2"
+            ],
+            "net": "GND"
+          },
+          "current_a": null
+        }
+      ]
+    }
+  ]
+}

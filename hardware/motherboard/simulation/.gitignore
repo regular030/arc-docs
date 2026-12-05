@@ -1,0 +1,9 @@
+# Working exports and solver output stay local until a reviewed release.
+input/*
+!input/.gitkeep
+runs/
+*.local.json
+*.aedb/
+*.siw
+*.siwaveresults/
+*.log

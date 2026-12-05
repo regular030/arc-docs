@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-05T04:19:04.187896+00:00",
+  "source": {
+    "name": "ARC Motherboard.eprj2",
+    "sha256": "d688e98c155da478ca0b9d24a927b32e943813743366926bc80ebf995b26ded9",
+    "size_bytes": 13275136
+  },
+  "snapshot": {
+    "name": "ARC Motherboard.eprj2",
+    "sha256": "6be9e09282548baa4233a9890a1f6c4e2917ec2f08ea4f5b3c6fabdae14c209b",
+    "size_bytes": 13213696
+  },
+  "sanitization": {
+    "cleared_columns": [
+      "users.password"
+    ],
+    "nonempty_credentials_removed": 1,
+    "original_credential_bytes_absent": false,
+    "metadata_placeholder_exception_verified": true,
+    "password_field_empty": true,
+    "other_contents_verified_unchanged": true,
+    "scope": "Known cached password only; other user metadata is preserved."
+  },
+  "schema_sha256": "0cd03198f8e7580a16826510ad27b4ae852b94531c2e08676dbeab95fdea957c",
+  "tables": {
+    "attributes": {
+      "row_count": 1366,
+      "columns": [
+        "key",
+        "value",
+        "device_uuid"
+      ],
+      "logical_sha256": "72e1b3cc892b9b71882111edab10d3e45ece1c723013a1f4a7488517f9b24760"
+    },
+    "backups": {
+      "row_count": 0,
+      "columns": [
+        "uuid",
+        "limit",
+        "project_uuid",
+        "auto",
+        "name",
+        "description",
+        "archive",
+        "user_uuid",
+        "owner_uuid",
+        "project_name",
+        "createtime",
+        "path"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "block_symbol_attributes": {
+      "row_count": 0,
+      "columns": [
+        "path",
+        "project_uuid",
+        "hash",
+        "ticket",
+        "attr"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "boards": {
+      "row_count": 0,
+      "columns": [
+        "id",
+        "project_uuid",
+        "sch_uuid",
+        "name",
+        "sort"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "branch_locks": {
+      "row_count": 0,
+      "columns": [
+        "id",
+        "document_uuid",
+        "user_uuid",
+        "branch_uuid",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "branches": {
+      "row_count": 2,
+      "columns": [
+        "id",
+        "uuid",
+        "project_uuid",
+        "name",
+        "history_uuid",
+        "creator_uuid",
+        "description",
+        "parent_uuid",
+        "modifier_uuid",
+        "node",
+        "delete_status",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "639ef85704ec98d783988e91ea5aa14492fa5a29f7866b01f23f752f01b443d7"
+    },
+    "broadcast_messages": {
+      "row_count": 0,
+      "columns": [
+        "id",
+        "key",
+        "value",
+        "created_at"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "categories": {
+      "row_count": 0,
+      "columns": [
+        "uuid",
+        "name",
+        "type",
+        "user_uuid",
+        "parent_uuid",
+        "name_cn",
+        "order_no",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "component_fts_ids": {
+      "row_count": 0,
+      "columns": [
+        "oid",
+        "id",
+        "comment"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "component_fts_inv_idx": {
+      "row_count": 0,
+      "columns": [
+        "oid",
+        "token",
+        "weight"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "component_histories": {
+      "row_count": 0,
+      "columns": [
+        "id",
+        "uuid",
+        "parent",
+        "snapshot",
+        "key",
+        "iv",
+        "num",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "components": {
+      "row_count": 84,
+      "columns": [
+        "uuid",
+        "title",
+        "display_title",
+        "description",
+        "source",
+        "version",
+        "created_at",
+        "updated_at",
+        "ticket",
+        "docType",
+        "dataStr",
+        "createTime",
+        "updateTime",
+        "modifier_uuid",
+        "creator_uuid",
+        "owner_uuid",
+        "project_uuid",
+        "child_tag",
+        "parent_tag",
+        "custom_tags",
+        "history_uuid"
+      ],
+      "logical_sha256": "70274d4789531970ccc5391c5d09d4791964d35e100dd3f1d0d9240413d5b2ba"
+    },
+    "components_tmp": {
+      "row_count": 0,
+      "columns": [
+        "uuid",
+        "title",
+        "display_title",
+        "description",
+        "source",
+        "version",
+        "created_at",
+        "updated_at",
+        "ticket",
+        "docType",
+        "dataStr",
+        "createTime",
+        "updateTime",
+        "modifier_uuid",
+        "creator_uuid",
+        "owner_uuid",
+        "project_uuid",
+        "child_tag",
+        "parent_tag",
+        "custom_tags"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "coppers": {
+      "row_count": 0,
+      "columns": [
+        "path",
+        "project_uuid",
+        "dataStr",
+        "ticket"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "db_paths": {
+      "row_count": 0,
+      "columns": [
+        "path",
+        "name",
+        "version",
+        "system",
+        "type",
+        "last_open_time"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "db_versions": {
+      "row_count": 1,
+      "columns": [
+        "key",
+        "value"
+      ],
+      "logical_sha256": "6fb807a6f95dbd1d7d4c0a383e8e2ec1f2aa3ea59981551c5b99037e0b327ab8"
+    },
+    "device_fts_ids": {
+      "row_count": 0,
+      "columns": [
+        "oid",
+        "id",
+        "comment"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "device_fts_inv_idx": {
+      "row_count": 0,
+      "columns": [
+        "oid",
+        "token",
+        "weight"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "devices": {
+      "row_count": 60,
+      "columns": [
+        "uuid",
+        "description",
+        "title",
+        "display_title",
+        "images",
+        "source",
+        "version",
+        "ticket",
+        "footprint_type",
+        "symbol_type",
+        "created_at",
+        "updated_at",
+        "createTime",
+        "updateTime",
+        "modifier_uuid",
+        "creator_uuid",
+        "owner_uuid",
+        "project_uuid",
+        "child_tag",
+        "parent_tag",
+        "custom_tags",
+        "history_uuid"
+      ],
+      "logical_sha256": "fe26cf837eb77159a22049c29ac725d6122937b809cb4cf64a0451c98bad9409"
+    },
+    "documents": {
+      "row_count": 16,
+      "columns": [
+        "uuid",
+        "title",
+        "display_title",
+        "description",
+        "docType",
+        "dataStr",
+        "sheet_id",
+        "ticket",
+        "sort_ticket",
+        "created_at",
+        "updated_at",
+        "creator_uuid",
+        "schematic_uuid",
+        "project_uuid",
+        "image",
+        "parent_uuid"
+      ],
+      "logical_sha256": "69fb5bf9f784f796df45fb36405d0f32e90c33422ebdfcd8d200d354e56aa014"
+    },
+    "editor_caches": {
+      "row_count": 0,
+      "columns": [
+        "key",
+        "value"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "history_data": {
+      "row_count": 503,
+      "columns": [
+        "id",
+        "uuid",
+        "history_uuid",
+        "dataStr",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "8b0a7e7cfcc001b69b7e476c88c8ac6e8ccdf9b92a6440cccf2cfbed6d602ff2"
+    },
+    "notifications": {
+      "row_count": 0,
+      "columns": [
+        "uuid",
+        "user_uuid",
+        "content",
+        "type",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "project_histories": {
+      "row_count": 0,
+      "columns": [
+        "id",
+        "uuid",
+        "parent",
+        "snapshot",
+        "key",
+        "is_lock",
+        "num",
+        "snapshot_num",
+        "lock_time",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "project_history_7cb1f65788d24c2f80e2d37f6a7bccdf": {
+      "row_count": 277,
+      "columns": [
+        "id",
+        "uuid",
+        "parent",
+        "snapshot",
+        "key",
+        "is_lock",
+        "num",
+        "created_at",
+        "updated_at",
+        "lock_time",
+        "snapshot_num"
+      ],
+      "logical_sha256": "7c6a7a0ecf7e4226b462194379bf29df9d64cbcb3b15c681564a07c598d70d39"
+    },
+    "project_images": {
+      "row_count": 10,
+      "columns": [
+        "id",
+        "uuid",
+        "ticket",
+        "project_uuid",
+        "branch_uuid",
+        "url",
+        "image_data"
+      ],
+      "logical_sha256": "cdc07df28a42b9bdce944fef33345a1f9bff9a2359b118488e1fd5c92cd40dbf"
+    },
+    "project_logs": {
+      "row_count": 0,
+      "columns": [
+        "uuid",
+        "project_uuid",
+        "content",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "project_members": {
+      "row_count": 1,
+      "columns": [
+        "role",
+        "project_uuid",
+        "user_uuid",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "9e831679bbf3dc0d312a169122966c3b8b19ab37fbf26cd373b355b2ad9976fd"
+    },
+    "project_structures": {
+      "row_count": 380,
+      "columns": [
+        "id",
+        "ticket",
+        "project_uuid",
+        "branch_uuid",
+        "structure"
+      ],
+      "logical_sha256": "5af455fa4430515e48a92128696179dc831d91ff0d02a673767c3083c5dcc504"
+    },
+    "projects": {
+      "row_count": 1,
+      "columns": [
+        "uuid",
+        "archive",
+        "name",
+        "content",
+        "cbb_project",
+        "thumb",
+        "ticket",
+        "g_ticket",
+        "owner_uuid",
+        "creator_uuid",
+        "created_at",
+        "updated_at",
+        "modifier_uuid",
+        "boards",
+        "block_symbol_attrs_groups",
+        "pcb_count",
+        "branch_uuid",
+        "default_sheet"
+      ],
+      "logical_sha256": "0d348501ae282838c32198708609dc34c9b50d7ea1ae1a1afe70b07e1e999e8b"
+    },
+    "resources": {
+      "row_count": 0,
+      "columns": [
+        "hash",
+        "dataStr",
+        "filename",
+        "owner_uuid",
+        "ticket"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "schematics": {
+      "row_count": 1,
+      "columns": [
+        "uuid",
+        "description",
+        "ticket",
+        "sheet_count",
+        "project_uuid",
+        "name",
+        "display_name",
+        "createtime",
+        "updatetime",
+        "created_at",
+        "updated_at",
+        "sort"
+      ],
+      "logical_sha256": "550fcb0e2b75af526dcf9af77677d5889fbf50902e59ad3c442e0a3d01997a11"
+    },
+    "sessions": {
+      "row_count": 0,
+      "columns": [
+        "uuid",
+        "key",
+        "value"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sqlite_sequence": {
+      "row_count": 4,
+      "columns": [
+        "name",
+        "seq"
+      ],
+      "logical_sha256": "7bf669ab023c8efcd6a94cc37e8d13bfabb58b81e4c08d87735fc393f5c2aa1a"
+    },
+    "system_attributes": {
+      "row_count": 0,
+      "columns": [
+        "property",
+        "type",
+        "object",
+        "show_status"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_config": {
+      "row_count": 2,
+      "columns": [
+        "key",
+        "value"
+      ],
+      "logical_sha256": "76b334da77918c986df4d44029f337154386ed7bd6d02e05c434c87b606cd64a"
+    },
+    "team_members": {
+      "row_count": 0,
+      "columns": [
+        "uuid",
+        "role",
+        "team_uuid",
+        "user_uuid",
+        "created_at",
+        "updated_at"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "texts": {
+      "row_count": 0,
+      "columns": [
+        "path",
+        "project_uuid",
+        "dataStr",
+        "ticket"
+      ],
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "users": {
+      "row_count": 1,
+      "columns": [
+        "uuid",
+        "username",
+        "nickname",
+        "preference",
+        "avatar",
+        "team"
+      ],
+      "logical_sha256": "a9327c772b89b6638ecb52622de06915460820495b5d6293f8720edcac62d95d"
+    }
+  }
+}

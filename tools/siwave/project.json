@@ -1,0 +1,13 @@
+{
+  "name": "siwave",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "test": {
+      "command": "python -m unittest discover -s tools/siwave -p test_*.py"
+    },
+    "doctor": {
+      "command": "python tools/siwave/run_siwave.py doctor",
+      "cache": false
+    }
+  }
+}

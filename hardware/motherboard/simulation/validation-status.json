@@ -1,0 +1,26 @@
+{
+  "checked_on": "2026-12-04",
+  "source_sha256": "6be9e09282548baa4233a9890a1f6c4e2917ec2f08ea4f5b3c6fabdae14c209b",
+  "net_count": 208,
+  "component_count": 257,
+  "offline_unit_tests_passed": 47,
+  "nx_test_target_passed": true,
+  "ruff_lint_and_format_passed": true,
+  "native_case_endpoint_check_passed": true,
+  "ansys_versions": [
+    "2026.1",
+    "2026.2"
+  ],
+  "pyedb_version": "0.88.0",
+  "backend": "dotnet",
+  "native_solver_executed": false,
+  "electrical_pass_fail": null,
+  "remaining_inputs": [
+    "Full routed EDB/ODB++ import on the university desktop",
+    "Fabricator stackup and dielectric/fill properties",
+    "Selected sweep frequencies",
+    "DCIR load current and passive-model review when enabled"
+  ],
+  "note": "Unit tests and API review do not establish electromagnetic or fabrication approval.",
+  "independent_import_guard_review": "Addressed: whole-XML DTD/entity scan and Windows archive path aliases"
+}

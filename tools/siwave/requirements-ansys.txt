@@ -1,0 +1,3 @@
+# Run in CPython on the university/full SIwave 2026 R1/R2 Windows computer.
+# Pin the optional .NET backend whose API the adapter explicitly selects.
+pyedb[dotnet]==0.88.0

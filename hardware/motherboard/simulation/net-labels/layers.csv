@@ -1,0 +1,65 @@
+board,layer_id,layer_name,layer_type,enabled
+Motherboard PCB,1,Top Layer,TOP,True
+Motherboard PCB,2,Bottom Layer,BOTTOM,True
+Motherboard PCB,3,Top Silkscreen Layer,TOP_SILK,True
+Motherboard PCB,4,Bottom Silkscreen Layer,BOT_SILK,True
+Motherboard PCB,5,Top Solder Mask Layer,TOP_SOLDER_MASK,True
+Motherboard PCB,6,Bottom Solder Mask Layer,BOT_SOLDER_MASK,True
+Motherboard PCB,7,Top Paste Mask Layer,TOP_PASTE_MASK,True
+Motherboard PCB,8,Bottom Paste Mask Layer,BOT_PASTE_MASK,True
+Motherboard PCB,9,Top Assembly Layer,TOP_ASSEMBLY,True
+Motherboard PCB,10,Bottom Assembly Layer,BOT_ASSEMBLY,True
+Motherboard PCB,11,Board Outline Layer,OUTLINE,True
+Motherboard PCB,12,Multi-Layer,MULTI,True
+Motherboard PCB,13,Document Layer,DOCUMENT,True
+Motherboard PCB,14,Mechanical Layer,MECHANICAL,True
+Motherboard PCB,15,Inner1,SIGNAL,True
+Motherboard PCB,16,Inner2,SIGNAL,True
+Motherboard PCB,17,Inner3,SIGNAL,True
+Motherboard PCB,18,Inner4,SIGNAL,True
+Motherboard PCB,19,Inner5,SIGNAL,False
+Motherboard PCB,20,Inner6,SIGNAL,False
+Motherboard PCB,21,Inner7,SIGNAL,False
+Motherboard PCB,22,Inner8,SIGNAL,False
+Motherboard PCB,23,Inner9,SIGNAL,False
+Motherboard PCB,24,Inner10,SIGNAL,False
+Motherboard PCB,25,Inner11,SIGNAL,False
+Motherboard PCB,26,Inner12,SIGNAL,False
+Motherboard PCB,27,Inner13,SIGNAL,False
+Motherboard PCB,28,Inner14,SIGNAL,False
+Motherboard PCB,29,Inner15,SIGNAL,False
+Motherboard PCB,30,Inner16,SIGNAL,False
+Motherboard PCB,31,Inner17,SIGNAL,False
+Motherboard PCB,32,Inner18,SIGNAL,False
+Motherboard PCB,33,Inner19,SIGNAL,False
+Motherboard PCB,34,Inner20,SIGNAL,False
+Motherboard PCB,35,Inner21,SIGNAL,False
+Motherboard PCB,36,Inner22,SIGNAL,False
+Motherboard PCB,37,Inner23,SIGNAL,False
+Motherboard PCB,38,Inner24,SIGNAL,False
+Motherboard PCB,39,Inner25,SIGNAL,False
+Motherboard PCB,40,Inner26,SIGNAL,False
+Motherboard PCB,41,Inner27,SIGNAL,False
+Motherboard PCB,42,Inner28,SIGNAL,False
+Motherboard PCB,43,Inner29,SIGNAL,False
+Motherboard PCB,44,Inner30,SIGNAL,False
+Motherboard PCB,45,Inner31,SIGNAL,False
+Motherboard PCB,46,Inner32,SIGNAL,False
+Motherboard PCB,47,Hole Layer,HOLE,True
+Motherboard PCB,48,Component Shape Layer,COMPONENT_SHAPE,True
+Motherboard PCB,49,Component Marking Layer,COMPONENT_MARKING,True
+Motherboard PCB,50,Pin Soldering Layer,PIN_SOLDERING,True
+Motherboard PCB,51,Pin Floating Layer,PIN_FLOATING,True
+Motherboard PCB,52,Component Model Layer,COMPONENT_MODEL,False
+Motherboard PCB,53,3D Shell Outline Layer,3D_SHELL_OUTLINE,True
+Motherboard PCB,54,3D Shell Top Layer,3D_SHELL_TOP,True
+Motherboard PCB,55,3D Shell Bottom Layer,3D_SHELL_BOTTOM,True
+Motherboard PCB,56,Drill Drawing Layer,DRILL_DRAWING,True
+Motherboard PCB,57,Ratline Layer,OTHER,True
+Motherboard PCB,58,Top Stiffener Layer,TOP_STIFFENER,False
+Motherboard PCB,59,Bottom Stiffener Layer,BOTTOM_STIFFENER,False
+Motherboard PCB,361,Dielectric1,SUBSTRATE,False
+Motherboard PCB,362,Dielectric2,SUBSTRATE,False
+Motherboard PCB,363,Dielectric3,SUBSTRATE,False
+Motherboard PCB,364,Dielectric4,SUBSTRATE,False
+Motherboard PCB,365,Dielectric5,SUBSTRATE,False

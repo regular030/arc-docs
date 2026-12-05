@@ -34,3 +34,6 @@ ros/log/
 # Python bytecode (colcon tests, scripts)
 __pycache__/
 *.pyc
+
+# Local SIwave Python environment
+/.venv-siwave/
