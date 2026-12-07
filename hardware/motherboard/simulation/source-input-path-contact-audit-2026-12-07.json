@@ -1,0 +1,1479 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "SOURCE_LV_RUN_RAW_HAS_DISCONNECTED_COPPER",
+  "net": "LV_RUN_RAW",
+  "source_odb": "hardware/motherboard/simulation/input/odb++_pcb_2026-12-06.tgz",
+  "source_odb_sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
+  "physical_component_pad_count": 29,
+  "expected_pin_csv_membership_exact": true,
+  "copper_shape_count": 59,
+  "all_eda_fid_counts": [
+    {
+      "kind": "C",
+      "layer": "top_layer",
+      "shape": "L",
+      "count": 30
+    },
+    {
+      "kind": "C",
+      "layer": "top_layer",
+      "shape": "P",
+      "count": 29
+    },
+    {
+      "kind": "L",
+      "layer": "top_paste_mask_layer",
+      "shape": "P",
+      "count": 6
+    },
+    {
+      "kind": "L",
+      "layer": "top_solder_mask_layer",
+      "shape": "P",
+      "count": 29
+    }
+  ],
+  "copper_layers_present": [
+    "top_layer"
+  ],
+  "copper_surface_count": 0,
+  "drill_or_via_fid_count": 0,
+  "contact_graph_component_count": 10,
+  "one_micrometre_clearance_sensitivity_component_count": 10,
+  "bounding_box_superset_component_count": 10,
+  "method": {
+    "pad_coordinates": "Exact Decimal equality to TOP component-pin positions",
+    "pad_shapes": "Rectangle/oval axes swapped for orientations1/3; no snapping",
+    "tracks": "Round-ended capsules with source widths",
+    "contacts": "Same-layer true rectangle/capsule distance <=0; no epsilon joins",
+    "numerical_limit": "Double precision contact distances; mm-scale open gaps remain disconnected even with1um contact tolerance and conservative bounding-box overlap",
+    "cross_layer": "All assigned copper is TOP; no vias, drills or surfaces exist for this net",
+    "scope": "Net-exclusive copper connectivity, not unrelated-net clearance/short DRC or a native SIwave geometry audit"
+  },
+  "islands": [
+    {
+      "id": 1,
+      "color": "#1769aa",
+      "shape_count": 17,
+      "pins": [
+        "C20.1",
+        "C22.2",
+        "C23.2",
+        "C24.2",
+        "C25.2",
+        "C26.2",
+        "QH1.5",
+        "QH1.6",
+        "QH1.7",
+        "QH1.8",
+        "QH1.8"
+      ],
+      "feature_ids": [
+        1699,
+        1700,
+        1701,
+        1702,
+        1703,
+        1704,
+        42,
+        45,
+        47,
+        49,
+        51,
+        53,
+        256,
+        257,
+        258,
+        259,
+        260
+      ]
+    },
+    {
+      "id": 2,
+      "color": "#d17a00",
+      "shape_count": 1,
+      "pins": [
+        "C32.2"
+      ],
+      "feature_ids": [
+        65
+      ]
+    },
+    {
+      "id": 3,
+      "color": "#26864c",
+      "shape_count": 1,
+      "pins": [
+        "C45.2"
+      ],
+      "feature_ids": [
+        91
+      ]
+    },
+    {
+      "id": 4,
+      "color": "#bf3f3f",
+      "shape_count": 1,
+      "pins": [
+        "C46.2"
+      ],
+      "feature_ids": [
+        93
+      ]
+    },
+    {
+      "id": 5,
+      "color": "#8356a1",
+      "shape_count": 1,
+      "pins": [
+        "C48.2"
+      ],
+      "feature_ids": [
+        97
+      ]
+    },
+    {
+      "id": 6,
+      "color": "#916344",
+      "shape_count": 1,
+      "pins": [
+        "C49.2"
+      ],
+      "feature_ids": [
+        99
+      ]
+    },
+    {
+      "id": 7,
+      "color": "#c04986",
+      "shape_count": 10,
+      "pins": [
+        "D3.2",
+        "R15.2",
+        "R18.1"
+      ],
+      "feature_ids": [
+        1561,
+        1562,
+        1563,
+        1567,
+        1568,
+        1569,
+        1570,
+        179,
+        316,
+        323
+      ]
+    },
+    {
+      "id": 8,
+      "color": "#61747d",
+      "shape_count": 5,
+      "pins": [
+        "Q4.5",
+        "Q4.6",
+        "Q4.7",
+        "Q4.8",
+        "Q4.8"
+      ],
+      "feature_ids": [
+        238,
+        239,
+        240,
+        241,
+        242
+      ]
+    },
+    {
+      "id": 9,
+      "color": "#848600",
+      "shape_count": 19,
+      "pins": [
+        "R66.1",
+        "R68.1",
+        "U38.8"
+      ],
+      "feature_ids": [
+        3163,
+        3164,
+        3165,
+        3166,
+        3167,
+        3168,
+        3169,
+        3170,
+        3171,
+        3172,
+        3173,
+        3194,
+        3195,
+        3196,
+        3199,
+        3200,
+        411,
+        415,
+        896
+      ]
+    },
+    {
+      "id": 10,
+      "color": "#008b92",
+      "shape_count": 3,
+      "pins": [
+        "U8.1",
+        "U8.20"
+      ],
+      "feature_ids": [
+        2590,
+        644,
+        663
+      ]
+    }
+  ],
+  "target_island_gaps": [
+    {
+      "label": "R68 output to 12 V stage",
+      "endpoint_pins": [
+        "R68.1",
+        "QH1.5"
+      ],
+      "islands": [
+        9,
+        1
+      ],
+      "nearest_copper_gap_mm": 1.1019680940285055,
+      "nearest_feature_ids": [
+        415,
+        53
+      ],
+      "nearest_pad_names": [
+        "R68.1",
+        "C26.2"
+      ]
+    },
+    {
+      "label": "5 V switch input to controller VIN",
+      "endpoint_pins": [
+        "Q4.5",
+        "U8.20"
+      ],
+      "islands": [
+        8,
+        10
+      ],
+      "nearest_copper_gap_mm": 0.9700514000000027,
+      "nearest_feature_ids": [
+        238,
+        644
+      ],
+      "nearest_pad_names": [
+        "Q4.8",
+        "U8.20"
+      ]
+    }
+  ],
+  "geometry": [
+    {
+      "layer": "top_layer",
+      "fid": 1561,
+      "raw": "L 17.534636 -49.784 16.256 -49.784 69 P 9663",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        17.534636,
+        -49.784
+      ],
+      "b": [
+        16.256,
+        -49.784
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1562,
+      "raw": "L 16.256 -49.784 15.367 -50.673 69 P 9664",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        16.256,
+        -49.784
+      ],
+      "b": [
+        15.367,
+        -50.673
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1563,
+      "raw": "L 15.367 -50.673 15.367 -51.75504 69 P 9665",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        15.367,
+        -50.673
+      ],
+      "b": [
+        15.367,
+        -51.75504
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1567,
+      "raw": "L 17.788636 -57.658 15.24 -57.658 70 P 9669",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        17.788636,
+        -57.658
+      ],
+      "b": [
+        15.24,
+        -57.658
+      ],
+      "radius": 0.50000027,
+      "symbol": "r1000.00054",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1568,
+      "raw": "L 15.24 -57.658 13.335 -55.753 70 P 9670",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        15.24,
+        -57.658
+      ],
+      "b": [
+        13.335,
+        -55.753
+      ],
+      "radius": 0.50000027,
+      "symbol": "r1000.00054",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1569,
+      "raw": "L 13.335 -55.753 13.335 -53.78704 70 P 9671",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        13.335,
+        -55.753
+      ],
+      "b": [
+        13.335,
+        -53.78704
+      ],
+      "radius": 0.50000027,
+      "symbol": "r1000.00054",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1570,
+      "raw": "L 13.335 -53.78704 15.367 -51.75504 70 P 9672",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        13.335,
+        -53.78704
+      ],
+      "b": [
+        15.367,
+        -51.75504
+      ],
+      "radius": 0.50000027,
+      "symbol": "r1000.00054",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1699,
+      "raw": "L 11.9400574 -39.94848754 11.9276495 -39.96089544 64 P 9813",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        11.9400574,
+        -39.94848754
+      ],
+      "b": [
+        11.9276495,
+        -39.96089544
+      ],
+      "radius": 1.00000054,
+      "symbol": "r2000.00108",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1700,
+      "raw": "L 14.471015 -42.50426094 14.471015 -46.355 64 P 9814",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        14.471015,
+        -42.50426094
+      ],
+      "b": [
+        14.471015,
+        -46.355
+      ],
+      "radius": 1.00000054,
+      "symbol": "r2000.00108",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1701,
+      "raw": "L 14.018006 -39.244016 12.64452894 -39.244016 64 P 9815",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        14.018006,
+        -39.244016
+      ],
+      "b": [
+        12.64452894,
+        -39.244016
+      ],
+      "radius": 1.00000054,
+      "symbol": "r2000.00108",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1702,
+      "raw": "L 12.64452894 -39.244016 11.9400574 -39.94848754 64 P 9816",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        12.64452894,
+        -39.244016
+      ],
+      "b": [
+        11.9400574,
+        -39.94848754
+      ],
+      "radius": 1.00000054,
+      "symbol": "r2000.00108",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1703,
+      "raw": "L 11.9276495 -39.96089544 14.471015 -42.50426094 64 P 9817",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        11.9276495,
+        -39.96089544
+      ],
+      "b": [
+        14.471015,
+        -42.50426094
+      ],
+      "radius": 1.00000054,
+      "symbol": "r2000.00108",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 1704,
+      "raw": "L 11.9400574 -30.31132368 11.9400574 -39.94848754 64 P 9818",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        11.9400574,
+        -30.31132368
+      ],
+      "b": [
+        11.9400574,
+        -39.94848754
+      ],
+      "radius": 1.00000054,
+      "symbol": "r2000.00108",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 2590,
+      "raw": "L 24.293068 -74.052938 24.293068 -75.555094 69 P 11653",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        24.293068,
+        -74.052938
+      ],
+      "b": [
+        24.293068,
+        -75.555094
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 10
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3163,
+      "raw": "L 9.660636 -17.907 10.72763158 -18.97399558 69 P 12749",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        9.660636,
+        -17.907
+      ],
+      "b": [
+        10.72763158,
+        -18.97399558
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3164,
+      "raw": "L 10.72763158 -18.97399558 11.44943862 -18.97399558 69 P 12750",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        10.72763158,
+        -18.97399558
+      ],
+      "b": [
+        11.44943862,
+        -18.97399558
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3165,
+      "raw": "L 11.44943862 -18.97399558 11.61287492 -19.13743188 69 P 12751",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        11.44943862,
+        -18.97399558
+      ],
+      "b": [
+        11.61287492,
+        -19.13743188
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3166,
+      "raw": "L 11.61287492 -19.13743188 11.61287492 -20.23256812 69 P 12752",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        11.61287492,
+        -19.13743188
+      ],
+      "b": [
+        11.61287492,
+        -20.23256812
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3167,
+      "raw": "L 15.289022 -17.272 15.36988798 -17.35286598 69 P 12753",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        15.289022,
+        -17.272
+      ],
+      "b": [
+        15.36988798,
+        -17.35286598
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3168,
+      "raw": "L 15.36988798 -17.35286598 16.1325814 -17.35286598 69 P 12754",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        15.36988798,
+        -17.35286598
+      ],
+      "b": [
+        16.1325814,
+        -17.35286598
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3169,
+      "raw": "L 16.1325814 -17.35286598 16.37802922 -17.5983138 69 P 12755",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        16.1325814,
+        -17.35286598
+      ],
+      "b": [
+        16.37802922,
+        -17.5983138
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3170,
+      "raw": "L 16.37802922 -17.5983138 16.37802922 -18.4455562 69 P 12756",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        16.37802922,
+        -17.5983138
+      ],
+      "b": [
+        16.37802922,
+        -18.4455562
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3171,
+      "raw": "L 16.37802922 -18.4455562 14.07612882 -20.7474566 69 P 12757",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        16.37802922,
+        -18.4455562
+      ],
+      "b": [
+        14.07612882,
+        -20.7474566
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3172,
+      "raw": "L 14.07612882 -20.7474566 12.97144726 -20.7474566 69 P 12758",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        14.07612882,
+        -20.7474566
+      ],
+      "b": [
+        12.97144726,
+        -20.7474566
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3173,
+      "raw": "L 12.97144726 -20.7474566 12.30690198 -21.41200188 69 P 12759",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        12.97144726,
+        -20.7474566
+      ],
+      "b": [
+        12.30690198,
+        -21.41200188
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3194,
+      "raw": "L 11.61287492 -20.23256812 11.35887492 -20.48656812 69 P 12798",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        11.61287492,
+        -20.23256812
+      ],
+      "b": [
+        11.35887492,
+        -20.48656812
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3195,
+      "raw": "L 11.35887492 -20.48656812 11.35887492 -21.41200188 69 P 12799",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        11.35887492,
+        -20.48656812
+      ],
+      "b": [
+        11.35887492,
+        -21.41200188
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3196,
+      "raw": "L 12.30690198 -21.41200188 11.35887492 -21.41200188 69 P 12800",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        12.30690198,
+        -21.41200188
+      ],
+      "b": [
+        11.35887492,
+        -21.41200188
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3199,
+      "raw": "L 8.636 -28.085288 11.35887492 -25.36241308 69 P 12803",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        8.636,
+        -28.085288
+      ],
+      "b": [
+        11.35887492,
+        -25.36241308
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 3200,
+      "raw": "L 11.35887492 -25.36241308 11.35887492 -21.41200188 69 P 12804",
+      "sub": "TRC",
+      "type": "capsule",
+      "a": [
+        11.35887492,
+        -25.36241308
+      ],
+      "b": [
+        11.35887492,
+        -21.41200188
+      ],
+      "radius": 0.127,
+      "symbol": "r254.0",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 42,
+      "raw": "P 14.471015 -46.355 2 P 3311 0 ;0,1=0",
+      "sub": "TOP T 19 1",
+      "type": "rect",
+      "box": [
+        12.6660148,
+        -46.9849962,
+        16.2760152,
+        -45.725003799999996
+      ],
+      "pin": "C20.1",
+      "xy_mm": [
+        14.471015,
+        -46.355
+      ],
+      "component": "C20",
+      "pin_number": "1",
+      "symbol": "rect3610.0004x1259.9924",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 45,
+      "raw": "P 11.9276495 -32.72189544 4 P 3318 0 ;0,1=0",
+      "sub": "TOP T 21 0",
+      "type": "rect",
+      "box": [
+        11.185144,
+        -33.58588914,
+        12.670155,
+        -31.857901739999996
+      ],
+      "pin": "C22.2",
+      "xy_mm": [
+        11.9276495,
+        -32.72189544
+      ],
+      "component": "C22",
+      "pin_number": "2",
+      "symbol": "rect1485.011x1727.9874",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 47,
+      "raw": "P 11.9266081 -37.55032368 4 P 3322 0 ;0,1=0",
+      "sub": "TOP T 22 0",
+      "type": "rect",
+      "box": [
+        11.1841026,
+        -38.41431738,
+        12.6691136,
+        -36.68632998
+      ],
+      "pin": "C23.2",
+      "xy_mm": [
+        11.9266081,
+        -37.55032368
+      ],
+      "component": "C23",
+      "pin_number": "2",
+      "symbol": "rect1485.011x1727.9874",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 49,
+      "raw": "P 11.9276495 -39.96089544 4 P 3326 0 ;0,1=0",
+      "sub": "TOP T 23 0",
+      "type": "rect",
+      "box": [
+        11.185144,
+        -40.82488914,
+        12.670155,
+        -39.09690174
+      ],
+      "pin": "C24.2",
+      "xy_mm": [
+        11.9276495,
+        -39.96089544
+      ],
+      "component": "C24",
+      "pin_number": "2",
+      "symbol": "rect1485.011x1727.9874",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 51,
+      "raw": "P 11.9276495 -35.13489544 4 P 3330 0 ;0,1=0",
+      "sub": "TOP T 24 0",
+      "type": "rect",
+      "box": [
+        11.185144,
+        -35.99888914,
+        12.670155,
+        -34.27090174
+      ],
+      "pin": "C25.2",
+      "xy_mm": [
+        11.9276495,
+        -35.13489544
+      ],
+      "component": "C25",
+      "pin_number": "2",
+      "symbol": "rect1485.011x1727.9874",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 53,
+      "raw": "P 11.9400574 -30.31132368 4 P 3334 0 ;0,1=0",
+      "sub": "TOP T 25 0",
+      "type": "rect",
+      "box": [
+        11.1975519,
+        -31.175317380000003,
+        12.6825629,
+        -29.44732998
+      ],
+      "pin": "C26.2",
+      "xy_mm": [
+        11.9400574,
+        -30.31132368
+      ],
+      "component": "C26",
+      "pin_number": "2",
+      "symbol": "rect1485.011x1727.9874",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 65,
+      "raw": "P 14.539976 -59.182 0 P 3358 2 ;0,1=0",
+      "sub": "TOP T 31 0",
+      "type": "rect",
+      "box": [
+        14.1399768,
+        -59.6319991,
+        14.9399752,
+        -58.7320009
+      ],
+      "pin": "C32.2",
+      "xy_mm": [
+        14.539976,
+        -59.182
+      ],
+      "component": "C32",
+      "pin_number": "2",
+      "symbol": "rect799.9984x899.9982",
+      "island": 2
+    },
+    {
+      "layer": "top_layer",
+      "fid": 91,
+      "raw": "P 11.169396 -55.499 3 P 3430 0 ;0,1=0",
+      "sub": "TOP T 44 0",
+      "type": "rect",
+      "box": [
+        10.351897000000001,
+        -56.8489973,
+        11.986895,
+        -54.149002700000004
+      ],
+      "pin": "C45.2",
+      "xy_mm": [
+        11.169396,
+        -55.499
+      ],
+      "component": "C45",
+      "pin_number": "2",
+      "symbol": "rect1634.998x2699.9946",
+      "island": 3
+    },
+    {
+      "layer": "top_layer",
+      "fid": 93,
+      "raw": "P 11.169396 -52.197 3 P 3434 0 ;0,1=0",
+      "sub": "TOP T 45 0",
+      "type": "rect",
+      "box": [
+        10.351897000000001,
+        -53.5469973,
+        11.986895,
+        -50.847002700000004
+      ],
+      "pin": "C46.2",
+      "xy_mm": [
+        11.169396,
+        -52.197
+      ],
+      "component": "C46",
+      "pin_number": "2",
+      "symbol": "rect1634.998x2699.9946",
+      "island": 4
+    },
+    {
+      "layer": "top_layer",
+      "fid": 97,
+      "raw": "P 11.169396 -58.801 3 P 3444 0 ;0,1=0",
+      "sub": "TOP T 47 0",
+      "type": "rect",
+      "box": [
+        10.351897000000001,
+        -60.1509973,
+        11.986895,
+        -57.451002700000004
+      ],
+      "pin": "C48.2",
+      "xy_mm": [
+        11.169396,
+        -58.801
+      ],
+      "component": "C48",
+      "pin_number": "2",
+      "symbol": "rect1634.998x2699.9946",
+      "island": 5
+    },
+    {
+      "layer": "top_layer",
+      "fid": 99,
+      "raw": "P 11.2181513 -62.06604554 3 P 3448 0 ;0,1=0",
+      "sub": "TOP T 48 0",
+      "type": "rect",
+      "box": [
+        10.4006523,
+        -63.416042839999996,
+        12.0356503,
+        -60.71604824
+      ],
+      "pin": "C49.2",
+      "xy_mm": [
+        11.2181513,
+        -62.06604554
+      ],
+      "component": "C49",
+      "pin_number": "2",
+      "symbol": "rect1634.998x2699.9946",
+      "island": 6
+    },
+    {
+      "layer": "top_layer",
+      "fid": 179,
+      "raw": "P 15.367 -51.75504 10 P 3778 3 ;0,1=0",
+      "sub": "TOP T 81 0",
+      "type": "rect",
+      "box": [
+        14.8870035,
+        -52.255039000000004,
+        15.846996500000001,
+        -51.255041
+      ],
+      "pin": "D3.2",
+      "xy_mm": [
+        15.367,
+        -51.75504
+      ],
+      "component": "D3",
+      "pin_number": "2",
+      "symbol": "rect999.998x959.993",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 238,
+      "raw": "P 20.448016 -75.82789 18 P 3944 2 ;0,1=0",
+      "sub": "TOP T 96 4",
+      "type": "rect",
+      "box": [
+        17.9980209,
+        -78.0778855,
+        22.898011099999998,
+        -73.5778945
+      ],
+      "pin": "Q4.8",
+      "xy_mm": [
+        20.448016,
+        -75.82789
+      ],
+      "component": "Q4",
+      "pin_number": "8",
+      "symbol": "rect4899.9902x4499.991",
+      "island": 8
+    },
+    {
+      "layer": "top_layer",
+      "fid": 239,
+      "raw": "P 22.353016 -78.437994 19 P 3946 2 ;0,1=0",
+      "sub": "TOP T 96 5",
+      "type": "rect",
+      "box": [
+        22.0030167,
+        -78.937993,
+        22.7030153,
+        -77.937995
+      ],
+      "pin": "Q4.8",
+      "xy_mm": [
+        22.353016,
+        -78.437994
+      ],
+      "component": "Q4",
+      "pin_number": "8",
+      "symbol": "rect699.9986x999.998",
+      "island": 8
+    },
+    {
+      "layer": "top_layer",
+      "fid": 240,
+      "raw": "P 21.083016 -78.437994 19 P 3948 2 ;0,1=0",
+      "sub": "TOP T 96 6",
+      "type": "rect",
+      "box": [
+        20.7330167,
+        -78.937993,
+        21.4330153,
+        -77.937995
+      ],
+      "pin": "Q4.7",
+      "xy_mm": [
+        21.083016,
+        -78.437994
+      ],
+      "component": "Q4",
+      "pin_number": "7",
+      "symbol": "rect699.9986x999.998",
+      "island": 8
+    },
+    {
+      "layer": "top_layer",
+      "fid": 241,
+      "raw": "P 19.813016 -78.437994 19 P 3950 2 ;0,1=0",
+      "sub": "TOP T 96 7",
+      "type": "rect",
+      "box": [
+        19.4630167,
+        -78.937993,
+        20.1630153,
+        -77.937995
+      ],
+      "pin": "Q4.6",
+      "xy_mm": [
+        19.813016,
+        -78.437994
+      ],
+      "component": "Q4",
+      "pin_number": "6",
+      "symbol": "rect699.9986x999.998",
+      "island": 8
+    },
+    {
+      "layer": "top_layer",
+      "fid": 242,
+      "raw": "P 18.543016 -78.437994 19 P 3952 2 ;0,1=0",
+      "sub": "TOP T 96 8",
+      "type": "rect",
+      "box": [
+        18.1930167,
+        -78.937993,
+        18.893015300000002,
+        -77.937995
+      ],
+      "pin": "Q4.5",
+      "xy_mm": [
+        18.543016,
+        -78.437994
+      ],
+      "component": "Q4",
+      "pin_number": "5",
+      "symbol": "rect699.9986x999.998",
+      "island": 8
+    },
+    {
+      "layer": "top_layer",
+      "fid": 256,
+      "raw": "P 16.62811 -39.879016 18 P 3980 3 ;0,1=0",
+      "sub": "TOP T 98 4",
+      "type": "rect",
+      "box": [
+        14.378114499999999,
+        -42.3290111,
+        18.8781055,
+        -37.4290209
+      ],
+      "pin": "QH1.8",
+      "xy_mm": [
+        16.62811,
+        -39.879016
+      ],
+      "component": "QH1",
+      "pin_number": "8",
+      "symbol": "rect4899.9902x4499.991",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 257,
+      "raw": "P 14.018006 -41.784016 19 P 3982 3 ;0,1=0",
+      "sub": "TOP T 98 5",
+      "type": "rect",
+      "box": [
+        13.518006999999999,
+        -42.1340153,
+        14.518005,
+        -41.4340167
+      ],
+      "pin": "QH1.8",
+      "xy_mm": [
+        14.018006,
+        -41.784016
+      ],
+      "component": "QH1",
+      "pin_number": "8",
+      "symbol": "rect699.9986x999.998",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 258,
+      "raw": "P 14.018006 -40.514016 19 P 3984 3 ;0,1=0",
+      "sub": "TOP T 98 6",
+      "type": "rect",
+      "box": [
+        13.518006999999999,
+        -40.8640153,
+        14.518005,
+        -40.1640167
+      ],
+      "pin": "QH1.7",
+      "xy_mm": [
+        14.018006,
+        -40.514016
+      ],
+      "component": "QH1",
+      "pin_number": "7",
+      "symbol": "rect699.9986x999.998",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 259,
+      "raw": "P 14.018006 -39.244016 19 P 3986 3 ;0,1=0",
+      "sub": "TOP T 98 7",
+      "type": "rect",
+      "box": [
+        13.518006999999999,
+        -39.5940153,
+        14.518005,
+        -38.8940167
+      ],
+      "pin": "QH1.6",
+      "xy_mm": [
+        14.018006,
+        -39.244016
+      ],
+      "component": "QH1",
+      "pin_number": "6",
+      "symbol": "rect699.9986x999.998",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 260,
+      "raw": "P 14.018006 -37.974016 19 P 3988 3 ;0,1=0",
+      "sub": "TOP T 98 8",
+      "type": "rect",
+      "box": [
+        13.518006999999999,
+        -38.3240153,
+        14.518005,
+        -37.6240167
+      ],
+      "pin": "QH1.5",
+      "xy_mm": [
+        14.018006,
+        -37.974016
+      ],
+      "component": "QH1",
+      "pin_number": "5",
+      "symbol": "rect699.9986x999.998",
+      "island": 1
+    },
+    {
+      "layer": "top_layer",
+      "fid": 316,
+      "raw": "P 17.788636 -57.658 21 P 4100 2 ;0,1=0",
+      "sub": "TOP T 116 0",
+      "type": "rect",
+      "box": [
+        17.3853983,
+        -58.0900032,
+        18.191873700000002,
+        -57.225996800000004
+      ],
+      "pin": "R15.2",
+      "xy_mm": [
+        17.788636,
+        -57.658
+      ],
+      "component": "R15",
+      "pin_number": "2",
+      "symbol": "rect806.4754x864.0064",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 323,
+      "raw": "P 17.534636 -49.784 21 P 4114 0 ;0,1=0",
+      "sub": "TOP T 119 1",
+      "type": "rect",
+      "box": [
+        17.1313983,
+        -50.216003199999996,
+        17.937873699999997,
+        -49.3519968
+      ],
+      "pin": "R18.1",
+      "xy_mm": [
+        17.534636,
+        -49.784
+      ],
+      "component": "R18",
+      "pin_number": "1",
+      "symbol": "rect806.4754x864.0064",
+      "island": 7
+    },
+    {
+      "layer": "top_layer",
+      "fid": 411,
+      "raw": "P 9.660636 -17.907 21 P 4290 0 ;0,1=0",
+      "sub": "TOP T 163 1",
+      "type": "rect",
+      "box": [
+        9.2573983,
+        -18.3390032,
+        10.0638737,
+        -17.4749968
+      ],
+      "pin": "R66.1",
+      "xy_mm": [
+        9.660636,
+        -17.907
+      ],
+      "component": "R66",
+      "pin_number": "1",
+      "symbol": "rect806.4754x864.0064",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 415,
+      "raw": "P 8.636 -28.085288 22 P 4298 3 ;0,1=0",
+      "sub": "TOP T 165 1",
+      "type": "rect",
+      "box": [
+        6.907999899999999,
+        -28.7265491,
+        10.364000099999998,
+        -27.444026899999997
+      ],
+      "pin": "R68.1",
+      "xy_mm": [
+        8.636,
+        -28.085288
+      ],
+      "component": "R68",
+      "pin_number": "1",
+      "symbol": "rect1282.5222x3456.0002",
+      "island": 9
+    },
+    {
+      "layer": "top_layer",
+      "fid": 644,
+      "raw": "P 24.293068 -74.052938 35 P 5053 0 ;0,1=0",
+      "sub": "TOP T 181 1",
+      "type": "rect",
+      "box": [
+        23.8680625,
+        -74.1929428,
+        24.718073500000003,
+        -73.9129332
+      ],
+      "pin": "U8.20",
+      "xy_mm": [
+        24.293068,
+        -74.052938
+      ],
+      "component": "U8",
+      "pin_number": "20",
+      "symbol": "rect850.011x280.0096",
+      "island": 10
+    },
+    {
+      "layer": "top_layer",
+      "fid": 663,
+      "raw": "P 24.293068 -75.555094 35 P 5110 0 ;0,1=0",
+      "sub": "TOP T 181 20",
+      "type": "rect",
+      "box": [
+        23.8680625,
+        -75.6950988,
+        24.718073500000003,
+        -75.4150892
+      ],
+      "pin": "U8.1",
+      "xy_mm": [
+        24.293068,
+        -75.555094
+      ],
+      "component": "U8",
+      "pin_number": "1",
+      "symbol": "rect850.011x280.0096",
+      "island": 10
+    },
+    {
+      "layer": "top_layer",
+      "fid": 896,
+      "raw": "P 15.289022 -17.272 51 P 6319 3 ;0,1=0",
+      "sub": "TOP T 210 7",
+      "type": "capsule",
+      "a": [
+        14.6190208,
+        -17.272
+      ],
+      "b": [
+        15.959023199999999,
+        -17.272
+      ],
+      "radius": 0.14000479999999998,
+      "pin": "U38.8",
+      "xy_mm": [
+        15.289022,
+        -17.272
+      ],
+      "component": "U38",
+      "pin_number": "8",
+      "symbol": "oval280.0096x1620.012",
+      "island": 9
+    }
+  ],
+  "routing_completion_required": [
+    "Connect the R68.1 output island to the main12V converter input bank QH1 drain pins5/6/7/8; C20.1 andC22..C26.2 already share that bank.",
+    "Connect the same LV_RUN_RAW bus to Q4 drain pins5/6/7/8 for the5V converter input.",
+    "Connect U8.20 VIN andU8.1 EN, already joined together, to that input bus.",
+    "Connect D3.2/R15.2/R18.1 island to the input bus.",
+    "Connect the isolated input-capacitor supply pads C32.2,C45.2,C46.2,C48.2,C49.2 to their intended local LV_RUN_RAW input nodes.",
+    "Choose power routing dimensions from the actual current/temperature/stackup budget; this audit does not select a width or upgrade the2A XH connector.",
+    "Run PCB DRC/unrouted-net checks and export a fresh ODB++ after completing routing; do not bridge or heal simulation copper."
+  ],
+  "native_input_attempt": {
+    "status": "BLOCKED_BEFORE_MODEL_MUTATIONS",
+    "reason": "Input path disjoint:LV_RUN_RAW",
+    "report": "runs/ba6479394367a/input-case-summary.json"
+  },
+  "limitations": [
+    "Findings apply to the committed2026-12-06 routed export, not an unexported newer CAD revision.",
+    "Masks/paste are nonconductive and are excluded from contacts.",
+    "No all-layer XY union, gap healing, assumed net-name connectivity or solver bypass is performed.",
+    "No board pass, thermal qualification, current-capacity rating or native solver result is produced."
+  ]
+}
