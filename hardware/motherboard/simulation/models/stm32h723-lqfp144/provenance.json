@@ -22,6 +22,17 @@
     "archive_member": "stm32h723_730_733_lqfp144.ibs",
     "size_bytes": 1940497,
     "sha256": "fc435875b2f83c4891b2a46261df778aab5f58bf354bdca6a692d647dbeae7f4",
+    "source_bytes_note": "The size_bytes and sha256 above identify the recorded vendor extraction, which has mixed CRLF/LF endings. Git stores the same text with LF endings; compare the repository representation below when downloading GitHub raw content.",
+    "repository_representation": {
+      "git_revision_verified": "9a70af2",
+      "size_bytes": 1937597,
+      "sha256": "e9746fc78563eaff3bebc55afdac4f5f3b8732f081f8bf264158bd469b7b3261",
+      "line_endings": "LF",
+      "lf_count": 32771,
+      "verification": "The entire git blob is byte-for-byte identical to the recorded vendor-extraction working file after replacing its 2900 CRLF sequences with LF. No other byte, table, header or license-text difference was found.",
+      "canonical_lf_sha256": "e9746fc78563eaff3bebc55afdac4f5f3b8732f081f8bf264158bd469b7b3261",
+      "recorded_on": "2026-12-07"
+    },
     "component": "stm32h723_730_733_lqfp144",
     "ibis_version": "4.2",
     "file_revision": "rev2.1",

@@ -136,20 +136,22 @@ def audit():
             "electrical contents. The three SOLID FILL primitives present in the "
             "audited working project are absent from both exports. Re-exporting "
             "by date alone does not resolve the discrepancy. This supports an "
-            "export-omission or different-document/source-selection diagnosis, "
+            "export-format inclusion or different-document/source-selection diagnosis, "
             "not a claim that the current saved board needs redundant routing."
         ),
         "required_next_evidence": [
-            "Confirm the editor exports the audited PCB/document from the working project.",
-            "Inspect whether this EasyEDA export includes explicit SOLID FILL objects; "
-            "verify actual Gerber copper as independent manufacturing evidence.",
+            "Open the exact audited local EPRJ2, confirm its PCB/document, "
+            "save all and rebuild pours.",
+            "Export default Gerbers with all manufacturing copper primitives enabled and "
+            "independently verify the three assigned SOLID FILL regions in the copper.",
+            "Then obtain a new ODB++ and compare actual feature/net contents, not only the date.",
             "Obtain a faithful geometry export/import including the fills before input DCIR.",
             "Keep native disjoint guards enabled; do not add artificial solver bridges.",
         ],
         "limits": [
             "No PCB edit, archive extraction/modification, guard bypass or solve was performed.",
             "Current saved-project contact geometry is not full DRC or ampacity approval.",
-            "The exact export omission mechanism and the live editor document are not proven.",
+            "The exact export-format inclusion mechanism and live editor document are not proven.",
             "No assumption is made that all three top-layer surface records belong to this net; "
             "LV_RUN_RAW EDA copper membership contains only its pads and tracks.",
         ],

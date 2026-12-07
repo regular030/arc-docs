@@ -1,22 +1,167 @@
 # ARC motherboard SIwave verification
 
-Status recorded on **7 December 2026**. **One preliminary PHY-TX copper-reference
-solve completed** in native SIwave 2026 R1. Simulation `txa` and its Touchstone
-export both returned 0; two ports and 200 finite frequency records were verified.
-This was a native-console continuation on an isolated prepared copy, not a fresh
-end-to-end run of the latest automatic script. A separate **12 V, 5 A output-copper
-DCIR characterization completed** at a uniform configured 100°C. Native-console
-readings give **11.9258 V at the load**, **74.200 mV** loop drop and **0.371 W**
-total loss. A **3.3 V, distributed 3 A copper stress** also completed at 100°C:
-14 native load readings span **3.18862–3.28057 V**. Its peak-current-density
-location needs source-return and mesh sensitivity checks before any hardware
-change. The **5 V captured-branch case** completed at 100°C with native terminal
-readings of **4.99991849 V and 4.99984913 V**. Local raw-data retrieval and
-whole-board input DCIR remain incomplete;
-other Ethernet channels, IBIS, AC rail and eye/timing analyses remain unrun. A separate normalized
-near-field diagnostic also completed, with finite exports verified at
-25/100/200 MHz and actual 100 MHz E/H overlays below. No board-level
-pass or actual KETH impedance is claimed.
+**Fresh-export discrepancy: the new 7 December ODB++ repeats all electrical
+contents of the 6 December archive.** Only its job name/export dates changed.
+Both have ten `LV_RUN_RAW` pad/track groups and lack the three SOLID TOP fills
+reconstructed from the local working `.eprj2` history. Including those fills
+joins all 29 pads into **one contact group**. Independent saved-history review
+confirmed those three fills are live records. Active-editor/source selection and
+export-format inclusion remain unresolved; the mechanism is not proven. This
+does **not** establish an open in the live PCB or an exporter
+defect. Confirm the active editor document and actual Gerber copper before a
+faithful input re-import or current-board qualification.
+
+Status recorded on **7 December 2026**. The **combined output-copper DCIR case
+completed at uniform 100°C** in native SIwave 2026 R1. The 5 A Jetson terminal
+reads **11.91329 V**, fourteen artificial sensor loads totaling 3 A read
+**3.19788–3.28678 V**, and the two captured 5 V branch equivalents read
+**5.00094088 / 5.00034599 V**. Five passes reached a **0.129611%** power-loss
+delta against the configured 0.5% target. The small 5 V offsets are shared-return
+effects in this ideal-source model, not regulator-overshoot predictions.
+
+**The battery/wall input path remains unexcited, and MCU/PHY demand is
+unallocated. No whole-board operating-voltage or thermal pass is claimed.**
+The first input-path preparation stopped on a native `LV_RUN_RAW` disjoint flag
+before Save As or model changes; no input solve ran. The subsequent source audit
+confirmed ten disconnected islands in the old archive. Fresh07 has identical
+electrical bytes. The local project-history materialization includes three fills
+joining those pads. All three input-reference cases remain
+`NOT_RUN`; no copper healing or guard bypass was performed.
+Earlier isolated output-copper cases remain below as separate comparisons.
+
+**Ethernet remains not signed off.** A native local-cross-section scan of the
+exported copper completed at 100 MHz and showed selected flagged records from
+168.688 to 235.192 Ω. These are observed local values, not full pair ranges or
+current-CAD qualification. SIwizard/IBIS waveforms remain `NOT_RUN`.
+One preliminary PHY-TX two-port copper-reference solve also completed at
+1–200 MHz with 100 Ω normalization. Other channel extractions, AC rail and
+eye/timing analyses remain unrun. The separate normalized E/H diagnostic has
+finite exports at 25/100/200 MHz and actual 100 MHz overlays below; neither it
+nor the normalized PHY-TX result establishes current-CAD KETH impedance.
+
+## Export and local saved-project connectivity discrepancy
+
+The [fresh-export comparison](reexported-odb-comparison-2026-12-07.json), produced
+by [the read-only helper](../../../tools/siwave/audit_reexported_odb.py), compares
+all regular members of both archives. The newly supplied
+[7 December ODB++](input/odb++_pcb_2026-12-07.tgz) is 519,368 bytes with SHA-256
+`84e91163eecbc7a6a46254be6250f1659b01c38a8a1e97c530ed5275fe0dc644`.
+Each archive has 75 regular members. **All 74 members other than `job/misc/info`
+are byte-identical**, including EDA net membership, copper feature files,
+components, symbols, matrix and drills. The info file changes the job name and
+creation/save dates; both identify EasyEDA Pro v3.2.209. Independent archive
+comparison reproduced this result. Therefore the fresh export has the same
+59-shape, ten-group `LV_RUN_RAW` geometry as the old one. A new export date alone
+did not restore the reconstructed fills.
+
+The [current saved-project audit](latest-saved-input-path-contact-audit-2026-12-07.json)
+materializes the active history of
+`hardware/motherboard/easyeda/ARC Motherboard.eprj2` read-only. The audited file
+is 13,275,136 bytes with SHA-256
+`d688e98c155da478ca0b9d24a927b32e943813743366926bc80ebf995b26ded9`.
+The materialization contains **29 physical pad shapes, 30 tracks and three SOLID TOP polygons**
+for `LV_RUN_RAW`, forming **one contact group**. The fills are simple and
+non-self-intersecting. All 30 tracks match the old ODB++ to 1 nm rounding; the
+key difference is the fills missing from both archives. This describes the
+reconstructed local saved document; independent history review confirmed the
+active-parent chain, record precedence and tombstones retain all three FILL
+objects. It does not independently prove which PCB
+the live editor exported or how the exporter handled those FILL objects.
+
+![Current saved-project LV_RUN_RAW connectivity including the three solid fills](plots/lv-run-raw-latest-saved-contact-audit-2026-12-07.png)
+
+This is source-geometry connectivity, not a DRC/clearance, current-capacity,
+thermal, fresh native-import or solver pass. It does not inspect unsaved UI
+edits. The file's filesystem modification time is not a design-revision
+timestamp. Open the exact local
+**`hardware/motherboard/easyeda/ARC Motherboard.eprj2`** in EasyEDA, confirm its
+PCB/document, **save all and rebuild pours**. Run DRC/unrouted checks and export
+**default Gerbers with all manufacturing copper primitives enabled**. Inspect
+the three `LV_RUN_RAW` SOLID fill regions in that actual copper. Then export
+ODB++ and compare its feature/net contents before a new SIwave input import;
+repeating export07 without checking the copper is insufficient. Do not add
+redundant traces or heal solver geometry just to clear its disjoint flag.
+Active editor/source selection and export-format inclusion remain unresolved.
+No Altium/EDB import or pass has been performed.
+[Reproducible current-project helper](../../../tools/siwave/audit_latest_input_contacts.py)
+
+### Historical ten-island result from the old export
+
+The [source audit](source-input-path-contact-audit-2026-12-07.json), generated by
+[the read-only helper](../../../tools/siwave/audit_input_path_contacts.py),
+examines the committed [ODB++ archive](input/odb++_pcb_2026-12-06.tgz), SHA-256
+`bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd`.
+An independent analytic source-archive check reproduced the shape counts,
+component-pin membership, island groups and measured clearances.
+
+In that old archive the net has **59 copper shapes: 29 pads and 30 straight round-ended tracks**.
+Every conductive feature is on `top_layer`. It has **no assigned copper
+surfaces/planes, inner/bottom copper or drill/via features** that could connect
+the groups through another layer. The separate 29 solder-mask and six paste
+records are nonconductive and were excluded. Exact Decimal pad-centre checks
+match the ODB component-pin positions, and all 29 physical pad records match
+the independent saved [pin CSV](net-labels/pins.csv), including duplicate drain
+pad numbers.
+
+Rectangular and oval pad orientation is accounted for; straight tracks use
+their actual round-ended widths. A no-snap contact graph produces **10
+components**. The result is still ten when considering gaps up to **1 µm** as
+contacts, and when replacing every shape by its conservative bounding box.
+The millimetre-scale separation therefore does not depend on submicrometre
+coordinate rounding. This is a net-specific connectivity audit, not a complete
+unrelated-net clearance/short DRC or native primitive audit.
+
+![Historical old ODB++ without the three current-project fills: ten LV_RUN_RAW pad/track islands](plots/lv-run-raw-source-copper-islands-2026-12-07.png)
+
+[Vector diagram](plots/lv-run-raw-source-copper-islands-2026-12-07.svg)
+
+| Island | Component pads sharing that copper |
+| --- | --- |
+| 1 | C20.1, C22.2, C23.2, C24.2, C25.2, C26.2 and QH1 drain pads 5/6/7/8 |
+| 2 | C32.2 only |
+| 3 | C45.2 only |
+| 4 | C46.2 only |
+| 5 | C48.2 only |
+| 6 | C49.2 only |
+| 7 | D3.2, R15.2 and R18.1 |
+| 8 | Q4 drain pads 5/6/7/8 only |
+| 9 | R66.1, R68.1 and U38.8 |
+| 10 | U8.1 and U8.20 |
+
+The nearest copper between **R68's output island and the QH1 input island**
+is separated by **1.101968 mm**, between R68.1's pad and C26.2's pad. The
+**Q4 drain island and U8 VIN/EN island** have a nearest gap of **0.970051 mm**.
+These measurements describe the old pad/track-only export, not the current
+saved project's poured copper.
+
+The following is a **conditional checklist only if the connections are still
+absent from verified manufacturing copper**. The local saved-history
+materialization connects these groups through its fills; the list is not an
+instruction to reroute the live PCB solely because of either ODB++ archive:
+
+1. Route **R68.1** to the **QH1 drain bank, pins 5/6/7/8**. C20.1 and the
+   C22.2–C26.2 input-capacitor bank already share QH1's island.
+2. Connect that continuous **`LV_RUN_RAW` bus to Q4 drain pins 5/6/7/8** for
+   the 5 V converter input.
+3. Connect **U8.20 VIN and U8.1 EN**, already joined to each other, to the input bus.
+4. Connect the **D3.2 / R15.2 / R18.1** island to the input bus.
+5. Connect the isolated input-capacitor supply pads **C32.2, C45.2, C46.2,
+   C48.2 and C49.2** to their intended local `LV_RUN_RAW` input nodes.
+6. Run the PCB's unrouted-net and DRC checks, export a **fresh ODB++** and repeat
+   the contact/native connectivity checks before input DCIR.
+
+This checklist selects no new parts, gate wiring, fuse values or power-trace
+widths. Dimensions still require the actual current/temperature/stackup budget;
+the existing 2 A XH qualification issue remains. Verify the new exported geometry
+rather than bridging the old solver model.
+
+The default input attempt was correctly blocked in preflight at
+`runs/ba6479394367a/input-case-summary.json`, before Save As, model creation or
+solver launch. **All battery-12 V, battery-16.8 V and wall-19 V input cases remain
+`NOT_RUN`.** Completed isolated and combined output-copper cases retain their
+recorded scopes on the old model because their local ideal sources bypass input
+delivery. They do not validate the current saved project's pours or establish
+whole-board power delivery.
 
 ## Routed import and stackup correction
 
@@ -94,10 +239,11 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 | Analysis | Current status and remaining inputs |
 | --- | --- |
 | All-net native connectivity | Raw summary read in SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`; native `DUMMY` is the unassigned pad group. These are imported-model flags, not confirmed physical opens or full DRC. |
-| Ethernet routing | One isolated PHY-TX reference solve/export completed: native returns 0, exact two-port order and finite 200-point Touchstone validated. Other three channels remain `NOT_RUN`; full eight-port extraction remains guarded and unrun. |
+| Ethernet routing | Native local-cross-section scan `z` completed on exported copper: selected flagged records are 168.688–235.192 Ω at 100 MHz. Full ranges and current-CAD qualification are unavailable. One isolated PHY-TX reference solve/export also completed with native returns 0 and finite 200-point Touchstone. Other three channel extractions, SIwizard/IBIS and full eight-port extraction remain `NOT_RUN`. |
 | STM32 signal integrity | Official model and all pin mappings prepared; waveform cases remain `NOT_RUN` pending the I/O configuration and endpoint models. |
+| Combined output-copper DCIR | `c` in `runs/c5e3200da9692/p.siw` completed at uniform 100°C, 10:09:42–10:10:46. Five passes reached 0.129611% against the 0.5% target. Eighteen native terminal voltages were read from nonempty source/load exports. Jetson reads 11.91328664450 V at 5 A; artificial sensor loads read 3.197882272639–3.286779106208 V. Local ideal output sources and shared physical GND do not qualify input delivery, regulator behavior or unallocated MCU/PHY loads. |
 | 12 V output-copper DCIR | Native GUI solve completed for an ideal 12 V source and a 5 A load at configured uniform 100°C. Native-console readings give 11.92579977842 V load voltage, 74.200 mV drop (0.618335%), 14.840 mΩ loop resistance and 0.371 W total loss. Eight iterations reached 0.031674% power-loss delta against a 0.5% target. Raw tables remain remote; current-density/via review is pending. No electrical pass is claimed. |
-| Whole-board DCIR, including Jetson | `NOT_RUN`; the completed output-copper case excludes the battery/wall inputs, connector, fuses, ideal-diode switches and converter behavior. Actual load envelopes and reviewed component paths are still required. |
+| Whole-board input DCIR, including Jetson | `NOT_RUN`; the first battery preparation stopped on `LV_RUN_RAW` before model changes. The newly supplied 7 December archive repeats all old electrical bytes and ten pad/track groups, while the local project-history materialization has three fills joining its 29 pads. Reconcile active document, exported fills and Gerber evidence before a faithful input import. No model healing or current-PCB reroute is inferred. Local-output results do not qualify input delivery or the current revision. |
 | 3.3 V output-copper DCIR | Native GUI distributed 3 A case completed at uniform 100°C. Fourteen native-console terminal readings span 3.188624230878–3.280568817591 V; six passes reached 0.489550% power-loss delta against a 0.5% target. Source-return location and local current-density interpretation remain under review; no actual-load or thermal pass. |
 | 5 V output-copper DCIR | Native GUI captured-branch case completed at uniform 100°C. Two native terminal readings are 4.999918485614 V and 4.99984912658 V; six passes reached 0.293599% against a 0.5% target. The approximately 0.028% source-current consistency residual prevents a precise tiny-loss claim. This does not establish a whole-board worst case. |
 | AC rail impedance | `NOT_RUN`; source impedance, fitted decoupling models, excitations and a reviewed sweep are required. |
@@ -106,9 +252,18 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 
 ## Power integrity priority and current assumptions
 
-The current priority is to retrieve the raw DCIR tables, inspect current
-density/return paths and 3.3 V source-location sensitivity, characterize
-the remaining output rails, then build the upstream input and converter models.
+**The export/source discrepancy is now the first blocker.** Fresh07 still
+repeats the old ten-group electrical geometry; the local project-history
+materialization joins those groups through three fills. Reconcile active
+document, export-format inclusion and actual Gerber copper before input-path DCIR; a new
+export date is insufficient, and no current-PCB reroute is inferred.
+The [comparison above](#export-and-local-saved-project-connectivity-discrepancy)
+preserves the archive and reconstructed-source audits with their distinct scopes.
+
+The combined output-rail case now captures simultaneous current flow through
+shared physical GND. Next retrieve the raw DCIR tables, inspect current
+density/return paths and source-fixture sensitivity, then build the upstream
+input and converter models.
 **All operating voltages are not yet qualified.** The owner-confirmed working scope keeps motor,
 motor-controller and steering-actuator power in the external harness; this
 motherboard powers the Jetson, logic and sensors. See the owner-confirmed
@@ -116,6 +271,117 @@ motherboard powers the Jetson, logic and sensors. See the owner-confirmed
 [power budget](../../../systems/budgets/power.csv) and
 [power-rail ICD](../../../systems/icd/power-rails.md) still contain unresolved
 load and acceptance inputs; no simulation replaces those decisions.
+
+### Completed combined output case with shared ground
+
+Native GUI simulation **`c`** in **`runs/c5e3200da9692/p.siw`** ran from
+**10:09:42 to 10:10:46** on 7 December 2026. The
+[configuration](combined-output-dcir-case.json) declares the intended stimulus;
+the [native inspection record](native-inspection-2026-12-07.json), under
+`power_integrity_priority.combined_output_shared_ground_dcir`, records what ran.
+These are configuration and observed-result records, respectively.
+
+The isolated derivative retains the earlier fourteen current sinks but replaces
+the C53 proxy source with the local U29 output fixture. It adds simultaneous
+12 V and 5 V source/load cases. Selected copper is `+12V`, `LOGIC_3V3`,
+`LOGIC_5V`, `ETH_3V3A` and `GND`.
+
+| Ideal source | Positive / negative terminal | Nominal voltage | Absolute reference |
+| --- | --- | --- | --- |
+| `ARC_C_V12` | QH2.5 / U7.1 | 12 V | Negative terminal only |
+| `ARC_C_V33` | U29.3 / U29.4 | 3.3 V | Neither terminal |
+| `ARC_C_V5` | L2.2 / R41.2 | 5 V | Neither terminal |
+
+All current sources use Neither as their absolute-reference selection. Their
+return terminals connect through physical GND copper; no ideal interconnect
+ground wires are added. QH2.5 is a **single-pad fixture**, so source-group and
+local current-crowding sensitivity still require review. L3 is represented by
+one explicit **45 mΩ initial-maximum DCR reference** with its imported model
+inactive. That fixed resistance is not a verified hot DCR or its 220 Ω RF
+impedance. The PHY analog branch is connected but has no allocated load.
+
+The simultaneous ideal sinks are 5 A at DC1.1/DC1.2, equal 3/14 A at each of
+fourteen sensor connectors, 0.9166666667 A at U29.1/U29.4, and the two captured
+5 V branch equivalents totaling 0.002699724518 A. The U29 input equivalent uses
+`(3.3 V × 3 A) / (TBC 90% efficiency × nominal 12 V)`. It is a fixed-current
+approximation, not an active converter or guaranteed input-current bound.
+
+The native log reported **100°C** and copper conductivity
+**4.39394 × 10⁷ S/m** using its default thermal modifier. Adaptive power-loss
+changes were **100%, 2.754296%, 2.256199%, 1.523403% and 0.129611%**. The fifth
+pass crossed the 0.5% target; this does not establish local peak-J accuracy,
+temperature rise or thermal capacity.
+
+The native result dialog reports **0.724 W total copper power loss**. Rounded
+layer contributions are TOP 0.142 W, inner layer 1 0.0351 W, inner layer 3
+0.0310 W, inner layer 4 0.492 W, bottom 0.0170 W, and bondwires/vias 0.00716 W.
+These displayed values are rounded and are not component, converter or
+whole-board input losses.
+
+![Native combined-output DCIR results dialog showing rounded copper power by layer and 0.724 W total](plots/combined-output-dcir-power-summary-2026-12-07.jpg)
+
+This is a native power-summary screenshot. A usable colored V/J geometry
+overlay has not been captured; no substitute heatmap is presented. Hotspot and
+via-current review remain incomplete.
+
+Load/source exports returned **0 / 0** and were nonempty. Eighteen load
+voltages were read in the native console. The following values are transcribed
+from those readings; raw exports have not been independently parsed locally.
+
+| Load | Local terminal voltage | Difference from its nominal source |
+| --- | --- | --- |
+| Jetson, 5 A | 11.91328664450 V | 86.713356 mV below 12 V; 0.722611% |
+| U29 input equivalent, 0.916666667 A | 11.9434537594 V | 56.546241 mV below 12 V |
+| Captured 5 V branch L01 | 5.000940882391 V | 0.940882 mV above 5 V |
+| Captured 5 V branch L02 | 5.000345989313 V | 0.345989 mV above 5 V |
+
+The 5 V results compare each load's **local positive-minus-negative terminals**
+with the ideal source's local terminal difference. Shared GND offsets allow
+these small positive differences; they are not a prediction of converter
+overshoot, regulation or ripple.
+
+Each sensor sink remains the artificial 3/14 A allocation. The connector pairs
+are unchanged from the earlier isolated 3.3 V table below.
+
+| Load | Local terminal voltage, V | Difference below 3.3 V, mV |
+| --- | --- | --- |
+| L01, angle 1 | 3.201817692 | 98.182308 |
+| L02, angle 2 | 3.201961986 | 98.038014 |
+| L03, angle 3 | 3.205106385 | 94.893615 |
+| L04, angle 4 | 3.212009510 | 87.990490 |
+| L05, angle 5 | 3.233694599 | 66.305401 |
+| L06, angle 6 | 3.257266777 | 42.733223 |
+| L07, angle 7 | 3.283146196 | 16.853804 |
+| L08, angle 8 | 3.286779106 | 13.220894 |
+| L09, ToF 1 | 3.200904121 | 99.095879 |
+| L10, ToF 2 | 3.201567320 | 98.432680 |
+| L11, ToF 3 | 3.201221763 | 98.778237 |
+| L12, ToF 4 | 3.202468322 | 97.531678 |
+| L13, IMU CG | 3.197882273 | 102.117727 |
+| L14, IMU front | 3.200114514 | 99.885486 |
+
+The lowest sensor reading is **3.197882272639 V at IMU CG**, a
+**102.117727 mV / 3.094477%** loop difference from the nominal 3.3 V source.
+No released acceptance limit or real sensor-current envelope has been applied.
+Compared with the earlier isolated case, source placement, simultaneous loads
+and reference point changed together; this is not a source-location-only
+sensitivity result or proof that a routing change is required.
+
+Native exported voltage-source currents were **5.916662715322 A** for
+`ARC_C_V12`, **3.000005133202 A** for `ARC_C_V33`, and
+**0.002700062395888 A** for `ARC_C_V5`. These are source-export readings, distinct
+from the tiny current-source parallel-resistor currents. Do not sum source
+powers as whole-board input consumption: the model has separate ideal outputs
+and an explicit U29 input equivalent rather than a physical coupled converter.
+
+`VBAT`, `VWALL`, `LV_OR_RAW`, `BOARD_PWR_RAW`, `LV_RUN_RAW` and `VBUS_USBC`
+remain **unexcited and unqualified**. MCU/PHY and miscellaneous loads are
+unallocated; regulator regulation, tolerance, transients, ripple and self-heating
+are not modeled. The native baseline-file hash recheck returned **True**; its
+saved project was preserved. The preparer itself
+never launched a solver; the reviewed GUI launched `c`. Its native preparation
+used the old-source reference-clear-before-disable correction now recorded in
+the published script and regression tests. **No whole-board pass follows.**
 
 ### Completed 12 V, 5 A output-copper characterization
 
@@ -318,6 +584,26 @@ activity; those operating settings and external cable loads still need definitio
 · [ST STM32H723](https://www.st.com/resource/en/datasheet/stm32h723zg.pdf)
 
 ### Known input qualification problems and missing power models
+
+The guarded [input-path preparer](../../../tools/siwave/siwave_gui_input_path.py)
+and [three static-reference configurations](input-path-dcir-cases.json), published
+in `fd6073c`, cover 12 V / 16.8 V battery and 19 V wall cases. The default
+`battery_12v_cold_reference` attempt on reviewed source `runs/i0824a/p.siw`
+stopped on **`ScrNetIsDisjoint('LV_RUN_RAW') == True`**. The failure summary is
+`runs/ba6479394367a/input-case-summary.json`. This was a preflight stop **before
+Save As, component-model creation or solver launch**, not a failed DCIR solution.
+All three input references remain `NOT_RUN`.
+
+The subsequent [source-copper audit](source-input-path-contact-audit-2026-12-07.json)
+confirmed ten disconnected `LV_RUN_RAW` pad/track islands in the committed
+export, with an independent geometry crosscheck. The local saved-history
+materialization includes three solid fills joining them; both old and fresh07
+archives lack those fills and have identical electrical contents. This remains
+an export/source discrepancy, not evidence that the live PCB requires rerouting
+or proof of an exporter defect. No automatic bridging or geometry
+repair has been performed. Earlier isolated and combined output-copper solves remain valid for
+their recorded scopes. They do not clear this input-path hold or establish a
+whole-board pass.
 
 The mandatory existing four-pin XH interface is recorded as **2 A**, with only
 pin 1 GND and pin 4 battery carrying current; pins 2/3 remain NC. That permits
@@ -598,7 +884,8 @@ They are not a pass against an approved electrical criterion. The 100 Ω referen
 Df=0 and omitted active devices, transformer, ESD, cable and IBIS behavior prevent
 claims about actual channel attenuation, receiver eye margin or link compliance.
 No trace reroute is justified solely by these values or by the hypothetical
-continuous-plane 72.15 Ω reference. Actual KETH impedance remains unknown.
+continuous-plane 72.15 Ω reference. The native local scan below adds flagged
+exported-geometry values; current-CAD KETH qualification remains open.
 
 The screenshots below are the actual Ansys NDE displays of all 200 sweep points.
 Their axes show frequency in MHz and S-parameter magnitude in dB. The screenshots
@@ -676,6 +963,35 @@ routing change is justified by the first PHY-TX result alone. The other three
 Ethernet cases remain `NOT_RUN` and require their own validated models and
 connectivity reconciliation.
 
+## Native local Ethernet impedance scan
+
+Native simulation `z` in `runs/z152236/p.siw` completed from **10:26:41 to
+10:35:53** at **100 MHz, 20°C**, with 0.1 mm minimum processed trace length.
+All four differential pairs were set to 100 Ω nominal, with 10% warning and
+20% violation thresholds. Additional nets were included; `DUMMY` was ignored.
+
+| Selected flagged native record | Displayed local differential impedance |
+| --- | --- |
+| ETH_TX_P and ETH_TX_N | 235.192 Ω |
+| ETH_RX_P and ETH_RX_N | 234.643 Ω |
+| KETH_RX_P and KETH_RX_N | 224.352 Ω |
+| KETH_TX_N | 168.688 Ω |
+
+These are actual observed warning/violation records, **not complete per-pair
+ranges, averages or measured end-to-end impedance**. The native CSV was written
+and its first two rows read; the full CSV has not been retrieved locally.
+[Observation record](ethernet-impedance-scan-observations-2026-12-07.json)
+· [Setup screenshot](plots/ethernet-differential-impedance-scan-setup-2026-12-07.jpg)
+
+![Actual selected native Ethernet impedance violation records](plots/ethernet-differential-impedance-violations-2026-12-07.jpg)
+
+**Ethernet is not signed off.** The scan is a preliminary 2D local cross-section
+calculation on the exported copper, with reference Dk, Df=0 and omitted physical
+solder mask. It is not full 3D launch/via extraction, TDR or a data waveform.
+The export/source mismatch prevents current-CAD qualification; **SIwizard and
+IBIS remain `NOT_RUN`**. No full range, violation count or validated rerouting
+dimension follows from these selected records.
+
 ## Hypothetical continuous-plane cross-section reference
 
 [`estimate_keth_cross_section.py`](../../../tools/siwave/estimate_keth_cross_section.py)
@@ -687,10 +1003,11 @@ estimate of the actual KETH route impedance**.
 The exported GND surfaces on `inner_layer1` and `inner_layer3` contain an explicit
 hole spanning x = 12.46886–43.79214 mm and y = −192.63614–−184.0763619 mm. Sampled
 KETH routing crosses that hole. The hypothetical model's continuous-reference
-assumption is therefore not representative of those routed sections. **Actual
-KETH impedance and its difference from 100 Ω are unknown** until a model includes
-the real voids and return paths. The reference value is not proof of a 28% PCB
-impedance error.
+assumption is therefore not representative of those routed sections. The native
+scan above now reports local high-impedance records from the exported geometry;
+this hypothetical reference cannot replace them. Current-CAD impedance remains
+unqualified while the export discrepancy persists. The reference value is not
+proof of a 28% PCB impedance error.
 
 | Hypothetical model input | Value |
 | --- | --- |
@@ -713,11 +1030,15 @@ board-acceptance conclusion follows.
 
 ## Offline validation and next evidence
 
-All **128 offline Python unit tests passed** through the Nx target: 58 native-script tests,
-15 importer-adapter tests and 55 existing tests. Tests cover extraction modes,
-selected-net guards, API binding, terminal readback, archive isolation and result
-validation. Fixtures do not validate the
-Ansys runtime or replace a licensed solve.
+The Nx SIwave test target passed **232 offline Python unit tests** with the
+bundled runtime and cache bypassed, without skips, including six current-project
+fill/contact regressions and four export-identity guards.
+Coverage includes input-path preparation, extraction modes,
+selected-net restoration and minimal-write guards, native API binding,
+terminal readback, active-source reference ordering, archive isolation and
+result validation. These fixtures do not validate the Ansys runtime or replace
+a licensed solve. The source-location and combined-output scripts also passed
+Ruff checks.
 
 The independent cross-section tool also passed its uniform and layered analytic
 plate checks. The native script, its tests and the cross-section tool pass the

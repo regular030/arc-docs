@@ -1,11 +1,21 @@
 {
   "schema_version": 1,
   "case_id": "combined_output_shared_ground_jetson5a_sensor3a_captured5v",
-  "status": "CHARACTERIZATION_CONFIGURATION_NOT_RUN",
-  "solver_ran": false,
+  "status": "CHARACTERIZATION_CONFIGURATION_WITH_COMPLETED_NATIVE_RESULT",
+  "solver_ran": true,
   "board_pass": false,
   "actual_worst_case_load_claim": false,
   "created_on": "2026-12-07",
+  "observed_result_reference": {
+    "record": "native-inspection-2026-12-07.json",
+    "key": "power_integrity_priority.combined_output_shared_ground_dcir",
+    "project": "runs/c5e3200da9692/p.siw",
+    "simulation_name": "c",
+    "scope": "Observed ideal-output copper characterization only; configuration values remain intended inputs, not measured operating demand",
+    "preparer_launches_solver": false,
+    "solver_launch": "Reviewed native GUI",
+    "board_pass": false
+  },
   "scope": "Simultaneous ideal +12 V, 5 V and 3.3 V converter-output copper characterization with shared physical GND and an explicitly zero-loaded ETH_3V3A branch. Not full input or active-converter qualification.",
   "source_provenance": {
     "source_inventory": "native-layout-inventory.json",
@@ -14,9 +24,10 @@
     "source_odb": "input/odb++_pcb_2026-12-06.tgz",
     "source_odb_sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
     "existing_case_source": "rail-characterization-cases.json",
-    "reviewed_native_source": "runs/i0824a/p.siw",
-    "native_source_condition": "Corrected reviewed stack, all ports/voltage/current/imported RLC excitations inactive; verify again before Save As.",
-    "source_preservation": "Create a new short-path derivative. Recheck source file hash before/after. Do not overwrite or prepare from an already solved case."
+    "reviewed_native_source": "runs/m611a4ad5bc6d/p.siw",
+    "native_source_condition": "Completed guarded distributed 3.3 V case with its reviewed 14 ARC_RAIL_Lxx sensor sinks and original ARC_RAIL_VRM at C53.2/C53.1. Verify all magnitudes, endpoints, old source and active RLC/port inventory before Save As; do not accept an arbitrary solved case.",
+    "source_preservation": "Save As to a new short-path derivative before mutation; retain the 14 validated current sinks. Clear the old C53 VRM ideal-ground selection with node type 0 WHILE IT IS ACTIVE, then deactivate that old voltage source, then add reviewed combined elements. Recheck the actual baseline file hash before/after. Preserve its original r solution and never overwrite the baseline.",
+    "underlying_reviewed_import": "runs/i0824a/p.siw"
   },
   "selected_nets": [
     "+12V",

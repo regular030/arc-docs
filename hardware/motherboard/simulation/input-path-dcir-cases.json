@@ -208,7 +208,7 @@
         "max_v": 0.0134,
         "source": "https://www.ti.com/lit/ds/symlink/lm7480-q1.pdf"
       },
-      "limitation": "These are regulated forward-threshold specifications, not fixed drops at every current. The controller can enter full conduction. A simple fully enhanced resistor alone can miss this behavior; no equivalent resistor is selected here."
+      "limitation": "These are regulated forward-threshold specifications, not fixed drops at every current. The controller can enter full conduction. The case definitions use a declared virtual R_eff operating-point equivalent; no hardware resistor or guaranteed hot bound is chosen."
     },
     "r68": {
       "tolerance_fraction": 0.01,

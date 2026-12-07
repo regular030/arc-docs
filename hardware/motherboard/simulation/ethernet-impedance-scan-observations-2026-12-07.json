@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "COMPLETED_NATIVE_LOCAL_IMPEDANCE_SCAN_OF_OLDER_EXPORT_WITH_OBSERVED_VIOLATIONS",
+  "board_pass": false,
+  "current_saved_cad_pass": false,
+  "recording_method": "Actual native GUI/log and limited native-console transcription, plus inspected local screenshots; not an independently parsed full numerical result export",
+  "native_run": {
+    "application": "SIwave 2026 R1",
+    "project": "runs/z152236/p.siw",
+    "simulation_name": "z",
+    "analysis": "Signal Net Impedance Scan, differential tab",
+    "completion_observed": true,
+    "native_started_local_time": "2026-12-07 10:26:41 America/Toronto",
+    "native_completed_local_time": "2026-12-07 10:35:53 America/Toronto",
+    "solver_call_integer_return_code_observed": false,
+    "frequency_hz": 100000000,
+    "uniform_temperature_c": 20,
+    "minimum_trace_length_to_process_mm": 0.1,
+    "single_ended_scan_enabled_count": 0,
+    "single_ended_table_entry_count_observed": 181,
+    "differential_scan_enabled_count": 4,
+    "differential_targets": [
+      {"name": "DIFF_ETH_RX", "nets": ["ETH_RX_P", "ETH_RX_N"], "nominal_ohm": 100, "warning_deviation_percent": 10, "violation_deviation_percent": 20},
+      {"name": "DIFF_ETH_TX", "nets": ["ETH_TX_P", "ETH_TX_N"], "nominal_ohm": 100, "warning_deviation_percent": 10, "violation_deviation_percent": 20},
+      {"name": "DIFF_KETH_RX", "nets": ["KETH_RX_P", "KETH_RX_N"], "nominal_ohm": 100, "warning_deviation_percent": 10, "violation_deviation_percent": 20},
+      {"name": "DIFF_KETH_TX", "nets": ["KETH_TX_P", "KETH_TX_N"], "nominal_ohm": 100, "warning_deviation_percent": 10, "violation_deviation_percent": 20}
+    ],
+    "net_processing": {
+      "automatic_selection_enabled": true,
+      "additional_nets_selection": "Native list range selected using Home then Shift+End; no independent full selected-net export captured",
+      "ignore_dummy_checked": true,
+      "dummy_is_physical_conductor": false
+    },
+    "observed_log_warnings": [
+      "Solder-mask thickness is zero",
+      "DUMMY ignored"
+    ],
+    "other_log_warning_types_observed": false,
+    "acceptance_note": "The entered nominal/threshold settings classify scan records; they are not proof of a released board acceptance requirement or a channel-level electrical pass."
+  },
+  "source_freshness": {
+    "source_geometry": "Older December 6 ODB++ copper, not the newer saved EPRJ2 geometry",
+    "older_odb": "input/odb++_pcb_2026-12-06.tgz",
+    "older_odb_sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
+    "newly_dated_december_7_archive": "Independent comparison found its copper geometry unchanged from the December 6 export; a later archive date does not establish refreshed copper",
+    "current_saved_eprj2_sha256": "d688e98c155da478ca0b9d24a927b32e943813743366926bc80ebf995b26ded9",
+    "current_saved_audit": "latest-saved-input-path-contact-audit-2026-12-07.json",
+    "current_saved_difference": "Current saved LV_RUN_RAW has three solid TOP fills absent from the older exported copper; its reconstructed contact graph is one group rather than ten. This net-specific audit does not establish that every Ethernet route is unchanged.",
+    "required": "Identify the actual active CAD project and export current copper including solid fills; compare fresh geometry and run CAD DRC before simulation-based current-board conclusions."
+  },
+  "observed_local_records": [
+    {
+      "nets": ["ETH_TX_N", "ETH_TX_P"],
+      "layer": "top_layer",
+      "classification": "Violation",
+      "reported_impedance_ohm": 235.192,
+      "reported_deviation_percent": 135.192,
+      "displayed_segment_length_mm": 0.13,
+      "evidence": "First two GUI rows and first two native-console CSV records"
+    },
+    {
+      "nets": ["ETH_RX_N", "ETH_RX_P"],
+      "layer": "top_layer",
+      "classification": "Violation",
+      "reported_impedance_ohm": 234.643,
+      "reported_deviation_percent": 134.643,
+      "displayed_segment_length_mm": 0.01,
+      "evidence": "Actual native warnings/violations table screenshot"
+    },
+    {
+      "nets": ["KETH_RX_N", "KETH_RX_P"],
+      "layer": "top_layer",
+      "classification": "Violation",
+      "reported_impedance_ohm": 224.352,
+      "reported_deviation_percent": 124.352,
+      "displayed_segment_length_mm": 0.42,
+      "evidence": "Actual native warnings/violations table screenshot"
+    },
+    {
+      "nets": ["KETH_TX_N"],
+      "layer": "top_layer",
+      "classification": "Violation",
+      "reported_impedance_ohm": 168.688,
+      "reported_deviation_percent": 68.6883,
+      "displayed_segment_length_mm": 0.19,
+      "evidence": "Visible KETH_TX_N row near the bottom of the actual native table screenshot; this record alone does not establish a matching KETH_TX_P record"
+    }
+  ],
+  "observed_records_scope": "Selected visible local records only. These are neither whole-channel characteristic impedances nor global minima/maxima or a complete profile; values and lengths are GUI-rounded. Table minimum display length was zero, and result records shorter than the processing threshold are retained as observed without inferring how that threshold was applied.",
+  "native_table_export": {
+    "file": "runs/z152236/z-impedance-table.csv",
+    "written_in_native_session": true,
+    "header_and_first_two_rows_observed": true,
+    "observed_column_families": ["Type", "Net", "Layer", "Start Point X/Y", "End Point X/Y", "Impedance (ohms)", "Deviation (%)"],
+    "gui_also_shows_segment_length_mm": true,
+    "retrieved_locally": false,
+    "entire_export_parsed": false,
+    "full_record_count": null,
+    "full_impedance_range_ohm": null,
+    "full_violation_count": null,
+    "ScrExportZ0ScanReport_success_observed": false,
+    "provenance_warning": "A native command intended to print more statistics ran without its output being captured; no such statistics are recorded as results. The GUI table export is separate from the unobserved report API."
+  },
+  "screenshots": [
+    {
+      "file": "plots/ethernet-differential-impedance-scan-setup-2026-12-07.jpg",
+      "size_bytes": 53727,
+      "sha256": "84b4365b52c58a6e3ee5f6d556f73777ee24f360bfde2a799935c001409da39c",
+      "scope": "Actual native setup with four enabled differential targets, 100 MHz and 0.1 mm processing threshold"
+    },
+    {
+      "file": "plots/ethernet-differential-impedance-violations-2026-12-07.jpg",
+      "size_bytes": 171469,
+      "sha256": "75de343ed207e6016156a0cf70ecbba31868c16f0ae38aca19d7a6fac21d1ea6",
+      "scope": "Actual native warnings/violations table; visible rows are not a complete numerical export"
+    }
+  ],
+  "interpretation_limits": [
+    "This is a real local routed-geometry impedance scan of the older export, not the earlier hypothetical continuous-plane calculation and not an inference from 100 ohm S-parameter normalization.",
+    "SIwave impedance scan evaluates local transmission-line cross sections. It is not a three-dimensional launch/via TDR, complete end-to-end channel extraction, IBIS waveform simulation or Ethernet-frame test.",
+    "Short local discontinuity records near transitions do not establish one impedance for the full differential channel; review the full profile and return geometry before prescribing a width/gap change.",
+    "The current saved design differs from the simulated older export; these observations do not approve or reject the current fabricated layout.",
+    "Earlier disjoint-channel import flags and current-source freshness must be reconciled independently; local scans do not prove end-to-end connectivity.",
+    "The entered thresholds do not establish Ethernet receiver timing, eye margin, attenuation or functional link operation."
+  ],
+  "siwizard_readiness": {
+    "siwizard_or_ibis_transient_ran": false,
+    "component_ibis_assignments_completed": false,
+    "pin_driver_receiver_models_assigned": false,
+    "private_buffer_library_registered": true,
+    "registered_library_root_name": "private-ibis-library",
+    "registration_method": "File > Options > Library Directories; register the parent of buflib, with models under buflib/IBIS",
+    "lan_model": {
+      "official_download": "https://ww1.microchip.com/downloads/en/DeviceDoc/lan8742i.ibs",
+      "sha256": "364ad0d4bf782733350b9a7e6edbcf3d1d0ea48abc94e37629412f3926faffdc",
+      "native_private_copy_hash_verified": true,
+      "model_published": false,
+      "metadata": "models/lan8742/model-readiness.json"
+    },
+    "st_model": {
+      "filename": "stm32h723_730_733_lqfp144.ibs",
+      "git_lf_sha256": "e9746fc78563eaff3bebc55afdac4f5f3b8732f081f8bf264158bd469b7b3261",
+      "native_private_copy_git_lf_hash_verified": true,
+      "vendor_text_equivalence_verified": true,
+      "metadata": "models/stm32h723-lqfp144/provenance.json"
+    },
+    "case_plan": "models/lan8742/rmii-siwizard-readiness-2026-12-07.json",
+    "note": "Private model copying and library registration are preparation only. Neither actual data waveforms nor a current-board Ethernet pass exists."
+  },
+  "official_method_reference": "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ImpedanceScan.htm",
+  "next_evidence": [
+    "Resolve current-CAD versus exported copper and re-export verified current geometry",
+    "Retrieve and independently parse the complete native impedance table, preserving segment locations and complete profile",
+    "Review return planes, coupling, short transitions and native connectivity on the actual current routed geometry",
+    "Assign verified per-pin IBIS drivers/receivers and an explicitly characterized stimulus before running SIwizard"
+  ]
+}
