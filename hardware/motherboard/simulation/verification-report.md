@@ -1,7 +1,24 @@
 # ARC motherboard SIwave verification
 
-**Latest update: the 13:22 ODB++ was imported through a qualified simulation
-derivative.** Its three existing TOP fills still have no original EDA owner.
+**Latest update: the 15:57 revised ODB++ is received and imported; its waveform
+remains `NOT_RUN`.** The [updated source audit](updated-ethernet-route-audit-2026-12-07-1557.json)
+confirms TXD0 at `PB12 / U1 physical pin 73 / AF11`, TXD1 unchanged at
+`PB13 / physical pin 74`, and U1.128 now NC. The qualified/compatible archive
+was hash-verified and imported as pristine `runs/n688a79830e79/p.siw`, SHA-256
+`202ab97cb197e67f6575567d67aea4c8a000f2cea9d08466aa55e2f8c7a13314`.
+Fresh native endpoint, stack/material and model checks remain pending before
+rerun. All completed p/q/r diagnostics use the old `PG13 / U1.128 → U9.17`
+route; they are not simulations of the new PB12 route.
+The eight MDI-pair route geometries and known GND voids are unchanged in the
+source comparison, without transferring an impedance/timing pass. TX_EN's
+routed trace totals 74.1428 mm; PB11 remains occupied by ToF2 SDA and is not a
+free reassignment target.
+
+**Historical 13:22 import:** the [preserved raw ODB++](input/odb++_pcb_2026-12-07-1322.tgz)
+was imported through a qualified simulation derivative. Its three existing TOP
+fills still have no original EDA owner.
+The date-only raw filename now contains the 15:57 export. The separate13:22
+copy preserves the prior Git blob exactly, SHA-256 `1a402…`.
 Only their net associations were added; copper coordinates were preserved.
 The separate Ansys compatibility copy changes six copper thickness attributes.
 Native readback matches all13 reviewed layer thicknesses and209 net entries.
@@ -15,9 +32,16 @@ contact for all 11 other flagged pads in both CAD and ODB++; minimum overlap
 is 0.127 mm. R74.2 reaches the 5 V output inductor and capacitors entirely on
 TOP. These flags do not establish physical PCB opens. Reopening the pristine
 native import then returned zero disjoint flags for all five checked power/GND
-nets, before any Boolean operation. Input preparation must rerun all participating
-net/stack/endpoint guards on the preserved pre-unite model. No full-input DCIR
-or automatic copper bridging was performed.
+nets, before any Boolean operation. The preserved pre-unite model subsequently
+passed all participating net/stack/endpoint guards and produced prepared input
+case `runs/b0b7a3c09f8ad/p.siw`. Its GUI launch stopped on imported Dk=0 material
+validation. Material-only derivative `runs/m6b6b35a43c945/p.siw` now reports
+`MATERIALS_PREPARED_REQUIRES_GUI_DC_REVIEW` and `STOPPED_BEFORE_DCIR_SOLVE`,
+with source preservation and unchanged geometry confirmed. Preliminary JLC
+reference Dk/DF0 materials are assigned and `100cel` is requested; actual copper
+temperature/conductivity, mesh settings and solver convergence remain to be
+verified. **The input case is still `NOT_RUN`; the 2 A XH input hold remains.**
+No full-input DCIR or automatic copper bridging was performed.
 [Flagged-pad source contact evidence](source-flagged-power-pad-contact-audit-2026-12-07.json)
 · [Native reopen readback](native-reopen-connectivity-2026-12-07.json)
 [Updated native import evidence](qualified-input-import-2026-12-07.json)
@@ -51,18 +75,28 @@ before Save As or model changes; no input solve ran. The subsequent source audit
 confirmed ten groups in the old archive's EDA-assigned pad/track subset. The
 first07 re-export had identical electrical bytes, including three physically
 present TOP surfaces with no EDA
-owner. Their saved-CAD net assignment joins those pads. All three input-reference cases remain
-`NOT_RUN`; no copper healing or guard bypass was performed.
+owner. Their saved-CAD net assignment joins those pads. All three input-reference
+cases remain `NOT_RUN`; later source reopening and guarded input/material
+preparation are recorded above. No copper healing or guard bypass was performed.
 Earlier isolated output-copper cases remain below as separate comparisons.
 
 **Ethernet remains not signed off.** A native local-cross-section scan of the
 exported copper completed at 100 MHz and showed selected flagged records from
 168.688 to 235.192 Ω. These are observed local values, not full pair ranges or
-current-CAD qualification. The first `ETH_TXD0` SIwizard extraction and Nexxim
-transient have completed. The actual receiver CSV spans −0.8803 to 4.1362 V,
-but passivity and timestep refinement are still required before interpreting
-these edge extrema. See the [native case](siwizard-rmii-txd0-2026-12-07.json)
-and [generated-circuit evidence](siwizard-t04-native-receiver-evidence-2026-12-07.json).
+current-CAD qualification. The old `U1.128 → U9.17` route has completed
+`ETH_TXD0` SIwizard p/q/r transient diagnostics. All three native fits are
+verified passive; all retain a large-voltage-ratio warning. q at a 50 ps maximum
+timestep has sampled receiver extrema **−0.8771318 / 4.1423142 V**. r adds a
+single ideal 33 Ω series resistor and gives **−0.3017837 / 3.4481166 V**;
+that circuit-only candidate is not an approved hardware value or PCB change.
+Changing p's maximum timestep from 100 ps to q's 50 ps shifts sampled
+minimum/maximum by 10.51 / 5.33 mV, but the common-grid maximum waveform
+difference is 71.29 mV. This comparison does not establish numerical signoff.
+See the [native p/q/r record](siwizard-t04-refinement-comparison-2026-12-07.json)
+and [waveform comparison](plots/siwizard-t04-refinement-comparison-2026-12-07.png).
+The [initial-run evidence](siwizard-t04-native-receiver-evidence-2026-12-07.json)
+remains historical; its original nonpassive-fit/timestep issues are not the
+current p/q/r fit status.
 One preliminary PHY-TX two-port copper-reference solve also completed at
 1–200 MHz with 100 Ω normalization. Other channel extractions, AC rail and
 eye/timing analyses remain unrun. The separate normalized E/H diagnostic has
@@ -71,10 +105,16 @@ nor the normalized PHY-TX result establishes current-CAD KETH impedance.
 
 ## Export and local saved-project connectivity discrepancy
 
+This section preserves the earlier investigation and its then-pending import
+steps. The qualified import, reopened connectivity readback and material-only
+input preparation recorded above supersede those historical follow-up steps;
+an input solve still has not run.
+
 The comparison below is the **historical first07 export**, SHA`84e911…`,
-against the `d688…` saved-CAD snapshot. The current replacement export is
+against the `d688…` saved-CAD snapshot. The separately preserved
+[13:22 replacement export](input/odb++_pcb_2026-12-07-1322.tgz) was
 519,373 bytes, SHA`1a402e1a66f5b0269676b904c1f71ec97718b42354568c4438971f7b7b9495f0`;
-the current saved CAD is13,381,632bytes,
+its then-current saved CAD was13,381,632bytes,
 SHA`0bf6943ff631cddba66e23c757357d3b854f65109655dc0581435bddbfd4a91b`.
 Only the job info and TOP feature file differ from6December; EDA membership
 remains unchanged. One TOP polygon boundary moved. The derivative's pinned
@@ -84,8 +124,8 @@ in the derivative. Its native-import results are recorded above.
 
 The [fresh-export comparison](reexported-odb-comparison-2026-12-07.json), produced
 by [the read-only helper](../../../tools/siwave/audit_reexported_odb.py), compares
-all regular members of both archives. The newly supplied
-[7 December ODB++](input/odb++_pcb_2026-12-07.tgz) is 519,368 bytes with SHA-256
+all regular members of both archives. That first supplied
+7 December ODB++ was 519,368 bytes with SHA-256
 `84e91163eecbc7a6a46254be6250f1659b01c38a8a1e97c530ed5275fe0dc644`.
 Each archive has 75 regular members. **All 74 members other than `job/misc/info`
 are byte-identical**, including EDA net membership, copper feature files,
@@ -274,12 +314,12 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 
 | Analysis | Current status and remaining inputs |
 | --- | --- |
-| All-net native connectivity | Raw summary read in SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`; native `DUMMY` is the unassigned pad group. These are imported-model flags, not confirmed physical opens or full DRC. |
-| Ethernet routing | Native local-cross-section scan `z` completed; its retrieved flagged CSV contains 340 leg records (186 violations, 154 warnings), not a complete channel profile. One isolated PHY-TX reference extraction also completed. Other three MDI channel extractions and the full eight-port network remain `NOT_RUN`. One separate RMII `ETH_TXD0` SIwizard extraction and transient completed; fit/timestep refinement remains open, with no timing pass. |
-| STM32 signal integrity | Official model and pin mappings prepared. U1.128-to-U9.17 `ETH_TXD0` has configured typical 3.3 V IBIS models and a pulse stimulus; the four-core native extraction is running after a Pack-licence failure. Generated models and transient waveforms are not yet verified; other waveform cases remain `NOT_RUN`. See [case](siwizard-rmii-txd0-2026-12-07.json). |
+| All-net native connectivity | Historical initial-session summary: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`; native `DUMMY` is the unassigned group. Later reopening returned zero flags for the checked power/GND nets and all six input preparation guards passed. No refreshed all-net count, physical-open count or full DRC pass is inferred. |
+| Ethernet routing | Native `z` scan retrieved340 flagged leg records (186 violations,154 warnings), not a complete channel profile. Separate PHY-TX and old-route p/q/r diagnostics completed; other three MDI extractions and the full eight-port network remain `NOT_RUN`. The15:57 source audit confirms the PB12 repin and unchanged MDI route geometries/known GND voids. Its compatible copy is imported; fresh waveform still `NOT_RUN` pending native model checks. No complete link or timing pass. |
+| STM32 signal integrity | Old U1.128/PG13-to-U9.17 p/q/r diagnostics completed with generated bindings verified and all three native fits passive; all retain a large-voltage-ratio warning. q50ps receiver samples span −0.8771318–4.1423142 V; ideal33Ω r spans −0.3017837–3.4481166 V. p→q sampled extrema shift10.51/5.33mV, but common-grid waveform maximum difference is71.29mV; numerical signoff is not established. The15:57 source audit confirms TXD0 PB12/physical73/AF11 and TXD1 PB13/physical74; the fresh PB12 waveform is `NOT_RUN`. See [old-route comparison](siwizard-t04-refinement-comparison-2026-12-07.json), [plot](plots/siwizard-t04-refinement-comparison-2026-12-07.png) and [new source audit](updated-ethernet-route-audit-2026-12-07-1557.json). |
 | Combined output-copper DCIR | `c` in `runs/c5e3200da9692/p.siw` completed at uniform 100°C, 10:09:42–10:10:46. Five passes reached 0.129611% against the 0.5% target. Eighteen native terminal voltages were read from nonempty source/load exports. Jetson reads 11.91328664450 V at 5 A; artificial sensor loads read 3.197882272639–3.286779106208 V. Local ideal output sources and shared physical GND do not qualify input delivery, regulator behavior or unallocated MCU/PHY loads. |
 | 12 V output-copper DCIR | Native GUI solve completed for an ideal 12 V source and a 5 A load at configured uniform 100°C. Native-console readings give 11.92579977842 V load voltage, 74.200 mV drop (0.618335%), 14.840 mΩ loop resistance and 0.371 W total loss. Eight iterations reached 0.031674% power-loss delta against a 0.5% target. Raw tables remain remote; current-density/via review is pending. No electrical pass is claimed. |
-| Whole-board input DCIR, including Jetson | `NOT_RUN`; the first battery preparation stopped on `LV_RUN_RAW` before model changes. A source-qualified metadata-only derivative has since been imported, preserving copper geometry and confirming the reviewed native stack. Native connectivity flags remain unresolved, so an input solve has not proceeded. No copper addition or current-PCB reroute is inferred. Local-output results do not qualify input delivery or the current revision. See [qualified import evidence](qualified-input-import-2026-12-07.json). |
+| Whole-board input DCIR, including Jetson | `NOT_RUN`. Earlier13:22 native input guards passed and `runs/b0b7a3c09f8ad/p.siw` was prepared; its launch stopped on zero-Dk validation. Material-only `runs/m6b6b35a43c945/p.siw` reports `MATERIALS_PREPARED_REQUIRES_GUI_DC_REVIEW` / `STOPPED_BEFORE_DCIR_SOLVE`, geometry unchanged and source preserved. Preliminary JLC Dk/DF0 and100°C are requested; actual temperature/sigma, mesh and convergence remain unverified. That old-revision preparation does not qualify the new15:57 import. Fixed-current/cold-component limitations and the2A connector hold remain. |
 | 3.3 V output-copper DCIR | Native GUI distributed 3 A case completed at uniform 100°C. Fourteen native-console terminal readings span 3.188624230878–3.280568817591 V; six passes reached 0.489550% power-loss delta against a 0.5% target. Source-return location and local current-density interpretation remain under review; no actual-load or thermal pass. |
 | 5 V output-copper DCIR | Native GUI captured-branch case completed at uniform 100°C. Two native terminal readings are 4.999918485614 V and 4.99984912658 V; six passes reached 0.293599% against a 0.5% target. The approximately 0.028% source-current consistency residual prevents a precise tiny-loss claim. This does not establish a whole-board worst case. |
 | AC rail impedance | `NOT_RUN`; source impedance, fitted decoupling models, excitations and a reviewed sweep are required. |
@@ -1076,10 +1116,15 @@ calculation on the exported copper, with reference Dk, Df=0 and omitted physical
 solder mask. It is not full 3D launch/via extraction, TDR or a data waveform.
 Current-CAD qualification remains open. **A separate `ETH_TXD0` SIwizard
 extraction and transient completed**, with generated STM32 output and LAN8742
-input bindings verified. Passive-fit and timestep refinement remain open. No complete range
-or validated rerouting dimension follows from the flagged subset.
+input bindings verified. The later p/q/r passive-fit/timestep diagnostics are
+linked in the current status above. No complete range or validated rerouting
+dimension follows from the flagged subset.
 
 ## First completed RMII SIwizard diagnostic
+
+This is the **historical first t04 run on 7 December**, before the later p/q/r
+comparison. The refinement actions in this subsection were pending at that
+checkpoint; current passive-fit evidence and remaining limitations are above.
 
 The [native case record](siwizard-rmii-txd0-2026-12-07.json) identifies
 U1.128 `io8_ft_hs_3v3` as driver and U9.17 `diosh8_pupd_3vo_3p3i` as receiver,
@@ -1144,7 +1189,7 @@ board-acceptance conclusion follows.
 
 ## Offline validation and next evidence
 
-The latest offline run passed **241 Python unit tests**, without skips, using
+The latest offline run passed **282 Python unit tests**, without skips, using
 the installed Ansys CPython 3.10 and local reader dependencies. This includes
 the source-fill/contact and export-identity guards, metadata-qualification tests
 and the native field-data parser regressions.

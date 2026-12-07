@@ -12,6 +12,12 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 | `siwave_gui_source_sensitivity.py` | Compare regulator-terminal excitation with the capacitor-terminal 3.3 V baseline; prepare a new case without solving |
 | `siwave_gui_combined_outputs.py` | Prepare simultaneous output-rail sources and loads with shared physical GND; input/harness and unallocated loads remain unqualified |
 | `siwave_gui_power_field_reference.py` | Prepare a separate1MHz regulated-output full-load AC-phasor stress reference; not actual converter ripple, all-input or EMI qualification; stop for GUI review |
+| `siwave_gui_fresh_input_path.py` | Prepare the pinned fresh-import battery-input reference in a new derivative; verify models and stop before solving |
+| `siwave_gui_input_materials.py` | Correct only dielectric/filler assignments on a new prepared-input derivative; preserve copper and stop before DCIR |
+| `aedt_run_refinement_case.py` | Run an already-open, hash-pinned old-route RMII netlist in native AEDT; export passive-fit 50 ps diagnostics |
+| `analyze_siwizard_refinements.py` | Verify native waveform, circuit and log identities; compare the 100/50 ps baseline with an ideal 33 ohm candidate |
+| `siwave_prepare_pb12_siwizard.py` | Guard the updated 15:57 export and U1.73 TXD0 endpoint; preserve imported passives and prepare a new native SI copy without solving |
+| `qualify_odb_20261207_1557.py` | Create and verify separately named simulation import copies for the pinned 15:57 CAD/ODB pair; leave originals unchanged |
 | `plot_power_nearfields.py` | Validate native AND/NFD exports and plot actual top/bottom E/H samples with board-location context; does not launch a solver |
 | `normalize_odb_for_ansys.py` | Create an isolated nonstandard Ansys copper-unit import comparison and member-hash manifest; never fabrication input |
 | `restore_odb_fill_net_membership.py` | Restore three source-qualified orphan TOP-surface EDA net associations in a separate pinned07 simulation copy; preserve all copper bytes and original inputs |
@@ -36,7 +42,8 @@ components, then produces a scientific plot from those samples. The plot is not
 a native GUI screenshot, and it does not infer an RMS/peak convention or a board
 acceptance result.
 
-`siwave_gui_reference.py` is the deliberate exception: run it through **Tools →
+The `siwave_gui_*.py` preparers use native SIwave IronPython. In particular, run
+`siwave_gui_reference.py` through **Tools →
 Scripting → Run Script** in SIwave 2026 R1. It uses the native IronPython API,
 without launching processes, a terminal, installers or an external SDK. Its
 source path and stackup guards accept only the original corrected inspection
@@ -64,6 +71,34 @@ through the same `ScrGetPinsOnNet` API rather than claiming an independent
 part-level check. Created port terminal nets are read back separately using
 `System.Text.StringBuilder`, unlike pin-array outputs, which use Python lists.
 The script has separate output factories for these API argument types.
+
+The fresh-input and material-only preparers are pinned to the reviewed 7 December
+import and prepared project. They create separate derivatives, retain source
+hashes and stop before solving. A successful material-preparation result is not
+a completed DCIR run. Check its saved status and active project before any
+further invocation; re-running the material helper on its derivative correctly
+fails the source-identity guard. Do not relax these guards to accept a new PCB.
+
+`aedt_run_refinement_case.py` belongs in the native **Electronics Desktop**
+IronPython console, where `oDesktop` is supplied. It does not open projects or
+edit circuits. The caller must first import the reviewed `t04q.sp` or `t04r.sp`,
+load the helper and call `run_case(oDesktop, config)` with the pinned file hashes
+and a new output directory. Only those two old U1.128-to-U9.17 cases are accepted.
+The completed [comparison](../../hardware/motherboard/simulation/siwizard-t04-refinement-comparison-2026-12-07.json)
+is an ideal damping diagnostic on the old U1.128 route. The 15:57 export now
+contains PB12/U1.73 and requires its own extraction and endpoint/model checks.
+The analysis helper runs separately in CPython
+against the downloaded native exports; it does not launch Ansys.
+
+`siwave_prepare_pb12_siwizard.py` accepts the specifically qualified new source
+and import archive through a runtime configuration. It preserves all 192 native
+imported RLC entries, guards TXD0 U1.73/U9.17 and TXD1 U1.74/U9.18, and assigns
+the approved reference materials, a 20°C temperature request and native resource
+settings only in a new copy. It does not match IBIS components, configure
+SIwizard, reuse the old S-parameters or launch a solver. Read the saved preparation
+report, then verify the new generated driver uses physical pin 73 and its package
+parasitics. Ethernet MDI pins in the available LAN8742 IBIS file are clamp-only
+inputs; this is not an analog Ethernet transmitter or complete link model.
 
 `estimate_keth_cross_section.py` is a separate local Python calculation. Its
 [JSON result](../../hardware/motherboard/simulation/preliminary-keth-cross-section.json)
