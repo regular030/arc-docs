@@ -157,6 +157,51 @@ class FreshPb13Tests(unittest.TestCase):
                 self.assertFalse((self.folder / "p74b.sp").exists())
         self.original.write_text(source)
 
+    def test_original_5ns_ui_is_derived_to_20ns_without_changing_input_files(self):
+        source = self.original.read_text().replace("UI=20ns", "UI=5ns")
+        self.assertIn("UI=5ns", source)
+        self.original.write_text(source)
+        original_hash, network_hash = fresh.sha256(self.original), fresh.sha256(self.s2p)
+        result = fresh.prepare_refinement(self.config())
+        derived = Path(result["netlist_path"]).read_text()
+        self.assertIn("ui=20ns", derived)
+        self.assertNotIn("ui=5ns", derived)
+        self.assertEqual(result["stimulus_derivation"]["original_ui"], "5ns")
+        self.assertTrue(result["stimulus_derivation"]["ui_changed_in_new_netlist_only"])
+        self.assertEqual(fresh.sha256(self.original), original_hash)
+        self.assertEqual(fresh.sha256(self.s2p), network_hash)
+        self.assertEqual(fresh.verify_netlist(derived, result)["requested_maxstep_s"], 5e-11)
+
+    def test_other_ui_is_rejected_instead_of_relaxing_20ns_derived_guard(self):
+        self.original.write_text(self.original.read_text().replace("UI=20ns", "UI=10ns"))
+        with self.assertRaisesRegex(ValueError, "observed 5ns or 20ns"):
+            fresh.prepare_refinement(self.config())
+        self.assertFalse((self.folder / "p74b.sp").exists())
+
+    def test_generated_eye_comments_do_not_count_or_change_active_ui(self):
+        actual_comment = (
+            "* .EYE delay=0 run_missing_step_response=1 trise=5e-10 low=0 "
+            "high=1 ui=1e-9 pd_count=-1 quick=1"
+        )
+        original = self.original.read_text().replace("UI=20ns", "UI=5ns")
+        original = "* earlier inactive source UI=5ns\n" + original + "\n" + actual_comment
+        self.original.write_text(original)
+        source_hash = fresh.sha256(self.original)
+        result = fresh.prepare_refinement(self.config())
+        derived = Path(result["netlist_path"]).read_text()
+        self.assertIn("* earlier inactive source UI=5ns", derived)
+        self.assertIn(actual_comment, derived)
+        source = next(r for r in fresh.records(derived) if r.startswith("AEYESOURCEEYESRC0 "))
+        self.assertEqual(fresh.fields(source)["ui"], "20ns")
+        self.assertEqual(fresh.sha256(self.original), source_hash)
+
+    def test_second_active_ui_is_rejected_even_with_generated_comments(self):
+        original = self.original.read_text().replace("UI=20ns", "UI=5ns")
+        self.original.write_text(original + "\nANOTHER_SOURCE other UI=5ns\n* .EYE ui=1e-9")
+        with self.assertRaisesRegex(ValueError, "Ambiguous active source UI"):
+            fresh.prepare_refinement(self.config())
+        self.assertFalse((self.folder / "p74b.sp").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

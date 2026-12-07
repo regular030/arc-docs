@@ -23,7 +23,6 @@ ROLES = {
     "driver_before_resistor": "n1",
     "receiver": native.RECEIVER_NODE,
 }
-OLD_Q_RECEIVER_SHA = "9b426f69ce31e673b8e111c2dd6ff7afc88331b99d5a4e0c1f66ea5370e9127a"
 
 
 def identify(path):
@@ -197,6 +196,20 @@ def inspect_case(root, summary_path, case):
             )
     source = next(record for record in parsed_records if record.startswith("AEYESOURCEEYESRC0 "))
     excitation_fields = native.fields(source)
+    original_text = original.read_text(encoding="utf-8-sig")
+    original_sources = [
+        record
+        for record in native.records(original_text)
+        if record.startswith("AEYESOURCEEYESRC0 ")
+    ]
+    metrics.require(len(original_sources) == 1, "Expected one original D1 excitation")
+    original_excitation = native.fields(original_sources[0])
+    metrics.require(
+        original_excitation.get("ui") in ("5ns", "20ns")
+        and original_excitation.get("datalist") == "#10101010"
+        and excitation_fields.get("ui") == "20ns",
+        "Original/derived D1 stimulus provenance differs",
+    )
     metrics.require(
         "ETH_TXD0_" not in original.read_text(encoding="utf-8-sig"),
         "Original source includes old pin128 route",
@@ -254,6 +267,15 @@ def inspect_case(root, summary_path, case):
                     "datalist",
                 ]
             },
+            "stimulus_derivation": {
+                "original_ui": original_excitation["ui"],
+                "derived_ui": excitation_fields["ui"],
+                "ui_changed_in_new_netlist_only": original_excitation["ui"] != "20ns",
+                "original_pattern": original_excitation["datalist"],
+                "original_netlist_sha256": summary["fresh_original_netlist_sha256"],
+                "s2p_reextraction_required_for_stimulus_change": False,
+                "scope": "Original source and derived source independently hash-verified",
+            },
             "waveforms": wave_records,
             "first_rising_edge": first_edge(*receiver, True),
             "first_falling_edge": first_edge(*receiver, False),
@@ -305,8 +327,8 @@ def analyze(root, baseline_summary, candidate_summary=None, old_receiver=None):
     result = {
         "schema_version": 1,
         "recorded_on": datetime.date.today().isoformat(),
-        "status": "ACTUAL_FRESH_PIN73_TRANSIENT_CHARACTERIZATION",
-        "route": "U1.74/PB13 to U9.18; fresh extraction, not relabeled pin128 data",
+        "status": "ACTUAL_FRESH_PIN74_TRANSIENT_CHARACTERIZATION",
+        "route": "U1.74/PB13 to U9.18; fresh extraction, not reused TXD0 data",
         "cases": cases,
         "new_route_33ohm_candidate_included": "p74r" in cases,
         "included_resistor_candidates": [
@@ -360,10 +382,9 @@ def plot(result, waves, path):
 
     styles = {
         "p74b": ("PB13 / pin 74, no added resistor", "#1565c0", "-"),
-        "p74r": ("Pin 73, ideal 33 ohm candidate", "#00897b", "-"),
-        "p74s": ("Pin 73, ideal 47 ohm candidate", "#8e24aa", "-"),
-        "p74t": ("Pin 73, ideal 68 ohm candidate", "#e65100", "-"),
-        "old_pin128_q": ("Old PG13 / pin128 reference", "#94a3b8", "--"),
+        "p74r": ("Pin 74, ideal 33 ohm candidate", "#00897b", "-"),
+        "p74s": ("Pin 74, ideal 47 ohm candidate", "#8e24aa", "-"),
+        "p74t": ("Pin 74, ideal 68 ohm candidate", "#e65100", "-"),
     }
     fig, axes = plt.subplots(
         3,
@@ -416,9 +437,7 @@ def plot(result, waves, path):
         "Fresh TXD1 on PB13 / pin74: native SIwizard diagnostic", fontsize=16, fontweight="bold"
     )
     comparison_scope = (
-        "Old/new comparison changes BOTH routing and package parasitics."
-        if "old_pin128_q" in waves
-        else "Same fresh pin 74 channel and package; only ideal series resistance changes."
+        "Same fresh pin 74 channel and package; only ideal series resistance changes."
     )
     fig.supxlabel(
         "50 ps maximum native timestep, passive fit, typical IBIS; nominal 0/3.3 V references.\n"
@@ -429,6 +448,7 @@ def plot(result, waves, path):
         fontsize=9,
     )
     fig.savefig(path, dpi=170)
+    fig.savefig(path.with_suffix(".svg"))
     plt.close(fig)
 
 
@@ -441,7 +461,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--plot", type=Path, required=True)
     args = parser.parse_args()
-    metrics.require(not args.output.exists() and not args.plot.exists(), "Choose new output paths")
+    metrics.require(
+        not args.output.exists()
+        and not args.plot.exists()
+        and not args.plot.with_suffix(".svg").exists(),
+        "Choose new output paths",
+    )
     result, waves = analyze(args.assets_directory, args.baseline_summary, args.candidate_summary)
     if args.archive:
         result["raw_download_archive"] = identify(args.archive)

@@ -94,7 +94,10 @@ class FreshAnalysisTests(unittest.TestCase):
             refined = root / "p74b.sp"
             original = root / "p74a.sp"
             refined.write_text(text)
-            original.write_text(text.replace("enforce_passivity=1", "enforce_passivity=0"))
+            original.write_text(
+                text.replace("enforce_passivity=1", "enforce_passivity=0")
+                .replace("UI=20ns", "UI=5ns")
+            )
             log = root / "native.cir.log"
             log.write_text(GOOD_LOG)
             value = summary()
@@ -118,6 +121,10 @@ class FreshAnalysisTests(unittest.TestCase):
             result, waves = analysis.analyze(root, record)
             self.assertFalse(result["board_pass"])
             self.assertEqual(len(waves["p74b"][0]), 6)
+            derivation = result["cases"]["p74b"]["stimulus_derivation"]
+            self.assertEqual(derivation["original_ui"], "5ns")
+            self.assertEqual(derivation["derived_ui"], "20ns")
+            self.assertTrue(derivation["ui_changed_in_new_netlist_only"])
             (root / value["exports"][0]["file"]).write_text("tampered CSV")
             with self.assertRaisesRegex(ValueError, "native recorded export"):
                 analysis.analyze(root, record)

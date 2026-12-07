@@ -120,6 +120,39 @@ def prepare_refinement(config):
     )
     with open(original, "rb") as stream:
         text = stream.read().decode("utf-8-sig")
+    original_eyes = [line for line in records(text) if line.startswith("AEYESOURCEEYESRC0 ")]
+    require(len(original_eyes) == 1, "Expected exactly one original D1 diagnostic source")
+    original_stimulus = fields(original_eyes[0])
+    original_ui = original_stimulus.get("ui")
+    require(
+        original_ui in ("5ns", "20ns")
+        and original_stimulus.get("datalist") == "#10101010",
+        "Original D1 source must have the observed 5ns or 20ns UI and known pattern",
+    )
+    active_ui_count = sum(
+        len(re.findall(r"\bui\s*=", record, re.I)) for record in records(text)
+    )
+    require(active_ui_count == 1, "Ambiguous active source UI token")
+    if original_ui == "5ns":
+        # Edit only lines belonging to the active eye-source record. Generated
+        # '* .EYE ... ui=...' comments are neither active sources nor edit targets.
+        ui_pattern = re.compile(
+            r"\bui\s*=\s*(?:\"5ns\"|'5ns'|5ns)(?=\s|$)", re.I
+        )
+        chunks, replacements, in_eye_source = [], 0, False
+        for line in text.splitlines(True):
+            stripped = line.strip()
+            if not stripped or stripped.startswith("*"):
+                chunks.append(line)
+                continue
+            if not stripped.startswith("+"):
+                in_eye_source = stripped.startswith("AEYESOURCEEYESRC0 ")
+            if in_eye_source:
+                line, count = ui_pattern.subn("ui=20ns", line, 1)
+                replacements += count
+            chunks.append(line)
+        text = "".join(chunks)
+        require(replacements == 1, "Original 5ns source token differs from observed syntax")
     require(
         "ETH_TXD0_" not in text and not re.search(r"\bpin_name\s*=\s*(?:73|128)\b", text),
         "TXD0 or old pin73/pin128 binding is forbidden",
@@ -154,6 +187,14 @@ def prepare_refinement(config):
         fresh_s2p=s2p_facts,
         fresh_driver_pin="74",
         signal_net="ETH_TXD1",
+        stimulus_derivation={
+            "original_ui": original_ui,
+            "derived_ui": "20ns",
+            "ui_changed_in_new_netlist_only": original_ui == "5ns",
+            "original_pattern": original_stimulus["datalist"],
+            "original_netlist_sha256": config["original_netlist_sha256"],
+            "scope": "Stimulus-only derivative; extracted PCB S2P is unchanged",
+        },
     )
     verify_netlist(text, result)
     fd = os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -380,6 +421,7 @@ def run_case(desktop, config):
         "old_pin128_route_reused": False,
         "old_txd0_route_reused": False,
         "signal_net": "ETH_TXD1",
+        "stimulus_derivation": config.get("stimulus_derivation"),
         "requested": facts,
         "board_pass": False,
     }

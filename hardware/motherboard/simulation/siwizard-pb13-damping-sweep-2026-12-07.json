@@ -1,0 +1,1368 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "ACTUAL_FRESH_PIN74_TRANSIENT_CHARACTERIZATION",
+  "route": "U1.74/PB13 to U9.18; fresh extraction, not reused TXD0 data",
+  "cases": {
+    "p74b": {
+      "case": "p74b",
+      "sources": [
+        {
+          "file": "p74b-run-summary.json",
+          "bytes": 2321,
+          "sha256": "b92d52d2bb1d18e1079a2cf7d04c70059d93c9febedb13cbb5517386aba26104"
+        },
+        {
+          "file": "p74b.sp",
+          "bytes": 1724,
+          "sha256": "cf41553dab07065eaa77eed3259b0d15607783edbcb5122158a3e79125b1bd03"
+        },
+        {
+          "file": "p74a.sp",
+          "bytes": 1659,
+          "sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8"
+        },
+        {
+          "file": "p74a.s2p",
+          "bytes": 180696,
+          "sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8"
+        },
+        {
+          "file": "DV2_S0_V0.cir.log",
+          "bytes": 2753,
+          "sha256": "20c889c748a38aca0ab081ca8cd3b2472aad3da54dc4f5731fa6838ca0127813"
+        },
+        {
+          "file": "p74b-driver_pcb_pad.csv",
+          "bytes": 271799,
+          "sha256": "91ddf126cfe426aa3e23a654368bbcb26c810203e6b7dab9392f76c69e506f4b"
+        },
+        {
+          "file": "p74b-driver_before_resistor.csv",
+          "bytes": 271763,
+          "sha256": "7d0a52587a78912946a56441797cf25e0b75aa2ee3f68276af82b252d64e7df3"
+        },
+        {
+          "file": "p74b-receiver.csv",
+          "bytes": 272785,
+          "sha256": "2cad735594e79ffa705491ed536767cd293bd4de55bbf6099ef16ced5a3b170e"
+        }
+      ],
+      "network": {
+        "ports": [
+          "ETH_TXD1_18_LAN8742AI-CZ-TR_U9",
+          "ETH_TXD1_74_STM32H723ZGT6_U1"
+        ],
+        "frequency_points": 827,
+        "range_hz": [
+          0,
+          5000000000.0
+        ],
+        "normalization_ohm": 50,
+        "normalization_is_measured_trace_impedance": false,
+        "uniform_temperature_record": "20cel"
+      },
+      "native_solver": {
+        "simulation_succeeded": true,
+        "fit_passive": true,
+        "actual_maxstep_s": 5e-11,
+        "native_steps": 8122,
+        "fit_error_records": [
+          0.0047947
+        ],
+        "large_voltage_ratio_warning": true,
+        "netlist_thread_option_ignored": true,
+        "ibis_tab_warning": true
+      },
+      "fresh_netlist_sha256": "cf41553dab07065eaa77eed3259b0d15607783edbcb5122158a3e79125b1bd03",
+      "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+      "s2p_sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8",
+      "ideal_driver_series_resistance_ohm": 0,
+      "verified_ibis_bindings": [
+        {
+          "model": "io8_ft_hs_3v3",
+          "comp_name": "stm32h723_730_733_lqfp144",
+          "pin_name": "74",
+          "buffer_mode": "__output__",
+          "pkg_selector": "2",
+          "typ": "typ"
+        },
+        {
+          "model": "diosh8_pupd_3vo_3p3i",
+          "comp_name": "lan8742i",
+          "pin_name": "18",
+          "buffer_mode": "__input__",
+          "pkg_selector": "2",
+          "typ": "typ"
+        }
+      ],
+      "actual_logic_excitation": {
+        "component": "EYE_SOURCE",
+        "ui": "20ns",
+        "phase_delay": "1E-09",
+        "vlow": "0",
+        "vhigh": "1",
+        "trise": "1E-12",
+        "tfall": "1E-12",
+        "repeat_count": "5",
+        "datalist": "#10101010"
+      },
+      "stimulus_derivation": {
+        "original_ui": "5ns",
+        "derived_ui": "20ns",
+        "ui_changed_in_new_netlist_only": true,
+        "original_pattern": "#10101010",
+        "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+        "s2p_reextraction_required_for_stimulus_change": false,
+        "scope": "Original source and derived source independently hash-verified"
+      },
+      "waveforms": {
+        "driver_pcb_pad": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74b-driver_pcb_pad.csv",
+            "bytes": 271799,
+            "sha256": "91ddf126cfe426aa3e23a654368bbcb26c810203e6b7dab9392f76c69e506f4b"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(ETH_TXD1_74_STM32H723ZGT6_U1) [V]": {
+              "sample_min_v": -0.753599794943324,
+              "sample_max_v": 3.79939486169577,
+              "time_weighted_mean_v": 1.667810162623425,
+              "sample_overshoot_above_nominal_v": 0.49939486169576996,
+              "sample_undershoot_below_nominal_v": 0.753599794943324,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.260958498778589e-08,
+                8.260938132640417e-08,
+                1.2260932171419032e-07,
+                1.626093179060078e-07,
+                2.0260931854836945e-07,
+                2.4260931895475954e-07,
+                2.826093191641536e-07,
+                3.226093191446506e-07,
+                3.6260931914158887e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.260157861551594e-08,
+                6.260128370611889e-08,
+                1.0260117302787572e-07,
+                1.4260116165404435e-07,
+                1.8260116351704155e-07,
+                2.2260116345843843e-07,
+                2.626011634840843e-07,
+                3.026011634974871e-07,
+                3.4260116350991473e-07,
+                3.8260116345091797e-07
+              ],
+              "median_rising_crossing_interval_s": 3.999999998871764e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        },
+        "driver_before_resistor": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74b-driver_before_resistor.csv",
+            "bytes": 271763,
+            "sha256": "7d0a52587a78912946a56441797cf25e0b75aa2ee3f68276af82b252d64e7df3"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(n1) [V]": {
+              "sample_min_v": -0.753599794943324,
+              "sample_max_v": 3.79939486169577,
+              "time_weighted_mean_v": 1.667810162623425,
+              "sample_overshoot_above_nominal_v": 0.49939486169576996,
+              "sample_undershoot_below_nominal_v": 0.753599794943324,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.260958498778589e-08,
+                8.260938132640417e-08,
+                1.2260932171419032e-07,
+                1.626093179060078e-07,
+                2.0260931854836945e-07,
+                2.4260931895475954e-07,
+                2.826093191641536e-07,
+                3.226093191446506e-07,
+                3.6260931914158887e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.260157861551594e-08,
+                6.260128370611889e-08,
+                1.0260117302787572e-07,
+                1.4260116165404435e-07,
+                1.8260116351704155e-07,
+                2.2260116345843843e-07,
+                2.626011634840843e-07,
+                3.026011634974871e-07,
+                3.4260116350991473e-07,
+                3.8260116345091797e-07
+              ],
+              "median_rising_crossing_interval_s": 3.999999998871764e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        },
+        "receiver": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74b-receiver.csv",
+            "bytes": 272785,
+            "sha256": "2cad735594e79ffa705491ed536767cd293bd4de55bbf6099ef16ced5a3b170e"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(ETH_TXD1_18_LAN8742AI-CZ-TR_U9) [V]": {
+              "sample_min_v": -0.859708026560145,
+              "sample_max_v": 3.99883141311065,
+              "time_weighted_mean_v": 1.6679425309947542,
+              "sample_overshoot_above_nominal_v": 0.6988314131106503,
+              "sample_undershoot_below_nominal_v": 0.859708026560145,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.2627389290693743e-08,
+                8.262744795403749e-08,
+                1.2262746790408644e-07,
+                1.6262746946707392e-07,
+                2.0262746952895404e-07,
+                2.4262746948066465e-07,
+                2.826274694172588e-07,
+                3.22627469377325e-07,
+                3.6262746938041694e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.2639009750001225e-08,
+                6.26391200281101e-08,
+                1.0263915144235782e-07,
+                1.42639156060046e-07,
+                1.826391566211332e-07,
+                2.2263915680924747e-07,
+                2.626391567371933e-07,
+                3.026391566975716e-07,
+                3.426391566890502e-07,
+                3.8263915668751007e-07
+              ],
+              "median_rising_crossing_interval_s": 4.000000003248602e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        }
+      },
+      "first_rising_edge": {
+        "available": true,
+        "midpoint_s": 4.2627389290693743e-08,
+        "duration_10_90_s": 4.992984807334358e-10,
+        "thresholds_v": [
+          0.33,
+          1.65,
+          2.97
+        ],
+        "receiver_acceptance": false
+      },
+      "first_falling_edge": {
+        "available": true,
+        "midpoint_s": 2.2639009750001225e-08,
+        "duration_10_90_s": 4.842860872285131e-10,
+        "thresholds_v": [
+          0.33,
+          1.65,
+          2.97
+        ],
+        "receiver_acceptance": false
+      },
+      "probe_scope": {
+        "driver_pcb_pad": "U1.74 PCB pad, after any candidate resistor",
+        "driver_before_resistor": "n1 IBIS board-side output, before resistor",
+        "receiver": "U9.18 PCB input pad, not die-side voltage"
+      },
+      "board_pass": false
+    },
+    "p74r": {
+      "case": "p74r",
+      "sources": [
+        {
+          "file": "p74r-run-summary.json",
+          "bytes": 2322,
+          "sha256": "d609f0163296c4259b9491859cdc33a2fe93b9b9aae03f1a7c9a349d94dbbe3f"
+        },
+        {
+          "file": "p74r.sp",
+          "bytes": 1722,
+          "sha256": "31f1fe4e43230dbccba26e87998fb271a4b329b05da4788ae79161b416098808"
+        },
+        {
+          "file": "p74a.sp",
+          "bytes": 1659,
+          "sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8"
+        },
+        {
+          "file": "p74a.s2p",
+          "bytes": 180696,
+          "sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8"
+        },
+        {
+          "file": "DV2_S0_V0.cir.log",
+          "bytes": 2806,
+          "sha256": "b62019905acfbb74ba774e14cff6bf209628b631109f355d0ed9f3399f6384f0"
+        },
+        {
+          "file": "p74r-driver_pcb_pad.csv",
+          "bytes": 275765,
+          "sha256": "a2fd22fe13556126cd82f9130e587db90af96744121cd8992245240d755b9d57"
+        },
+        {
+          "file": "p74r-driver_before_resistor.csv",
+          "bytes": 275430,
+          "sha256": "beddcca2af65445535bddbe4effc2e0ace4ff6ae5954655d03245a0e53803f89"
+        },
+        {
+          "file": "p74r-receiver.csv",
+          "bytes": 276870,
+          "sha256": "556435edff98306c8c69ff8e233841edddd58457c4d3558f089f5a38536af6e3"
+        }
+      ],
+      "network": {
+        "ports": [
+          "ETH_TXD1_18_LAN8742AI-CZ-TR_U9",
+          "ETH_TXD1_74_STM32H723ZGT6_U1"
+        ],
+        "frequency_points": 827,
+        "range_hz": [
+          0,
+          5000000000.0
+        ],
+        "normalization_ohm": 50,
+        "normalization_is_measured_trace_impedance": false,
+        "uniform_temperature_record": "20cel"
+      },
+      "native_solver": {
+        "simulation_succeeded": true,
+        "fit_passive": true,
+        "actual_maxstep_s": 5e-11,
+        "native_steps": 8122,
+        "fit_error_records": [
+          0.0047947
+        ],
+        "large_voltage_ratio_warning": true,
+        "netlist_thread_option_ignored": true,
+        "ibis_tab_warning": true
+      },
+      "fresh_netlist_sha256": "31f1fe4e43230dbccba26e87998fb271a4b329b05da4788ae79161b416098808",
+      "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+      "s2p_sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8",
+      "ideal_driver_series_resistance_ohm": 33,
+      "verified_ibis_bindings": [
+        {
+          "model": "io8_ft_hs_3v3",
+          "comp_name": "stm32h723_730_733_lqfp144",
+          "pin_name": "74",
+          "buffer_mode": "__output__",
+          "pkg_selector": "2",
+          "typ": "typ"
+        },
+        {
+          "model": "diosh8_pupd_3vo_3p3i",
+          "comp_name": "lan8742i",
+          "pin_name": "18",
+          "buffer_mode": "__input__",
+          "pkg_selector": "2",
+          "typ": "typ"
+        }
+      ],
+      "actual_logic_excitation": {
+        "component": "EYE_SOURCE",
+        "ui": "20ns",
+        "phase_delay": "1E-09",
+        "vlow": "0",
+        "vhigh": "1",
+        "trise": "1E-12",
+        "tfall": "1E-12",
+        "repeat_count": "5",
+        "datalist": "#10101010"
+      },
+      "stimulus_derivation": {
+        "original_ui": "5ns",
+        "derived_ui": "20ns",
+        "ui_changed_in_new_netlist_only": true,
+        "original_pattern": "#10101010",
+        "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+        "s2p_reextraction_required_for_stimulus_change": false,
+        "scope": "Original source and derived source independently hash-verified"
+      },
+      "waveforms": {
+        "driver_pcb_pad": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74r-driver_pcb_pad.csv",
+            "bytes": 275765,
+            "sha256": "a2fd22fe13556126cd82f9130e587db90af96744121cd8992245240d755b9d57"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(ETH_TXD1_74_STM32H723ZGT6_U1) [V]": {
+              "sample_min_v": -0.347321626700511,
+              "sample_max_v": 3.48235266362838,
+              "time_weighted_mean_v": 1.6685975767011354,
+              "sample_overshoot_above_nominal_v": 0.1823526636283801,
+              "sample_undershoot_below_nominal_v": 0.347321626700511,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.26950613221366e-08,
+                8.269505301059802e-08,
+                1.2269504918440386e-07,
+                1.6269505004895799e-07,
+                2.0269505021278206e-07,
+                2.4269505023266615e-07,
+                2.8269505019489355e-07,
+                3.2269505016993253e-07,
+                3.6269505017352976e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.2677894736602508e-08,
+                6.267785302280392e-08,
+                1.0267786019011558e-07,
+                1.4267785791399007e-07,
+                1.8267785730920485e-07,
+                2.2267785736057037e-07,
+                2.626778574299001e-07,
+                3.026778574992742e-07,
+                3.4267785751640576e-07,
+                3.8267785750538495e-07
+              ],
+              "median_rising_crossing_interval_s": 3.999999998931811e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        },
+        "driver_before_resistor": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74r-driver_before_resistor.csv",
+            "bytes": 275430,
+            "sha256": "beddcca2af65445535bddbe4effc2e0ace4ff6ae5954655d03245a0e53803f89"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(n1) [V]": {
+              "sample_min_v": -0.402759445126238,
+              "sample_max_v": 3.51461140068186,
+              "time_weighted_mean_v": 1.6675085200262907,
+              "sample_overshoot_above_nominal_v": 0.21461140068186024,
+              "sample_undershoot_below_nominal_v": 0.402759445126238,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.254529795563305e-08,
+                8.25452913571277e-08,
+                1.2254529580749983e-07,
+                1.625452964904879e-07,
+                2.025452967559444e-07,
+                2.4254529670852315e-07,
+                2.825452966713057e-07,
+                3.225452966711298e-07,
+                3.625452966886543e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.2545457482669193e-08,
+                6.254546903357508e-08,
+                1.0254546610202346e-07,
+                1.4254546554907188e-07,
+                1.8254546544439064e-07,
+                2.2254546547992347e-07,
+                2.625454655775746e-07,
+                3.025454656059427e-07,
+                3.425454656058793e-07,
+                3.8254546559883086e-07
+              ],
+              "median_rising_crossing_interval_s": 4.000000000867432e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        },
+        "receiver": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74r-receiver.csv",
+            "bytes": 276870,
+            "sha256": "556435edff98306c8c69ff8e233841edddd58457c4d3558f089f5a38536af6e3"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(ETH_TXD1_18_LAN8742AI-CZ-TR_U9) [V]": {
+              "sample_min_v": -0.47746588030991,
+              "sample_max_v": 3.55644429724296,
+              "time_weighted_mean_v": 1.6687271540352362,
+              "sample_overshoot_above_nominal_v": 0.25644429724296014,
+              "sample_undershoot_below_nominal_v": 0.47746588030991,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.269379061903675e-08,
+                8.269379485585484e-08,
+                1.22693795661822e-07,
+                1.6269379538884663e-07,
+                2.0269379520931028e-07,
+                2.426937952073849e-07,
+                2.826937952490625e-07,
+                3.2269379524427614e-07,
+                3.626937952272002e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.269852965894818e-08,
+                6.269853477152952e-08,
+                1.0269853422535782e-07,
+                1.4269853510793638e-07,
+                1.826985355548563e-07,
+                2.226985356363354e-07,
+                2.6269853558121815e-07,
+                3.026985355443991e-07,
+                3.4269853554962814e-07,
+                3.826985355546772e-07
+              ],
+              "median_rising_crossing_interval_s": 3.999999999664412e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        }
+      },
+      "first_rising_edge": {
+        "available": true,
+        "midpoint_s": 4.269379061903675e-08,
+        "duration_10_90_s": 6.207918968241766e-10,
+        "thresholds_v": [
+          0.33,
+          1.65,
+          2.97
+        ],
+        "receiver_acceptance": false
+      },
+      "first_falling_edge": {
+        "available": true,
+        "midpoint_s": 2.269852965894818e-08,
+        "duration_10_90_s": 5.629602171794399e-10,
+        "thresholds_v": [
+          0.33,
+          1.65,
+          2.97
+        ],
+        "receiver_acceptance": false
+      },
+      "probe_scope": {
+        "driver_pcb_pad": "U1.74 PCB pad, after any candidate resistor",
+        "driver_before_resistor": "n1 IBIS board-side output, before resistor",
+        "receiver": "U9.18 PCB input pad, not die-side voltage"
+      },
+      "board_pass": false
+    },
+    "p74s": {
+      "case": "p74s",
+      "sources": [
+        {
+          "file": "p74s-run-summary.json",
+          "bytes": 2322,
+          "sha256": "c577522a9bd86616549f015e8cfcaee46bfd01e93f33a143563852364ca500ba"
+        },
+        {
+          "file": "p74s.sp",
+          "bytes": 1722,
+          "sha256": "ec84375f0c491977cc5fb61796fc5c03f8023dd5da3e9dc91e96315b4bea0fbb"
+        },
+        {
+          "file": "p74a.sp",
+          "bytes": 1659,
+          "sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8"
+        },
+        {
+          "file": "p74a.s2p",
+          "bytes": 180696,
+          "sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8"
+        },
+        {
+          "file": "DV2_S0_V0.cir.log",
+          "bytes": 2805,
+          "sha256": "8b2a990c04457dbc8ed3951134065f2741fc31beffc2914cee65fd9de081a452"
+        },
+        {
+          "file": "p74s-driver_pcb_pad.csv",
+          "bytes": 275905,
+          "sha256": "a6b8b6c718b3d6f17afe94b92cc162356c5fd74dc5643e7dd9c85743ecc7bf7d"
+        },
+        {
+          "file": "p74s-driver_before_resistor.csv",
+          "bytes": 276043,
+          "sha256": "63154813a33ff38fb015a7f12d54c941d70fd512026fe28dc35dac7289998d13"
+        },
+        {
+          "file": "p74s-receiver.csv",
+          "bytes": 277143,
+          "sha256": "7a764d746bb70656fb672699481976ca7ff228eba8279491567daf76e1a72e70"
+        }
+      ],
+      "network": {
+        "ports": [
+          "ETH_TXD1_18_LAN8742AI-CZ-TR_U9",
+          "ETH_TXD1_74_STM32H723ZGT6_U1"
+        ],
+        "frequency_points": 827,
+        "range_hz": [
+          0,
+          5000000000.0
+        ],
+        "normalization_ohm": 50,
+        "normalization_is_measured_trace_impedance": false,
+        "uniform_temperature_record": "20cel"
+      },
+      "native_solver": {
+        "simulation_succeeded": true,
+        "fit_passive": true,
+        "actual_maxstep_s": 5e-11,
+        "native_steps": 8122,
+        "fit_error_records": [
+          0.0047947
+        ],
+        "large_voltage_ratio_warning": true,
+        "netlist_thread_option_ignored": true,
+        "ibis_tab_warning": true
+      },
+      "fresh_netlist_sha256": "ec84375f0c491977cc5fb61796fc5c03f8023dd5da3e9dc91e96315b4bea0fbb",
+      "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+      "s2p_sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8",
+      "ideal_driver_series_resistance_ohm": 47,
+      "verified_ibis_bindings": [
+        {
+          "model": "io8_ft_hs_3v3",
+          "comp_name": "stm32h723_730_733_lqfp144",
+          "pin_name": "74",
+          "buffer_mode": "__output__",
+          "pkg_selector": "2",
+          "typ": "typ"
+        },
+        {
+          "model": "diosh8_pupd_3vo_3p3i",
+          "comp_name": "lan8742i",
+          "pin_name": "18",
+          "buffer_mode": "__input__",
+          "pkg_selector": "2",
+          "typ": "typ"
+        }
+      ],
+      "actual_logic_excitation": {
+        "component": "EYE_SOURCE",
+        "ui": "20ns",
+        "phase_delay": "1E-09",
+        "vlow": "0",
+        "vhigh": "1",
+        "trise": "1E-12",
+        "tfall": "1E-12",
+        "repeat_count": "5",
+        "datalist": "#10101010"
+      },
+      "stimulus_derivation": {
+        "original_ui": "5ns",
+        "derived_ui": "20ns",
+        "ui_changed_in_new_netlist_only": true,
+        "original_pattern": "#10101010",
+        "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+        "s2p_reextraction_required_for_stimulus_change": false,
+        "scope": "Original source and derived source independently hash-verified"
+      },
+      "waveforms": {
+        "driver_pcb_pad": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74s-driver_pcb_pad.csv",
+            "bytes": 275905,
+            "sha256": "a6b8b6c718b3d6f17afe94b92cc162356c5fd74dc5643e7dd9c85743ecc7bf7d"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(ETH_TXD1_74_STM32H723ZGT6_U1) [V]": {
+              "sample_min_v": -0.201100373917292,
+              "sample_max_v": 3.39425346131738,
+              "time_weighted_mean_v": 1.6691810736526889,
+              "sample_overshoot_above_nominal_v": 0.09425346131738,
+              "sample_undershoot_below_nominal_v": 0.201100373917292,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.272848911916931e-08,
+                8.272848001348951e-08,
+                1.2272847382837997e-07,
+                1.627284737617784e-07,
+                2.027284740896042e-07,
+                2.427284741705832e-07,
+                2.8272847416410614e-07,
+                3.227284741463028e-07,
+                3.627284741446924e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.2712163067876612e-08,
+                6.27121395324106e-08,
+                1.0271214779535126e-07,
+                1.4271214638756552e-07,
+                1.8271214567032157e-07,
+                2.2271214556968385e-07,
+                2.627121455880875e-07,
+                3.027121456365589e-07,
+                3.427121456651388e-07,
+                3.827121456593408e-07
+              ],
+              "median_rising_crossing_interval_s": 3.999999998785981e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        },
+        "driver_before_resistor": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74s-driver_before_resistor.csv",
+            "bytes": 276043,
+            "sha256": "63154813a33ff38fb015a7f12d54c941d70fd512026fe28dc35dac7289998d13"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(n1) [V]": {
+              "sample_min_v": -0.292298950503028,
+              "sample_max_v": 3.4493565884919,
+              "time_weighted_mean_v": 1.6676551633017995,
+              "sample_overshoot_above_nominal_v": 0.14935658849190014,
+              "sample_undershoot_below_nominal_v": 0.292298950503028,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.2525007728209886e-08,
+                8.252500003985394e-08,
+                1.2252500381934212e-07,
+                1.625250051053621e-07,
+                2.025250053621669e-07,
+                2.425250053256745e-07,
+                2.8252500530643065e-07,
+                3.225250053068059e-07,
+                3.6252500532017193e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.252939465309261e-08,
+                6.252943092900317e-08,
+                1.0252942721765861e-07,
+                1.4252942704108468e-07,
+                1.82529426848424e-07,
+                2.2252942687247075e-07,
+                2.6252942695455117e-07,
+                3.025294269794539e-07,
+                3.4252942698216416e-07,
+                3.825294269760924e-07
+              ],
+              "median_rising_crossing_interval_s": 4.000000000687064e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        },
+        "receiver": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74s-receiver.csv",
+            "bytes": 277143,
+            "sha256": "7a764d746bb70656fb672699481976ca7ff228eba8279491567daf76e1a72e70"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(ETH_TXD1_18_LAN8742AI-CZ-TR_U9) [V]": {
+              "sample_min_v": -0.261199825329657,
+              "sample_max_v": 3.4314535178192,
+              "time_weighted_mean_v": 1.6693089705183517,
+              "sample_overshoot_above_nominal_v": 0.1314535178192,
+              "sample_undershoot_below_nominal_v": 0.261199825329657,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.2722388693136724e-08,
+                8.272239375527172e-08,
+                1.2272239543628926e-07,
+                1.6272239537601293e-07,
+                2.0272239515493483e-07,
+                2.4272239511341623e-07,
+                2.8272239515162825e-07,
+                3.227223951559678e-07,
+                3.627223951376717e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.2722916863590755e-08,
+                6.27229216163661e-08,
+                1.0272292071407126e-07,
+                1.4272292163787603e-07,
+                1.8272292217729919e-07,
+                2.227229223340519e-07,
+                2.6272292230348965e-07,
+                3.0272292226045613e-07,
+                3.427229222581615e-07,
+                3.827229222635987e-07
+              ],
+              "median_rising_crossing_interval_s": 3.999999999302173e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        }
+      },
+      "first_rising_edge": {
+        "available": true,
+        "midpoint_s": 4.2722388693136724e-08,
+        "duration_10_90_s": 6.880251826718242e-10,
+        "thresholds_v": [
+          0.33,
+          1.65,
+          2.97
+        ],
+        "receiver_acceptance": false
+      },
+      "first_falling_edge": {
+        "available": true,
+        "midpoint_s": 2.2722916863590755e-08,
+        "duration_10_90_s": 6.142128210399772e-10,
+        "thresholds_v": [
+          0.33,
+          1.65,
+          2.97
+        ],
+        "receiver_acceptance": false
+      },
+      "probe_scope": {
+        "driver_pcb_pad": "U1.74 PCB pad, after any candidate resistor",
+        "driver_before_resistor": "n1 IBIS board-side output, before resistor",
+        "receiver": "U9.18 PCB input pad, not die-side voltage"
+      },
+      "board_pass": false
+    },
+    "p74t": {
+      "case": "p74t",
+      "sources": [
+        {
+          "file": "p74t-run-summary.json",
+          "bytes": 2322,
+          "sha256": "6a4f7c011e9a1973e65b74ba243047650ae37f6964296c7bc7a0d19c6e60e21e"
+        },
+        {
+          "file": "p74t.sp",
+          "bytes": 1722,
+          "sha256": "699444784cc5cb043c5549047155ea40adf3eaf0c2c02d7ce3614fe11f58cbde"
+        },
+        {
+          "file": "p74a.sp",
+          "bytes": 1659,
+          "sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8"
+        },
+        {
+          "file": "p74a.s2p",
+          "bytes": 180696,
+          "sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8"
+        },
+        {
+          "file": "DV2_S0_V0.cir.log",
+          "bytes": 2806,
+          "sha256": "722fa59d42e7be2e8953c30250353f7ffc5819b3cd272a1f180e1b15c59a4fef"
+        },
+        {
+          "file": "p74t-driver_pcb_pad.csv",
+          "bytes": 275927,
+          "sha256": "e4ee8c7903ee83dcda873640df4e8cab44ef439c74f694c440c0e540ff363600"
+        },
+        {
+          "file": "p74t-driver_before_resistor.csv",
+          "bytes": 275859,
+          "sha256": "339c186ebfcfffa0137fdd30c6e4377b6ab7a408ce68892e3db7e8087ce4f435"
+        },
+        {
+          "file": "p74t-receiver.csv",
+          "bytes": 277379,
+          "sha256": "e2b64227e37cf28525d2f3e9b98484ea56cfb0135ae8ca918bed8bf80b8aa768"
+        }
+      ],
+      "network": {
+        "ports": [
+          "ETH_TXD1_18_LAN8742AI-CZ-TR_U9",
+          "ETH_TXD1_74_STM32H723ZGT6_U1"
+        ],
+        "frequency_points": 827,
+        "range_hz": [
+          0,
+          5000000000.0
+        ],
+        "normalization_ohm": 50,
+        "normalization_is_measured_trace_impedance": false,
+        "uniform_temperature_record": "20cel"
+      },
+      "native_solver": {
+        "simulation_succeeded": true,
+        "fit_passive": true,
+        "actual_maxstep_s": 5e-11,
+        "native_steps": 8122,
+        "fit_error_records": [
+          0.0047947
+        ],
+        "large_voltage_ratio_warning": true,
+        "netlist_thread_option_ignored": true,
+        "ibis_tab_warning": true
+      },
+      "fresh_netlist_sha256": "699444784cc5cb043c5549047155ea40adf3eaf0c2c02d7ce3614fe11f58cbde",
+      "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+      "s2p_sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8",
+      "ideal_driver_series_resistance_ohm": 68,
+      "verified_ibis_bindings": [
+        {
+          "model": "io8_ft_hs_3v3",
+          "comp_name": "stm32h723_730_733_lqfp144",
+          "pin_name": "74",
+          "buffer_mode": "__output__",
+          "pkg_selector": "2",
+          "typ": "typ"
+        },
+        {
+          "model": "diosh8_pupd_3vo_3p3i",
+          "comp_name": "lan8742i",
+          "pin_name": "18",
+          "buffer_mode": "__input__",
+          "pkg_selector": "2",
+          "typ": "typ"
+        }
+      ],
+      "actual_logic_excitation": {
+        "component": "EYE_SOURCE",
+        "ui": "20ns",
+        "phase_delay": "1E-09",
+        "vlow": "0",
+        "vhigh": "1",
+        "trise": "1E-12",
+        "tfall": "1E-12",
+        "repeat_count": "5",
+        "datalist": "#10101010"
+      },
+      "stimulus_derivation": {
+        "original_ui": "5ns",
+        "derived_ui": "20ns",
+        "ui_changed_in_new_netlist_only": true,
+        "original_pattern": "#10101010",
+        "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+        "s2p_reextraction_required_for_stimulus_change": false,
+        "scope": "Original source and derived source independently hash-verified"
+      },
+      "waveforms": {
+        "driver_pcb_pad": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74t-driver_pcb_pad.csv",
+            "bytes": 275927,
+            "sha256": "e4ee8c7903ee83dcda873640df4e8cab44ef439c74f694c440c0e540ff363600"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(ETH_TXD1_74_STM32H723ZGT6_U1) [V]": {
+              "sample_min_v": -0.0455316080387318,
+              "sample_max_v": 3.31223918442446,
+              "time_weighted_mean_v": 1.6700499540693379,
+              "sample_overshoot_above_nominal_v": 0.012239184424460259,
+              "sample_undershoot_below_nominal_v": 0.0455316080387318,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.277684905735389e-08,
+                8.277684325334287e-08,
+                1.227768356434963e-07,
+                1.6277683553342055e-07,
+                2.027768360069446e-07,
+                2.4277683609674076e-07,
+                2.8277683612402395e-07,
+                3.2277683611089254e-07,
+                3.6277683609735054e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.276502646995992e-08,
+                6.276503549562356e-08,
+                1.0276503840299677e-07,
+                1.4276503770565047e-07,
+                1.827650368546094e-07,
+                2.2276503653362895e-07,
+                2.6276503644748815e-07,
+                3.027650364527782e-07,
+                3.427650364877144e-07,
+                3.8276503649200197e-07
+              ],
+              "median_rising_crossing_interval_s": 3.9999999986663295e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        },
+        "driver_before_resistor": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74t-driver_before_resistor.csv",
+            "bytes": 275859,
+            "sha256": "339c186ebfcfffa0137fdd30c6e4377b6ab7a408ce68892e3db7e8087ce4f435"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(n1) [V]": {
+              "sample_min_v": -0.177061149261334,
+              "sample_max_v": 3.3826875352814,
+              "time_weighted_mean_v": 1.6678482405485595,
+              "sample_overshoot_above_nominal_v": 0.08268753528140005,
+              "sample_undershoot_below_nominal_v": 0.177061149261334,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.2501589726112645e-08,
+                8.250157902591292e-08,
+                1.2250158053188098e-07,
+                1.6250158132552468e-07,
+                2.0250158153751248e-07,
+                2.425015814949387e-07,
+                2.825015814792906e-07,
+                3.225015814755889e-07,
+                3.625015814821093e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.251058718974753e-08,
+                6.251061851426204e-08,
+                1.0251061447111049e-07,
+                1.4251061490484493e-07,
+                1.8251061478204957e-07,
+                2.2251061477055027e-07,
+                2.6251061483361556e-07,
+                3.0251061484673826e-07,
+                3.425106148478068e-07,
+                3.8251061484039566e-07
+              ],
+              "median_rising_crossing_interval_s": 4.0000000001409345e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        },
+        "receiver": {
+          "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+          "source": {
+            "file": "p74t-receiver.csv",
+            "bytes": 277379,
+            "sha256": "e2b64227e37cf28525d2f3e9b98484ea56cfb0135ae8ca918bed8bf80b8aa768"
+          },
+          "explicit_units": {
+            "time": "ns",
+            "voltage": "V"
+          },
+          "selected_samples": 8123,
+          "actual_time_window_s": [
+            0.0,
+            4.0000000000000003e-07
+          ],
+          "nominal_reference_levels_v": [
+            0,
+            3.3
+          ],
+          "columns": {
+            "V(ETH_TXD1_18_LAN8742AI-CZ-TR_U9) [V]": {
+              "sample_min_v": -0.0584312497469292,
+              "sample_max_v": 3.31934812616152,
+              "time_weighted_mean_v": 1.6701797775974323,
+              "sample_overshoot_above_nominal_v": 0.019348126161520263,
+              "sample_undershoot_below_nominal_v": 0.0584312497469292,
+              "diagnostic_midpoint_v": 1.65,
+              "rising_midpoint_crossings_s": [
+                4.276648340212223e-08,
+                8.276648654126195e-08,
+                1.2276648955313904e-07,
+                1.6276648985403054e-07,
+                2.027664896441949e-07,
+                2.4276648955814444e-07,
+                2.8276648958520877e-07,
+                3.227664896064825e-07,
+                3.627664895954366e-07
+              ],
+              "falling_midpoint_crossings_s": [
+                2.2759686188284495e-08,
+                6.275969062289963e-08,
+                1.027596899333557e-07,
+                1.4275969057384571e-07,
+                1.8275969110918426e-07,
+                2.227596913628849e-07,
+                2.6275969139094387e-07,
+                3.027596913543033e-07,
+                3.427596913438913e-07,
+                3.8275969134935473e-07
+              ],
+              "median_rising_crossing_interval_s": 4.000000002416904e-08
+            }
+          },
+          "limitations": [
+            "Column names are caller-selected; no automatic circuit-node or buffer binding",
+            "Extrema are sampled values, not guaranteed continuous-time peaks",
+            "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+            "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+          ],
+          "board_pass": false
+        }
+      },
+      "first_rising_edge": {
+        "available": true,
+        "midpoint_s": 4.276648340212223e-08,
+        "duration_10_90_s": 8.158844076684821e-10,
+        "thresholds_v": [
+          0.33,
+          1.65,
+          2.97
+        ],
+        "receiver_acceptance": false
+      },
+      "first_falling_edge": {
+        "available": true,
+        "midpoint_s": 2.2759686188284495e-08,
+        "duration_10_90_s": 7.21428350321896e-10,
+        "thresholds_v": [
+          0.33,
+          1.65,
+          2.97
+        ],
+        "receiver_acceptance": false
+      },
+      "probe_scope": {
+        "driver_pcb_pad": "U1.74 PCB pad, after any candidate resistor",
+        "driver_before_resistor": "n1 IBIS board-side output, before resistor",
+        "receiver": "U9.18 PCB input pad, not die-side voltage"
+      },
+      "board_pass": false
+    }
+  },
+  "new_route_33ohm_candidate_included": true,
+  "included_resistor_candidates": [
+    "p74r",
+    "p74s",
+    "p74t"
+  ],
+  "comparisons": {},
+  "per_pin_package_facts": {
+    "driver_u1_pin74": {
+      "r_ohm": 0.1824,
+      "l_h": 9.1e-09,
+      "c_f": 2.438e-13
+    },
+    "receiver_u9_pin18": {
+      "r_ohm": 0.14542,
+      "l_h": 1.26e-09,
+      "c_f": 2.3e-13
+    },
+    "source": "Previously audited official vendor IBIS per-pin metadata",
+    "package_inclusion": "Exactly one per-pin package selected for each buffer"
+  },
+  "limitations": [
+    "Sampled extrema and nominal 0/3.3 V crossings are diagnostics, not receiver voltage or timing acceptance.",
+    "A single 50 ps timestep setting is not a convergence study of the new route.",
+    "The typical high-speed buffer model is a diagnostic assumption; firmware slew and corners remain unmatched.",
+    "Preliminary Dk/Df=0, omitted physical mask and ideal buffer supplies limit physical fidelity.",
+    "The optional resistor candidates are ideal inserted circuit resistors, not an approved PCB value or footprint.",
+    "No all-net, Ethernet MDI/link/frame/BER/eye-mask or whole-board pass."
+  ],
+  "board_pass": false,
+  "plot": "plots/siwizard-pb13-damping-sweep-2026-12-07.png",
+  "vector_plot": "plots/siwizard-pb13-damping-sweep-2026-12-07.svg",
+  "metric_helper": "../../../tools/siwave/analyze_pb13_siwizard.py",
+  "native_project": "runs/d1798068c5bb79/p.siw",
+  "source_raw_odb_sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208",
+  "source_qualified_compat_odb_sha256": "b4de2fb1299f578cfbc070ba3f7ce140d15c6cffde51159fdc22792603a0cc7e",
+  "case_scope": "TXD1 only; independent receiver voltage diagnostics, not coherent RMII frame/setup-hold validation",
+  "raw_download_archive": {
+    "file": "arc-pb13-sweep-2026-12-07-1830.zip",
+    "bytes": 1065691,
+    "sha256": "cbe402ed82a948b72e092158e31287c2e839a48ae00bc746b9ee5809dc36b4de",
+    "extracted_file_count": 30,
+    "all_extracted_files_match_archive_bytes": true
+  }
+}
