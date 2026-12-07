@@ -285,22 +285,44 @@ def parse_touchstone(text, port_count=8):
 
 def remove_passive_behavior(doc):
     active = list(doc.ScrGetActiveComponentList("RLC"))
-    removed = []
+    identifiers = []
     for value in active:
         require(
             isinstance(value, type("")) or type(value).__name__ in ("unicode", "String"),
             "Unexpected native active-RLC list format",
         )
-        name = str(value)
+        display = str(value)
+        fields = display.rsplit(None, 1)
+        require(
+            len(fields) == 2 and fields[0].strip(),
+            "Native passive display entry has no part/reference separator: " + display,
+        )
+        name = fields[1]
+        require(
+            re.match(r"^[A-Za-z][A-Za-z0-9]*(?:_[0-9]+)?$", name) is not None,
+            "Unsupported native passive reference format: " + display,
+        )
+        identifiers.append((display, name))
+    names = [name for _, name in identifiers]
+    require(len(names) == len(set(names)), "Ambiguous duplicate native passive reference")
+    removed = []
+    for display, name in identifiers:
         results = [
             integer_code(doc.ScrActivateCktElem(name, kind, False))
             for kind in ("cap", "ind", "res")
         ]
         require(
             results.count(0) == 1 and all(code in (0, 3) for code in results),
-            "Could not unambiguously deactivate imported passive: " + name,
+            "Could not unambiguously deactivate imported passive: " + display,
         )
-        removed.append(name)
+        removed.append(
+            {
+                "display_entry": display,
+                "native_reference": name,
+                "element_type": ("cap", "ind", "res")[results.index(0)],
+                "return_codes": dict(zip(("cap", "ind", "res"), results)),
+            }
+        )
     require(
         not list(doc.ScrGetActiveComponentList("RLC")), "Imported passive models remain active"
     )

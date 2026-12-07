@@ -216,9 +216,17 @@ class NativeDoc:
 
     def ScrActivateCktElem(self, name, kind, enabled):
         self.mutation("deactivate")
-        if kind == "res":
-            self.active_rlc.remove(name)
-            return 0
+        assert not enabled
+        for display in self.active_rlc:
+            ref = display.rsplit(None, 1)[-1]
+            expected = (
+                "cap"
+                if ref.startswith("C")
+                else ("ind" if ref.startswith(("U10_", "L")) else "res")
+            )
+            if name == ref and kind == expected:
+                self.active_rlc.remove(display)
+                return 0
         return 3
 
     def ScrAddMaterial(self, kind, name, dk, df):
@@ -522,12 +530,56 @@ class ReferenceWorkflowTests(unittest.TestCase):
                 gui.ok_bool(value)
 
     def test_imported_passive_behavior_deactivated_in_copy(self):
-        self.doc.active_rlc = ["R1"]
+        self.doc.active_rlc = ["SYNTHETIC_RESISTOR R1"]
         summary = self.execute()
-        self.assertEqual(summary["deactivated_imported_rlc"], ["R1"])
+        self.assertEqual(
+            summary["deactivated_imported_rlc"],
+            [
+                {
+                    "display_entry": "SYNTHETIC_RESISTOR R1",
+                    "native_reference": "R1",
+                    "element_type": "res",
+                    "return_codes": {"cap": 3, "ind": 3, "res": 0},
+                }
+            ],
+        )
         self.assertLess(
             self.doc.mutations.index("save_as"), self.doc.mutations.index("deactivate")
         )
+
+    def test_real_full_display_capacitor_uses_reference_only(self):
+        self.doc.active_rlc = ["CGA3E2C0G1H120J070N C1"]
+        summary = self.execute()
+        removed = summary["deactivated_imported_rlc"][0]
+        self.assertEqual(removed["display_entry"], "CGA3E2C0G1H120J070N C1")
+        self.assertEqual(removed["native_reference"], "C1")
+        self.assertEqual(removed["element_type"], "cap")
+        self.assertEqual(removed["return_codes"], {"cap": 0, "ind": 3, "res": 3})
+
+    def test_split_transformer_inductor_references_preserved(self):
+        self.doc.active_rlc = ["KMS-1102NL U10_%d" % i for i in range(8)]
+        summary = self.execute()
+        removed = summary["deactivated_imported_rlc"]
+        self.assertEqual(
+            [x["native_reference"] for x in removed], ["U10_%d" % i for i in range(8)]
+        )
+        self.assertEqual([x["element_type"] for x in removed], ["ind"] * 8)
+
+    def test_duplicate_passive_reference_rejected_before_deactivation(self):
+        self.doc.active_rlc = ["PART_A C1", "PART_B C1"]
+        with self.assertRaisesRegex(RuntimeError, "duplicate native passive"):
+            self.execute()
+        self.assertNotIn("deactivate", self.doc.mutations)
+        self.assertNotIn("solve", self.doc.mutations)
+
+    def test_malformed_passive_display_rejected_before_deactivation(self):
+        for display in ("C1", "PART C1/OTHER", "PART _0"):
+            with self.subTest(display=display):
+                doc = NativeDoc(self.fs)
+                doc.active_rlc = [display]
+                with self.assertRaises(RuntimeError):
+                    gui.remove_passive_behavior(doc)
+                self.assertEqual(doc.mutations, [])
 
     def test_power_ground_and_solver_options_pinned_only_in_derivative(self):
         summary = self.execute()
