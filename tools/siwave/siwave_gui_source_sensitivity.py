@@ -267,8 +267,9 @@ def prepare(app, fs, make_text, stamp, h):
             "basis": "Declared completed 3 A case; selection restored only in new derivative",
         }
         checkpoint("DERIVATIVE_SELECTION_VERIFIED")
-        h["ok_zero"](doc.ScrActivateCktElem(OLD_SOURCE, "vsource", False))
+        # Native ground-reference lookup requires the source to remain active.
         h["ok_bool"](doc.ScrSetIdealGroundNodeInDcSimulation(OLD_SOURCE, 0))
+        h["ok_zero"](doc.ScrActivateCktElem(OLD_SOURCE, "vsource", False))
         summary["new_voltage_source"] = h["place_source"](
             doc, NEW_SOURCE, 5, "vsource", positive, negative, 0.0, 3.3, make_text
         )

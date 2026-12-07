@@ -17,6 +17,7 @@ class SensitivityDoc(RailDoc):
         super().__init__(fs)
         self.placements = []
         self.ground_nodes = {}
+        self.operation_events = []
         self.corrupt_baseline = False
         with contextlib.redirect_stdout(io.StringIO()):
             prior = rail.prepare(self, fs, TextBuilder, STAMP)
@@ -46,6 +47,7 @@ class SensitivityDoc(RailDoc):
         self.mutations.clear()
         self.placements = []
         self.corrupt_baseline = False
+        self.operation_events = []
 
     def ScrGetPinsOnNet(self, net, part, ref, pins, parts, refs):
         if ref != "U29":
@@ -78,6 +80,7 @@ class SensitivityDoc(RailDoc):
 
     def ScrActivateCktElem(self, name, kind, enabled):
         assert (name, kind, enabled) == (move.OLD_SOURCE, "vsource", False)
+        self.operation_events.append(("deactivate", name, enabled))
         self.mutation("deactivate_old_vrm")
         self.active_excitations["Voltage Sources"] = []
         return 0
@@ -87,8 +90,18 @@ class SensitivityDoc(RailDoc):
         return super().ScrPlaceCircuitElement(*args)
 
     def ScrSetIdealGroundNodeInDcSimulation(self, source, terminal):
-        self.ground_nodes[source] = terminal
-        return self.native_results.get("ideal_ground", True)
+        active = any(
+            source == entry.rsplit(None, 1)[-1]
+            for category in ("Voltage Sources", "Current Sources")
+            for entry in self.active_excitations.get(category, [])
+        )
+        self.operation_events.append(("ground", source, terminal, active))
+        if not active:
+            return False
+        success = self.native_results.get("ideal_ground", True)
+        if success:
+            self.ground_nodes[source] = terminal
+        return success
 
     def Save(self):
         if self.corrupt_baseline:
@@ -256,6 +269,22 @@ class SourceSensitivityTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.execute()
         self.assertEqual(self.summary()["status"], "FAILED")
+        self.assertEqual(rail.active_refs(self.doc, "Voltage Sources"), [move.OLD_SOURCE])
+        self.assertEqual(self.doc.ground_nodes[move.OLD_SOURCE], 1)
+        self.assertFalse(self.doc.placements)
+
+    def test_old_reference_cleared_while_source_active_before_deactivation(self):
+        self.execute()
+        cleared = ("ground", move.OLD_SOURCE, 0, True)
+        inactive = ("deactivate", move.OLD_SOURCE, False)
+        self.assertLess(
+            self.doc.operation_events.index(cleared), self.doc.operation_events.index(inactive)
+        )
+
+    def test_fixture_rejects_ground_reference_setter_for_inactive_source(self):
+        self.doc.active_excitations["Voltage Sources"] = []
+        self.assertFalse(self.doc.ScrSetIdealGroundNodeInDcSimulation(move.OLD_SOURCE, 0))
+        self.assertEqual(self.doc.ground_nodes[move.OLD_SOURCE], 1)
 
     def test_loader_hash_failure_stops_before_executing_helper(self):
         class Rejected:

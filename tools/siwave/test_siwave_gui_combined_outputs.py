@@ -95,6 +95,7 @@ class CombinedDoc(SensitivityDoc):
 
     def ScrActivateCktElem(self, name, kind, enabled):
         assert (name, kind, enabled) == (combined.OLD_SOURCE, "vsource", False)
+        self.operation_events.append(("deactivate", name, enabled))
         self.mutation("deactivate_old_vrm")
         self.active_excitations["Voltage Sources"] = []
         return self.native_results.get("deactivate_old_vrm", 0)
@@ -192,6 +193,23 @@ class CombinedOutputsTests(unittest.TestCase):
         self.assertEqual(bead[5:7], ("L3", "1"))
         self.assertEqual(bead[9:11], ("L3", "2"))
         self.assertEqual(bead[11:], (0.0, 0.0, 0.045, 0.0, 0.0, 0.0))
+
+    def test_old_reference_cleared_while_active_and_all_ground_targets_are_active(self):
+        self.execute()
+        events = self.doc.operation_events
+        self.assertLess(
+            events.index(("ground", combined.OLD_SOURCE, 0, True)),
+            events.index(("deactivate", combined.OLD_SOURCE, False)),
+        )
+        self.assertTrue(all(event[3] for event in events if event[0] == "ground"))
+
+    def test_failed_old_reference_clear_keeps_old_source_active_and_adds_nothing(self):
+        self.doc.native_results["ideal_ground"] = False
+        with self.assertRaises(RuntimeError):
+            self.execute()
+        self.assertEqual(rail.active_refs(self.doc, "Voltage Sources"), [combined.OLD_SOURCE])
+        self.assertEqual(self.doc.ground_nodes[combined.OLD_SOURCE], 1)
+        self.assertFalse(self.doc.placements)
 
     def test_prepared_records_match_independently_reviewed_config(self):
         result = self.execute()

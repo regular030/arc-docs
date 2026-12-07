@@ -325,8 +325,9 @@ def prepare(app, fs, make_text, stamp, h):
             "Save As did not switch",
         )
         summary["project"] = destination + ".siw"
-        h["ok_zero"](doc.ScrActivateCktElem(OLD_SOURCE, "vsource", False))
+        # Native ground-reference lookup requires the source to remain active.
         h["ok_bool"](doc.ScrSetIdealGroundNodeInDcSimulation(OLD_SOURCE, 0))
+        h["ok_zero"](doc.ScrActivateCktElem(OLD_SOURCE, "vsource", False))
         for ref in currents:
             h["ok_bool"](doc.ScrSetIdealGroundNodeInDcSimulation(ref, 0))
         summary["voltage_sources"] = []
