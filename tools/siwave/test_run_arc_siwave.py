@@ -1,10 +1,42 @@
-"""Offline checks for Ethernet postprocessing. No Ansys installation is needed."""
+"""Offline checks for layout reconciliation and Ethernet postprocessing."""
 
 import tempfile
 import unittest
 from pathlib import Path
 
 import run_arc_siwave as launcher
+
+
+
+class LayoutReconciliationTests(unittest.TestCase):
+    def test_inspection_reports_case_endpoints_without_local_config(self):
+        native = launcher.runner.read_config(launcher.SIM / "native-layout-inventory.json")
+        (saved,) = native["boards"]
+        imported = {
+            "source_sha256": "test-import",
+            "net_names": saved["net_names"],
+            "components": {
+                component["reference"]: {pin["number"]: pin["net"] for pin in component["pins"]}
+                for component in saved["components"]
+            },
+            "physical_stackup_top_to_bottom": [],
+        }
+        del imported["components"]["RJ1"]["1"]
+        with tempfile.TemporaryDirectory() as temporary:
+            destination = Path(temporary) / "layout-reconciliation.json"
+            detail = launcher.reconcile_layout(imported, destination)
+            found = launcher.runner.read_config(destination)["saved_case_bindings"]
+        self.assertIn("4/5 cases", detail)
+        self.assertEqual(set(found), set(launcher.CASES))
+        self.assertEqual(found["ethernet_cable_tx"]["status"], "mismatch")
+        self.assertIn("RJ1.1", found["ethernet_cable_tx"]["detail"])
+        self.assertTrue(
+            all(
+                check["status"] == "matched"
+                for name, check in found.items()
+                if name != "ethernet_cable_tx"
+            )
+        )
 
 
 class TwoPortTests(unittest.TestCase):

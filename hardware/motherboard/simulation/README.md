@@ -19,8 +19,8 @@ simulation has been run or passed yet**.
 
 The Windows launcher is committed in [f043c85](https://github.com/regular030/arc-docs/commit/f043c8536804cc3b6be3ff9a71bd81ac987abde2).
 At handoff, the added tests and the launcher had not been run on Windows.
-There were no licensed solver results. The first report should record what
-actually ran on the university machine.
+There were no licensed solver results. See the [GitHub fallback report](verification-report.md)
+for the saved-board checks and remaining desktop evidence.
 
 Use a user-writable checkout on C:, for example
 `%LOCALAPPDATA%\arc-docs` if Local AppData is on C:. Copy the routed export
@@ -148,8 +148,12 @@ configuration, or R2 without a configured version. Use `-PythonExe` with a
 full path if Python discovery needs an override.
 
 Review `layout-reconciliation.json` and `inspect/stackup-to-confirm.json`
-in the new run directory. Resolve meaningful differences against the saved
-layout in CAD, including the duplicate `3V3` reference. Copy
+in the new run directory. The `saved_case_bindings` entries compare the four
+Ethernet cases and optional DCIR endpoints from the tracked template against
+the import. Resolve meaningful differences against the saved layout in CAD,
+including the duplicate `3V3` reference, routed geometry and plane
+connectivity. Confirm the installed release from the executable's version
+properties and verify license checkout with an Ansys operation. Copy
 `motherboard.example.json` to `motherboard.local.json` and complete the
 configuration as described below. Keep the file as UTF-8 without a BOM.
 For DCIR, also enter `load_current_reference` on the enabled case. Cite the

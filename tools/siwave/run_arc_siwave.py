@@ -124,6 +124,16 @@ def reconcile_layout(imported, destination):
         }
         for a, b in zip(saved_stackup, imported_stackup)
     ] if order_matches else []
+    template = runner.read_config(SIM / "motherboard.example.json")
+    case_bindings = {}
+    for case in runner.selected_cases(template, CASES):
+        try:
+            runner.check_bindings(case, imported)
+        except runner.WorkflowError as exc:
+            case_bindings[case["name"]] = done("mismatch", str(exc))
+        else:
+            case_bindings[case["name"]] = done("matched", "Saved endpoints match the import.")
+    matched_cases = sum(check["status"] == "matched" for check in case_bindings.values())
     result = {
         "saved_design_sha256": native["source"]["sha256"],
         "source_layout_sha256": imported["source_sha256"],
@@ -139,6 +149,7 @@ def reconcile_layout(imported, destination):
         "unlabeled_saved_components": saved_refs[""],
         "missing_named_pin_connections": sorted(saved_pins - found_pins),
         "extra_named_pin_connections": sorted(found_pins - saved_pins),
+        "saved_case_bindings": case_bindings,
         "saved_positive_thickness_stackup": saved_stackup,
         "imported_stackup_top_to_bottom": imported_stackup,
         "layer_type_sequence_matches": order_matches,
@@ -151,7 +162,8 @@ def reconcile_layout(imported, destination):
         f"Saved/imported nets {len(saved_nets)}/{len(found_nets)}, components "
         f"{len(saved['components'])}/{len(imported['components'])}, named pin triples missing/extra "
         f"{len(saved_pins - found_pins)}/{len(found_pins - saved_pins)}. "
-        "See layout-reconciliation.json for names, duplicates and positional stackup differences."
+        f"Saved case endpoints matched for {matched_cases}/{len(case_bindings)} cases. "
+        "See layout-reconciliation.json for endpoint and board differences."
     )
 
 
