@@ -269,6 +269,13 @@ def prepare(app, fs, make_text, stamp):
         for ref in expected_ports:
             ok_zero(doc.ScrActivateCktElem(ref, "port", False))
         require(not active_refs(doc, "Ports"), "SYZ ports remain active")
+        ok_bool(doc.ScrSetPowerGroundNets(["+12V", "GND"], False))
+        power_ground = [str(name) for name in doc.ScrGetPwrGndNetNameList()]
+        require(
+            len(power_ground) == 2 and set(power_ground) == {"+12V", "GND"},
+            "DC power/ground classification readback differs",
+        )
+        summary["power_ground_nets"] = power_ground
         for name in doc.ScrGetNetNameList():
             doc.ScrNetSetSelected(str(name), str(name) in ("+12V", "GND"))
         selected = [

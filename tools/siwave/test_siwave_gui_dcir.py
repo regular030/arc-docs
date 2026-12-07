@@ -89,6 +89,7 @@ class DcPreparationTests(unittest.TestCase):
             result["conductivity_status"], "REQUIRES_GUI_VERIFY_MATERIAL_AND_TEMPERATURE"
         )
         self.assertEqual(set(self.doc.selected_nets), {"+12V", "GND"})
+        self.assertEqual(set(self.doc.power_ground_nets), {"+12V", "GND"})
         self.assertEqual(self.doc.ground_node, (dc.SOURCE_REF, 1))
         self.assertEqual(self.doc.simulation, ("dc", "d"))
 
