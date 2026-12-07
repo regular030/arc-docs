@@ -70,6 +70,10 @@
     {
       "path": "hardware/motherboard/simulation/fresh-output12-dcir-2026-12-07.json",
       "sha256": "a7d43fa268b5481dbeb4f1d282a09aacd5383ddd2d8ea59270028ee8f5de6c51"
+    },
+    {
+      "path": "hardware/motherboard/simulation/field-reference-examples-2026-12-07.json",
+      "sha256": "8e675fa3a4ac1e8d842939f6213fada231346ae00a14c3661a1923486a38a736"
     }
   ],
   "artifacts": [
@@ -83,11 +87,15 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/arc-motherboard-meeting-2026-12-07.pdf",
-      "sha256": "af096fa2bbc9c63becfd36933274a7d0ca74bafe7c8fe75e679f4052dfe3e0bd"
+      "sha256": "0fdd497adf724fe84a0ef218a1ff78a42be54b465370010196bc9a51d9175442"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/build_bundle.py",
-      "sha256": "9cd8eebbe82eb4f5a732026a84b616e87b294d3041da26a2feec3e969a3c5256"
+      "sha256": "f680f155568a78ea75b845d2615f205c16d6b2fbb94663fe67ef8ed73dd129e3"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/build_field_reference_figure.py",
+      "sha256": "d0fb348c3c33e51c0f140b2037271d475e889f6f780dea207d8fe47fef34ffda"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/completed-output-dcir-load-voltages.png",
@@ -95,7 +103,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/completed-output-dcir-load-voltages.svg",
-      "sha256": "3d90a5419444e836c8e15653d085a0f5c703393862e3bcbd65438428083748f3"
+      "sha256": "65e2596ef384f08001a924c7d93f936c0b120b55fbde7f81750454b28417eae9"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/current-12v-input-component-inventory.json",
@@ -108,6 +116,22 @@
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/ethernet-and-12v-actions.txt",
       "sha256": "53c834bffbedfbdea3c74f84f823eb45591ff88cae5a923cb387c47c8a80e88c"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/field-loop-pickup-example-2026-12-07.png",
+      "sha256": "3d93e78d8c94366f3247ce22509514ae077363a5bd397bd9afac95095204c634"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/field-loop-pickup-example-2026-12-07.svg",
+      "sha256": "7ed2f82bee6debf9a23b817cf729ade31e08892f3464df513b31dc12c795181e"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/field-reference-examples-2026-12-07.json",
+      "sha256": "8e675fa3a4ac1e8d842939f6213fada231346ae00a14c3661a1923486a38a736"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/field-reference-presenter-notes.txt",
+      "sha256": "f49fd7e94dfd3dd6b2216c20c5251a6717ba20099a296d7de591eb778e358f00"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-mdi-eight-port-2026-12-07-1703.cross-coupling.png",
@@ -147,7 +171,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/google-slides-delivery.json",
-      "sha256": "f859114310a718b883a1f4e5a7a9d7918c024c350356bdcafb54200dff8aa063"
+      "sha256": "36f8b832e14816ac92f5d17639df6b20f6dd14f3aa7db1a2b60ac0b5ed151599"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/historical-3v3-3a-dcir-load-voltages-2026-12-07.png",
@@ -163,11 +187,15 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/presenter-cheat-sheet.txt",
-      "sha256": "cc94b7c454144fdbb38337d41e9402d8fd9ee45a2733b4d323a68b04f6b5ee19"
+      "sha256": "644dab0a7f6bf39aebecc6ebc52cc7c9e493fbfd53ffbda18f8e9dde12ebaeee"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/READ-ME.txt",
       "sha256": "37e7db3d21064124a088948f2863322f9201a24567dc9eb4136c8ef2ceb92542"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/schematic-walkthrough-review-2026-12-07.json",
+      "sha256": "3b060b38b86bf6377f293411e12ff81f07d7a206e48d5f6a9bd2a7868d339fd3"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb12-33ohm-comparison-2026-12-07.json",

@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "status": "REFERENCE_EXAMPLES_NOT_BOARD_OR_EXPOSURE_ACCEPTANCE",
+  "solver_ran_in_this_review": false,
+  "board_pass": false,
+  "ten_mm_result_available_to_this_review": false,
+  "main_point": "A field maximum has meaning only with frequency, distance, source excitation, victim geometry and an explicit acceptance criterion. No universal PCB limit is selected.",
+  "current_model": {
+    "frequency_hz": 1000000,
+    "excitation": "Full regulated supply-voltage and load-current AC phasors; not measured converter ripple",
+    "phasor_peak_or_rms_convention": "NOT_VERIFIED",
+    "capacitor_high_frequency_models": "Absent in the completed historical stress-field case",
+    "comparability": "Do not call these magnitudes emissions compliance, human exposure compliance, actual noise at a receiver, or an operating-temperature result."
+  },
+  "standards_context": [
+    {
+      "name": "IEC 61000-4-8:2009",
+      "purpose": "Equipment immunity to externally applied power-frequency magnetic fields",
+      "frequency_hz": [
+        50,
+        60
+      ],
+      "continuous_field_test_levels_a_per_m": [
+        1,
+        3,
+        10,
+        30,
+        100
+      ],
+      "measurement": "Power-frequency test-coil setup and performance criterion; not a PCB-probe distance or an emitted-field limit",
+      "not_our_limit": "Not a 1 MHz / 10 mm board-emissions criterion.",
+      "sources": [
+        "https://webstore.iec.ch/en/publication/4229",
+        "https://cdn.standards.iteh.ai/sist-preview/16569/ee75262796e14628a75ed213c2f26cce/IEC-61000-4-8-2009.pdf"
+      ],
+      "location": "Clause 5, Table 1; scope Clause 1"
+    },
+    {
+      "name": "FCC 47 CFR 15.109(a) illustrative Class B row",
+      "purpose": "Radiated emissions from covered unintentional radiators",
+      "frequency_range_mhz": [
+        30,
+        88
+      ],
+      "distance_m": 3,
+      "e_field_limit_uv_per_m": 100,
+      "equivalent_dbuv_per_m": 40,
+      "detector": "CISPR quasi-peak below/equal 1000 MHz unless otherwise specified; permitted peak-detector alternative per 15.35(a)",
+      "not_our_limit": "Different frequency, distance, detector and test arrangement. Do not extrapolate a 10 mm near-field point to 3 m by 1/r.",
+      "sources": [
+        "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B/section-15.109",
+        "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-A/section-15.35"
+      ],
+      "application_to_arc_product": "NOT_DETERMINED; this is context, not jurisdiction or product-category selection."
+    },
+    {
+      "name": "ICNIRP RF Guidelines 2020",
+      "purpose": "Human exposure, not circuit immunity or product emissions",
+      "source": "https://www.icnirp.org/cms/upload/publications/ICNIRPrfgdl2020.pdf",
+      "table5_at_1mhz": {
+        "quantity": "Unperturbed RMS; whole-body and 30-minute square-value averaging",
+        "public": {
+          "e_v_per_m": 300,
+          "h_a_per_m": 2.2
+        },
+        "occupational": {
+          "e_v_per_m": 660,
+          "h_a_per_m": 4.9
+        },
+        "applies_frequency_range_mhz": [
+          0.1,
+          30
+        ],
+        "near_far_field": "Both E and H reference conditions apply at these frequencies regardless of zone."
+      },
+      "additional_constraints": "Table 5 alone is insufficient; local exposure and stimulation provisions, including Tables 6 and 8, also apply. No exposure comparison to our artificial pointwise fields is performed.",
+      "not_our_limit": "No real exposure geometry, temporal/spatial averaging or verified RMS convention; no safe/unsafe conclusion."
+    }
+  ],
+  "magnetic_pickup_example": {
+    "kind": "HYPOTHETICAL_FUNCTIONAL_NOISE_EXAMPLE_NOT_A_DESIGN_LIMIT",
+    "law": "V_loop = -d/dt integral_A(B dot n dA); for a uniform sinusoid in air, |V| = 2*pi*f*mu0*|H|*A*|cos(theta)|.",
+    "frequency_hz": 1000000,
+    "mu0_h_per_m_approximation": 0.0000012566370614359173,
+    "turn_count": 1,
+    "orientation": "H normal to the loop gives maximum pickup; H parallel to its plane gives zero in this idealized uniform-field model.",
+    "coefficient_v_per_a_per_m_per_m2": 7.895683520871486,
+    "amplitude_convention": "Same convention on both sides: RMS H gives RMS emf for a sinusoid; peak H gives peak emf. No conversion of native field phasors is asserted.",
+    "emf_scope": "Unloaded loop emf, not automatically the voltage at an actual loaded device input. Nonuniform vector fields require flux integration.",
+    "assumed_uniform_field_a_per_m": 1,
+    "cases": [
+      {
+        "name": "1 mm² single-turn loop",
+        "area_m2": 0.000001,
+        "h_example_a_per_m": 1,
+        "induced_emf_v_at_1_a_per_m": 0.000007895683520871486,
+        "h_for_hypothetical_1mv_budget_a_per_m": 126.65147955292223
+      },
+      {
+        "name": "1 cm² single-turn loop",
+        "area_m2": 0.0001,
+        "h_example_a_per_m": 1,
+        "induced_emf_v_at_1_a_per_m": 0.0007895683520871486,
+        "h_for_hypothetical_1mv_budget_a_per_m": 1.2665147955292222
+      }
+    ],
+    "hypothetical_noise_budget_v": 0.001,
+    "noise_budget_status": "Teaching example only, not a selected STM32/sensor noise allowance.",
+    "source": {
+      "title": "F. M. Greene, Development of Magnetic Near-Field Probes, NBS for NIOSH (1975)",
+      "url": "https://stacks.cdc.gov/view/cdc/209166",
+      "pdf": "https://stacks.cdc.gov/view/cdc/209166/cdc_209166_DS1.pdf",
+      "location": "Printed page 3, equations (1)–(3): V_i = -j*omega*mu*H*A."
+    }
+  },
+  "electric_pickup_example": {
+    "kind": "HYPOTHETICAL_CAPACITIVE_COUPLING_NOT_A_V_PER_M_THRESHOLD",
+    "law": "I_c = C_m*dV_aggressor/dt; sinusoidal |I_c|=2*pi*f*C_m*|V_aggressor|. For a low-frequency weak-coupling resistive victim, |V_noise| approximately |I_c|*R_victim.",
+    "frequency_hz": 1000000,
+    "assumed_mutual_capacitance_f": 1e-13,
+    "assumed_aggressor_sine_amplitude_v": 0.1,
+    "assumed_victim_resistance_ohm": 1000,
+    "computed_coupled_current_a": 6.283185307179586e-8,
+    "computed_noise_voltage_v": 0.00006283185307179586,
+    "amplitude_convention": "All sinusoidal quantities use the same amplitude convention. Actual mutual capacitance and victim impedance have not been extracted.",
+    "not_directly_comparable_to_e_field_map": "A scalar E-field maximum does not supply mutual capacitance, vector path integration, shielding or victim impedance.",
+    "source": {
+      "title": "Microchip AN924, PCB capacitive coupling",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/00924b.pdf",
+      "location": "Printed page 8, Figure 1; I = C dV/dt"
+    }
+  },
+  "board_review_candidates_not_automatic_changes": [
+    "Check the small high-di/dt power loops and local capacitor/FET placement before widening everything.",
+    "Keep DC supply/ground copper adequate for DC drop and heat. Keep switching-node area no larger than the controller layout/thermal requirements need; DC copper and switching copper have different tradeoffs.",
+    "Restore actual decoupling behavior using documented capacitance, DC-bias, ESR/ESL and package models before calling a field case realistic switching ripple.",
+    "Check signal-and-return paths and small victim-loop area, including external cables. Preserve Ethernet magnetics isolation boundaries.",
+    "Keep feedback/current-sense and other sensitive wiring away from switching/gate loops; verify changes against the selected controller guidance.",
+    "Judge improvements using actual receiver noise/timing budgets and properly configured emissions or immunity tests."
+  ],
+  "layout_primary_source": {
+    "title": "Analog Devices AN-136: PCB Layout Considerations for Non-Isolated Switching Power Supplies",
+    "url": "https://www.analog.com/en/resources/app-notes/an-136.html",
+    "scope": "General loop, switching-node, decoupling and separation principles; not a review or mandated modification of this PCB."
+  },
+  "plain_english_speaker_script": "There is no single field number that makes a PCB good or bad. What matters is whether the field puts unwanted voltage into a sensitive circuit, or fails a test with a defined frequency and distance. For example, the same one-megahertz magnetic field can induce one hundred times more voltage in a one-square-centimeter loop than in a one-square-millimeter loop. So a useful improvement is often a smaller signal-and-return loop. Our current field test uses deliberately large artificial AC excitation; it is not the converter's measured switching noise."
+}

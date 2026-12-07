@@ -5,17 +5,48 @@
   "presentation_title": "ARC Motherboard Design Review — 7 December 2026",
   "presentation_url": "https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8",
   "presentation_id": "1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8",
-  "verified_revision_id": "kiC4b7yzU76hDA",
-  "slide_count": 10,
-  "slides_with_native_speaker_notes_and_sources": 10,
+  "verified_revision_id": "aN0eHNx0Wvh1Dw",
+  "slide_count": 14,
+  "slides_with_native_speaker_notes_and_sources": 14,
   "audience": "ARC members without an electronics background",
   "presenter_cheat_sheet": "presenter-cheat-sheet.txt",
   "presenter_scripts": {
-    "script_count": 10,
-    "word_counts": [82, 83, 86, 86, 91, 89, 88, 93, 95, 89],
+    "script_count": 14,
+    "word_counts": [
+      82,
+      83,
+      85,
+      89,
+      89,
+      86,
+      86,
+      91,
+      86,
+      89,
+      88,
+      93,
+      95,
+      89
+    ],
     "intended_duration_each_seconds": "30–45 at a measured speaking pace",
     "available_in_native_google_speaker_notes": true,
-    "engineering_detail_and_sources_retained_separately_in_notes": true
+    "engineering_detail_and_sources_retained_separately_in_notes": true,
+    "slide_ids": [
+      "p1",
+      "p2",
+      "arc_schematic_power",
+      "arc_schematic_data",
+      "arc_schematic_stop",
+      "p3",
+      "p4",
+      "p5",
+      "arc_field_meaning",
+      "p6",
+      "p7",
+      "p8",
+      "p9",
+      "p10"
+    ]
   },
   "scientific_plot_images": "Actual completed solver results from the repository; images remain scientific raster plots, while text, tables and architecture diagram shapes remain editable.",
   "source_presentation": {
@@ -26,13 +57,15 @@
     "preserved": true
   },
   "updates_after_conversion": [
-    "Slide 4 now shows the completed fresh current-export 12 V / 5 A Jetson-only output-copper result: 11.91641430959 V at the load, 83.58569041 mV drop (0.6965474%), six adaptive passes ending at 0.039069% change. Actual imposed copper temperature and conductivity were verified from the native log. The slide distinguishes this from earlier combined 3.3 V / 5 V results and does not qualify battery cable, input path or active converter behavior.",
-    "Slide 6 compares actual fresh U1 pin 73 / PB12 receiver baseline (−0.8558 to 4.0076 V) with ideal 33 Ω (−0.4870 to 3.5650 V), 47 Ω (−0.2664 to 3.4362 V) and 68 Ω (−0.0606 to 3.3204 V) diagnostics. All four native runs completed. The cleaner 68 Ω result is one typical-model diagnostic, not a hardware value, D1 or timing approval.",
-    "Slide 7 shows actual fresh coupled eight-port MDI copper-network insertion and return loss across 1–200 MHz. Matched 100 Ω normalization is explicitly distinguished from measured trace impedance and link acceptance.",
-    "Slide 10 states the exact Megastar connector's unresolved 2 A / 3 A listing discrepancy and illustrative module-only input demand of 3.70 A at 12 V and 90% efficiency. Speaker notes retain CN3 pin 1 GND, pins 2/3 NC, pin 4 VBAT and unqualified 15 A fuse coordination.",
+    "Slide 7 (native ID p4) now shows the completed fresh current-export 12 V / 5 A Jetson-only output-copper result: 11.91641430959 V at the load, 83.58569041 mV drop (0.6965474%), six adaptive passes ending at 0.039069% change. Actual imposed copper temperature and conductivity were verified from the native log. The slide distinguishes this from earlier combined 3.3 V / 5 V results and does not qualify battery cable, input path or active converter behavior.",
+    "Slide 10 (native ID p6) compares actual fresh U1 pin 73 / PB12 receiver baseline (−0.8558 to 4.0076 V) with ideal 33 Ω (−0.4870 to 3.5650 V), 47 Ω (−0.2664 to 3.4362 V) and 68 Ω (−0.0606 to 3.3204 V) diagnostics. All four native runs completed. The cleaner 68 Ω result is one typical-model diagnostic, not a hardware value, D1 or timing approval.",
+    "Slide 11 (native ID p7) shows actual fresh coupled eight-port MDI copper-network insertion and return loss across 1–200 MHz. Matched 100 Ω normalization is explicitly distinguished from measured trace impedance and link acceptance.",
+    "Slide 14 (native ID p10) states the exact Megastar connector's unresolved 2 A / 3 A listing discrepancy and illustrative module-only input demand of 3.70 A at 12 V and 90% efficiency. Speaker notes retain CN3 pin 1 GND, pins 2/3 NC, pin 4 VBAT and unqualified 15 A fuse coordination.",
     "All remaining RMII, process/voltage/temperature corners, clock-relative timing and analog Ethernet link validation remain explicit open items.",
     "Titles, explanations and speaker scripts use plain language: ringing means voltage bounces, insertion loss means signal lost on PCB copper, and higher return-loss dB means less reflection.",
-    "Preserved the original visual style and verified native Google rendering after edits."
+    "Preserved the original visual style and verified native Google rendering after edits.",
+    "Added three editable beginner walkthrough slides from the supplied 7 December schematic: power flow, controller/Ethernet/sensors, and dedicated E-stop. A separate hypothetical loop-noise explanation brings the total to 14 slides. PDF source SHA256:38ce46ed9fb061cd352add9d6c7b6f16d352affa09019a7e408a665f440f77e1. This is separate from the15:57 simulated copper.",
+    "The E-stop Boolean/polarity explanation received an independent visual second review. Physical button contact assignment, re-arm timing, controller firmware/braking and safety performance are not validated. MCU_RUN_OK is status sent into the STM32; existing labels are preserved."
   ],
   "verification": {
     "native_full_readback": true,
@@ -40,12 +73,19 @@
     "google_rendered_pdf_export": true,
     "all_ten_google_rendered_slides_visually_inspected": true,
     "all_ten_slides_visually_inspected_and_changed_slides_rechecked": true,
-    "final_fresh12_update": "Only slides 3 and 4 were changed after the full-deck inspection; both were re-rendered from the final Google PDF and visually inspected. All native source notes and presenter scripts were read back; final issue check remained zero.",
+    "final_fresh12_update": "Fresh12V result retained; 3.3V/5V remain earliercombinedtests. Newwalkthrough source is the supplied7DecPDF, not an updated copper solve.",
     "visual_result": "Readable plots and labels; no observed clipping, overlap or missing images.",
     "local_final_pdf": "arc-motherboard-meeting-2026-12-07.pdf",
-    "local_final_pdf_sha256": "af096fa2bbc9c63becfd36933274a7d0ca74bafe7c8fe75e679f4052dfe3e0bd",
-    "local_checker_report": "google-conversion/.draft/google-fresh12-issues.json"
+    "local_final_pdf_sha256": "0fdd497adf724fe84a0ef218a1ff78a42be54b465370010196bc9a51d9175442",
+    "local_checker_report": "google-conversion/.draft/google-last14-issues.json",
+    "new_schematic_and_field_explanation_slides_google_rendered_and_visually_checked": true,
+    "all_fourteen_google_rendered_slides_visually_inspected": true
   },
   "engineering_scope": "Meeting presentation of completed diagnostic results and remaining qualification work. Conversion and review did not run a solver, alter CAD, select hardware values or establish board acceptance.",
-  "do_not_publish": "The google-conversion/.draft directory and connector export responses are private intermediates, not deliverables."
+  "do_not_publish": "The google-conversion/.draft directory and connector export responses are private intermediates, not deliverables.",
+  "pending_results_at_this_edition": [
+    "D1 receiver transient",
+    "Current 10 mm near-field export"
+  ],
+  "schematic_review": "schematic-walkthrough-review-2026-12-07.json"
 }

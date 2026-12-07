@@ -1,0 +1,43 @@
+FIELD STRENGTH: USEFUL EXAMPLES, NOT A PCB PASS LIMIT
+7 December 2026
+
+PRESENTATION SCRIPT (about 40 seconds)
+There is no single field number that makes a PCB good or bad. What matters is whether the field puts unwanted voltage into a sensitive circuit, or fails a test with a defined frequency and distance. For example, the same one-megahertz magnetic field can induce one hundred times more voltage in a one-square-centimeter loop than in a one-square-millimeter loop. So a useful improvement is often a smaller signal-and-return loop. Our current field test uses deliberately large artificial AC excitation; it is not the converter's measured switching noise.
+
+A SIMPLE EXAMPLE TO SHOW
+At 1 MHz, assume a uniform sinusoidal magnetic field of 1 A/m, normal to one unloaded single-turn loop in air.
+- 1 mm² loop: 7.90 microvolts induced.
+- 1 cm² loop: 0.790 millivolts induced.
+The larger loop receives 100 times the voltage. These are hypothetical examples, not measured noise in the ARC board.
+A purely illustrative 1 mV noise allowance would correspond to 126.7 A/m for the small loop, but 1.267 A/m for the large loop. The actual victim's allowable noise and geometry must be established first.
+The formula uses the same amplitude convention for field and voltage: RMS-to-RMS or peak-to-peak. Our native phasor convention has not been verified. Nonuniform fields require vector flux integration; an unloaded loop emf is not automatically a loaded chip-input voltage.
+
+WHAT TO SAY ABOUT E-FIELD
+Electric-field coupling depends on the coupling capacitance, shielding and the receiving circuit's impedance. A field-map maximum alone cannot tell us the injected noise. A separate hypothetical capacitive example is calculated in the companion JSON.
+
+WHY PUBLISHED FIELD NUMBERS ARE NOT OUR 10 mm LIMIT
+- IEC's power-frequency magnetic test asks whether equipment keeps working in an applied 50/60 Hz field. It is an immunity test, not our 1 MHz emissions test.
+- The cited FCC example measures radiated emissions at 3 m with a specified receiver detector and much higher frequencies. It cannot be compared directly with a point 10 mm from a PCB.
+- Human-exposure reference levels use their own RMS and body-space/time averaging rules. They are a different question from whether nearby electronics receive noise.
+Exact contextual numbers, clauses and primary links are in field-reference-examples-2026-12-07.json. No applicable product standard or universal field limit has been selected for this board.
+
+PRACTICAL NEXT REVIEW
+Look at actual current loops, signal returns, switching-node area and decoupling models. Adequate DC copper can reduce voltage drop and heating, while simply enlarging a fast switching node may increase capacitive coupling. Keep sensitive traces away from noisy switching paths and preserve Ethernet isolation requirements. Choose changes from the real current/noise/timing budget and controller layout guidance, not the color or maximum number alone.
+The current completed field case used full supply/load AC phasors at 1 MHz, zero dielectric loss and no fitted AC decoupler models. It is not measured switching ripple. A new 10 mm observation changes where we sample; it does not make the source excitation realistic or certify the board.
+
+PRIMARY SOURCES
+NBS/NIOSH near-field-probe derivation, printed page 3, equations 1–3:
+https://stacks.cdc.gov/view/cdc/209166
+Microchip AN924, printed page 8, Figure 1, capacitive coupling:
+https://ww1.microchip.com/downloads/en/DeviceDoc/00924b.pdf
+IEC publisher's scope:
+https://webstore.iec.ch/en/publication/4229
+FCC radiated limit and detector rules:
+https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B/section-15.109
+https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-A/section-15.35
+ICNIRP 2020, Tables 5–8 and their notes:
+https://www.icnirp.org/cms/upload/publications/ICNIRPrfgdl2020.pdf
+Analog Devices AN-136, loop/switching-node/decoupling layout guidance:
+https://www.analog.com/en/resources/app-notes/an-136.html
+
+This reference review did not run a solver, modify CAD, choose a part or value, or establish emissions, immunity, exposure or whole-board acceptance.

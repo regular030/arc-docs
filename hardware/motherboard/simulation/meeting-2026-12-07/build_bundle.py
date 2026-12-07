@@ -352,6 +352,7 @@ def main():
         "siwizard-pb12-33ohm-comparison-2026-12-07.json",
         "siwizard-pb12-damping-sweep-2026-12-07.json",
         "fresh-output12-dcir-2026-12-07.json",
+        "field-reference-examples-2026-12-07.json",
     ]
     fresh_plots = [
         "fresh-mdi-eight-port-2026-12-07-1703.png",
@@ -363,6 +364,8 @@ def main():
         "siwizard-pb12-damping-sweep-2026-12-07.png",
         "fresh-output12-dcir-2026-12-07.png",
         "fresh-output12-dcir-2026-12-07.svg",
+        "field-loop-pickup-example-2026-12-07.png",
+        "field-loop-pickup-example-2026-12-07.svg",
     ]
     for name in fresh_files:
         shutil.copyfile(SIM / name, HERE / name)
@@ -385,6 +388,9 @@ def main():
             "ethernet-and-12v-actions.txt",
             "google-slides-delivery.json",
             "presenter-cheat-sheet.txt",
+            "schematic-walkthrough-review-2026-12-07.json",
+            "field-reference-presenter-notes.txt",
+            "build_field_reference_figure.py",
             "arc-motherboard-meeting-2026-12-07.pdf",
         ]
         + fresh_files

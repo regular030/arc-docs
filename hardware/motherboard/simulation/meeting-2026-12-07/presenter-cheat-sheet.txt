@@ -1,10 +1,10 @@
 ARC MOTHERBOARD — PLAIN-ENGLISH PRESENTER CHEAT SHEET
-7 December 2026
+7 December 2026 — 14-slide schematic and simulation walkthrough
 
 Google Slides: https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8
 
-Each script is intended for roughly 30–45 seconds at a measured speaking pace.
-Actual graph labels and detailed engineering sources remain in the native slide notes.
+Each script is intended for roughly 30–45 seconds at a measured pace. Detailed engineering scope and sources remain in native slide notes.
+D1 transient and the requested 10 mm field result are pending at this edition. No whole-board or braking signoff.
 
 SLIDE 1: Checking the motherboard before we build it
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p1
@@ -16,42 +16,62 @@ https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-
 
 Read this diagram from left to right. Battery or wall power enters through protection and monitoring, then the board produces the supply for the Jetson. The STM32 is the smaller controller that gathers sensor readings and exchanges data with the Jetson. We currently have connections for eight angle sensors, four distance sensors and two motion sensors. The motor controllers also exchange data with this board, but their high-current power comes from the separate harness. That keeps the motherboard’s power and data responsibilities clear.
 
-SLIDE 3: We tested clearly stated power loads
+SLIDE 3: Schematic walkthrough: where the power goes
+https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.arc_schematic_power
+
+This is the schematic’s power story. Battery power enters the four-pin connector, and wall power enters the two-wire terminal. Fuses and MOSFET control circuits combine those sources without simply wiring the two supplies together. A small sensing resistor and the INA226 monitor let the board measure input current and voltage. The converters then make twelve volts, five volts and three-point-three volts. Notice that the three-point-three-volt module is fed from twelve volts. This explains the intended connections; the connector limits and converter design still need verification.
+
+SLIDE 4: Schematic walkthrough: sensors to the Jetson
+https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.arc_schematic_data
+
+This diagram separates data from power. The sensor connectors bring measurements into the STM32. It reads the angle, distance and motion sensors, and exchanges commands with the motor and steering controllers. The Ethernet chip converts the STM32’s digital interface into the signals that travel through the transformer and network cable to the Jetson. D0 and D1 are separate digital wires; they are different from the paired cable signals. The USB-C and debug connections provide development access. None of this drawing proves firmware behavior or a complete working Ethernet link.
+
+SLIDE 5: E-stop: how the board withdraws run permission
+https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.arc_schematic_stop
+
+The button is one input to the stop logic. A separate watchdog also expects regular heartbeat changes from the STM32. Healthy conditions and an armed latch are both needed before the board releases its four stop-permission outputs. Pressing the button or losing health removes that permission. Twisting the button back is intended to create the re-arm edge, but health must already be good at that moment. These are control wires, not a motor-power cut. The external controller’s wiring and firmware must turn the request into the required braking behavior.
+
+SLIDE 6: We tested clearly stated power loads
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p3
 
 A rail simply means a power line. Current, measured in amps, describes how much that line is carrying. We deliberately used a five-amp Jetson output test, which is sixty watts at twelve volts, and a three-amp load spread across fourteen sensor connections. Those are test conditions, not a claim that the car normally consumes exactly that much. The Ethernet chip and other onboard devices still need their own complete operating-current budget. Clear assumptions make the results useful without pretending that missing loads have already been checked.
 
-SLIDE 4: Fresh 12 V test: 11.916 V arrives at the Jetson
+SLIDE 7: Fresh 12 V test: 11.916 V arrives at the Jetson
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p4
 
 The newest power test starts with twelve volts and delivers eleven-point-nine-one-six volts at the Jetson connection. That is a drop of about zero-point-seven percent along the modeled PCB path. The test uses a five-amp artificial load, with copper resistance evaluated at one hundred degrees. This does not predict the board’s actual temperature. It checks the output copper only, without the battery cable, input protection or active converter behavior. The three-point-three-volt and five-volt results remain earlier tests. The connector and fuse questions still need to be resolved.
 
-SLIDE 5: Fields around the board in a deliberate AC test
+SLIDE 8: Fields around the board in a deliberate AC test
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p5
 
 These colors show simulated electric and magnetic fields around the board. Electric fields are associated with voltage, while magnetic fields are associated with current. Brighter regions mean stronger fields within this particular test. We deliberately applied a repeating one-megahertz stimulus using full supply and load amplitudes. That is not the converter’s actual switching noise, and the model did not include fitted high-frequency capacitor behavior. So we can use this picture to understand the test’s field pattern, but we cannot use it alone to declare emissions acceptable or to choose wider traces.
 
-SLIDE 6: Resistor tests reduce the signal’s voltage bounces
+SLIDE 9: Smaller receiving loops pick up less magnetic noise
+https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.arc_field_meaning
+
+A field number alone does not tell us how much noise reaches a circuit. Here both loops see the same one-megahertz magnetic field. The larger loop has one hundred times the area, so this simple example predicts one hundred times the induced voltage. That is why routing a signal close to its return path can matter so much. These are teaching examples, not measured noise in our board. We still need the actual loop geometry and the receiving circuit’s noise allowance before calling a field acceptable.
+
+SLIDE 10: Resistor tests reduce the signal’s voltage bounces
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p6
 
 A digital signal should switch between zero and one, then settle. Ringing means the voltage bounces after that switch, rather like a ball that keeps bouncing. The blue line shows those bounces without an added resistor. We tested thirty-three, forty-seven and sixty-eight ohms on the same fresh D0 trace. Sixty-eight ohms gave the cleanest shape in this one typical simulation, but it also slows the transition. We still need timing and operating-corner checks, and D1 has not been tested. These results do not select a resistor for both signals.
 
-SLIDE 7: Ethernet traces: signal loss and reflections
+SLIDE 11: Ethernet traces: signal loss and reflections
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p7
 
 The left graph is insertion loss: how much signal the modeled PCB copper loses. Lower is better, and this model’s losses are small. The right graph is return loss, which describes reflections caused by mismatch. Less reflected energy is better, but the return-loss number in decibels gets higher as reflection gets smaller. These four traces are PCB segments, not a complete Ethernet connection. The one-hundred-ohm label is a simulation reference. We still need the Ethernet chip, transformer, protection components, cable and hardware tests before judging the full link.
 
-SLIDE 8: The 100 Ω routing check is still open
+SLIDE 12: The 100 Ω routing check is still open
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p8
 
 Impedance describes how a fast signal travels along a trace together with its return path. If that changes sharply, some signal can reflect back. Ethernet is designed around a one-hundred-ohm differential connection. This earlier scan flagged local readings that differ from that target. They are warning points, not one measured impedance for the complete cable or board. The next step is to check the trace geometry and nearby ground return against the actual manufacturing stackup, then repeat the relevant checks. We should not change widths just to make one isolated number look better.
 
-SLIDE 9: Every connection needs the right kind of test
+SLIDE 13: Every connection needs the right kind of test
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p9
 
 We have an inventory of two hundred and nine net labels. A net is a named electrical connection. That inventory helps us avoid forgetting a signal, but it does not mean we ran two hundred and nine completed tests. Power connections need realistic current loads. Digital connections need models of the chips that drive and receive them. Shared sensor buses also need their pull-up resistors and cable loading. Some reserved pins should not be stimulated at all. The point is to use the appropriate test for each connection instead of assigning made-up currents or waveforms.
 
-SLIDE 10: What we need to finish before ordering
+SLIDE 14: What we need to finish before ordering
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p10
 
 There are four remaining priorities. First, resolve the battery cable limit: the exact header is listed as either two or three amps, while a forty-watt module alone needs about three-point-seven amps in the illustrative twelve-volt, ninety-percent-efficiency example. The existing fifteen-amp fuse is not coordinated to that small connector. Second, finish the real power budget and converter checks. Third, test the other digital signals and clock timing before choosing resistors. Fourth, include the missing Ethernet components and verify the actual link. We have useful evidence, but no whole-board signoff yet.

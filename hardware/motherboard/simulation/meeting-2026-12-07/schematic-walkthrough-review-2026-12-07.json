@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "source_pdf": "C:/Users/kunsh/Downloads/SCH_Motherboard_2026-12-07.pdf",
+  "source_sha256": "38ce46ed9fb061cd352add9d6c7b6f16d352affa09019a7e408a665f440f77e1",
+  "page_count": 9,
+  "source_role": "Supplied schematic snapshot, separate from15:57 simulated copper",
+  "solver_ran_in_this_review": false,
+  "cad_changed": false,
+  "board_pass": false,
+  "e_stop_second_review": "Independent visual trace of sheet04/06 confirms the Boolean and buffer-polarity chain only; no hardware or functional safety acceptance.",
+  "slides": {
+    "arc_schematic_power": {
+      "title": "Schematic walkthrough: where the power goes",
+      "script": "This is the schematic’s power story. Battery power enters the four-pin connector, and wall power enters the two-wire terminal. Fuses and MOSFET control circuits combine those sources without simply wiring the two supplies together. A small sensing resistor and the INA226 monitor let the board measure input current and voltage. The converters then make twelve volts, five volts and three-point-three volts. Notice that the three-point-three-volt module is fed from twelve volts. This explains the intended connections; the connector limits and converter design still need verification.",
+      "detail": "Supplied 7 Dec PDF: sheet02 CN3 pin1 GND, pins2/3 NC, pin4 VBAT; P1 VWALL/GND. F1 and U5 feed Q1/Q2 paths into LV_OR_RAW; Q3 controlled by U4 leads to BOARD_PWR_RAW. Sheet05 R68=10 mΩ links BOARD_PWR_RAW to LV_RUN_RAW; U38 INA226 measures differential shunt voltage and bus voltage using PWR_I2C_SDA/SCL. Sheet03 U6 LM5176 makes +12V; U8 LM5146 makes LOGIC_5V from LV_RUN_RAW; U29 TPSM863253 makes LOGIC_3V3 from +12V. This PDF is a separate supplied schematic snapshot, not evidence of re-extracted latest copper or regulator acceptance.",
+      "sources": "C:/Users/kunsh/Downloads/SCH_Motherboard_2026-12-07.pdf — sheets02/03/05; SHA25638ce46ed9fb061cd352add9d6c7b6f16d352affa09019a7e408a665f440f77e1.\nhardware/motherboard/simulation/meeting-2026-12-07/12v-rail-connector-review.json"
+    },
+    "arc_schematic_data": {
+      "title": "Schematic walkthrough: sensors to the Jetson",
+      "script": "This diagram separates data from power. The sensor connectors bring measurements into the STM32. It reads the angle, distance and motion sensors, and exchanges commands with the motor and steering controllers. The Ethernet chip converts the STM32’s digital interface into the signals that travel through the transformer and network cable to the Jetson. D0 and D1 are separate digital wires; they are different from the paired cable signals. The USB-C and debug connections provide development access. None of this drawing proves firmware behavior or a complete working Ethernet link.",
+      "detail": "Supplied sheets06/07/08 show U1 STM32H723ZGT6, U9 LAN8742AI-CZ-TR, U10 transformer block and RJ1. Sensor connectors:8angle,4ToF,2IMU. Motor interfaces are UART/PWM/control signals; motor/steering power remains external. ETH_TXD0/TXD1 connect U1.73/PB12 and U1.74/PB13 to PHY U9.17/U9.18; these are single-ended RMII data wires, not a differential pair. ETH_*_P/N lie on the PHY side of U10; KETH_*_P/N lie between U10 and RJ1. USB-C DP/DN, BOOT0 and reset are drawn on sheet06; boot/firmware operation has not been validated by this explanation. Damping resistors in the simulation are virtual candidates, not hardware choices added by this presentation.",
+      "sources": "C:/Users/kunsh/Downloads/SCH_Motherboard_2026-12-07.pdf — sheets06/07/08; SHA25638ce46ed9fb061cd352add9d6c7b6f16d352affa09019a7e408a665f440f77e1."
+    },
+    "arc_schematic_stop": {
+      "title": "E-stop: how the board withdraws run permission",
+      "script": "The button is one input to the stop logic. A separate watchdog also expects regular heartbeat changes from the STM32. Healthy conditions and an armed latch are both needed before the board releases its four stop-permission outputs. Pressing the button or losing health removes that permission. Twisting the button back is intended to create the re-arm edge, but health must already be good at that moment. These are control wires, not a motor-power cut. The external controller’s wiring and firmware must turn the request into the required braking behavior.",
+      "detail": "Independent visual Boolean review of supplied sheet04 confirms: U32 D(pin2)=LOGIC_3V3; PRE#4=high; CLR#1=HEALTH_OK; CLK3=ARM_CLOCK; Q5=ARM_Q. U33 inverts STOP_SENSE→STOP_PRESSED→STOP_LOOP_OK, and ESTOP_NO_SENSE→ARM_CLOCK. U34: WD_QUAL_IN=WD_OK AND LOGIC_PWR_OK; HW_OK=STOP_LOOP_OK AND WD_QUAL_OK; HEALTH_OK=HW_OK AND WD_QUAL_OK; RUN_PERMIT=HEALTH_OK AND ARM_Q. U33 makes BRAKE_DISABLE=NOT HEALTH_OK. U37 OE#=BRAKE_DISABLE and data=RUN_PERMIT; health fault makes outputs high-impedance, and10kΩ pulldowns request low on A50S_FL/FR/BR/BL_ESTOP_N. Low-stop polarity is design intent and must match the actual future controller hardware/firmware. MCU_RUN_OK is a logic OUTPUT status into the STM32, not an MCU arm/veto command. WDI is MCU_SAFETY_WDI_SENSE. U36 pin1 is the fed common via R79; pin2 STOP_SENSE via R80; pin3 ESTOP_NO_SENSE via R81. The connector drawing does not establish actual button terminal markings or NC/NO contact assignment. Release creates a rising ARM_CLOCK; re-arm requires HEALTH_OK high at that edge. Health recovery later alone does not re-arm. Real contact sequence, RC delays and flip-flop recovery/setup timing require bench verification. Hardware watchdog detects missing heartbeat, not every software error or Ethernet silence directly; firmware health policy must handle stale/unsafe commands. No active braking, stopping-distance, safety integrity or power-cut acceptance is established. Existing ARM_CLOCK/ARM_Q/MCU_RUN_OK/STOP_SENSE names are preserved; ARM_RAW is not shown in this supplied PDF.",
+      "sources": "C:/Users/kunsh/Downloads/SCH_Motherboard_2026-12-07.pdf — dedicated sheet04 and MCU sheet06; SHA25638ce46ed9fb061cd352add9d6c7b6f16d352affa09019a7e408a665f440f77e1.\nIndependent second visual review completed for the described Boolean/polarity chain; no circuit modification or functional safety test performed."
+    },
+    "arc_field_meaning": {
+      "title": "Smaller receiving loops pick up less magnetic noise",
+      "script": "A field number alone does not tell us how much noise reaches a circuit. Here both loops see the same one-megahertz magnetic field. The larger loop has one hundred times the area, so this simple example predicts one hundred times the induced voltage. That is why routing a signal close to its return path can matter so much. These are teaching examples, not measured noise in our board. We still need the actual loop geometry and the receiving circuit’s noise allowance before calling a field acceptable.",
+      "detail": "Single-turn unloaded-loop example in air, uniform sinusoidal H normal to the loop, |V|=2πfμ0HA. At1MHz/H=1A/m:1mm²→7.89568µV;1cm²→0.789568mV. Same amplitude convention on both sides: RMS-to-RMS or peak-to-peak. Actual native phasor RMS convention is not asserted. Nonuniform vector fields require flux integration; unloaded emf does not equal a loaded device-input voltage. No universal good-field threshold, human-exposure comparison or board acceptance is selected.",
+      "sources": "https://stacks.cdc.gov/view/cdc/209166 — NBS/NIOSH, Development of Magnetic Near-Field Probes (1975), printedp3 Eq3.\nhardware/motherboard/simulation/field-reference-examples-2026-12-07.json"
+    }
+  }
+}
