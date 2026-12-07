@@ -20,9 +20,25 @@ class SensitivityDoc(RailDoc):
         self.corrupt_baseline = False
         with contextlib.redirect_stdout(io.StringIO()):
             prior = rail.prepare(self, fs, TextBuilder, STAMP)
+        prior.update(
+            status="DCIR_COMPLETED_NUMERIC_EXPORTS_REVIEWED",
+            completed=True,
+            adaptive_passes=6,
+            final_error_percent=0.489550,
+            temperature_c=100,
+            load_voltages_v={"ARC_RAIL_L%02d" % i: 3.25 for i in range(1, 15)},
+        )
         self.directory = move.SOURCE_DIR
         fs.files[move.SOURCE_FILE] = "synthetic solved baseline"
         fs.files[move.PRIOR_REPORT] = json.dumps(prior)
+        fs.files[move.DC_LOG] = (
+            'DC simulation "r" completed on host at Mon Dec 7 09:15:40 2026\n'
+            "Solution converged after 6 passes"
+        )
+        fs.files[move.LOAD_TABLE] = "Ref\tCurrent\tVoltage\n" + "\n".join(
+            "ARC_RAIL_L%02d\t0.214285714\t3.25" % i for i in range(1, 15)
+        )
+        fs.files[move.SOURCE_TABLE] = "ARC_RAIL_VRM\t3.3\t3"
         self.pins[("U29", "3")] = "LOGIC_3V3"
         self.pins[("U29", "4")] = "GND"
         self.solutions = {"r"}
@@ -58,7 +74,7 @@ class SensitivityDoc(RailDoc):
         return self.native_results.get("terminal_readback", 0)
 
     def IsSolutionDataAvailable(self, name):
-        return name in self.solutions
+        raise AssertionError("IsSolutionDataAvailable supports SYZ, not DC IR")
 
     def ScrActivateCktElem(self, name, kind, enabled):
         assert (name, kind, enabled) == (move.OLD_SOURCE, "vsource", False)
@@ -125,10 +141,32 @@ class SourceSensitivityTests(unittest.TestCase):
         )
 
     def test_unsolved_baseline_blocks_before_save(self):
-        self.doc.solutions.clear()
-        with self.assertRaisesRegex(RuntimeError, "Baseline solution r unavailable"):
+        self.alter_prior(lambda p: p.update(completed=False))
+        with self.assertRaisesRegex(RuntimeError, "Reviewed completed DC status missing"):
             self.execute()
         self.assertFalse(self.doc.mutations)
+
+    def test_dc_specific_evidence_must_agree_before_save(self):
+        for wrong in ("log", "table", "missing", "infinite", "count"):
+            with self.subTest(wrong=wrong):
+                self.setUp()
+                if wrong == "log":
+                    self.fs.files[move.DC_LOG] = "DC simulation failed; 6 passes"
+                elif wrong == "table":
+                    self.fs.files[move.LOAD_TABLE] = self.fs.files[move.LOAD_TABLE].replace(
+                        "3.25", "3.10", 1
+                    )
+                elif wrong == "missing":
+                    del self.fs.files[move.SOURCE_TABLE]
+                elif wrong == "infinite":
+                    self.alter_prior(
+                        lambda p: p["load_voltages_v"].update(ARC_RAIL_L01=float("inf"))
+                    )
+                else:
+                    self.alter_prior(lambda p: p["load_voltages_v"].pop("ARC_RAIL_L01"))
+                with self.assertRaises(RuntimeError):
+                    self.execute()
+                self.assertFalse(self.doc.mutations)
 
     def test_wrong_source_pad_or_current_provenance_blocks_before_save(self):
         changes = [

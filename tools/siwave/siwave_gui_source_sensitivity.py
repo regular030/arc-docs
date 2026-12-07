@@ -6,12 +6,16 @@ No copper, materials, temperature, mesh or current-load setter is changed.
 """
 
 import json
+import math
 import re
 
 RUNS = "C:/Users/kunshpreetbaweja/arc/arc-docs/hardware/motherboard/simulation/runs"
 SOURCE_DIR = RUNS + "/m611a4ad5bc6d"
 SOURCE_FILE = SOURCE_DIR + "/p.siw"
 PRIOR_REPORT = SOURCE_DIR + "/rail-case-summary.json"
+DC_LOG = SOURCE_DIR + "/p.siwaveresults/0002_r/0002_r.simlog"
+LOAD_TABLE = SOURCE_DIR + "/loads.dc"
+SOURCE_TABLE = SOURCE_DIR + "/sources.dc"
 HELPER_FILE = (
     "C:/Users/kunshpreetbaweja/arc/arc-docs/tools/siwave/siwave_gui_rail_cases_76ac53f.py"
 )
@@ -72,6 +76,73 @@ def check_loads(doc, h, make_text, case):
     return expected
 
 
+def check_completed_dc(fs, prior):
+    # IsSolutionDataAvailable is documented for SYZ only, not DC IR.
+    require(
+        prior.get("status") == "DCIR_COMPLETED_NUMERIC_EXPORTS_REVIEWED"
+        and prior.get("completed") is True,
+        "Reviewed completed DC status missing",
+    )
+    require(
+        prior.get("adaptive_passes") == 6 and prior.get("temperature_c") == 100,
+        "Reviewed DC conditions differ",
+    )
+    error = float(prior["final_error_percent"])
+    require(
+        not math.isnan(error) and not math.isinf(error) and 0 <= error <= 0.5,
+        "Reviewed DC convergence error invalid",
+    )
+    require(
+        abs(float(prior["load_current_a"]) - 3.0) < 1e-12, "Completed DC total current differs"
+    )
+    volts = prior["load_voltages_v"]
+    expected = ["ARC_RAIL_L%02d" % index for index in range(1, 15)]
+    require(set(volts) == set(expected), "Reviewed DC voltage inventory differs")
+    for value in volts.values():
+        value = float(value)
+        require(
+            not math.isnan(value) and not math.isinf(value) and 0 < value <= 3.3,
+            "Reviewed DC load voltage invalid",
+        )
+    for path in (DC_LOG, LOAD_TABLE, SOURCE_TABLE):
+        require(fs.exists(path) and fs.read(path).strip(), "DC evidence missing: " + path)
+    log = fs.read(DC_LOG).lower()
+    completed = [
+        line
+        for line in log.splitlines()
+        if "completed" in line and "dc" in line and ("'r'" in line or '"r"' in line)
+    ]
+    require(
+        completed and re.search(r"solution converged after\s+6\s+passes", log),
+        "DC log does not prove completed and converged r",
+    )
+    observed = {}
+    for line in fs.read(LOAD_TABLE).splitlines():
+        refs = [ref for ref in expected if re.search(r"\b" + ref + r"\b", line)]
+        if not refs:
+            continue
+        require(len(refs) == 1 and refs[0] not in observed, "DC table load identity ambiguous")
+        fields = line.strip().split("\t")
+        require(len(fields) >= 3, "DC table voltage column missing")
+        value = float(fields[2])
+        require(
+            not math.isnan(value)
+            and not math.isinf(value)
+            and abs(value - float(volts[refs[0]])) < 0.0001,
+            "DC table and reviewed voltage differ",
+        )
+        observed[refs[0]] = value
+    require(set(observed) == set(expected), "DC table lacks fourteen load voltages")
+    return {
+        "log": DC_LOG,
+        "loads": LOAD_TABLE,
+        "sources": SOURCE_TABLE,
+        "adaptive_passes": 6,
+        "load_voltages_v": observed,
+        "final_error_percent": error,
+    }
+
+
 def prepare(app, fs, make_text, stamp, h):
     require(re.match(r"^\d{8}T\d{13}Z$", stamp) is not None, "Invalid timestamp")
     doc = app.GetActiveProject()
@@ -83,10 +154,9 @@ def prepare(app, fs, make_text, stamp, h):
     )
     require(fs.exists(SOURCE_FILE) and fs.exists(PRIOR_REPORT), "Baseline files missing")
     original_hash = fs.digest(SOURCE_FILE)
-    require(h["as_bool"](doc.IsSolutionDataAvailable("r")), "Baseline solution r unavailable")
-    require(not h["as_bool"](doc.IsSolutionDataAvailable("u")), "Sensitivity u already exists")
     prior = json.loads(fs.read(PRIOR_REPORT))
     require(prior["case_id"] == CASE_ID, "Baseline case provenance differs")
+    dc_evidence = check_completed_dc(fs, prior)
     record = prior["voltage_source"]
     require(
         record["reference"] == OLD_SOURCE
@@ -136,6 +206,7 @@ def prepare(app, fs, make_text, stamp, h):
         "baseline_project": SOURCE_FILE,
         "baseline_sha256": original_hash,
         "helper_sha256": HELPER_SHA256,
+        "baseline_completed_dc_evidence": dc_evidence,
         "run_utc": stamp,
         "case_id": CASE_ID,
         "total_ideal_current_a": 3.0,
