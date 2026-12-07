@@ -18,9 +18,9 @@ import easyeda_inventory as inventory
 ROOT = Path(__file__).resolve().parents[2]
 SIM = ROOT / "hardware/motherboard/simulation"
 SOURCE = ROOT / "hardware/motherboard/easyeda/ARC Motherboard.eprj2"
-SOURCE_HASH = "d688e98c155da478ca0b9d24a927b32e943813743366926bc80ebf995b26ded9"
-OUTPUT = SIM / "latest-saved-input-path-contact-audit-2026-12-07.json"
-STEM = "lv-run-raw-latest-saved-contact-audit-2026-12-07"
+SOURCE_HASH = "0bf6943ff631cddba66e23c757357d3b854f65109655dc0581435bddbfd4a91b"
+OUTPUT = SIM / "latest-saved-input-path-contact-audit-2026-12-07-0bf6943.json"
+STEM = "lv-run-raw-latest-saved-contact-audit-2026-12-07-0bf6943"
 NET = "LV_RUN_RAW"
 MIL = 0.0254
 
@@ -301,6 +301,21 @@ def audit():
             "shape_count": len(previous),
             "contact_groups": len(older_groups),
             "solid_fill_count": 0,
+            "scope": (
+                "LV_RUN_RAW-assigned FID copper only. Not an all-net search for physical "
+                "surface contours; surface ownership may differ from intended CAD net."
+            ),
+            "independent_orphan_surface_proof": {
+                "layer": "top_layer",
+                "surface_fids": [0, 1, 2],
+                "full_contours_match_cad_fills": True,
+                "eda_net_owner": None,
+                "scope": (
+                    "Independent team contour/FID audit confirmed these physical surfaces "
+                    "exist but have no EDA net ownership in the December 6 export. "
+                    "The ten-group result concerns assigned membership only."
+                ),
+            },
         },
         "latest_saved": {
             "shape_count": len(current),
@@ -343,16 +358,19 @@ def audit():
             ),
         },
         "conclusion": (
-            "The ten-island Dec 6 export diagnosis is stale for this saved net: three later "
-            "solid fills connect all 29 physical pad shapes. Do not reroute the working "
-            "design solely from the older-export result. Export the current board again "
-            "and verify native imported connectivity."
+            "The ten-island LV_RUN_RAW-assigned FID subset does not represent the saved "
+            "net: three solid fills connect all 29 physical pad shapes in CAD. Physical "
+            "surfaces exist in the December 6 export as exact matching TOP surface FIDs "
+            "0/1/2 without EDA net ownership, as independently verified. Do not add "
+            "redundant copper from this membership-filtered graph; resolve export "
+            "membership and native connectivity."
         ),
         "required_next_evidence": [
             "Run current-CAD DRC and unrouted-net checks",
             (
-                "Export a fresh current ODB++ including solid fills and verify "
-                "the exported net geometry"
+                "Open the exact hardware/motherboard/easyeda/ARC Motherboard.eprj2 "
+                "saved project, verify the active Motherboard PCB, and resolve "
+                "solid-FILL surface ownership before re-exporting"
             ),
             (
                 "Import into a new guarded SIwave project and verify current "
@@ -460,9 +478,9 @@ def render(report):
     fig.text(
         0.06,
         0.055,
-        "Green: later solid fill interiors. Blue: pads/tracks. Geometry diagram, "
-        "not a simulated field.\nOld Dec 6 ODB omitted these fills and had 10 groups. "
-        "Re-export the current board and run DRC.\nConnectivity only: clearance, "
+        "Green: saved solid fill interiors. Blue: pads/tracks. Geometry diagram, "
+        "not a simulated field.\nOld LV_RUN_RAW-assigned FIDs yield 10 groups; "
+        "export surface/net ownership needs review.\nConnectivity only: clearance, "
         "shorts, width/current capacity and whole-board operation remain unverified.",
         fontsize=10,
         linespacing=1.5,

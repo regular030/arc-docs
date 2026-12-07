@@ -16,7 +16,19 @@
     "sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
     "shape_count": 59,
     "contact_groups": 10,
-    "solid_fill_count": 0
+    "solid_fill_count": 0,
+    "scope": "LV_RUN_RAW-assigned FID copper only. Not an all-net search for physical surface contours; surface ownership may differ from intended CAD net.",
+    "independent_orphan_surface_proof": {
+      "layer": "top_layer",
+      "surface_fids": [
+        0,
+        1,
+        2
+      ],
+      "full_contours_match_cad_fills": true,
+      "eda_net_owner": null,
+      "scope": "Physical surfaces exist; source export net assignment is missing."
+    }
   },
   "latest_saved": {
     "shape_count": 62,
@@ -73,10 +85,10 @@
     "comparison": "All 30 tracks match old ODB at 1 nm coordinate rounding; pad coordinate difference is source-format numerical precision",
     "fill_outline_width": "Solid polygon interiors used; optional outline-width expansion is not required to obtain the connected result"
   },
-  "conclusion": "The ten-island Dec 6 export diagnosis is stale for this saved net: three later solid fills connect all 29 physical pad shapes. Do not reroute the working design solely from the older-export result. Export the current board again and verify native imported connectivity.",
+  "conclusion": "Historical savedCAD d688 LV_RUN_RAW connects through3 solid fills. Independent full-contour audit proves December6 TOPsurfaceFIDs0/1/2 are the same physical shapes but have no EDA net ownership; the assigned-net subset alone gives10groups. Do not infer missingphysicalcopper or add redundant routing.",
   "required_next_evidence": [
     "Run current-CAD DRC and unrouted-net checks",
-    "Export a fresh current ODB++ including solid fills and verify the exported net geometry",
+    "Open the exact hardware/motherboard/easyeda/ARC Motherboard.eprj2 saved project, verify the active Motherboard PCB, and resolve solid-FILL surface ownership before re-exporting",
     "Import into a new guarded SIwave project and verify current geometry/connectivity before rerunning input DCIR"
   ],
   "limitations": [
@@ -1115,5 +1127,7 @@
   ],
   "board_pass": false,
   "solver_ran": false,
-  "diagram": "plots/lv-run-raw-latest-saved-contact-audit-2026-12-07.png"
+  "diagram": "plots/lv-run-raw-latest-saved-contact-audit-2026-12-07.png",
+  "snapshot_status": "HISTORICAL_D688_SAVED_CAD_SNAPSHOT",
+  "later_snapshot": "latest-saved-input-path-contact-audit-2026-12-07-0bf6943.json"
 }

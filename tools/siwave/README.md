@@ -11,7 +11,10 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 | `siwave_gui_rail_cases.py` | Prepare a selected 3.3 V / 5 V copper characterization from guarded embedded endpoint facts; stop before solving |
 | `siwave_gui_source_sensitivity.py` | Compare regulator-terminal excitation with the capacitor-terminal 3.3 V baseline; prepare a new case without solving |
 | `siwave_gui_combined_outputs.py` | Prepare simultaneous output-rail sources and loads with shared physical GND; input/harness and unallocated loads remain unqualified |
+| `siwave_gui_power_field_reference.py` | Prepare a separate1MHz regulated-output full-load AC-phasor stress reference; not actual converter ripple, all-input or EMI qualification; stop for GUI review |
+| `plot_power_nearfields.py` | Validate native AND/NFD exports and plot actual top/bottom E/H samples with board-location context; does not launch a solver |
 | `normalize_odb_for_ansys.py` | Create an isolated nonstandard Ansys copper-unit import comparison and member-hash manifest; never fabrication input |
+| `restore_odb_fill_net_membership.py` | Restore three source-qualified orphan TOP-surface EDA net associations in a separate pinned07 simulation copy; preserve all copper bytes and original inputs |
 | `audit_ethernet_contacts.py` | Reproduce the eight-net source copper-contact audit; does not validate the translated SIwave model |
 | `estimate_keth_cross_section.py` | Hypothetical continuous-plane cross-section reference with mesh/domain checks; actual KETH impedance remains unknown |
 | `test_siwave_gui_reference.py` | Offline native-API fixtures and result-validation regression tests |
@@ -26,6 +29,12 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 The launcher and inventory commands are ordinary CPython scripts. Do not run
 `run_siwave.py` inside the SIwave IronPython console. It creates its own small
 reporting script for that console.
+
+`plot_power_nearfields.py` runs in CPython after the native field exports have
+been retrieved. It checks frequency, sample identities and finite complex field
+components, then produces a scientific plot from those samples. The plot is not
+a native GUI screenshot, and it does not infer an RMS/peak convention or a board
+acceptance result.
 
 `siwave_gui_reference.py` is the deliberate exception: run it through **Tools →
 Scripting → Run Script** in SIwave 2026 R1. It uses the native IronPython API,

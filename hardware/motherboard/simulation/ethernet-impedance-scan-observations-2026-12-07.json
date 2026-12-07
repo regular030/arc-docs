@@ -21,10 +21,46 @@
     "single_ended_table_entry_count_observed": 181,
     "differential_scan_enabled_count": 4,
     "differential_targets": [
-      {"name": "DIFF_ETH_RX", "nets": ["ETH_RX_P", "ETH_RX_N"], "nominal_ohm": 100, "warning_deviation_percent": 10, "violation_deviation_percent": 20},
-      {"name": "DIFF_ETH_TX", "nets": ["ETH_TX_P", "ETH_TX_N"], "nominal_ohm": 100, "warning_deviation_percent": 10, "violation_deviation_percent": 20},
-      {"name": "DIFF_KETH_RX", "nets": ["KETH_RX_P", "KETH_RX_N"], "nominal_ohm": 100, "warning_deviation_percent": 10, "violation_deviation_percent": 20},
-      {"name": "DIFF_KETH_TX", "nets": ["KETH_TX_P", "KETH_TX_N"], "nominal_ohm": 100, "warning_deviation_percent": 10, "violation_deviation_percent": 20}
+      {
+        "name": "DIFF_ETH_RX",
+        "nets": [
+          "ETH_RX_P",
+          "ETH_RX_N"
+        ],
+        "nominal_ohm": 100,
+        "warning_deviation_percent": 10,
+        "violation_deviation_percent": 20
+      },
+      {
+        "name": "DIFF_ETH_TX",
+        "nets": [
+          "ETH_TX_P",
+          "ETH_TX_N"
+        ],
+        "nominal_ohm": 100,
+        "warning_deviation_percent": 10,
+        "violation_deviation_percent": 20
+      },
+      {
+        "name": "DIFF_KETH_RX",
+        "nets": [
+          "KETH_RX_P",
+          "KETH_RX_N"
+        ],
+        "nominal_ohm": 100,
+        "warning_deviation_percent": 10,
+        "violation_deviation_percent": 20
+      },
+      {
+        "name": "DIFF_KETH_TX",
+        "nets": [
+          "KETH_TX_P",
+          "KETH_TX_N"
+        ],
+        "nominal_ohm": 100,
+        "warning_deviation_percent": 10,
+        "violation_deviation_percent": 20
+      }
     ],
     "net_processing": {
       "automatic_selection_enabled": true,
@@ -46,12 +82,29 @@
     "newly_dated_december_7_archive": "Independent comparison found its copper geometry unchanged from the December 6 export; a later archive date does not establish refreshed copper",
     "current_saved_eprj2_sha256": "d688e98c155da478ca0b9d24a927b32e943813743366926bc80ebf995b26ded9",
     "current_saved_audit": "latest-saved-input-path-contact-audit-2026-12-07.json",
-    "current_saved_difference": "Current saved LV_RUN_RAW has three solid TOP fills absent from the older exported copper; its reconstructed contact graph is one group rather than ten. This net-specific audit does not establish that every Ethernet route is unchanged.",
-    "required": "Identify the actual active CAD project and export current copper including solid fills; compare fresh geometry and run CAD DRC before simulation-based current-board conclusions."
+    "current_saved_difference": "The historical d688 saved-CAD snapshot contains three solid TOP LV_RUN_RAW fills whose exact physical contours exist in December6 ODB TOP surfaceFIDs0/1/2, but those surfaces have no EDA net owner. Its ten-group result is assigned-FID membership only, not missing physical copper. Independent comparison found the committed CAD already contained these fills.",
+    "signal_geometry_comparison": "latest-saved-ethernet-geometry-comparison-2026-12-07.json",
+    "required": "Identify the actual active CAD project and export current copper including solid fills; compare fresh geometry and run CAD DRC before simulation-based current-board conclusions.",
+    "latest_saved_context": {
+      "cad_sha256": "0bf6943ff631cddba66e23c757357d3b854f65109655dc0581435bddbfd4a91b",
+      "cad_size_bytes": 13381632,
+      "user_december7_archive_sha256": "1a402e1a66f5b0269676b904c1f71ec97718b42354568c4438971f7b7b9495f0",
+      "user_december7_archive_size_bytes": 519373,
+      "changed_archive_members_vs_december6": [
+        "job/misc/info",
+        "job/steps/pcb/layers/top_layer/features"
+      ],
+      "signal_comparison": "latest-saved-ethernet-geometry-comparison-2026-12-07-0bf6943.json",
+      "known_ground_hole_comparison": "latest-saved-ethernet-ground-void-comparison-2026-12-07.json",
+      "note": "Original native scan still describes its recorded project; latestCAD context does not silently replace that solver geometry."
+    }
   },
   "observed_local_records": [
     {
-      "nets": ["ETH_TX_N", "ETH_TX_P"],
+      "nets": [
+        "ETH_TX_N",
+        "ETH_TX_P"
+      ],
       "layer": "top_layer",
       "classification": "Violation",
       "reported_impedance_ohm": 235.192,
@@ -60,7 +113,10 @@
       "evidence": "First two GUI rows and first two native-console CSV records"
     },
     {
-      "nets": ["ETH_RX_N", "ETH_RX_P"],
+      "nets": [
+        "ETH_RX_N",
+        "ETH_RX_P"
+      ],
       "layer": "top_layer",
       "classification": "Violation",
       "reported_impedance_ohm": 234.643,
@@ -69,7 +125,10 @@
       "evidence": "Actual native warnings/violations table screenshot"
     },
     {
-      "nets": ["KETH_RX_N", "KETH_RX_P"],
+      "nets": [
+        "KETH_RX_N",
+        "KETH_RX_P"
+      ],
       "layer": "top_layer",
       "classification": "Violation",
       "reported_impedance_ohm": 224.352,
@@ -78,7 +137,9 @@
       "evidence": "Actual native warnings/violations table screenshot"
     },
     {
-      "nets": ["KETH_TX_N"],
+      "nets": [
+        "KETH_TX_N"
+      ],
       "layer": "top_layer",
       "classification": "Violation",
       "reported_impedance_ohm": 168.688,
@@ -92,15 +153,105 @@
     "file": "runs/z152236/z-impedance-table.csv",
     "written_in_native_session": true,
     "header_and_first_two_rows_observed": true,
-    "observed_column_families": ["Type", "Net", "Layer", "Start Point X/Y", "End Point X/Y", "Impedance (ohms)", "Deviation (%)"],
+    "observed_column_families": [
+      "Type",
+      "Net",
+      "Layer",
+      "Start Point X/Y",
+      "End Point X/Y",
+      "Impedance (ohms)",
+      "Deviation (%)"
+    ],
     "gui_also_shows_segment_length_mm": true,
-    "retrieved_locally": false,
-    "entire_export_parsed": false,
-    "full_record_count": null,
+    "retrieved_locally": true,
+    "full_record_count": 340,
     "full_impedance_range_ohm": null,
-    "full_violation_count": null,
+    "full_violation_count": 186,
     "ScrExportZ0ScanReport_success_observed": false,
-    "provenance_warning": "A native command intended to print more statistics ran without its output being captured; no such statistics are recorded as results. The GUI table export is separate from the unobserved report API."
+    "provenance_warning": "The complete flagged-table file is now independently parsed locally. No ScrExportZ0ScanReport success or full unflagged impedance profile is inferred.",
+    "record_count_scope": "All exported Warning/Violation leg records only, not all processed segments",
+    "native_console_flagged_table_statistics_observed": true,
+    "all_exported_flagged_records_parsed_in_native_console": true,
+    "independently_parsed_locally": true,
+    "flagged_leg_record_statistics": [
+      {
+        "net": "ETH_RX_N",
+        "flagged_records": 51,
+        "violation_records": 39,
+        "warning_records": 12,
+        "minimum_flagged_impedance_ohm": 50.2667,
+        "maximum_flagged_impedance_ohm": 234.643
+      },
+      {
+        "net": "ETH_RX_P",
+        "flagged_records": 51,
+        "violation_records": 39,
+        "warning_records": 12,
+        "minimum_flagged_impedance_ohm": 50.2667,
+        "maximum_flagged_impedance_ohm": 234.643
+      },
+      {
+        "net": "ETH_TX_N",
+        "flagged_records": 36,
+        "violation_records": 29,
+        "warning_records": 7,
+        "minimum_flagged_impedance_ohm": 50.2667,
+        "maximum_flagged_impedance_ohm": 235.192
+      },
+      {
+        "net": "ETH_TX_P",
+        "flagged_records": 36,
+        "violation_records": 29,
+        "warning_records": 7,
+        "minimum_flagged_impedance_ohm": 50.2667,
+        "maximum_flagged_impedance_ohm": 235.192
+      },
+      {
+        "net": "KETH_RX_N",
+        "flagged_records": 60,
+        "violation_records": 16,
+        "warning_records": 44,
+        "minimum_flagged_impedance_ohm": 112.633,
+        "maximum_flagged_impedance_ohm": 224.352
+      },
+      {
+        "net": "KETH_RX_P",
+        "flagged_records": 60,
+        "violation_records": 16,
+        "warning_records": 44,
+        "minimum_flagged_impedance_ohm": 112.633,
+        "maximum_flagged_impedance_ohm": 224.352
+      },
+      {
+        "net": "KETH_TX_N",
+        "flagged_records": 23,
+        "violation_records": 9,
+        "warning_records": 14,
+        "minimum_flagged_impedance_ohm": 114.585,
+        "maximum_flagged_impedance_ohm": 168.688
+      },
+      {
+        "net": "KETH_TX_P",
+        "flagged_records": 23,
+        "violation_records": 9,
+        "warning_records": 14,
+        "minimum_flagged_impedance_ohm": 114.585,
+        "maximum_flagged_impedance_ohm": 168.688
+      }
+    ],
+    "statistics_scope": "Validated from the downloaded full flagged-table CSV. Extrema and counts apply only to flagged P/N leg records, not complete channels or every processed segment.",
+    "local_ignored_file": "runs/native-z-table-20261207/z-impedance-table.csv",
+    "size_bytes": 38895,
+    "sha256": "0b921330970229d30c6842bd6aa5ffbe9ccacbb5b4c8e78aa5a2ff767018d1ca",
+    "all_exported_flagged_records_parsed_locally": true,
+    "full_record_count_scope": "All exported Warning/Violation leg rows only; not all processed or unflagged channel segments",
+    "full_warning_count": 154,
+    "rows_by_layer": {
+      "top_layer": 286,
+      "inner_layer2": 54
+    },
+    "raw_transfer_source": "User-provided arc-power-fields-2026-12-07.zip, selected z-impedance-table.csv entry only",
+    "csv_newline_observation": "Native bytes contain CR CR LF separators; standard CSV reader with newline handling ignores blank separator rows. No numeric cells were modified."
   },
   "screenshots": [
     {
@@ -116,6 +267,56 @@
       "scope": "Actual native warnings/violations table; visible rows are not a complete numerical export"
     }
   ],
+  "flagged_csv_statistics_native_console_transcription": {
+    "total_warning_and_violation_leg_records": 340,
+    "scope": "Only Warning/Violation rows of the native exported table; these are not complete channel ranges or distinct physical segment counts",
+    "per_leg": {
+      "ETH_RX_N": {
+        "records": 51,
+        "minimum_ohm": 50.2667,
+        "maximum_ohm": 234.643
+      },
+      "ETH_RX_P": {
+        "records": 51,
+        "minimum_ohm": 50.2667,
+        "maximum_ohm": 234.643
+      },
+      "ETH_TX_N": {
+        "records": 36,
+        "minimum_ohm": 50.2667,
+        "maximum_ohm": 235.192
+      },
+      "ETH_TX_P": {
+        "records": 36,
+        "minimum_ohm": 50.2667,
+        "maximum_ohm": 235.192
+      },
+      "KETH_RX_N": {
+        "records": 60,
+        "minimum_ohm": 112.633,
+        "maximum_ohm": 224.352
+      },
+      "KETH_RX_P": {
+        "records": 60,
+        "minimum_ohm": 112.633,
+        "maximum_ohm": 224.352
+      },
+      "KETH_TX_N": {
+        "records": 23,
+        "minimum_ohm": 114.585,
+        "maximum_ohm": 168.688
+      },
+      "KETH_TX_P": {
+        "records": 23,
+        "minimum_ohm": 114.585,
+        "maximum_ohm": 168.688
+      }
+    },
+    "native_summary_saved": "runs/z152236/z-flagged-summary.json",
+    "html_report_export_native_return": 1,
+    "html_report_contents_independently_validated": false,
+    "raw_csv_retrieved_locally": false
+  },
   "interpretation_limits": [
     "This is a real local routed-geometry impedance scan of the older export, not the earlier hypothetical continuous-plane calculation and not an inference from 100 ohm S-parameter normalization.",
     "SIwave impedance scan evaluates local transmission-line cross sections. It is not a three-dimensional launch/via TDR, complete end-to-end channel extraction, IBIS waveform simulation or Ethernet-frame test.",
@@ -154,5 +355,142 @@
     "Retrieve and independently parse the complete native impedance table, preserving segment locations and complete profile",
     "Review return planes, coupling, short transitions and native connectivity on the actual current routed geometry",
     "Assign verified per-pin IBIS drivers/receivers and an explicitly characterized stimulus before running SIwizard"
-  ]
+  ],
+  "raw_location_reconciliation": {
+    "source_odb_sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
+    "same_net_and_layer_required": true,
+    "trace_centerline_records": 325,
+    "component_pad_interior_records": 15,
+    "unmapped_records": 0,
+    "coordinate_comparison_bound_mm": 1e-06,
+    "maximum_matched_trace_centerline_residual_mm": 3.573530435964272e-13,
+    "pad_only_records": [
+      {
+        "csv_data_row": 50,
+        "net": "ETH_RX_N",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.3"
+        ]
+      },
+      {
+        "csv_data_row": 51,
+        "net": "ETH_RX_N",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.3"
+        ]
+      },
+      {
+        "csv_data_row": 53,
+        "net": "ETH_RX_P",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.1"
+        ]
+      },
+      {
+        "csv_data_row": 54,
+        "net": "ETH_RX_P",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.1"
+        ]
+      },
+      {
+        "csv_data_row": 55,
+        "net": "ETH_RX_N",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.3"
+        ]
+      },
+      {
+        "csv_data_row": 56,
+        "net": "ETH_RX_P",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.1"
+        ]
+      },
+      {
+        "csv_data_row": 57,
+        "net": "ETH_TX_N",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.6"
+        ]
+      },
+      {
+        "csv_data_row": 58,
+        "net": "ETH_TX_P",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.4"
+        ]
+      },
+      {
+        "csv_data_row": 59,
+        "net": "ETH_TX_N",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.6"
+        ]
+      },
+      {
+        "csv_data_row": 60,
+        "net": "ETH_TX_P",
+        "layer": "top_layer",
+        "component_pins": [
+          "D4.4"
+        ]
+      },
+      {
+        "csv_data_row": 113,
+        "net": "ETH_TX_N",
+        "layer": "top_layer",
+        "component_pins": [
+          "U9.20"
+        ]
+      },
+      {
+        "csv_data_row": 115,
+        "net": "ETH_TX_N",
+        "layer": "top_layer",
+        "component_pins": [
+          "U9.20"
+        ]
+      },
+      {
+        "csv_data_row": 116,
+        "net": "ETH_TX_P",
+        "layer": "top_layer",
+        "component_pins": [
+          "U9.21"
+        ]
+      },
+      {
+        "csv_data_row": 117,
+        "net": "ETH_RX_N",
+        "layer": "top_layer",
+        "component_pins": [
+          "U9.22"
+        ]
+      },
+      {
+        "csv_data_row": 118,
+        "net": "ETH_RX_P",
+        "layer": "top_layer",
+        "component_pins": [
+          "U9.23"
+        ]
+      }
+    ],
+    "scope": "Geometric correspondence to source copper, not full3D model validation. Records inside pad metal remain local cross-section diagnostics."
+  },
+  "local_csv_location_plot": {
+    "file": "plots/ethernet-native-impedance-flag-locations-2026-12-07.png",
+    "sha256": "d901e6c7f85448e34c94028285f6a37673bc91e666739ad59153d666457946dd",
+    "scope": "Actual CSV coordinates over source signal routing; symbolic trace centerlines, not a native field overlay or current manufacturing signoff"
+  }
 }

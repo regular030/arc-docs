@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "EIGHT_SIGNAL_PATHS_MATCH_OLDER_EXPORT_GROUND_EXPORT_EQUIVALENCE_NOT_ESTABLISHED",
+  "board_pass": false,
+  "current_impedance_pass": false,
+  "solver_ran": false,
+  "sources": {
+    "current_saved_filename": "ARC Motherboard.eprj2",
+    "current_saved_sha256": "0bf6943ff631cddba66e23c757357d3b854f65109655dc0581435bddbfd4a91b",
+    "current_saved_size_bytes": 13381632,
+    "committed_saved_sha256": "6be9e09282548baa4233a9890a1f6c4e2917ec2f08ea4f5b3c6fabdae14c209b",
+    "committed_saved_size_bytes": 13213696,
+    "read_only_active_history_materialized": true,
+    "source_hash_preserved": true,
+    "source_cad_or_account_metadata_published": false,
+    "december_6_odb_sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
+    "december_7_odb_sha256": "1a402e1a66f5b0269676b904c1f71ec97718b42354568c4438971f7b7b9495f0",
+    "archive_changed_members": [
+      "job/misc/info",
+      "job/steps/pcb/layers/top_layer/features"
+    ]
+  },
+  "signal_net_comparisons": [
+    {
+      "net": "ETH_TX_P",
+      "track_segments": 18,
+      "track_segments_by_layer": {
+        "top_layer": 12,
+        "inner_layer2": 6
+      },
+      "trace_widths_mm": [
+        "0.2540"
+      ],
+      "track_layer_endpoint_width_multiset_exact_decimal_equal": true,
+      "normal_six_layer_vias": 2,
+      "via_xy_drill_pad_diameters_exact_decimal_equal": true,
+      "component_pad_copper_layer_instances": 4,
+      "component_drills": 0,
+      "component_pad_identity_shape_layer_multiplicity_matches": true,
+      "maximum_pad_center_or_dimension_difference_mm": "0",
+      "component_drill_geometry_exact_decimal_equal": true
+    },
+    {
+      "net": "ETH_TX_N",
+      "track_segments": 21,
+      "track_segments_by_layer": {
+        "top_layer": 10,
+        "inner_layer2": 11
+      },
+      "trace_widths_mm": [
+        "0.2540"
+      ],
+      "track_layer_endpoint_width_multiset_exact_decimal_equal": true,
+      "normal_six_layer_vias": 2,
+      "via_xy_drill_pad_diameters_exact_decimal_equal": true,
+      "component_pad_copper_layer_instances": 4,
+      "component_drills": 0,
+      "component_pad_identity_shape_layer_multiplicity_matches": true,
+      "maximum_pad_center_or_dimension_difference_mm": "0",
+      "component_drill_geometry_exact_decimal_equal": true
+    },
+    {
+      "net": "ETH_RX_P",
+      "track_segments": 26,
+      "track_segments_by_layer": {
+        "top_layer": 15,
+        "inner_layer2": 11
+      },
+      "trace_widths_mm": [
+        "0.2540"
+      ],
+      "track_layer_endpoint_width_multiset_exact_decimal_equal": true,
+      "normal_six_layer_vias": 2,
+      "via_xy_drill_pad_diameters_exact_decimal_equal": true,
+      "component_pad_copper_layer_instances": 4,
+      "component_drills": 0,
+      "component_pad_identity_shape_layer_multiplicity_matches": true,
+      "maximum_pad_center_or_dimension_difference_mm": "0",
+      "component_drill_geometry_exact_decimal_equal": true
+    },
+    {
+      "net": "ETH_RX_N",
+      "track_segments": 56,
+      "track_segments_by_layer": {
+        "top_layer": 31,
+        "inner_layer2": 25
+      },
+      "trace_widths_mm": [
+        "0.2540"
+      ],
+      "track_layer_endpoint_width_multiset_exact_decimal_equal": true,
+      "normal_six_layer_vias": 2,
+      "via_xy_drill_pad_diameters_exact_decimal_equal": true,
+      "component_pad_copper_layer_instances": 4,
+      "component_drills": 0,
+      "component_pad_identity_shape_layer_multiplicity_matches": true,
+      "maximum_pad_center_or_dimension_difference_mm": "0",
+      "component_drill_geometry_exact_decimal_equal": true
+    },
+    {
+      "net": "KETH_TX_P",
+      "track_segments": 37,
+      "track_segments_by_layer": {
+        "top_layer": 37
+      },
+      "trace_widths_mm": [
+        "0.2540"
+      ],
+      "track_layer_endpoint_width_multiset_exact_decimal_equal": true,
+      "normal_six_layer_vias": 0,
+      "via_xy_drill_pad_diameters_exact_decimal_equal": true,
+      "component_pad_copper_layer_instances": 7,
+      "component_drills": 1,
+      "component_pad_identity_shape_layer_multiplicity_matches": true,
+      "maximum_pad_center_or_dimension_difference_mm": "0",
+      "component_drill_geometry_exact_decimal_equal": true
+    },
+    {
+      "net": "KETH_TX_N",
+      "track_segments": 7,
+      "track_segments_by_layer": {
+        "top_layer": 7
+      },
+      "trace_widths_mm": [
+        "0.2540"
+      ],
+      "track_layer_endpoint_width_multiset_exact_decimal_equal": true,
+      "normal_six_layer_vias": 0,
+      "via_xy_drill_pad_diameters_exact_decimal_equal": true,
+      "component_pad_copper_layer_instances": 7,
+      "component_drills": 1,
+      "component_pad_identity_shape_layer_multiplicity_matches": true,
+      "maximum_pad_center_or_dimension_difference_mm": "0",
+      "component_drill_geometry_exact_decimal_equal": true
+    },
+    {
+      "net": "KETH_RX_P",
+      "track_segments": 29,
+      "track_segments_by_layer": {
+        "top_layer": 29
+      },
+      "trace_widths_mm": [
+        "0.2540"
+      ],
+      "track_layer_endpoint_width_multiset_exact_decimal_equal": true,
+      "normal_six_layer_vias": 0,
+      "via_xy_drill_pad_diameters_exact_decimal_equal": true,
+      "component_pad_copper_layer_instances": 7,
+      "component_drills": 1,
+      "component_pad_identity_shape_layer_multiplicity_matches": true,
+      "maximum_pad_center_or_dimension_difference_mm": "0",
+      "component_drill_geometry_exact_decimal_equal": true
+    },
+    {
+      "net": "KETH_RX_N",
+      "track_segments": 7,
+      "track_segments_by_layer": {
+        "top_layer": 7
+      },
+      "trace_widths_mm": [
+        "0.2540"
+      ],
+      "track_layer_endpoint_width_multiset_exact_decimal_equal": true,
+      "normal_six_layer_vias": 0,
+      "via_xy_drill_pad_diameters_exact_decimal_equal": true,
+      "component_pad_copper_layer_instances": 7,
+      "component_drills": 1,
+      "component_pad_identity_shape_layer_multiplicity_matches": true,
+      "maximum_pad_center_or_dimension_difference_mm": "0",
+      "component_drill_geometry_exact_decimal_equal": true
+    }
+  ],
+  "all_eight_signal_path_comparisons_passed": true,
+  "cad_pour_fill_comparison": {
+    "POUR": {
+      "current_count": 8,
+      "committed_count": 8,
+      "payloads_identical": true,
+      "current_canonical_payload_sha256": "907225e63abd230b308816b9a778be97dd4b7b3902882ac8d7788a90e6cb8ec3",
+      "committed_canonical_payload_sha256": "907225e63abd230b308816b9a778be97dd4b7b3902882ac8d7788a90e6cb8ec3"
+    },
+    "POURED": {
+      "current_count": 10,
+      "committed_count": 10,
+      "payloads_identical": true,
+      "current_canonical_payload_sha256": "ee458d9505c3979e81cf630ce2fd51bcf858c28cc13b88fad043e04baf4e3c1d",
+      "committed_canonical_payload_sha256": "ee458d9505c3979e81cf630ce2fd51bcf858c28cc13b88fad043e04baf4e3c1d"
+    },
+    "FILL": {
+      "current_count": 4,
+      "committed_count": 4,
+      "payloads_identical": false,
+      "current_canonical_payload_sha256": "bb60e5f8ed85fa910b121de3da98800a89958db8891a52bebb9220987065256b",
+      "committed_canonical_payload_sha256": "d4d8021eaefa1c7f757a76ee03dd7a2f603bdf24fce9fc0c36133b3eaafb48e4"
+    }
+  },
+  "ethernet_region_mm": {
+    "x_min": 0,
+    "x_max": 50,
+    "y_min": -200,
+    "y_max": -165
+  },
+  "current_solid_fill_bounds": [
+    {
+      "net": "LV_RUN_RAW",
+      "layer": "top_layer",
+      "bounds_mm": [
+        10.34712434,
+        -68.072,
+        18.796,
+        -29.21
+      ],
+      "overlaps_ethernet_region": false
+    },
+    {
+      "net": "LV_RUN_RAW",
+      "layer": "top_layer",
+      "bounds_mm": [
+        11.1592233,
+        -78.8554557,
+        24.63074322,
+        -67.818
+      ],
+      "overlaps_ethernet_region": false
+    },
+    {
+      "net": "+12V",
+      "layer": "inner_layer4",
+      "bounds_mm": [
+        15.46834092,
+        -113.83581754,
+        41.148,
+        -34.036
+      ],
+      "overlaps_ethernet_region": false
+    },
+    {
+      "net": "LV_RUN_RAW",
+      "layer": "top_layer",
+      "bounds_mm": [
+        6.6794126,
+        -33.782,
+        13.10343328,
+        -27.2661888
+      ],
+      "overlaps_ethernet_region": false
+    }
+  ],
+  "current_gnd_pour_definition_count": 2,
+  "current_gnd_pour_layers": [
+    "inner_layer1",
+    "inner_layer3"
+  ],
+  "ground_geometry_scope": {
+    "current_vs_committed_cad_all_pour_and_cached_poured_payloads_identical": true,
+    "current_vs_committed_solid_fill_payloads_identical": false,
+    "current_solid_fills_overlapping_ethernet_region": 0,
+    "cad_poured_surface_vs_exported_gnd_surface_equivalence": "NOT_ESTABLISHED",
+    "reason": "Cached POURED records contain arc contours in a different coordinate representation. Exact unchanged CAD payloads are established, but a full contour/void/thermal-relief CAD-to-ODB comparison was not performed.",
+    "do_not_infer": "Unchanged GND net names or CAD pour payloads alone do not establish that manufacturing export and native solver retained every ground surface/void correctly."
+  },
+  "refined_input_fill_finding": "The committed saved CAD used for the original inventory already contains exactly the same three LV_RUN_RAW FILL payloads as the current dirty working file. These are not represented in the older export's LV_RUN_RAW FID membership. Physical surface presence, actual net ownership and exporter assignment require a separate all-net contour/FID audit; this comparison does not establish missing physical copper or a chronology of CAD edits.",
+  "impedance_interpretation": "The complete eight-net trace endpoint/width/layer multisets and via geometry match the older scanned export, with component-pad geometry matching within source numerical precision. This narrows signal-path freshness uncertainty. Ground-surface export fidelity and current native import remain unverified, so older local Z0 observations are relevant diagnostics but not current-board impedance or link approval.",
+  "next_export": {
+    "saved_project": "hardware/motherboard/easyeda/ARC Motherboard.eprj2",
+    "saved_project_sha256": "0bf6943ff631cddba66e23c757357d3b854f65109655dc0581435bddbfd4a91b",
+    "steps": [
+      "Open this exact saved project in EasyEDA Pro and select Motherboard PCB",
+      "Check current CAD DRC and unrouted nets; do not add redundant copper",
+      "Resolve solid-FILL surface/net ownership in the ODB++ export; a new archive date alone is insufficient",
+      "Export to a new archive, compare geometry and net membership, then import into a new reviewed SIwave project"
+    ]
+  },
+  "limitations": [
+    "No source CAD, account fields, document IDs or edit-user metadata emitted",
+    "No unrelated-net clearance/short DRC, current capacity, thermal or board operation assessment",
+    "No generic arbitrary-arc ground-surface conversion or exact ground CAD-to-ODB equivalence proof",
+    "Local impedance scans are not full 3D launch/TDR, IBIS data-waveform or Ethernet-frame validation",
+    "No automatic copper repair, snapping or net bridging"
+  ],
+  "related_observations": "ethernet-impedance-scan-observations-2026-12-07.json",
+  "related_current_input_contact_audit": "latest-saved-input-path-contact-audit-2026-12-07.json"
+}

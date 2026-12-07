@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "KNOWN_ETHERNET_GROUND_HOLE_PRESENT_IN_LATEST_SAVED_CAD_AND_BOTH_EXPORTS",
+  "board_pass": false,
+  "current_impedance_pass": false,
+  "solver_ran": false,
+  "current_saved_cad_sha256": "0bf6943ff631cddba66e23c757357d3b854f65109655dc0581435bddbfd4a91b",
+  "current_saved_cad_size_bytes": 13381632,
+  "historical_previous_cad_sha256": "d688e98c155da478ca0b9d24a927b32e943813743366926bc80ebf995b26ded9",
+  "source_hashes_preserved": true,
+  "source_cad_or_account_metadata_published": false,
+  "archives": [
+    {
+      "file": "input/odb++_pcb_2026-12-06.tgz",
+      "sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
+      "size_bytes": 519366
+    },
+    {
+      "file": "input/odb++_pcb_2026-12-07.tgz",
+      "sha256": "1a402e1a66f5b0269676b904c1f71ec97718b42354568c4438971f7b7b9495f0",
+      "size_bytes": 519373
+    }
+  ],
+  "current_explicit_prohibit_region": {
+    "layer_id": 12,
+    "layer_meaning": "Multi-Layer",
+    "region_type": "PROHIBIT",
+    "prohibit_types": [
+      "COPPER",
+      "PLANE"
+    ],
+    "vertex_bounds_mm": [
+      "12.5730",
+      "-192.5320",
+      "43.6880",
+      "-184.1500"
+    ]
+  },
+  "cache_coordinate_scale_mm_per_unit": ".254",
+  "cache_scale_validation": "Agrees with full ordered ODB hole endpoint sequences on both GND layers, not inferred solely from net names",
+  "comparisons": [
+    {
+      "archive": "input/odb++_pcb_2026-12-06.tgz",
+      "layer": "inner_layer1",
+      "cad_poured_object_index": 0,
+      "cad_poured_contour_index": 68,
+      "odb_surface_fid": 0,
+      "odb_hole_contour_index": 1,
+      "odb_contour_type": "H",
+      "endpoint_count_including_start_and_closure": 64,
+      "arc_segments": 25,
+      "line_arc_sequence_identical": true,
+      "maximum_endpoint_coordinate_difference_mm": "4.9326108E-10",
+      "maximum_arc_center_coordinate_difference_mm": 1.1368683772161603e-13,
+      "all_arc_directions_match": true,
+      "within_odb_serialization_comparison_bound": true,
+      "cache_endpoint_bounds_mm": [
+        "12.46886",
+        "-192.63614",
+        "43.79214",
+        "-184.0763618998072290"
+      ],
+      "odb_endpoint_bounds_mm": [
+        "12.46886",
+        "-192.63614",
+        "43.79214",
+        "-184.0763619"
+      ]
+    },
+    {
+      "archive": "input/odb++_pcb_2026-12-06.tgz",
+      "layer": "inner_layer3",
+      "cad_poured_object_index": 0,
+      "cad_poured_contour_index": 68,
+      "odb_surface_fid": 0,
+      "odb_hole_contour_index": 1,
+      "odb_contour_type": "H",
+      "endpoint_count_including_start_and_closure": 64,
+      "arc_segments": 25,
+      "line_arc_sequence_identical": true,
+      "maximum_endpoint_coordinate_difference_mm": "4.9326108E-10",
+      "maximum_arc_center_coordinate_difference_mm": 1.1368683772161603e-13,
+      "all_arc_directions_match": true,
+      "within_odb_serialization_comparison_bound": true,
+      "cache_endpoint_bounds_mm": [
+        "12.46886",
+        "-192.63614",
+        "43.79214",
+        "-184.0763618998072290"
+      ],
+      "odb_endpoint_bounds_mm": [
+        "12.46886",
+        "-192.63614",
+        "43.79214",
+        "-184.0763619"
+      ]
+    },
+    {
+      "archive": "input/odb++_pcb_2026-12-07.tgz",
+      "layer": "inner_layer1",
+      "cad_poured_object_index": 0,
+      "cad_poured_contour_index": 68,
+      "odb_surface_fid": 0,
+      "odb_hole_contour_index": 1,
+      "odb_contour_type": "H",
+      "endpoint_count_including_start_and_closure": 64,
+      "arc_segments": 25,
+      "line_arc_sequence_identical": true,
+      "maximum_endpoint_coordinate_difference_mm": "4.9326108E-10",
+      "maximum_arc_center_coordinate_difference_mm": 1.1368683772161603e-13,
+      "all_arc_directions_match": true,
+      "within_odb_serialization_comparison_bound": true,
+      "cache_endpoint_bounds_mm": [
+        "12.46886",
+        "-192.63614",
+        "43.79214",
+        "-184.0763618998072290"
+      ],
+      "odb_endpoint_bounds_mm": [
+        "12.46886",
+        "-192.63614",
+        "43.79214",
+        "-184.0763619"
+      ]
+    },
+    {
+      "archive": "input/odb++_pcb_2026-12-07.tgz",
+      "layer": "inner_layer3",
+      "cad_poured_object_index": 0,
+      "cad_poured_contour_index": 68,
+      "odb_surface_fid": 0,
+      "odb_hole_contour_index": 1,
+      "odb_contour_type": "H",
+      "endpoint_count_including_start_and_closure": 64,
+      "arc_segments": 25,
+      "line_arc_sequence_identical": true,
+      "maximum_endpoint_coordinate_difference_mm": "4.9326108E-10",
+      "maximum_arc_center_coordinate_difference_mm": 1.1368683772161603e-13,
+      "all_arc_directions_match": true,
+      "within_odb_serialization_comparison_bound": true,
+      "cache_endpoint_bounds_mm": [
+        "12.46886",
+        "-192.63614",
+        "43.79214",
+        "-184.0763618998072290"
+      ],
+      "odb_endpoint_bounds_mm": [
+        "12.46886",
+        "-192.63614",
+        "43.79214",
+        "-184.0763619"
+      ]
+    }
+  ],
+  "method": {
+    "cad": "Read-only authenticated active-history materialization; link POURED records to active POUR parent GND layer definitions",
+    "source": "Full OB/OS/OC/OE hole contour comparison, not only bounding boxes",
+    "arcs": "Ordered endpoint and line/arc type comparison; derive CAD arc centers from chord and signed sweep, then compare ODB explicit centers/directions",
+    "numeric_comparison_bound_mm": 1e-08,
+    "precision_scope": "Serialization comparison bound only; not manufacturing tolerance or geometry snapping",
+    "bounds_scope": "Reported bounds are extrema of recorded endpoints, not a complete analytic circular-arc bounding box"
+  },
+  "conclusion": "This specific Ethernet-area ground hole is explicit current CAD intent and is reproduced in both Dec6 and latest user Dec7 exports on Inner1/Inner3. The full ordered line/arc endpoint paths and derived arc centers agree within export serialization precision. No conclusion about every ground surface or full channel follows.",
+  "limitations": [
+    "Only this identified ground-hole contour was compared; not all planes, holes, pads or thermal reliefs",
+    "No keepout, ground, trace, source CAD or manufacturing file modification",
+    "No full3D launch/TDR, IBIS waveform, Ethernet frame or link validation",
+    "Older local impedance observations still require correct native interpretation and full numerical profile retrieval"
+  ],
+  "related_signal_path_comparison": "latest-saved-ethernet-geometry-comparison-2026-12-07.json",
+  "signal_path_comparison_scope_note": "Related file records prior d688 CAD and historical previous07 archive, not an automatic refresh of the latest snapshot"
+}

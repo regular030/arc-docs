@@ -1,0 +1,1131 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "LATEST_SAVED_NET_GEOMETRY_CONNECTED_FRESH_MANUFACTURING_EXPORT_REQUIRED",
+  "net": "LV_RUN_RAW",
+  "source": {
+    "file": "ARC Motherboard.eprj2",
+    "size_bytes": 13381632,
+    "sha256": "0bf6943ff631cddba66e23c757357d3b854f65109655dc0581435bddbfd4a91b",
+    "user_working_file_not_published": true,
+    "saved_history_materialized": true,
+    "read_only_source_hash_preserved": true
+  },
+  "older_export": {
+    "file": "hardware/motherboard/simulation/input/odb++_pcb_2026-12-06.tgz",
+    "sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
+    "shape_count": 59,
+    "contact_groups": 10,
+    "solid_fill_count": 0,
+    "scope": "LV_RUN_RAW-assigned FID copper only. Not an all-net search for physical surface contours; surface ownership may differ from intended CAD net.",
+    "independent_orphan_surface_proof": {
+      "layer": "top_layer",
+      "surface_fids": [
+        0,
+        1,
+        2
+      ],
+      "full_contours_match_cad_fills": true,
+      "eda_net_owner": null,
+      "scope": "Independent team contour/FID audit confirmed these physical surfaces exist but have no EDA net ownership in the December 6 export. The ten-group result concerns assigned membership only."
+    }
+  },
+  "latest_saved": {
+    "shape_count": 62,
+    "physical_pad_shapes": 29,
+    "track_shapes": 30,
+    "solid_fill_polygons": 3,
+    "contact_groups": 1,
+    "contact_groups_without_fills": 10,
+    "track_geometry_matches_older_export_to_1nm_rounding": true,
+    "maximum_pad_geometry_coordinate_difference_mm": 7.105427357601002e-15,
+    "fill_areas_mm2": [
+      192.6672087708214,
+      51.85891822921735,
+      18.39976674703165
+    ],
+    "pad_instances": [
+      "C20.1",
+      "C22.2",
+      "C23.2",
+      "C24.2",
+      "C25.2",
+      "C26.2",
+      "C32.2",
+      "C45.2",
+      "C46.2",
+      "C48.2",
+      "C49.2",
+      "D3.2",
+      "Q4.5",
+      "Q4.6",
+      "Q4.7",
+      "Q4.8",
+      "Q4.8",
+      "QH1.5",
+      "QH1.6",
+      "QH1.7",
+      "QH1.8",
+      "QH1.8",
+      "R15.2",
+      "R18.1",
+      "R66.1",
+      "R68.1",
+      "U38.8",
+      "U8.1",
+      "U8.20"
+    ]
+  },
+  "method": {
+    "history": "Existing read-only SQLite authenticated-history materializer; account/edit-user metadata is excluded",
+    "coordinates": "PCB mil coordinates converted to mm; footprint pad centers transformed by component placement/rotation",
+    "pads": "28 rectangles and 1 oval; duplicate pin 8 physical pad instances retained",
+    "fills": "Simple single-contour solid polygons, explicitly reject curves, holes, self-intersections and unsupported primitives; use solid interior, not only outline",
+    "contacts": "Same-layer rectangle/capsule/polygon interior and boundary contact graph at zero added clearance; no snapping or geometry healing",
+    "comparison": "All 30 tracks match old ODB at 1 nm coordinate rounding; pad coordinate difference is source-format numerical precision",
+    "fill_outline_width": "Solid polygon interiors used; optional outline-width expansion is not required to obtain the connected result"
+  },
+  "conclusion": "The ten-island LV_RUN_RAW-assigned FID subset does not represent the saved net: three solid fills connect all 29 physical pad shapes in CAD. Physical surfaces exist in the December 6 export as exact matching TOP surface FIDs 0/1/2 without EDA net ownership, as independently verified. Do not add redundant copper from this membership-filtered graph; resolve export membership and native connectivity.",
+  "required_next_evidence": [
+    "Run current-CAD DRC and unrouted-net checks",
+    "Open the exact hardware/motherboard/easyeda/ARC Motherboard.eprj2 saved project, verify the active Motherboard PCB, and resolve solid-FILL surface ownership before re-exporting",
+    "Import into a new guarded SIwave project and verify current geometry/connectivity before rerunning input DCIR"
+  ],
+  "limitations": [
+    "Only this net's saved geometry was reconstructed; unsaved editor state is not read",
+    "No unrelated-net clearance/short DRC, polygon fabrication export, ampacity, thermal, whole-board or SIwave solver pass",
+    "The three fills may cross other nets or have inadequate width/clearance; not evaluated by this net-exclusive contact audit",
+    "Existing mandatory 2 A XH connector qualification issue is independent of these connections",
+    "Previous SIwave solutions still describe the older export, not this current saved geometry"
+  ],
+  "geometry": [
+    {
+      "pin": "C22.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        11.9276495,
+        -32.72189544
+      ],
+      "type": "rect",
+      "box": [
+        11.185144,
+        -33.58588914,
+        12.670155,
+        -31.857901739999996
+      ]
+    },
+    {
+      "pin": "R66.1",
+      "layer": "top_layer",
+      "xy_mm": [
+        9.660635999999998,
+        -17.907
+      ],
+      "type": "rect",
+      "box": [
+        9.257398299999998,
+        -18.3390032,
+        10.063873699999998,
+        -17.4749968
+      ]
+    },
+    {
+      "pin": "U38.8",
+      "layer": "top_layer",
+      "xy_mm": [
+        15.289022000000001,
+        -17.272
+      ],
+      "type": "capsule",
+      "a": [
+        14.619020800000001,
+        -17.272
+      ],
+      "b": [
+        15.9590232,
+        -17.272
+      ],
+      "radius": 0.14000479999999998
+    },
+    {
+      "pin": "C24.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        11.9276495,
+        -39.96089544
+      ],
+      "type": "rect",
+      "box": [
+        11.185144,
+        -40.82488914,
+        12.670155,
+        -39.09690174
+      ]
+    },
+    {
+      "pin": "Q4.5",
+      "layer": "top_layer",
+      "xy_mm": [
+        18.543015999999998,
+        -78.437994
+      ],
+      "type": "rect",
+      "box": [
+        18.193016699999998,
+        -78.937993,
+        18.8930153,
+        -77.937995
+      ]
+    },
+    {
+      "pin": "Q4.6",
+      "layer": "top_layer",
+      "xy_mm": [
+        19.813015999999998,
+        -78.437994
+      ],
+      "type": "rect",
+      "box": [
+        19.463016699999997,
+        -78.937993,
+        20.163015299999998,
+        -77.937995
+      ]
+    },
+    {
+      "pin": "Q4.7",
+      "layer": "top_layer",
+      "xy_mm": [
+        21.083015999999997,
+        -78.437994
+      ],
+      "type": "rect",
+      "box": [
+        20.733016699999997,
+        -78.937993,
+        21.433015299999997,
+        -77.937995
+      ]
+    },
+    {
+      "pin": "Q4.8",
+      "layer": "top_layer",
+      "xy_mm": [
+        20.448016,
+        -75.82789
+      ],
+      "type": "rect",
+      "box": [
+        17.9980209,
+        -78.0778855,
+        22.898011099999998,
+        -73.5778945
+      ]
+    },
+    {
+      "pin": "Q4.8",
+      "layer": "top_layer",
+      "xy_mm": [
+        22.353015999999997,
+        -78.437994
+      ],
+      "type": "rect",
+      "box": [
+        22.003016699999996,
+        -78.937993,
+        22.703015299999997,
+        -77.937995
+      ]
+    },
+    {
+      "pin": "C45.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        11.169395999999999,
+        -55.498999999999995
+      ],
+      "type": "rect",
+      "box": [
+        10.351897,
+        -56.84899729999999,
+        11.986894999999999,
+        -54.1490027
+      ]
+    },
+    {
+      "pin": "C46.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        11.169395999999999,
+        -52.196999999999996
+      ],
+      "type": "rect",
+      "box": [
+        10.351897,
+        -53.546997299999994,
+        11.986894999999999,
+        -50.8470027
+      ]
+    },
+    {
+      "pin": "C23.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        11.9266081,
+        -37.55032368
+      ],
+      "type": "rect",
+      "box": [
+        11.1841026,
+        -38.41431738,
+        12.6691136,
+        -36.68632998
+      ]
+    },
+    {
+      "pin": "U8.1",
+      "layer": "top_layer",
+      "xy_mm": [
+        24.293067999999998,
+        -75.555094
+      ],
+      "type": "rect",
+      "box": [
+        23.868062499999997,
+        -75.6950988,
+        24.7180735,
+        -75.4150892
+      ]
+    },
+    {
+      "pin": "U8.20",
+      "layer": "top_layer",
+      "xy_mm": [
+        24.293067999999998,
+        -74.052938
+      ],
+      "type": "rect",
+      "box": [
+        23.868062499999997,
+        -74.1929428,
+        24.7180735,
+        -73.9129332
+      ]
+    },
+    {
+      "pin": "C48.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        11.169395999999999,
+        -58.800999999999995
+      ],
+      "type": "rect",
+      "box": [
+        10.351897,
+        -60.15099729999999,
+        11.986894999999999,
+        -57.4510027
+      ]
+    },
+    {
+      "pin": "C25.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        11.9276495,
+        -35.13489544
+      ],
+      "type": "rect",
+      "box": [
+        11.185144,
+        -35.99888914,
+        12.670155,
+        -34.27090174
+      ]
+    },
+    {
+      "pin": "C20.1",
+      "layer": "top_layer",
+      "xy_mm": [
+        14.471015,
+        -46.355
+      ],
+      "type": "rect",
+      "box": [
+        12.6660148,
+        -46.9849962,
+        16.2760152,
+        -45.725003799999996
+      ]
+    },
+    {
+      "pin": "D3.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        15.366999999999999,
+        -51.755039999999994
+      ],
+      "type": "rect",
+      "box": [
+        14.887003499999999,
+        -52.255039,
+        15.8469965,
+        -51.25504099999999
+      ]
+    },
+    {
+      "pin": "R15.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        17.788636,
+        -57.657999999999994
+      ],
+      "type": "rect",
+      "box": [
+        17.385398300000002,
+        -58.09000319999999,
+        18.1918737,
+        -57.2259968
+      ]
+    },
+    {
+      "pin": "C26.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        11.940057399999999,
+        -30.31132368
+      ],
+      "type": "rect",
+      "box": [
+        11.197551899999999,
+        -31.175317380000003,
+        12.682562899999999,
+        -29.44732998
+      ]
+    },
+    {
+      "pin": "QH1.5",
+      "layer": "top_layer",
+      "xy_mm": [
+        14.018006,
+        -37.974016
+      ],
+      "type": "rect",
+      "box": [
+        13.518006999999999,
+        -38.3240153,
+        14.518005,
+        -37.6240167
+      ]
+    },
+    {
+      "pin": "QH1.6",
+      "layer": "top_layer",
+      "xy_mm": [
+        14.018006,
+        -39.244015999999995
+      ],
+      "type": "rect",
+      "box": [
+        13.518006999999999,
+        -39.594015299999995,
+        14.518005,
+        -38.894016699999995
+      ]
+    },
+    {
+      "pin": "QH1.7",
+      "layer": "top_layer",
+      "xy_mm": [
+        14.018006,
+        -40.514016
+      ],
+      "type": "rect",
+      "box": [
+        13.518006999999999,
+        -40.8640153,
+        14.518005,
+        -40.1640167
+      ]
+    },
+    {
+      "pin": "QH1.8",
+      "layer": "top_layer",
+      "xy_mm": [
+        16.62811,
+        -39.879016
+      ],
+      "type": "rect",
+      "box": [
+        14.378114499999999,
+        -42.3290111,
+        18.8781055,
+        -37.4290209
+      ]
+    },
+    {
+      "pin": "QH1.8",
+      "layer": "top_layer",
+      "xy_mm": [
+        14.018006,
+        -41.784015999999994
+      ],
+      "type": "rect",
+      "box": [
+        13.518006999999999,
+        -42.134015299999994,
+        14.518005,
+        -41.434016699999994
+      ]
+    },
+    {
+      "pin": "R18.1",
+      "layer": "top_layer",
+      "xy_mm": [
+        17.534636,
+        -49.784
+      ],
+      "type": "rect",
+      "box": [
+        17.1313983,
+        -50.216003199999996,
+        17.937873699999997,
+        -49.3519968
+      ]
+    },
+    {
+      "pin": "C49.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        11.2181513,
+        -62.06604553999999
+      ],
+      "type": "rect",
+      "box": [
+        10.4006523,
+        -63.41604283999999,
+        12.0356503,
+        -60.71604823999999
+      ]
+    },
+    {
+      "pin": "C32.2",
+      "layer": "top_layer",
+      "xy_mm": [
+        14.539976000000001,
+        -59.181999999999995
+      ],
+      "type": "rect",
+      "box": [
+        14.139976800000001,
+        -59.631999099999994,
+        14.939975200000001,
+        -58.732000899999996
+      ]
+    },
+    {
+      "pin": "R68.1",
+      "layer": "top_layer",
+      "xy_mm": [
+        8.636,
+        -28.085288
+      ],
+      "type": "rect",
+      "box": [
+        6.907999899999999,
+        -28.7265491,
+        10.364000099999998,
+        -27.444026899999997
+      ]
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        17.534636,
+        -49.784
+      ],
+      "b": [
+        16.256,
+        -49.784
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        16.256,
+        -49.784
+      ],
+      "b": [
+        15.366999999999999,
+        -50.672999999999995
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        15.366999999999999,
+        -50.672999999999995
+      ],
+      "b": [
+        15.366999999999999,
+        -51.755039999999994
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        17.788636,
+        -57.657999999999994
+      ],
+      "b": [
+        15.24,
+        -57.657999999999994
+      ],
+      "radius": 0.50000027
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        15.24,
+        -57.657999999999994
+      ],
+      "b": [
+        13.334999999999999,
+        -55.753
+      ],
+      "radius": 0.50000027
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        13.334999999999999,
+        -55.753
+      ],
+      "b": [
+        13.334999999999999,
+        -53.78704
+      ],
+      "radius": 0.50000027
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        13.334999999999999,
+        -53.78704
+      ],
+      "b": [
+        15.366999999999999,
+        -51.755039999999994
+      ],
+      "radius": 0.50000027
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        11.9400574,
+        -39.94848754
+      ],
+      "b": [
+        11.9276495,
+        -39.96089544
+      ],
+      "radius": 1.00000054
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        14.471015,
+        -42.504260939999995
+      ],
+      "b": [
+        14.471015,
+        -46.355
+      ],
+      "radius": 1.00000054
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        14.018006,
+        -39.244015999999995
+      ],
+      "b": [
+        12.644528939999999,
+        -39.244015999999995
+      ],
+      "radius": 1.00000054
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        12.644528939999999,
+        -39.244015999999995
+      ],
+      "b": [
+        11.9400574,
+        -39.94848754
+      ],
+      "radius": 1.00000054
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        11.9276495,
+        -39.96089544
+      ],
+      "b": [
+        14.471015,
+        -42.504260939999995
+      ],
+      "radius": 1.00000054
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        11.9400574,
+        -30.31132368
+      ],
+      "b": [
+        11.9400574,
+        -39.94848754
+      ],
+      "radius": 1.00000054
+    },
+    {
+      "type": "polygon",
+      "points": [
+        [
+          11.176,
+          -68.05615548
+        ],
+        [
+          10.347124339999999,
+          -50.444603199999996
+        ],
+        [
+          12.229914579999999,
+          -48.006
+        ],
+        [
+          12.318999999999999,
+          -48.006
+        ],
+        [
+          12.318999999999999,
+          -42.936909299999996
+        ],
+        [
+          11.176,
+          -41.793909299999996
+        ],
+        [
+          11.176,
+          -29.337
+        ],
+        [
+          11.302999999999999,
+          -29.209999999999997
+        ],
+        [
+          12.7,
+          -29.209999999999997
+        ],
+        [
+          12.827,
+          -29.337
+        ],
+        [
+          12.827,
+          -29.432491299999995
+        ],
+        [
+          16.7955087,
+          -33.400999999999996
+        ],
+        [
+          18.796,
+          -33.400999999999996
+        ],
+        [
+          18.796,
+          -47.75414376
+        ],
+        [
+          17.861788,
+          -48.68835575999999
+        ],
+        [
+          17.861788,
+          -50.444603199999996
+        ],
+        [
+          17.665877799999997,
+          -50.444603199999996
+        ],
+        [
+          14.224,
+          -53.886480999999996
+        ],
+        [
+          14.224,
+          -55.740254279999995
+        ],
+        [
+          15.366999999999999,
+          -56.883254279999996
+        ],
+        [
+          15.366999999999999,
+          -58.419999999999995
+        ],
+        [
+          14.478,
+          -59.309
+        ],
+        [
+          13.334999999999999,
+          -59.309
+        ],
+        [
+          12.7,
+          -59.943999999999996
+        ],
+        [
+          12.7,
+          -68.072
+        ]
+      ],
+      "layer": "top_layer",
+      "area_mm2": 192.6672087708214
+    },
+    {
+      "type": "polygon",
+      "points": [
+        [
+          11.159223299999999,
+          -67.818
+        ],
+        [
+          12.7,
+          -67.818
+        ],
+        [
+          12.7,
+          -68.326
+        ],
+        [
+          18.034,
+          -73.66
+        ],
+        [
+          23.241,
+          -73.66
+        ],
+        [
+          24.63074322,
+          -74.02094162
+        ],
+        [
+          24.128470919999998,
+          -78.2448524
+        ],
+        [
+          18.0224557,
+          -78.85545570000001
+        ]
+      ],
+      "layer": "top_layer",
+      "area_mm2": 51.85891822921735
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        24.293067999999998,
+        -74.052938
+      ],
+      "b": [
+        24.293067999999998,
+        -75.555094
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        9.660635999999998,
+        -17.907
+      ],
+      "b": [
+        10.727631579999999,
+        -18.97399558
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        10.727631579999999,
+        -18.97399558
+      ],
+      "b": [
+        11.44943862,
+        -18.97399558
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        11.44943862,
+        -18.97399558
+      ],
+      "b": [
+        11.61287492,
+        -19.137431879999998
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        11.61287492,
+        -19.137431879999998
+      ],
+      "b": [
+        11.61287492,
+        -20.23256812
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        15.289021999999997,
+        -17.272
+      ],
+      "b": [
+        15.36988798,
+        -17.35286598
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        15.36988798,
+        -17.35286598
+      ],
+      "b": [
+        16.1325814,
+        -17.35286598
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        16.1325814,
+        -17.35286598
+      ],
+      "b": [
+        16.37802922,
+        -17.5983138
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        16.37802922,
+        -17.5983138
+      ],
+      "b": [
+        16.37802922,
+        -18.4455562
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        16.37802922,
+        -18.4455562
+      ],
+      "b": [
+        14.076128820000001,
+        -20.7474566
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        14.076128820000001,
+        -20.7474566
+      ],
+      "b": [
+        12.97144726,
+        -20.7474566
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        12.97144726,
+        -20.7474566
+      ],
+      "b": [
+        12.30690198,
+        -21.41200188
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        11.61287492,
+        -20.23256812
+      ],
+      "b": [
+        11.35887492,
+        -20.48656812
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        11.35887492,
+        -20.48656812
+      ],
+      "b": [
+        11.35887492,
+        -21.41200188
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        12.30690198,
+        -21.41200188
+      ],
+      "b": [
+        11.35887492,
+        -21.41200188
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        8.636,
+        -28.085288
+      ],
+      "b": [
+        11.35887492,
+        -25.36241308
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "capsule",
+      "layer": "top_layer",
+      "a": [
+        11.35887492,
+        -25.36241308
+      ],
+      "b": [
+        11.35887492,
+        -21.41200188
+      ],
+      "radius": 0.127
+    },
+    {
+      "type": "polygon",
+      "points": [
+        [
+          11.478414939999999,
+          -27.2661888
+        ],
+        [
+          12.297488739999999,
+          -28.0852626
+        ],
+        [
+          12.297488739999999,
+          -28.902980040000003
+        ],
+        [
+          13.103433279999999,
+          -29.70892458
+        ],
+        [
+          13.103433279999999,
+          -33.782
+        ],
+        [
+          10.3350695,
+          -31.01363622
+        ],
+        [
+          10.3350695,
+          -28.955136399999997
+        ],
+        [
+          6.7318636,
+          -28.955136399999997
+        ],
+        [
+          6.731,
+          -28.956
+        ],
+        [
+          6.679412599999999,
+          -28.9044126
+        ],
+        [
+          6.679412599999999,
+          -27.2661888
+        ]
+      ],
+      "layer": "top_layer",
+      "area_mm2": 18.39976674703165
+    }
+  ],
+  "board_pass": false,
+  "solver_ran": false,
+  "diagram": "plots/lv-run-raw-latest-saved-contact-audit-2026-12-07-0bf6943.png"
+}

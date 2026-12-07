@@ -1,0 +1,225 @@
+{
+  "status": "COMPLETED_NATIVE_EXPORTS_RETRIEVED",
+  "recorded_on": "2026-12-07",
+  "project": "runs/pc610964c7804/p.siw",
+  "simulation": "p",
+  "parent": "runs/c5e3200da9692/p.siw",
+  "parent_sha256": "1e52da6a5d7ba832f9cdae254f8dcade864a2f6827346c418458a404d2311eee",
+  "execution": "Equivalent interactive native IronPython setup and GUI launch; standalone wrapper not yet natively executed",
+  "frequency_hz": 1000000,
+  "source_voltage_amplitudes_v": {
+    "ARC_C_V12": 12.0,
+    "ARC_C_V33": 3.3,
+    "ARC_C_V5": 5.0
+  },
+  "jetson_load_current_amplitude_a": 5.0,
+  "sensor_total_current_amplitude_a": 3.0,
+  "u29_input_equivalent_current_amplitude_a": 0.9166666666666666,
+  "captured_5v_total_current_amplitude_a": 0.002699724517906336,
+  "phase_degrees": 0,
+  "active_voltage_sources_observed": 3,
+  "active_current_sources_observed": 18,
+  "current_source_count_correction": "14 sensor loads plus Jetson, U29 input and two5V loads =18; the interactive note saying19 was a counting mistake",
+  "active_pg_nets_observed": [
+    "LOGIC_3V3",
+    "GND",
+    "+12V",
+    "LOGIC_5V",
+    "ETH_3V3A"
+  ],
+  "selected_nets_independently_readback_before_interactive_launch": false,
+  "requested_uniform_conductor_temperature_c": 100,
+  "native_temperature_log_confirmed": false,
+  "observation_offsets_mm": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "gui_manual_maximum_mesh_edge_mm": 2,
+  "gui_minimum_adaptive_passes": 1,
+  "gui_maximum_adaptive_passes": 10,
+  "gui_global_error_tolerance_percent": 3,
+  "gui_triangles_added_per_pass_percent": 20,
+  "gui_project_defined_sources_selected": true,
+  "last_observed_progress": "Native near-field completion and finite local NFD verified",
+  "raw_field_results_verified": true,
+  "solver_completion_verified": true,
+  "board_pass": false,
+  "limitations": [
+    "Full-load AC-phasor stress screening at 1 MHz, not actual converter ripple or a guaranteed emissions bound.",
+    "All sources are co-phasal references; this is not a guaranteed maximum over phase, frequency or traffic.",
+    "No battery/wall input excitation or full-input DCIR qualification; LV_OR_RAW is included geometry, not a powered input path.",
+    "Earlier combined-output copper snapshot; latest input-fill metadata-qualified derivative was not used.",
+    "Complex Cartesian vector norm is computed from actual exported real/imaginary fields; RMS/peak convention is not inferred.",
+    "Exported samples cover a box 5 mm beyond the outer copper, not the copper surface or an attached cable/harness.",
+    "GlobalTemperature 100 is present in actual solver cfg; an explicit native conductivity/temperature log and final adaptive-error history were not captured.",
+    "Configured 3 percent adaptive target is not a verified final convergence error.",
+    "Native field cfg skips DC-short and disjoint-net error checks; this field completion is not a connectivity or board pass.",
+    "Bare material/solver model tables are not in the downloaded bundle; no new temperature or material-property validation is inferred.",
+    "Preparation JSON in bundle retains status PREPARED_NOT_SOLVED and a historical 19-current-source typo; later completion log and acinfo verify completion and exactly 18 current sources.",
+    "No real converter switching waveforms, decoupler bias model, radiated-emissions limits or operating-voltage acceptance criterion were applied."
+  ],
+  "native_started_local_time": "2026-12-07 13:56:49 America/Toronto",
+  "native_completed_local_time": "2026-12-07 14:15:21 America/Toronto",
+  "native_temperature_setting_verified_from_solver_cfg": true,
+  "downloaded_bundle": {
+    "file": "arc-power-fields-2026-12-07.zip",
+    "size_bytes": 2445040,
+    "sha256": "23c5c591c7d98f70b0d91ca63cfad4456c70d6b4182ab3697bd30f3f399734a0",
+    "local_ignored_directory": "runs/power-fields-downloaded-20261207T142438",
+    "raw_file_hashes": {
+      "p.and": "f956d99253cdbc6ddb40ff08ced98ab2ba113eb799e93bac7f1344d3cdf211e8",
+      "power-field-case.json": "4e386783a24a058b5f265402d7f8e2acbd6c4a4afbb4b360a963766e8bf49084",
+      "p_0.nfd": "0c063e7d162c58ea77baaf40f2fbeb9a179749bd0294526baceca38185d0798f",
+      "solver-acinfo": "72efc3f51197e339caf19736a9a1fd6ca3de66c6832030dcf861f869ac7dfb64",
+      "solver-cfg": "61842d397ac5f6b638f72dea44218e86c07c6ed7c9f3d6b52e056d3f78776a35",
+      "solver-finished": "804d284e8e61ec45d42225fbdf05994479653d23279443fe8e8097c7d8e74680",
+      "solver-simlog": "33f3701e035180cdbbd31387d25a43159ec1643c6d1179fbccb8e447c7be1dbe",
+      "solver-_stackup.xml": "0678458e2ec51da25bca4aef8fb83a19e16be918259a8ff741d81d6b1d79c74b",
+      "z-impedance-table.csv": "0b921330970229d30c6842bd6aa5ffbe9ccacbb5b4c8e78aa5a2ff767018d1ca"
+    }
+  },
+  "native_acinfo_participation": {
+    "voltage_sources": [
+      "ARC_C_V5",
+      "ARC_C_V12",
+      "ARC_C_V33"
+    ],
+    "current_sources": [
+      "ARC_C_5V_L01",
+      "ARC_C_5V_L02",
+      "ARC_C_JETSON",
+      "ARC_C_U29_IN",
+      "ARC_RAIL_L01",
+      "ARC_RAIL_L02",
+      "ARC_RAIL_L03",
+      "ARC_RAIL_L04",
+      "ARC_RAIL_L05",
+      "ARC_RAIL_L06",
+      "ARC_RAIL_L07",
+      "ARC_RAIL_L08",
+      "ARC_RAIL_L09",
+      "ARC_RAIL_L10",
+      "ARC_RAIL_L11",
+      "ARC_RAIL_L12",
+      "ARC_RAIL_L13",
+      "ARC_RAIL_L14"
+    ],
+    "voltage_source_count": 3,
+    "current_source_count": 18,
+    "amplitude_and_phase_provenance": "Interactive native readback reported by operator; acinfo independently verifies source identities/participation but does not include numeric amplitudes."
+  },
+  "native_included_nets_from_solver_log": [
+    "+12V",
+    "ETH_3V3A",
+    "GND",
+    "LOGIC_3V3",
+    "LOGIC_5V",
+    "LV_OR_RAW"
+  ],
+  "solver_cfg": {
+    "global_temperature_c": 100,
+    "minimum_adaptive_passes": 1,
+    "maximum_adaptive_passes": 10,
+    "global_error_tolerance_percent": 3,
+    "triangles_added_per_pass_percent": 20,
+    "maximum_mesh_edge_mm": 2,
+    "void_area_threshold_mm2": 2,
+    "minimum_source_observer_distance_mm": 1,
+    "skip_dc_short_error_checks": true,
+    "skip_disjoint_net_error_checks": true,
+    "export_near_field": true,
+    "actual_conductivity_retrieved": false,
+    "actual_final_adaptive_error_or_pass_count_retrieved": false
+  },
+  "field_metrics": {
+    "row_count": 30401,
+    "global": {
+      "row_count": 30401,
+      "E": {
+        "maximum": 1851.879978441295,
+        "minimum": 2.6835916926394656,
+        "units": "V/m",
+        "maximum_sample_index": 20194,
+        "maximum_coordinate_mm": [
+          39.38721466064453,
+          -46.325382232666016,
+          -5.0
+        ]
+      },
+      "H": {
+        "maximum": 11.678677338752882,
+        "minimum": 0.0015715379585241236,
+        "units": "A/m",
+        "maximum_sample_index": 20164,
+        "maximum_coordinate_mm": [
+          38.72054672241211,
+          -45.45766067504883,
+          -5.0
+        ]
+      }
+    },
+    "top": {
+      "row_count": 15632,
+      "z_mm": 6.538351058959961,
+      "E": {
+        "maximum": 387.0488145075465,
+        "minimum": 9.30708727886161,
+        "units": "V/m",
+        "maximum_sample_index": 25426,
+        "maximum_coordinate_mm": [
+          35.689056396484375,
+          -37.55333709716797,
+          6.538351058959961
+        ]
+      },
+      "H": {
+        "maximum": 4.990420220448161,
+        "minimum": 0.0029366306952401354,
+        "units": "A/m",
+        "maximum_sample_index": 20681,
+        "maximum_coordinate_mm": [
+          38.375938415527344,
+          -35.90898513793945,
+          6.538351058959961
+        ]
+      }
+    },
+    "bottom": {
+      "row_count": 11626,
+      "z_mm": -5.0,
+      "E": {
+        "maximum": 1851.879978441295,
+        "minimum": 2.6835916926394656,
+        "units": "V/m",
+        "maximum_sample_index": 20194,
+        "maximum_coordinate_mm": [
+          39.38721466064453,
+          -46.325382232666016,
+          -5.0
+        ]
+      },
+      "H": {
+        "maximum": 11.678677338752882,
+        "minimum": 0.0015715379585241236,
+        "units": "A/m",
+        "maximum_sample_index": 20164,
+        "maximum_coordinate_mm": [
+          38.72054672241211,
+          -45.45766067504883,
+          -5.0
+        ]
+      }
+    },
+    "frequency_hz": 1000000,
+    "source_nfd_sha256": "0c063e7d162c58ea77baaf40f2fbeb9a179749bd0294526baceca38185d0798f",
+    "magnitude_definition": "sqrt(sum(real^2+imag^2) over 3 Cartesian components)",
+    "convention": "Complex-phasor vector norm; RMS/peak convention not inferred",
+    "plot": "plots/power-fields-1mhz-top-bottom-2026-12-07.png"
+  },
+  "scientific_plot": "plots/power-fields-1mhz-top-bottom-2026-12-07.png",
+  "plot_helper": "../../../tools/siwave/plot_power_nearfields.py"
+}
