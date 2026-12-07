@@ -1,0 +1,759 @@
+{
+  "schema_version": 1,
+  "manufacturer": "STMicroelectronics",
+  "target_board_reference": "U1",
+  "target_orderable_part": "STM32H723ZGT6",
+  "target_package": "LQFP144, 20 x 20 mm",
+  "source": {
+    "product_url": "https://www.st.com/en/microcontrollers-microprocessors/stm32h723zg.html",
+    "download_url": "https://www.st.com/resource/en/ibis_model/stm32h7_ibis.zip",
+    "retrieved_on": "2026-12-07",
+    "archive_name": "stm32h7_ibis.zip",
+    "archive_package_version": "V5.1",
+    "product_page_last_updated": "2026-11-25",
+    "vendor_readme_date": "24-September-2025",
+    "vendor_readme_history_version_date": "25-September-2025",
+    "archive_size_bytes": 41690454,
+    "archive_sha256": "47fa60695958febfd61eb79ee2d5ac0f6fd321ca726ad97280d10496b30f07ba",
+    "archive_retained_in_repository": false
+  },
+  "model": {
+    "filename": "stm32h723_730_733_lqfp144.ibs",
+    "archive_member": "stm32h723_730_733_lqfp144.ibs",
+    "size_bytes": 1940497,
+    "sha256": "fc435875b2f83c4891b2a46261df778aab5f58bf354bdca6a692d647dbeae7f4",
+    "component": "stm32h723_730_733_lqfp144",
+    "ibis_version": "4.2",
+    "file_revision": "rev2.1",
+    "vendor_date_literal": "06-03-2024",
+    "pin_count": 144,
+    "scope": "Electrical I/O buffer behavior and package parasitics only; not MCU core, firmware, ADC, power consumption or functional safety behavior.",
+    "package_note": "Global R_pkg/L_pkg/C_pkg values are zero, but the 144-pin table contains individual R_pin/L_pin/C_pin. Include per-pin package parasitics in the simulator.",
+    "model_selectors": {
+      "io8_ft": [
+        {
+          "model": "io8_ft_hs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. High speed."
+        },
+        {
+          "model": "io8_ft_fs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_ms_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ls_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Low speed."
+        }
+      ],
+      "io8_hslv_ft": [
+        {
+          "model": "io8_ft_hs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. High speed."
+        },
+        {
+          "model": "io8_ft_fs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_ms_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ls_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_ft_hs_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_hslv_ft_hs_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_hslv_ft_hs_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. High speed."
+        },
+        {
+          "model": "io8_hslv_ft_fs_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_hslv_ft_fs_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_hslv_ft_fs_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. Fast speed."
+        },
+        {
+          "model": "io8_hslv_ft_ms_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_hslv_ft_ms_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_hslv_ft_ms_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. Medium speed."
+        },
+        {
+          "model": "io8_hslv_ft_ls_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_ft_ls_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_ft_ls_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. Low speed."
+        }
+      ],
+      "io8_hslv_i2c_ft": [
+        {
+          "model": "io8_ft_hs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. High speed."
+        },
+        {
+          "model": "io8_ft_fs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_ms_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ls_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_ft_hs_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_hslv_ft_hs_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_hslv_ft_hs_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. High speed."
+        },
+        {
+          "model": "io8_hslv_ft_fs_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_hslv_ft_fs_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_hslv_ft_fs_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. Fast speed."
+        },
+        {
+          "model": "io8_hslv_ft_ms_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_hslv_ft_ms_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_hslv_ft_ms_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. Medium speed."
+        },
+        {
+          "model": "io8_hslv_ft_ls_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_ft_ls_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_ft_ls_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. Low speed."
+        },
+        {
+          "model": "io8_i2c_ft_1v2",
+          "description": "General purpose IO with I2C functionality. 5V tolerant. 1.2V range"
+        },
+        {
+          "model": "io8_i2c_ft_1v8",
+          "description": "General purpose IO with I2C functionality. 5V tolerant. 1.8V range"
+        },
+        {
+          "model": "io8_i2c_ft_3v3",
+          "description": "General purpose IO with I2C functionality. 5V tolerant. 3.3V range"
+        }
+      ],
+      "io8_hslv_swp_ft": [
+        {
+          "model": "io8_ft_hs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. High speed."
+        },
+        {
+          "model": "io8_ft_fs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_ms_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ls_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_ft_hs_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_hslv_ft_hs_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_hslv_ft_hs_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. High speed."
+        },
+        {
+          "model": "io8_hslv_ft_fs_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_hslv_ft_fs_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_hslv_ft_fs_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. Fast speed."
+        },
+        {
+          "model": "io8_hslv_ft_ms_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_hslv_ft_ms_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_hslv_ft_ms_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. Medium speed."
+        },
+        {
+          "model": "io8_hslv_ft_ls_1v2",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_ft_ls_1v8",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_ft_ls_2v5",
+          "description": "General purpose IO with low voltage optimization. 5V tolerant. 2.5V range. Low speed."
+        },
+        {
+          "model": "io8_hslv_swpc_ft",
+          "description": "GP IO with low voltage opt. and SWP C functionality. 5V tolerant. 1.8V range"
+        },
+        {
+          "model": "io8_hslv_swpb_ft",
+          "description": "GP IO with low voltage opt. and SWP B functionality. 5V tolerant. 3.3V range"
+        }
+      ],
+      "io8_i2c_ft": [
+        {
+          "model": "io8_ft_hs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. High speed."
+        },
+        {
+          "model": "io8_ft_fs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_ms_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ls_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Low speed."
+        },
+        {
+          "model": "io8_i2c_ft_1v2",
+          "description": "General purpose IO with I2C functionality. 5V tolerant. 1.2V range"
+        },
+        {
+          "model": "io8_i2c_ft_1v8",
+          "description": "General purpose IO with I2C functionality. 5V tolerant. 1.8V range"
+        },
+        {
+          "model": "io8_i2c_ft_3v3",
+          "description": "General purpose IO with I2C functionality. 5V tolerant. 3.3V range"
+        }
+      ],
+      "io8usb_id_otg20_ft": [
+        {
+          "model": "io8_ft_hs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. High speed."
+        },
+        {
+          "model": "io8_ft_fs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_ms_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ls_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Low speed."
+        },
+        {
+          "model": "io8usb_id_ft_pup",
+          "description": "USB OTG ID PAD. 5V tolerant. With pull up"
+        },
+        {
+          "model": "io8usb_id_ft_nopup",
+          "description": "USB OTG ID PAD. 5V tolerant. No pull up"
+        }
+      ],
+      "io8usb_lsfs_bcd_otg20_ft": [
+        {
+          "model": "io8_ft_hs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. High speed."
+        },
+        {
+          "model": "io8_ft_fs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_ms_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ls_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Low speed."
+        },
+        {
+          "model": "io8usb_fs_ft_pu2",
+          "description": "USB full speed + pull up2"
+        },
+        {
+          "model": "io8usb_fs_ft_pu1",
+          "description": "USB full speed + pull up1"
+        },
+        {
+          "model": "io8usb_fs_ft_pd",
+          "description": "USB full speed + pull down"
+        },
+        {
+          "model": "io8usb_fs_ft",
+          "description": "USB full speed"
+        },
+        {
+          "model": "io8usb_ls_ft_pu2",
+          "description": "USB low speed + pull up2"
+        },
+        {
+          "model": "io8usb_ls_ft_pu1",
+          "description": "USB low speed + pull up1"
+        },
+        {
+          "model": "io8usb_ls_ft_pd",
+          "description": "USB low speed + pull down"
+        },
+        {
+          "model": "io8usb_ls_ft",
+          "description": "USB low speed"
+        }
+      ],
+      "io8usb_vbus_otg20_ft": [
+        {
+          "model": "io8_ft_hs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. High speed."
+        },
+        {
+          "model": "io8_ft_hs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. High speed."
+        },
+        {
+          "model": "io8_ft_fs_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_fs_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Fast speed."
+        },
+        {
+          "model": "io8_ft_ms_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ms_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Medium speed."
+        },
+        {
+          "model": "io8_ft_ls_1v2",
+          "description": "General purpose IO. 5V tolerant. 1.2V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_1v8",
+          "description": "General purpose IO. 5V tolerant. 1.8V range. Low speed."
+        },
+        {
+          "model": "io8_ft_ls_3v3",
+          "description": "General purpose IO. 5V tolerant. 3.3V range. Low speed."
+        },
+        {
+          "model": "io8usb_adp",
+          "description": "USB Adp no pull up, no pull down"
+        },
+        {
+          "model": "io8usb_vbus",
+          "description": "USB Vbus"
+        }
+      ],
+      "ioreset_ft": [
+        {
+          "model": "ioreset_ft_v33_pu_1v2",
+          "description": "Reset PAD - PU on. 5V tolerant. 1.2V range"
+        },
+        {
+          "model": "ioreset_ft_v33_pu_1v8",
+          "description": "Reset PAD - PU on. 5V tolerant. 1.8V range"
+        },
+        {
+          "model": "ioreset_ft_v33_pu_3v3",
+          "description": "Reset PAD - PU on. 5V tolerant. 3.3V range"
+        },
+        {
+          "model": "ioreset_ft_v33_1v2",
+          "description": "Reset PAD. 5V tolerant. 1.2V range"
+        },
+        {
+          "model": "ioreset_ft_v33_1v8",
+          "description": "Reset PAD. 5V tolerant. 1.8V range"
+        },
+        {
+          "model": "ioreset_ft_v33_3v3",
+          "description": "Reset PAD. 5V tolerant. 3.3V range"
+        }
+      ],
+      "vpp_test_hv": [
+        {
+          "model": "vpp_1v2",
+          "description": "Vpp 1V2 range"
+        },
+        {
+          "model": "vpp_1v8",
+          "description": "Vpp 1v8 range"
+        },
+        {
+          "model": "vpp_3v3",
+          "description": "Vpp 3V3 range"
+        }
+      ]
+    }
+  },
+  "license": {
+    "notice_file": "ReadMe.txt",
+    "notice_sha256": "16c5c139670bd4ec998122bbfe83bfc2a31c30fae042e2ba9945a848a0c20d65",
+    "license_identifier": "BSD-3-Clause",
+    "redistribution": "Permitted with full vendor copyright, conditions and disclaimer retained. The complete vendor ReadMe and unmodified IBIS headers are included.",
+    "file_copyright": "2024 STMicroelectronics",
+    "package_readme_copyright": "2025 STMicroelectronics"
+  },
+  "preliminary_3v3_gpio_candidates": {
+    "io8_ft_ls_3v3": "Vendor description: Low speed",
+    "io8_ft_ms_3v3": "Vendor description: Medium speed",
+    "io8_ft_fs_3v3": "Vendor description: Fast speed",
+    "io8_ft_hs_3v3": "Vendor description: High speed"
+  },
+  "verified_model_details": {
+    "gpio_model_type": "I/O",
+    "gpio_model_polarity": "Non-Inverting",
+    "gpio_model_enable": "Active-Low",
+    "gpio_reference_voltages_v": {
+      "typical": 3.3,
+      "minimum": 2.7,
+      "maximum": 3.6
+    },
+    "gpio_input_thresholds_v": {
+      "Vinl": 0.99,
+      "Vinh": 2.31
+    },
+    "gpio_temperature_corners_c": {
+      "typical": 25,
+      "minimum_column": 140,
+      "maximum_column": -40
+    },
+    "reset_3v3_candidates": [
+      "ioreset_ft_v33_pu_3v3",
+      "ioreset_ft_v33_3v3"
+    ],
+    "reset_model_type": "I/O_open_drain",
+    "hslv_note": "HSLV pad selectors also offer ordinary io8_ft_*_3v3 choices. The low-voltage-optimized io8_hslv_ft_* models have 1v2/1v8/2v5 variants, not 3v3."
+  },
+  "known_model_anomalies": [
+    {
+      "model": "io8_i2c_ft_3v3",
+      "status": "UNKNOWN: vendor clarification required before treating as a validated 3.3 V I2C driver",
+      "finding": "Selector text and model name say 3.3 V, but pullup and power-clamp references are 2.5 V typical / 2.3 V minimum / 2.7 V maximum; Vinl/Vinh are 0.75/1.75 V. Model_type is I/O, not I/O_open_drain.",
+      "do_not": "Do not rewrite vendor data, silently rescale it or drive an I2C line as push-pull. Represent open-drain operation and physical pullups explicitly; any substituted approximation must be labeled preliminary."
+    }
+  ],
+  "unresolved_configuration": [
+    "Exact mapping from vendor ls/ms/fs/hs labels to firmware GPIO OSPEEDR settings has not been independently verified.",
+    "Per-pin firmware direction, alternate function, output speed, push-pull/open-drain and pull configuration.",
+    "Actual signal frequencies, patterns, simultaneous switching activity, supply voltages and operating corners.",
+    "External receiver/driver IBIS models, connectors, harness/cable lengths and termination/loading.",
+    "I2C model anomaly above and correct open-drain application of the selected pad model.",
+    "IBIS parser/import validation and solver execution have not been performed by this offline audit."
+  ],
+  "audit": {
+    "method": "Offline text parsing and SHA-256 verification; model files were not executed.",
+    "repo_contents": "Only exact target-package IBIS, complete vendor ReadMe license notice and this provenance file.",
+    "solver_run": false
+  }
+}

@@ -1,76 +1,106 @@
 # Motherboard SIwave workflow
 
-This workflow runs on the **university Windows desktop with full SIwave 2026 R1
-or R2**. The local Electronics Student installation does not include the SIwave
-solver. The branch contains the launcher and offline tests. **No electromagnetic
-simulation has been run or passed yet**.
+Use the **university Windows desktop with full SIwave 2026 R1** for the current
+GUI workflow. The local Electronics Student installation does not include the
+SIwave solver. The routed ODB++ board has been imported and its copper thicknesses
+corrected in a saved SIwave inspection copy. **No electromagnetic solve or
+board-level electrical pass has been verified yet.**
 
-## Committed ODB++ input, 7 December 2026
+## Current desktop status, 7 December 2026
 
-The routed-board export is available as
-[odb++_pcb_2026-12-06.tgz](input/odb++_pcb_2026-12-06.tgz). It can be used directly
-as the launcher's layout input after cloning or pulling this branch. Its SHA-256
-is `bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd`.
-Publishing the export does not verify its Ansys import, materials or solver results.
-Other working inputs and solver outputs remain ignored.
-
-## University desktop status, 6 December 2026
-
-| Item | Status |
+| Item | Verified state |
 | --- | --- |
-| Windows checkout and Python environment | Windows process startup was blocked by the managed session. Git, Python, the checkout, installed SIwave version and license were unverified. |
-| Layout input and imported inventory | The branch contains only the input folder placeholder. Downloads and local input could not be checked. No ODB++ or EDB import was attempted. |
-| Saved case pin checks | All 16 Ethernet terminal pin-to-net assignments and all four optional DCIR terminal assignments match the saved pin inventory. |
-| Ethernet and DCIR | No cases were prepared or solved. There are no numerical exports or electrical pass/fail conclusions. |
-| Automation tests | Regression tests cover staging and installation discovery. The Python suite could not run in this session. The [earlier offline validation record](validation-status.json) describes the previous script revision. |
+| Application | SIwave 2026 R1 is open on the university desktop through the Chrome-hosted Remote Desktop Web Client. A solver license checkout has not yet been demonstrated by a completed solve. |
+| Routed input | [odb++_pcb_2026-12-06.tgz](input/odb++_pcb_2026-12-06.tgz) was imported through SIwave's ODB++ translator. |
+| Saved inspection project | `C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-gui-import-2026-12-07-0029.siw` was saved after the copper correction. |
+| Stackup correction | The translator treated copper numbers in micrometres as millimetres. All six copper thicknesses were corrected; the physical total changed from 132.1667918 mm to 1.538351 mm, matching the saved source. |
+| Material scope | Owner confirmed JLC06161H-3313 and approved preliminary use of JLC's reference Dk with dielectric loss omitted. This does not establish the actual laminate or signal attenuation. |
+| Full net coverage | [Coverage CSV](net-labels/all-net-simulation-coverage.csv) lists 208 physical named nets plus the ODB++ `$NONE$` sentinel, which is not an electrical net. All analysis rows are `NOT_RUN`. |
+| STM32 | The official ST model for `stm32h723_730_733_lqfp144` and its 144-pin U1 mapping are saved under [models](models/stm32h723-lqfp144/). No IBIS drivers have been configured or simulated. |
+| Offline tests | All 90 Python unit tests passed locally, including 35 tests for the native GUI script. These use fixtures and do not exercise the licensed solver. |
+| Numerical results | None verified. No Touchstone, DCIR, eye, timing, AC rail or field result is currently claimed. |
 
-## C: checkout and next-session handoff
+The committed ODB++ input has SHA-256
+`bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd`.
+Other working inputs, imported projects, raw solver outputs and logs remain
+under ignored simulation folders.
 
-The Windows launcher is committed in [f043c85](https://github.com/regular030/arc-docs/commit/f043c8536804cc3b6be3ff9a71bd81ac987abde2).
-At handoff, the added tests and the launcher had not been run on Windows.
-There were no licensed solver results. See the [GitHub fallback report](verification-report.md)
-for the saved-board checks and remaining desktop evidence.
+## Run directly inside SIwave
 
-Use a user-writable checkout on C:, for example
-`%LOCALAPPDATA%\arc-docs` if Local AppData is on C:. Copy the routed export
-from W: into the checkout's `hardware/motherboard/simulation/input/`, and
-keep the original on W:. A reviewed local configuration can also be copied
-to `hardware/motherboard/simulation/motherboard.local.json`. Confirm that
-its Ansys release and stackup still match the installation and the import.
-Start with the [PowerShell inspection command](#launch-from-windows-powershell).
+The app-only script
+[`siwave_gui_reference.py`](../../../tools/siwave/siwave_gui_reference.py)
+uses **Tools → Scripting → Run Script** in SIwave 2026 R1. It needs neither a
+terminal nor an external Python environment. It is an IronPython script for the
+native application, separate from the CPython launcher described below.
 
-For a troubleshooting handoff, share the local checkout path, the latest
-run folder, and the first failing step in `summary.md`. If a run failed
-before the summary was created, share the terminal error. Keep credentials,
-license details, and raw solver artifacts out of committed reports.
+The script is intentionally bound to the exact saved inspection path above. It
+checks the active project name, directory, all layer thicknesses, all net
+connectivity states, and the 16 Ethernet endpoint pin/net bindings. It refuses to
+proceed if a required Ethernet net is missing, disjoint or unknown. If the source
+moves or changes, review and update its source constants and guards first.
 
-### Prompt for the next chat
+After inspection, it saves a new timestamped derivative in `runs/`, disables the
+imported passive circuit behavior only in that derivative, assigns reference
+materials, and creates **one shared network with eight balanced ports** covering
+the four physical Ethernet routing channels. It uses a 1–200 MHz exploratory
+sweep with 1 MHz steps. This is not four independent two-port solves and does not
+include the transformer, PHY, ESD, cable or STM32 IBIS behavior. Each port's
+negative conductor is its return; 100 Ω is the port normalization, not a measured
+trace impedance.
 
-```text
-Continue the ARC motherboard SIwave work in my local C: checkout of
-https://github.com/regular030/arc-docs, branch codex/feat/easyeda-motherboard.
-I am trying the university machine from C:; the original data may still be
-on W:. Read AGENTS.md and hardware/motherboard/simulation/README.md first.
-Run Get-Date to confirm PowerShell can launch. If blocked before launch,
-give me the exact error and use the GitHub handoff and any logs I provide.
-Do not change execution policy or ask me to set up administrator access.
+The reference dielectric values are 4.10 for 3313, 4.16 for 2116 and 4.41 for the
+0.55 mm core. All assigned dielectric loss tangents are zero. Outer copper voids
+use air, inner L2/L5 voids use 3313, and inner L3/L4 voids use 2116. Zero-thickness
+solder masks are omitted. These are recorded modelling assumptions for the
+owner-approved preliminary extraction, not fabrication-qualified materials.
+[JLC reference table](https://jlcpcb.com/jp/help/article/user-guide-to-the-jlcpcb-impedance-calculator)
+· [JLC material selection](https://jlcpcb.com/certifications)
+· [Ansys native scripting](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/RunningaScript.htm).
 
-Use tools/siwave/run_arc_siwave.ps1. Review the latest existing run if I
-already tried the launcher. Otherwise start with -InspectOnly, find the
-actual routed export, and reconcile the import against the saved design.
-Confirm the full SIwave version, license, stackup and sweep inputs before
-solving the four Ethernet cases. Run DCIR only with a traceable DC1 load
-and reviewed passive models. For AC rail impedance and top/bottom E/H,
-use only confirmed models, excitations, frequencies and observation
-offsets with a supported SIwave setup. Ask me only for missing essentials
-after finishing independent work.
+A run is marked `SOLVED_PRELIMINARY_REFERENCE_NETWORK` only after successful native
+solve/export calls and validation of a fresh, finite 200-point `.s8p` file. Read
+`reference-summary.json` in the generated run folder for port order, assumptions,
+status and errors. Its `board_pass` remains `false`; untested analysis classes
+remain `NOT_RUN`. Native runtime behavior still requires the first licensed run.
 
-Verify actual exports and distinguish solved, failed, and skipped cases.
-Keep raw inputs, local configuration, and results in the ignored
-simulation folders. Commit appropriate fixes and a concise verified
-report only to my personal branch. Do not create a PR or push to the club
-repository. Give me the run directory, remaining blockers, and commit link.
-```
+## Every-net and STM32 model coverage
+
+The [coverage CSV](net-labels/all-net-simulation-coverage.csv) records component
+pins, actual ODB++ devices, proposed analysis, missing inputs and scope for every
+entry. A connectivity inspection is not a waveform, timing or power simulation.
+Keep all unrun entries marked `NOT_RUN`. Preserve the two physical `3V3`
+components separately: a top-side LED and a bottom-side test point share that
+reference designator.
+
+The [STM32 IBIS pin map](models/stm32h723-lqfp144/u1-ibis-pin-map.csv) maps all 144
+U1 package pins to the board without assigning a guessed driver. The
+[provenance record](models/stm32h723-lqfp144/provenance.json) records the official
+ST download, file hashes, model choices, package parasitics and vendor licence.
+Retain the accompanying [ST notice](models/stm32h723-lqfp144/ReadMe.txt).
+
+IBIS covers electrical I/O buffers and package parasitics. It does not model MCU
+firmware, internal logic, ADC operation, power consumption or the stop state
+machine. Signal direction, configured slew rate, supply, patterns, external
+receivers, cables and loads must be established for each driven case. The model
+contains individual pin R/L/C values even though its global package values are
+zero.
+
+The vendor model named `io8_i2c_ft_3v3` declares a 2.5 V typical reference despite
+its 3.3 V name and selector description, and is typed `I/O` rather than
+`I/O_open_drain`. Treat its use as a 3.3 V I2C driver as unresolved. Do not silently
+rename, modify or use it as a validated open-drain model. I2C cases also need the
+fitted pull-ups and correct open-drain behavior. Other open analyses require
+appropriate component models and excitations; whole-board DCIR includes the
+Jetson only after a traceable load is supplied.
+
+## Alternative CPython launcher
+
+[`run_arc_siwave.ps1`](../../../tools/siwave/run_arc_siwave.ps1) remains available
+for a machine that can launch Windows processes. Earlier remote Codex sessions
+could not start PowerShell; that is why the current GUI route is being used.
+Read [verification-report.md](verification-report.md) for the current evidence,
+and use the [PowerShell inspection command](#launch-from-windows-powershell) when
+that route is available. Keep credentials and licence details out of reports.
 
 ## Saved design and net labels
 

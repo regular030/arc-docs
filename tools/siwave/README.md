@@ -5,6 +5,8 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 
 | File | Purpose |
 | --- | --- |
+| `siwave_gui_reference.py` | Native SIwave 2026 R1 app-only preliminary Ethernet extraction and all-net connectivity inspection |
+| `test_siwave_gui_reference.py` | Offline native-API fixtures and result-validation regression tests |
 | `run_arc_siwave.ps1` | Windows entry point for preflight, inspection, validation, solves and reports |
 | `run_arc_siwave.py` | Launcher orchestration, inventory comparison and Ethernet plots |
 | `run_siwave.py` | Check the installation, inspect imported nets/pins/layers, prepare isolated jobs, run SIwave and verify exported results |
@@ -13,8 +15,22 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 | `requirements-ansys.txt` | Pinned optional Ansys adapter for the full Windows 2026 R1/R2 installation |
 | `requirements-inventory.txt` | Optional reader dependency for encrypted EasyEDA SQLite histories |
 
-The commands are ordinary CPython scripts. Do not run `run_siwave.py` inside the
-SIwave IronPython console. It creates its own small reporting script for that console.
+The launcher and inventory commands are ordinary CPython scripts. Do not run
+`run_siwave.py` inside the SIwave IronPython console. It creates its own small
+reporting script for that console.
+
+`siwave_gui_reference.py` is the deliberate exception: run it through **Tools →
+Scripting → Run Script** in SIwave 2026 R1. It uses the native IronPython API,
+without launching processes, a terminal, installers or an external SDK. Its
+source path and stackup guards target the corrected 7 December inspection
+project; review them before using another project. It works on an isolated
+saved derivative and records all-net connectivity plus a preliminary shared
+eight-port Ethernet copper network. See the motherboard instructions for the
+lossless reference assumptions, output checks and current unsolved status.
+
+The every-net coverage CSV and 144-pin STM32 IBIS mapping are preparation
+artifacts, not simulation results. Drivers, loads and firmware behavior are not
+inferred from net names.
 
 Offline tests, from the repository root:
 

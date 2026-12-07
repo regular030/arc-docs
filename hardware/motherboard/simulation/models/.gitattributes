@@ -1,0 +1,3 @@
+# Preserve official vendor files byte-for-byte, including line endings/spacing.
+stm32h723-lqfp144/*.ibs -text -whitespace
+stm32h723-lqfp144/ReadMe.txt -text -whitespace
