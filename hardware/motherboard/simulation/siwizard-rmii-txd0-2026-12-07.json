@@ -1,5 +1,5 @@
 {
-  "status": "NATIVE_GUI_FOUR_CORE_RETRY_REQUESTED",
+  "status": "NATIVE_FOUR_CORE_EXTRACTION_RUNNING",
   "recorded_on": "2026-12-07",
   "project": "runs/sfd8231974b9d/p.siw",
   "parent": "runs/fe2d5f481ed39/p.siw",
@@ -75,7 +75,10 @@
   "memory_setter_return": 1,
   "actual_solver_core_use_verified": false,
   "generated_input_buffer_and_package_models_verified": false,
-  "solver_start_verified": false,
+  "solver_start_verified": true,
+  "last_observed_progress": "Setup 54 percent processing traces; simulation 0 percent",
+  "retry_license_check_passed": true,
+  "native_four_core_and_75_percent_memory_gui_readback": true,
   "transient_results_verified": false,
   "board_pass": false,
   "limitations": [

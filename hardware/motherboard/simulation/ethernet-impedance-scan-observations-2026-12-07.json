@@ -4,7 +4,7 @@
   "status": "COMPLETED_NATIVE_LOCAL_IMPEDANCE_SCAN_OF_OLDER_EXPORT_WITH_OBSERVED_VIOLATIONS",
   "board_pass": false,
   "current_saved_cad_pass": false,
-  "recording_method": "Actual native GUI/log and limited native-console transcription, plus inspected local screenshots; not an independently parsed full numerical result export",
+  "recording_method": "Actual native GUI/log and independently parsed downloaded native CSV of all 340 flagged leg records; the CSV is not a complete table of every processed normal and flagged segment",
   "native_run": {
     "application": "SIwave 2026 R1",
     "project": "runs/z152236/p.siw",
