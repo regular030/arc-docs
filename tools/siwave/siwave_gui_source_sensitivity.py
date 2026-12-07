@@ -40,10 +40,12 @@ def load_helper(fs):
     return namespace
 
 
-def snapshot(doc, h):
+def snapshot(doc, h, allow_empty_selection=False):
     names = [str(value) for value in doc.ScrGetNetNameList()]
     selected = sorted(name for name in names if h["as_bool"](doc.ScrNetIsSelected(name)))
-    require(set(selected) == NETS, "Selected nets differ")
+    require(
+        set(selected) == NETS or (allow_empty_selection and not selected), "Selected nets differ"
+    )
     pg = sorted(str(value) for value in doc.ScrGetPwrGndNetNameList())
     require(len(pg) == 2 and set(pg) == NETS, "Power/ground classification differs")
     layers = []
@@ -229,7 +231,7 @@ def prepare(app, fs, make_text, stamp, h):
 
     checkpoint("BASELINE_PROVENANCE_VERIFIED")
     try:
-        before = snapshot(doc, h)
+        before = snapshot(doc, h, allow_empty_selection=True)
         require(h["active_refs"](doc, "Voltage Sources") == [OLD_SOURCE], "Old VRM differs")
         require(
             h["terminal_nets"](doc, OLD_SOURCE, "vsource", make_text) == ("LOGIC_3V3", "GND"),
@@ -249,6 +251,22 @@ def prepare(app, fs, make_text, stamp, h):
         require(h["normalized"](doc.GetFileDir()) == h["normalized"](folder), "Save As failed")
         summary["project"] = destination + ".siw"
         checkpoint("DERIVATIVE_SAVED")
+        # Native postprocessing may clear selection. Repair participation only
+        # after Save As; the completed source and its file remain untouched.
+        for net in sorted(NETS):
+            if not h["as_bool"](doc.ScrNetIsSelected(net)):
+                doc.ScrNetSetSelected(net, True)
+        restored = snapshot(doc, h)
+        require(
+            all(restored[key] == before[key] for key in ("power_ground", "layers", "nets")),
+            "Net inventory, power/ground or materials changed after Save As",
+        )
+        summary["analysis_selection_restoration"] = {
+            "baseline_selected": before["selected"],
+            "derivative_selected": restored["selected"],
+            "basis": "Declared completed 3 A case; selection restored only in new derivative",
+        }
+        checkpoint("DERIVATIVE_SELECTION_VERIFIED")
         h["ok_zero"](doc.ScrActivateCktElem(OLD_SOURCE, "vsource", False))
         h["ok_bool"](doc.ScrSetIdealGroundNodeInDcSimulation(OLD_SOURCE, 0))
         summary["new_voltage_source"] = h["place_source"](
@@ -259,8 +277,8 @@ def prepare(app, fs, make_text, stamp, h):
         checkpoint("VRM_RELOCATED_ONLY")
         require(h["active_refs"](doc, "Voltage Sources") == [NEW_SOURCE], "VRM inventory differs")
         require(check_loads(doc, h, make_text, case) == currents, "Current inventory changed")
-        require(snapshot(doc, h) == before, "Selected nets, layers or materials changed")
-        summary["unchanged_model_readback"] = before
+        require(snapshot(doc, h) == restored, "Selected nets, layers or materials changed")
+        summary["unchanged_model_readback"] = restored
         summary["gui_review_required"] = [
             "Confirm only new VRM negative node is ideal ground",
             "Verify U29.3 VOUT / U29.4 PGND source and unchanged14 current magnitudes",

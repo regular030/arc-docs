@@ -146,6 +146,37 @@ class SourceSensitivityTests(unittest.TestCase):
             self.execute()
         self.assertFalse(self.doc.mutations)
 
+    def test_empty_selection_restored_only_after_save_as_with_baseline_preserved(self):
+        self.doc.selected_nets.clear()
+        original_hash = self.fs.digest(move.SOURCE_FILE)
+        setter = self.doc.ScrNetSetSelected
+        writes = []
+
+        def derivative_only(net, enabled):
+            self.assertNotEqual(self.doc.directory, move.SOURCE_DIR)
+            writes.append((net, enabled))
+            return setter(net, enabled)
+
+        self.doc.ScrNetSetSelected = derivative_only
+        result = self.execute()
+        self.assertEqual(self.doc.selected_nets, move.NETS)
+        self.assertEqual(writes, [("GND", True), ("LOGIC_3V3", True)])
+        self.assertEqual(self.fs.digest(move.SOURCE_FILE), original_hash)
+        self.assertEqual(result["analysis_selection_restoration"]["baseline_selected"], [])
+        self.assertEqual(
+            set(result["analysis_selection_restoration"]["derivative_selected"]), move.NETS
+        )
+
+    def test_partial_or_unexpected_selection_rejected_before_save_as(self):
+        for selected in ({"GND"}, {"LOGIC_3V3", "GND", "DUMMY"}, {"+12V"}):
+            with self.subTest(selected=selected):
+                self.setUp()
+                self.doc.net_states["+12V"] = False
+                self.doc.selected_nets = selected
+                with self.assertRaisesRegex(RuntimeError, "Selected nets differ"):
+                    self.execute()
+                self.assertFalse(self.doc.mutations)
+
     def test_dc_specific_evidence_must_agree_before_save(self):
         for wrong in ("log", "table", "missing", "infinite", "count"):
             with self.subTest(wrong=wrong):
