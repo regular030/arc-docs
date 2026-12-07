@@ -1,0 +1,194 @@
+{
+  "status": "MEETING_REVIEW_BUNDLE_NOT_BOARD_SIGNOFF",
+  "recorded_on": "2026-12-07",
+  "all_net_simulation_claim": false,
+  "board_pass": false,
+  "current_source_net_count": 209,
+  "current_source_connectivity_audited_net_count": 11,
+  "result_source_kind": "RECORDED_NATIVE_GUI_AND_CONSOLE_TRANSCRIPTIONS_FOR_DCIR; DOWNLOADED_NATIVE_COMPLEX_FIELD_DATA_FOR_POWER_PLOT; DOWNLOADED_FRESH_NATIVE_S8P_AND_PB12_WAVEFORM_EXPORTS",
+  "combined_dcir": {
+    "project": "runs/c5e3200da9692/p.siw",
+    "simulation_name": "c",
+    "temperature_c": 100,
+    "adaptive_passes": 5,
+    "final_error_percent": 0.129611,
+    "voltage_count": 18,
+    "source_revision": "EARLIER_OUTPUT_COPPER_SNAPSHOT"
+  },
+  "whole_input_path_status": "STOPPED_BEFORE_DCIR_SOLVE_AFTER_MATERIAL_PREPARATION",
+  "current_1557_waveform_status": "FRESH_PB12_0_33_47_68_OHM_DIAGNOSTICS_COMPLETED",
+  "current_1557_mdi_status": "ACTUAL_COUPLED_8PORT_COPPER_EXTRACTION_COMPLETED",
+  "current_completed_signal_net_count": 9,
+  "current_not_run_signal_nets_remain": true,
+  "inputs": [
+    {
+      "path": "hardware/motherboard/simulation/native-inspection-2026-12-07.json",
+      "sha256": "444f0b07b0a0a2e4f60220bd5552e1a54d7a74bf1a71f7e2dff48be81b7637b2"
+    },
+    {
+      "path": "hardware/motherboard/simulation/combined-output-dcir-case.json",
+      "sha256": "7be0a9335068917ba7e643267aaf1e9e155dcccf06946f597a9bd2962f3a3eea"
+    },
+    {
+      "path": "hardware/motherboard/simulation/updated-ethernet-route-audit-2026-12-07-1557.json",
+      "sha256": "1a604df98253d0e6f8973fcb893cef1713bb7efad76c77a8157dbd237f44f609"
+    },
+    {
+      "path": "hardware/motherboard/simulation/power-field-stress-2026-12-07.json",
+      "sha256": "a87e8894dcbd9cd621398cf6ab59209857ceb0c9c88ac47dee114d43876ae99b"
+    },
+    {
+      "path": "hardware/motherboard/simulation/net-labels/all-net-simulation-coverage.csv",
+      "sha256": "9c67e71e1026772e4ce28baecca4905c80d52bb6df4f9cc8e1d9581473cb643f"
+    },
+    {
+      "path": "hardware/motherboard/simulation/input/odb++_pcb_2026-12-07.tgz",
+      "sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208"
+    },
+    {
+      "path": "hardware/motherboard/simulation/fresh-mdi-eight-port-results-2026-12-07-1703.json",
+      "sha256": "d13ad5d851c8df7ea81e73799412d46670deca9e5accda9331c712816fe3fe7a"
+    },
+    {
+      "path": "hardware/motherboard/simulation/fresh-mdi-eight-port-results-2026-12-07-1703.csv",
+      "sha256": "ef28588e25ba2156f2967908a3234c4489241eb9b88901addd179d63a973f416"
+    },
+    {
+      "path": "hardware/motherboard/simulation/siwizard-pb12-baseline-2026-12-07.json",
+      "sha256": "bc055e2963a7dfe515f44585b0c7199847dd4ab4e8f2cb47d15ddd3a02dc4ea2"
+    },
+    {
+      "path": "hardware/motherboard/simulation/siwizard-pb12-33ohm-comparison-2026-12-07.json",
+      "sha256": "3df073ac8c0fc85afa7432d392e4a3e4c38d105352a9c04d8d04ca71026eedc1"
+    },
+    {
+      "path": "hardware/motherboard/simulation/siwizard-pb12-damping-sweep-2026-12-07.json",
+      "sha256": "9a3b93bf446a8712f729ee9c49d009bbcd4d8c521a64e1c5dbcd475de516eb4f"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/12v-rail-connector-review.json",
+      "sha256": "6e5cd89bf964a9d14ee451788792ac42b765a02b18a2699c688a83b4d933de6a"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/12v-rail-fix-list.txt",
+      "sha256": "2cf2a30afb597f95df10117a04aafbbb12448ab52c48669da272586101c6760d"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/arc-motherboard-meeting-2026-12-07.pdf",
+      "sha256": "5bdb310d75ff6da87c0cb97bcabc0cb3fdfd9df498fe40d46f87c0dbbc254060"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/build_bundle.py",
+      "sha256": "7f40b10715206560dcf0b0ce9a1b4098f22b60db754124db1472584d1b2ad177"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/completed-output-dcir-load-voltages.png",
+      "sha256": "d45266c91ad41bfb5cc6e00ea4f3d08eb9b232661fa935eb1f34d57221a6a323"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/completed-output-dcir-load-voltages.svg",
+      "sha256": "1311b31c74960a35b79f4d7bae55e754f3ddf1db63c6332ee2c31fdc906a1585"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/current-12v-input-component-inventory.json",
+      "sha256": "ef7f68339c0ca393e61e18ef2329f49d6698e83bd50c59d1243d8abdc0e327e5"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/dcir-load-voltages.csv",
+      "sha256": "8a6e588d75387a6054ddcbb36804f7fa3939f53ad53b083a244f619f01f6e78b"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/ethernet-and-12v-actions.txt",
+      "sha256": "3c0542eb8ef0c6721e68c3d81b59b575a7fbd23c92e1bd370c2e7afbb4c27305"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-mdi-eight-port-2026-12-07-1703.cross-coupling.png",
+      "sha256": "2a3b4e43a0e8b449a2e839d163cbbdede33123ce6515474cfd66fc98108c2b59"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-mdi-eight-port-2026-12-07-1703.png",
+      "sha256": "288c6e402904b748211814af096abacafb75e808c2ac7e1d7bd69d95c707b016"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-mdi-eight-port-results-2026-12-07-1703.csv",
+      "sha256": "ef28588e25ba2156f2967908a3234c4489241eb9b88901addd179d63a973f416"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-mdi-eight-port-results-2026-12-07-1703.json",
+      "sha256": "d13ad5d851c8df7ea81e73799412d46670deca9e5accda9331c712816fe3fe7a"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-mdi-meeting-summary-2026-12-07-1703.png",
+      "sha256": "006075c256bcef3165bb89302cbf3f9fc3a5b10f868340196f38327a3b49e3c5"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-mdi-meeting-summary-2026-12-07-1703.svg",
+      "sha256": "6c515f49ee08ac27ac82109f436deda17e60932377d83a01831552ed682cbb39"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/google-slides-delivery.json",
+      "sha256": "5da94f7e104e4b2dda20c97143ed24f446900296449576086ae601b242724e84"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/historical-3v3-3a-dcir-load-voltages-2026-12-07.png",
+      "sha256": "24bad1795ebdf538abbee46d64d77f4de3a565a4290771ad37ae5973d7139b68"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/historical-power-fields-1mhz-top-bottom-2026-12-07.png",
+      "sha256": "df900fa851af48939b711ed8a49efc82f4b9a1363bc7bf2eacf0425a987ed11f"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/net-stimulus-status.csv",
+      "sha256": "67344bb78e739300dacb5ac4d5f3f79af14a0259ce6f6fcd38d7b4a4e2738ca3"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/presenter-cheat-sheet.txt",
+      "sha256": "1ffae43b2ae08bc5c08b5c5a2649612a8d7ee4dac641ba866b506b8628effdb3"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/READ-ME.txt",
+      "sha256": "e989fff0e8cba717d6a0355738670d2b9c9f2f2befdd114a62c232f3ffdd4edd"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb12-33ohm-comparison-2026-12-07.json",
+      "sha256": "3df073ac8c0fc85afa7432d392e4a3e4c38d105352a9c04d8d04ca71026eedc1"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb12-33ohm-comparison-2026-12-07.png",
+      "sha256": "aabbcba2f166cfc8b2e7eed27193a71180cdc7373e440d578d36fc079b5a180b"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb12-baseline-2026-12-07.json",
+      "sha256": "bc055e2963a7dfe515f44585b0c7199847dd4ab4e8f2cb47d15ddd3a02dc4ea2"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb12-baseline-vs-pin128-2026-12-07.png",
+      "sha256": "a186c76c5661d86271725dc43c9998d578d2aa6e28b98fefafeceff7ceeac8de"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb12-damping-sweep-2026-12-07.json",
+      "sha256": "9a3b93bf446a8712f729ee9c49d009bbcd4d8c521a64e1c5dbcd475de516eb4f"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb12-damping-sweep-2026-12-07.png",
+      "sha256": "598c0c6481fa77772607fe65b06cdb0b085685a64b724665d43b3ada5b336ae1"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/test_build_bundle.py",
+      "sha256": "7dbee33c0a2811a620c368fd26dd0e3b07a28991c86086d4c7bec16c47a5654f"
+    }
+  ],
+  "limits": [
+    "All numerical DCIR voltages are transcribed native results, not locally re-parsed raw tables.",
+    "Historical solved cases are not reruns of the current 15:57 export.",
+    "100 C is an imposed copper stress, not predicted operating temperature.",
+    "5 A Jetson and 3 A sensor loads characterize copper; actual complete worst-case device demand remains unallocated.",
+    "Normal supply ratings and IBIS availability do not establish a stimulus or completed run for every net.",
+    "Net classification reuses older planning labels only after exact 209-name reconciliation; old pin memberships are not copied.",
+    "Source positive-contact graphs are separate from native topology checks and electrical performance.",
+    "1 MHz fields use full supply/current phasor stress on an offset observation cuboid; no actual ripple or emissions pass.",
+    "Exact header vendor listings conflict2A/3A; actual mating cable, fuse coordination and full futureNX power delivery remain unqualified."
+  ]
+}

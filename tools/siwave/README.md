@@ -17,6 +17,13 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 | `aedt_run_refinement_case.py` | Run an already-open, hash-pinned old-route RMII netlist in native AEDT; export passive-fit 50 ps diagnostics |
 | `analyze_siwizard_refinements.py` | Verify native waveform, circuit and log identities; compare the 100/50 ps baseline with an ideal 33 ohm candidate |
 | `siwave_prepare_pb12_siwizard.py` | Guard the updated 15:57 export and U1.73 TXD0 endpoint; preserve imported passives and prepare a new native SI copy without solving |
+| `aedt_run_pb12_case.py` | Verify the fresh pin73 circuit and run isolated 0/33/47/68 ohm native transient diagnostics; preserve originals and export actual receiver/driver data |
+| `analyze_pb12_siwizard.py` | Verify fresh circuit, package, native log and CSV identities; compare the completed damping candidates without selecting a PCB value |
+| `siwave_prepare_fresh_mdi.py` | Prepare four balanced Ethernet copper segments as a coupled eight-port network on the pinned current board; stop before solving |
+| `analyze_mdi_s8p.py` | Parse native row-major eight-port exports and verified port order; report insertion/return loss and cross-channel coupling, not trace impedance or full-link acceptance |
+| `siwave_prepare_rmii_batch.py` | Preserve imported series parts and prepare the thirteen physical nets for nine logical RMII/management signals; stop before manual SIwizard model review |
+| `siwave_gui_fresh_1557_input_path.py` | Prepare a source-preserving current-board input-delivery reference and preliminary material derivative; stop before DCIR review/solve |
+| `siwave_gui_fresh_1557_output12.py` | Prepare a separate current-board 12 V/5 A output-copper case with guarded material assignments; not an active converter simulation |
 | `qualify_odb_20261207_1557.py` | Create and verify separately named simulation import copies for the pinned 15:57 CAD/ODB pair; leave originals unchanged |
 | `plot_power_nearfields.py` | Validate native AND/NFD exports and plot actual top/bottom E/H samples with board-location context; does not launch a solver |
 | `normalize_odb_for_ansys.py` | Create an isolated nonstandard Ansys copper-unit import comparison and member-hash manifest; never fabrication input |

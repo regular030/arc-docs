@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "ENGINEERING_REVIEW_WITH_OPEN_TIMING_AND_CHANNEL_QUALIFICATION",
+  "solver_ran_for_this_review": false,
+  "timing_pass": false,
+  "board_pass": false,
+  "scope": "Read-only interpretation of the 15:57 export audit and existing native impedance evidence. This review neither changes CAD nor launches a solver.",
+  "source_evidence": {
+    "latest_route_audit": "updated-ethernet-route-audit-2026-12-07-1557.json",
+    "latest_raw_odb_sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208",
+    "latest_saved_cad_sha256": "b54efa126e952547669603cf462e88872a193ddbae7a431e7a5a1c1caeecf7aa",
+    "previous_impedance_evidence": "ethernet-impedance-scan-observations-2026-12-07.json",
+    "mdi_model_readiness": "models/lan8742/rmii-siwizard-readiness-2026-12-07.json",
+    "freshness_limit": "These findings describe the pinned 15:57 export and saved project, not subsequent unsaved or saved edits."
+  },
+  "latest_rmii_routes": [
+    {
+      "net": "ETH_TXD0",
+      "stm32_endpoint": "U1.73 / PB12 / AF11",
+      "phy_endpoint": "U9.17",
+      "trace_length_sum_mm": 13.410565554069459,
+      "previous_trace_length_sum_mm": 76.7622958589185,
+      "via_stacks": 2,
+      "source_contact_group_count": 1
+    },
+    {
+      "net": "ETH_TXD1",
+      "stm32_endpoint": "U1.74 / PB13 / AF11",
+      "phy_endpoint": "U9.18",
+      "trace_length_sum_mm": 13.491453820450557,
+      "previous_trace_length_sum_mm": 12.145462782650366,
+      "via_stacks": 2,
+      "source_contact_group_count": 1
+    },
+    {
+      "net": "ETH_TX_EN",
+      "stm32_endpoint": "U1.126 / PG11 / AF11",
+      "phy_endpoint": "U9.16",
+      "trace_length_sum_mm": 74.14276293903174,
+      "previous_trace_length_sum_mm": 74.02336404056945,
+      "via_stacks": 2,
+      "source_contact_group_count": 1
+    }
+  ],
+  "rmii_length_interpretation": {
+    "signals_are_single_ended": true,
+    "forced_equal_lengths_proposed": false,
+    "finding": "The longer TX_EN route requires clock-relative timing and signal-quality qualification. Length difference alone proves neither failure nor a need to make all three routes equal.",
+    "length_scope": "Lengths are sums of exported trace centerline segments. They exclude package delay, plated-barrel flight time, threshold-crossing effects and any separate series-resistor net.",
+    "clock_net": {
+      "net": "ETH_REF_CLK",
+      "trace_length_sum_mm": 95.71949355403132,
+      "via_stacks": 5,
+      "qualification": "This named net alone is not asserted to be the complete PHY-to-MCU clock path. Include the PHY-side net and the series resistor when evaluating clock flight time."
+    },
+    "alternate_pin_conflict": "PB11 / U1.70 supports AF11 ETH_RMII_TX_EN, but the latest saved CAD and ODB assign it to TOF_2_SDA. Moving TX_EN there would require a separately reviewed ToF pin reassignment and firmware changes.",
+    "historical_pin_map": "systems/handoff/electrical.md contains PB11 TX_EN only in its explicitly deprecated feasibility example, not a released pin map."
+  },
+  "conditional_refclk_out_setup_budget": {
+    "status": "CONDITIONAL_ARITHMETIC_ONLY_NOT_A_TIMING_SIMULATION",
+    "conditions": [
+      "LAN8742 is actually configured for REF_CLK OUT: nINTSEL low, with the specified 25 MHz crystal or oscillator arrangement.",
+      "The 50 MHz reference has a 20 ns period and the cited device timing conditions apply.",
+      "The STM32 launches data from the clock it receives from the PHY; the PHY samples the next cycle at its local clock reference."
+    ],
+    "period_ns": 20.0,
+    "stm32_max_tx_enable_valid_delay_ns": 10.5,
+    "stm32_max_tx_data_valid_delay_ns": 9.5,
+    "lan8742_required_tx_setup_ns": 7.5,
+    "arithmetic": {
+      "TX_EN": "20.0 - 10.5 - 7.5 = 2.0 ns",
+      "TXD0_and_TXD1": "20.0 - 9.5 - 7.5 = 3.0 ns"
+    },
+    "remaining_before_board_and_uncertainty_ns": {
+      "TX_EN": 2.0,
+      "TXD0_and_TXD1": 3.0
+    },
+    "not_yet_subtracted": [
+      "Actual PHY-to-STM32 reference-clock flight time and clock waveform effects.",
+      "Actual STM32-to-PHY signal flight time, including vias and any external circuit elements.",
+      "Applicable jitter, uncertainty, receiver threshold-crossing effects and package terms not already included in the device timing specifications."
+    ],
+    "limits": "These are residual setup budgets, not measured slack. Do not double-count package or output-delay terms already included by the datasheet timing reference. REF_CLK IN uses different PHY timing requirements and needs its own clock-tree analysis."
+  },
+  "hold_and_receive_open_items": {
+    "lan8742_refclk_out_required_tx_hold_ns": 2.0,
+    "hold_qualification": "Evaluate the earliest receiver threshold crossing against the actual PHY sampling clock, with the applicable clock skew, waveform, package and jitter conditions. No hold pass is inferred from route length or nominal/minimum output delay alone.",
+    "receive_qualification": "RXD0, RXD1 and CRS_DV require their own PHY-output-to-STM32-input timing checks. A TXD0-only waveform cannot qualify those paths.",
+    "required_checks": [
+      "Confirm the PHY clock mode and strap state, and trace the complete clock path across its series resistor.",
+      "Confirm STM32 alternate functions and firmware pinmux match the latest TXD0 pin73 reassignment.",
+      "Use the actual driver/receiver modes, appropriate IBIS corners, slew configuration and extracted routing for TX_EN as well as TXD0/TXD1.",
+      "Check setup and hold relative to the clock, plus receiver levels, ringing and overshoot; amplitude alone is insufficient.",
+      "Verify receive-side setup and hold under the applicable device timing conditions."
+    ]
+  },
+  "mdi_unchanged_implications": {
+    "nets": ["ETH_TX_P", "ETH_TX_N", "ETH_RX_P", "ETH_RX_N", "KETH_TX_P", "KETH_TX_N", "KETH_RX_P", "KETH_RX_N"],
+    "trace_segments": 201,
+    "normal_six_layer_via_stacks": 8,
+    "trace_width_mm": 0.254,
+    "finding": "The eight MDI signal route endpoint/width/layer multisets, via geometry, component pads and RJ45 drills exactly match the previous December7 geometry baseline. The TXD0 repin changes RMII routing, not these analog channels.",
+    "known_ground_voids": "The audited Ethernet hole contour remains exactly unchanged on inner_layer1 and inner_layer3: 65 records including 25 arcs on each layer.",
+    "impedance_implication": "Previous local impedance warnings remain relevant diagnostics where signal/reference cross sections are unchanged. They are not a fresh full-channel result or a current-board pass. Other changed copper and ground contours were not all certified equivalent.",
+    "previous_scan_scope": "The downloaded table contains 340 warning/violation P/N leg records, including 186 violation records. These are not 340 distinct physical segments or a complete unflagged channel profile.",
+    "remaining_review": [
+      "Review each flagged location with its actual reference plane, coupling, pad transition and via geometry before selecting a width or gap change.",
+      "Preserve required magnetics isolation boundaries; do not blanket-remove cable-side isolation keepouts to chase a nominal impedance.",
+      "Run and review the coupled copper extraction on the exact fresh import; 100 ohm port normalization is not a measured 100 ohm route.",
+      "For a full analog link waveform, obtain suitable PHY analog excitation/receiver, KMS-1102NL magnetics, protection, center-tap termination, connector, cable and link-partner models. Existing LAN IBIS MDI pins are input/clamp-only."
+    ]
+  },
+  "primary_sources": [
+    {
+      "title": "STM32H723xE/G datasheet, DS13313 Rev5",
+      "url": "https://www.st.com/resource/en/datasheet/stm32h723zg.pdf",
+      "references": [
+        "Table117, printed page212: RMII TX_EN valid delay8/9/10.5 ns and TXD valid delay7/8/9.5 ns; receive setup/hold specifications.",
+        "Tables7 and8, printed pages63 and75: PB11 is LQFP144 pin70 and supports AF11 ETH_RMII_TX_EN."
+      ]
+    },
+    {
+      "title": "LAN8742A/LAN8742Ai datasheet, DS00001989A",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf",
+      "references": [
+        "Section5.6.4.1 and Table5-12, printed page110: REF_CLK OUT mode,20 ns period,7.5 ns TXD/TXEN setup and2.0 ns hold.",
+        "Section5.6.4.2 and Table5-13, printed page111: REF_CLK IN has different timing limits and must not be substituted for OUT-mode limits."
+      ]
+    }
+  ]
+}

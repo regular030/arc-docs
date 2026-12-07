@@ -1,0 +1,749 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "LATEST_1557_ODB_BATCH_PLAN_NOT_EXECUTED",
+  "source_odb": {
+    "file": "odb++_pcb_2026-12-07.tgz",
+    "sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208",
+    "bytes": 519509
+  },
+  "physical_nets": [
+    "$9N2035",
+    "$9N2975",
+    "$9N3022",
+    "$9N3119",
+    "ETH_CRS_DV",
+    "ETH_MDC",
+    "ETH_MDIO",
+    "ETH_REF_CLK",
+    "ETH_RXD0",
+    "ETH_RXD1",
+    "ETH_TXD0",
+    "ETH_TXD1",
+    "ETH_TX_EN"
+  ],
+  "logical_signals": 9,
+  "physical_net_count": 13,
+  "signals": [
+    {
+      "signal": "ETH_TXD0",
+      "direction": "MAC_TO_PHY",
+      "status": "READY_TO_CONFIGURE_NOT_BATCH_SIMULATED",
+      "physical_nets": [
+        "ETH_TXD0"
+      ],
+      "physical_net_pins": {
+        "ETH_TXD0": [
+          "U1.73",
+          "U9.17"
+        ]
+      },
+      "endpoint_models": [
+        {
+          "reference": "U1",
+          "pin": "73",
+          "physical_net": "ETH_TXD0",
+          "vendor_pin_signal": "PB12",
+          "ibis_component": "stm32h723_730_733_lqfp144",
+          "selector": "io8_hslv_ft",
+          "diagnostic_model": "io8_ft_hs_3v3",
+          "corner": "Typical (diagnostic only)",
+          "type": "Driver (active)",
+          "nexxim_buffer_mode": "__output__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.1876,
+            "l_h": 9.4e-09,
+            "c_f": 2.679e-13
+          },
+          "actual_firmware_slew_matched": false
+        },
+        {
+          "reference": "U9",
+          "pin": "17",
+          "physical_net": "ETH_TXD0",
+          "vendor_pin_signal": "TXD0",
+          "ibis_component": "lan8742i",
+          "selector": "diosh8_pupd_3vo",
+          "diagnostic_model": "diosh8_pupd_3vo_3p3i",
+          "corner": "Typical (diagnostic only)",
+          "type": "Receiver",
+          "nexxim_buffer_mode": "__input__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.12709,
+            "l_h": 1.05e-09,
+            "c_f": 2.2e-13
+          },
+          "actual_firmware_slew_matched": false
+        }
+      ],
+      "receiver_100ohm_termination": false,
+      "native_generated_passive_values_verified": false,
+      "diagnostic_stimulus": {
+        "ui_s": 2e-08,
+        "alternating_waveform_period_s": 4e-08,
+        "meaning": "Independent toggles are electrical stress patterns, not coherent RMII frames."
+      }
+    },
+    {
+      "signal": "ETH_TXD1",
+      "direction": "MAC_TO_PHY",
+      "status": "READY_TO_CONFIGURE_NOT_BATCH_SIMULATED",
+      "physical_nets": [
+        "ETH_TXD1"
+      ],
+      "physical_net_pins": {
+        "ETH_TXD1": [
+          "U1.74",
+          "U9.18"
+        ]
+      },
+      "endpoint_models": [
+        {
+          "reference": "U1",
+          "pin": "74",
+          "physical_net": "ETH_TXD1",
+          "vendor_pin_signal": "PB13",
+          "ibis_component": "stm32h723_730_733_lqfp144",
+          "selector": "io8_hslv_ft",
+          "diagnostic_model": "io8_ft_hs_3v3",
+          "corner": "Typical (diagnostic only)",
+          "type": "Driver (active)",
+          "nexxim_buffer_mode": "__output__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.1824,
+            "l_h": 9.1e-09,
+            "c_f": 2.438e-13
+          },
+          "actual_firmware_slew_matched": false
+        },
+        {
+          "reference": "U9",
+          "pin": "18",
+          "physical_net": "ETH_TXD1",
+          "vendor_pin_signal": "TXD1",
+          "ibis_component": "lan8742i",
+          "selector": "diosh8_pupd_3vo",
+          "diagnostic_model": "diosh8_pupd_3vo_3p3i",
+          "corner": "Typical (diagnostic only)",
+          "type": "Receiver",
+          "nexxim_buffer_mode": "__input__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.14542,
+            "l_h": 1.26e-09,
+            "c_f": 2.3000000000000003e-13
+          },
+          "actual_firmware_slew_matched": false
+        }
+      ],
+      "receiver_100ohm_termination": false,
+      "native_generated_passive_values_verified": false,
+      "diagnostic_stimulus": {
+        "ui_s": 2e-08,
+        "alternating_waveform_period_s": 4e-08,
+        "meaning": "Independent toggles are electrical stress patterns, not coherent RMII frames."
+      }
+    },
+    {
+      "signal": "ETH_TX_EN",
+      "direction": "MAC_TO_PHY",
+      "status": "READY_TO_CONFIGURE_NOT_BATCH_SIMULATED",
+      "physical_nets": [
+        "ETH_TX_EN"
+      ],
+      "physical_net_pins": {
+        "ETH_TX_EN": [
+          "U1.126",
+          "U9.16"
+        ]
+      },
+      "endpoint_models": [
+        {
+          "reference": "U1",
+          "pin": "126",
+          "physical_net": "ETH_TX_EN",
+          "vendor_pin_signal": "PG11",
+          "ibis_component": "stm32h723_730_733_lqfp144",
+          "selector": "io8_hslv_ft",
+          "diagnostic_model": "io8_ft_hs_3v3",
+          "corner": "Typical (diagnostic only)",
+          "type": "Driver (active)",
+          "nexxim_buffer_mode": "__output__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.1427,
+            "l_h": 6.3e-09,
+            "c_f": 5.75e-14
+          },
+          "actual_firmware_slew_matched": false
+        },
+        {
+          "reference": "U9",
+          "pin": "16",
+          "physical_net": "ETH_TX_EN",
+          "vendor_pin_signal": "TXEN",
+          "ibis_component": "lan8742i",
+          "selector": "diosh8_pupd_3vo",
+          "diagnostic_model": "diosh8_pupd_3vo_3p3i",
+          "corner": "Typical (diagnostic only)",
+          "type": "Receiver",
+          "nexxim_buffer_mode": "__input__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.11599,
+            "l_h": 9.6e-10,
+            "c_f": 2e-13
+          },
+          "actual_firmware_slew_matched": false
+        }
+      ],
+      "receiver_100ohm_termination": false,
+      "native_generated_passive_values_verified": false,
+      "diagnostic_stimulus": {
+        "ui_s": 2e-08,
+        "alternating_waveform_period_s": 4e-08,
+        "meaning": "Independent toggles are electrical stress patterns, not coherent RMII frames."
+      }
+    },
+    {
+      "signal": "ETH_RXD0",
+      "direction": "PHY_TO_MAC",
+      "status": "READY_TO_CONFIGURE_NOT_BATCH_SIMULATED",
+      "physical_nets": [
+        "$9N3022",
+        "ETH_RXD0"
+      ],
+      "physical_net_pins": {
+        "$9N3022": [
+          "R25.1",
+          "R31.2",
+          "U9.8"
+        ],
+        "ETH_RXD0": [
+          "R31.1",
+          "U1.44"
+        ]
+      },
+      "endpoint_models": [
+        {
+          "reference": "U1",
+          "pin": "44",
+          "physical_net": "ETH_RXD0",
+          "vendor_pin_signal": "PC4",
+          "ibis_component": "stm32h723_730_733_lqfp144",
+          "selector": "io8_hslv_ft",
+          "diagnostic_model": "io8_ft_hs_3v3",
+          "corner": "Typical (diagnostic only)",
+          "type": "Receiver",
+          "nexxim_buffer_mode": "__input__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.1582,
+            "l_h": 7.4e-09,
+            "c_f": 1.303e-13
+          },
+          "actual_firmware_slew_matched": false
+        },
+        {
+          "reference": "U9",
+          "pin": "8",
+          "physical_net": "$9N3022",
+          "vendor_pin_signal": "RXD0/MODE0",
+          "ibis_component": "lan8742i",
+          "selector": "diosh8_pupd_3vo",
+          "diagnostic_model": "diosh8_pupd_3vo_3p3i",
+          "corner": "Typical (diagnostic only)",
+          "type": "Driver (active)",
+          "nexxim_buffer_mode": "__output__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.12321,
+            "l_h": 1.02e-09,
+            "c_f": 2.2e-13
+          },
+          "actual_firmware_slew_matched": false
+        }
+      ],
+      "receiver_100ohm_termination": false,
+      "native_generated_passive_values_verified": false,
+      "fitted_series_resistor": {
+        "reference": "R31",
+        "part": "0603WAF100JT5E",
+        "declared_ohm": 10,
+        "pin1_net": "ETH_RXD0",
+        "pin2_net": "$9N3022",
+        "native_value_requires_verification": true
+      },
+      "diagnostic_stimulus": {
+        "ui_s": 2e-08,
+        "alternating_waveform_period_s": 4e-08,
+        "meaning": "Independent toggles are electrical stress patterns, not coherent RMII frames."
+      }
+    },
+    {
+      "signal": "ETH_RXD1",
+      "direction": "PHY_TO_MAC",
+      "status": "READY_TO_CONFIGURE_NOT_BATCH_SIMULATED",
+      "physical_nets": [
+        "$9N2975",
+        "ETH_RXD1"
+      ],
+      "physical_net_pins": {
+        "$9N2975": [
+          "R27.1",
+          "R30.2",
+          "U9.7"
+        ],
+        "ETH_RXD1": [
+          "R30.1",
+          "U1.45"
+        ]
+      },
+      "endpoint_models": [
+        {
+          "reference": "U1",
+          "pin": "45",
+          "physical_net": "ETH_RXD1",
+          "vendor_pin_signal": "PC5",
+          "ibis_component": "stm32h723_730_733_lqfp144",
+          "selector": "io8_hslv_ft",
+          "diagnostic_model": "io8_ft_hs_3v3",
+          "corner": "Typical (diagnostic only)",
+          "type": "Receiver",
+          "nexxim_buffer_mode": "__input__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.1552,
+            "l_h": 7.2e-09,
+            "c_f": 1.164e-13
+          },
+          "actual_firmware_slew_matched": false
+        },
+        {
+          "reference": "U9",
+          "pin": "7",
+          "physical_net": "$9N2975",
+          "vendor_pin_signal": "RXD1/MODE1",
+          "ibis_component": "lan8742i",
+          "selector": "diosh8_pupd_3vo",
+          "diagnostic_model": "diosh8_pupd_3vo_3p3i",
+          "corner": "Typical (diagnostic only)",
+          "type": "Driver (active)",
+          "nexxim_buffer_mode": "__output__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.13992,
+            "l_h": 1.21e-09,
+            "c_f": 2.2e-13
+          },
+          "actual_firmware_slew_matched": false
+        }
+      ],
+      "receiver_100ohm_termination": false,
+      "native_generated_passive_values_verified": false,
+      "fitted_series_resistor": {
+        "reference": "R30",
+        "part": "0603WAF100JT5E",
+        "declared_ohm": 10,
+        "pin1_net": "ETH_RXD1",
+        "pin2_net": "$9N2975",
+        "native_value_requires_verification": true
+      },
+      "diagnostic_stimulus": {
+        "ui_s": 2e-08,
+        "alternating_waveform_period_s": 4e-08,
+        "meaning": "Independent toggles are electrical stress patterns, not coherent RMII frames."
+      }
+    },
+    {
+      "signal": "ETH_CRS_DV",
+      "direction": "PHY_TO_MAC",
+      "status": "READY_TO_CONFIGURE_NOT_BATCH_SIMULATED",
+      "physical_nets": [
+        "$9N3119",
+        "ETH_CRS_DV"
+      ],
+      "physical_net_pins": {
+        "$9N3119": [
+          "R26.1",
+          "R32.2",
+          "U9.11"
+        ],
+        "ETH_CRS_DV": [
+          "R32.1",
+          "U1.43"
+        ]
+      },
+      "endpoint_models": [
+        {
+          "reference": "U1",
+          "pin": "43",
+          "physical_net": "ETH_CRS_DV",
+          "vendor_pin_signal": "PA7",
+          "ibis_component": "stm32h723_730_733_lqfp144",
+          "selector": "io8_hslv_ft",
+          "diagnostic_model": "io8_ft_hs_3v3",
+          "corner": "Typical (diagnostic only)",
+          "type": "Receiver",
+          "nexxim_buffer_mode": "__input__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.1615,
+            "l_h": 7.6e-09,
+            "c_f": 1.456e-13
+          },
+          "actual_firmware_slew_matched": false
+        },
+        {
+          "reference": "U9",
+          "pin": "11",
+          "physical_net": "$9N3119",
+          "vendor_pin_signal": "COL/CRS_DV/MODE2",
+          "ibis_component": "lan8742i",
+          "selector": "diosh8_pupd_3vo",
+          "diagnostic_model": "diosh8_pupd_3vo_3p3i",
+          "corner": "Typical (diagnostic only)",
+          "type": "Driver (active)",
+          "nexxim_buffer_mode": "__output__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.12022000000000001,
+            "l_h": 1e-09,
+            "c_f": 2.1e-13
+          },
+          "actual_firmware_slew_matched": false
+        }
+      ],
+      "receiver_100ohm_termination": false,
+      "native_generated_passive_values_verified": false,
+      "fitted_series_resistor": {
+        "reference": "R32",
+        "part": "0603WAF100JT5E",
+        "declared_ohm": 10,
+        "pin1_net": "ETH_CRS_DV",
+        "pin2_net": "$9N3119",
+        "native_value_requires_verification": true
+      },
+      "diagnostic_stimulus": {
+        "ui_s": 2e-08,
+        "alternating_waveform_period_s": 4e-08,
+        "meaning": "Independent toggles are electrical stress patterns, not coherent RMII frames."
+      }
+    },
+    {
+      "signal": "ETH_REF_CLK",
+      "direction": "PHY_TO_MAC_CLOCK_OUT_CONDITIONAL",
+      "status": "READY_TO_CONFIGURE_NOT_BATCH_SIMULATED",
+      "physical_nets": [
+        "$9N2035",
+        "ETH_REF_CLK"
+      ],
+      "physical_net_pins": {
+        "$9N2035": [
+          "R21.1",
+          "U9.14"
+        ],
+        "ETH_REF_CLK": [
+          "R21.2",
+          "U1.35"
+        ]
+      },
+      "endpoint_models": [
+        {
+          "reference": "U1",
+          "pin": "35",
+          "physical_net": "ETH_REF_CLK",
+          "vendor_pin_signal": "PA1",
+          "ibis_component": "stm32h723_730_733_lqfp144",
+          "selector": "io8_hslv_ft",
+          "diagnostic_model": "io8_ft_hs_3v3",
+          "corner": "Typical (diagnostic only)",
+          "type": "Receiver",
+          "nexxim_buffer_mode": "__input__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.1824,
+            "l_h": 9.1e-09,
+            "c_f": 2.438e-13
+          },
+          "actual_firmware_slew_matched": false
+        },
+        {
+          "reference": "U9",
+          "pin": "14",
+          "physical_net": "$9N2035",
+          "vendor_pin_signal": "nINT/TXER/TXD4",
+          "ibis_component": "lan8742i",
+          "selector": "diosh8_pupd_3vo",
+          "diagnostic_model": "diosh8_pupd_3vo_3p3i",
+          "corner": "Typical (diagnostic only)",
+          "type": "Driver (active)",
+          "nexxim_buffer_mode": "__output__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.12115000000000001,
+            "l_h": 1.01e-09,
+            "c_f": 2.1e-13
+          },
+          "actual_firmware_slew_matched": false
+        }
+      ],
+      "receiver_100ohm_termination": false,
+      "native_generated_passive_values_verified": false,
+      "fitted_series_resistor": {
+        "reference": "R21",
+        "part": "0603WAF330JT5E",
+        "declared_ohm": 33,
+        "pin1_net": "$9N2035",
+        "pin2_net": "ETH_REF_CLK",
+        "native_value_requires_verification": true
+      },
+      "clock_condition": "Fitted R22 is 10 kohm from U9.2/nINTSEL to GND, consistent with intended REF_CLK-out mode. Verify actual reset-latched mode and power-down state.",
+      "clock_period_s": 2e-08,
+      "source_interpretation": "50 MHz clock: 20 ns full period, or alternating 01 symbols at 10 ns UI. A 40 ns pulse produces 25 MHz.",
+      "model_caveat": "Official 2009 LAN IBIS pin 14 is named nINT/TXER/TXD4, while the current device uses nINT/REFCLKO. Treat the model as an electrical surrogate, not confirmed REFCLKO timing."
+    },
+    {
+      "signal": "ETH_MDC",
+      "direction": "MAC_TO_PHY_MANAGEMENT_CLOCK",
+      "status": "READY_TO_CONFIGURE_NOT_BATCH_SIMULATED",
+      "physical_nets": [
+        "ETH_MDC"
+      ],
+      "physical_net_pins": {
+        "ETH_MDC": [
+          "U1.27",
+          "U9.13"
+        ]
+      },
+      "endpoint_models": [
+        {
+          "reference": "U1",
+          "pin": "27",
+          "physical_net": "ETH_MDC",
+          "vendor_pin_signal": "PC1",
+          "ibis_component": "stm32h723_730_733_lqfp144",
+          "selector": "io8_hslv_ft",
+          "diagnostic_model": "io8_ft_hs_3v3",
+          "corner": "Typical (diagnostic only)",
+          "type": "Driver (active)",
+          "nexxim_buffer_mode": "__output__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.1526,
+            "l_h": 7e-09,
+            "c_f": 1.041e-13
+          },
+          "actual_firmware_slew_matched": false
+        },
+        {
+          "reference": "U9",
+          "pin": "13",
+          "physical_net": "ETH_MDC",
+          "vendor_pin_signal": "MDC",
+          "ibis_component": "lan8742i",
+          "selector": "diosh8_pupd_3vo",
+          "diagnostic_model": "diosh8_pupd_3vo_3p3i",
+          "corner": "Typical (diagnostic only)",
+          "type": "Receiver",
+          "nexxim_buffer_mode": "__input__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.13801,
+            "l_h": 1.18e-09,
+            "c_f": 2.2e-13
+          },
+          "actual_firmware_slew_matched": false
+        }
+      ],
+      "receiver_100ohm_termination": false,
+      "native_generated_passive_values_verified": false,
+      "reference_clock_period_s": 4e-07,
+      "reference_rate_hz": 2500000.0,
+      "source_interpretation": "Datasheet maximum-rate reference is 400 ns period / 2.5 MHz; actual firmware divider is unverified. Do not use the 50 MHz RMII rate."
+    },
+    {
+      "signal": "ETH_MDIO",
+      "direction": "BIDIRECTIONAL_MANAGEMENT",
+      "status": "TWO_DIRECTION_CASES_AND_TURNAROUND_REQUIRED",
+      "physical_nets": [
+        "ETH_MDIO"
+      ],
+      "physical_net_pins": {
+        "ETH_MDIO": [
+          "R28.1",
+          "U1.36",
+          "U9.12"
+        ]
+      },
+      "endpoint_models": [
+        {
+          "reference": "U1",
+          "pin": "36",
+          "physical_net": "ETH_MDIO",
+          "vendor_pin_signal": "PA2",
+          "ibis_component": "stm32h723_730_733_lqfp144",
+          "selector": "io8_hslv_ft",
+          "diagnostic_model": "io8_ft_hs_3v3",
+          "corner": "Typical (diagnostic only)",
+          "type": "Driver (active)",
+          "nexxim_buffer_mode": "__output__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.1876,
+            "l_h": 9.4e-09,
+            "c_f": 2.679e-13
+          },
+          "actual_firmware_slew_matched": false
+        },
+        {
+          "reference": "U9",
+          "pin": "12",
+          "physical_net": "ETH_MDIO",
+          "vendor_pin_signal": "MDIO",
+          "ibis_component": "lan8742i",
+          "selector": "diosh8_pupd_3vo",
+          "diagnostic_model": "diosh8_pupd_3vo_3p3i",
+          "corner": "Typical (diagnostic only)",
+          "type": "Receiver",
+          "nexxim_buffer_mode": "__input__",
+          "pkg_rlcs": true,
+          "pkg_selector": 2,
+          "per_pin_package": {
+            "r_ohm": 0.13828000000000001,
+            "l_h": 1.18e-09,
+            "c_f": 2.3000000000000003e-13
+          },
+          "actual_firmware_slew_matched": false
+        }
+      ],
+      "receiver_100ohm_termination": false,
+      "native_generated_passive_values_verified": false,
+      "direction_cases": [
+        {
+          "name": "MAC_WRITE",
+          "active_driver": "U1.36",
+          "receiver": "U9.12"
+        },
+        {
+          "name": "PHY_READ",
+          "active_driver": "U9.12",
+          "receiver": "U1.36"
+        }
+      ],
+      "pullup": {
+        "reference": "R28",
+        "part": "0603WAF1501T5E",
+        "declared_ohm": 1500,
+        "signal_pin": "1",
+        "supply_pin": "2",
+        "supply_net": "LOGIC_3V3",
+        "native_value_requires_verification": true
+      },
+      "driver_enable_rule": "Enable only one output driver at a time; keep the other endpoint in Input Buffer / high impedance. A complete transaction needs explicit high-impedance turnaround.",
+      "current_datasheet_buffer_type": "VIS/VO8 (PU); do not assume the obsolete blanket open-drain description.",
+      "default_batch_direction_case": "MAC_WRITE_DIAGNOSTIC; PHY_READ and turnaround remain separate"
+    }
+  ],
+  "shared_extraction": {
+    "one_coupled_SIwizard_extraction_possible": true,
+    "keep192_imported_rlc_models_active": true,
+    "extended_net_groups": [
+      {
+        "logical_signal": "ETH_RXD0",
+        "physical_nets": [
+          "$9N3022",
+          "ETH_RXD0"
+        ],
+        "series_resistor": "R31"
+      },
+      {
+        "logical_signal": "ETH_RXD1",
+        "physical_nets": [
+          "$9N2975",
+          "ETH_RXD1"
+        ],
+        "series_resistor": "R30"
+      },
+      {
+        "logical_signal": "ETH_CRS_DV",
+        "physical_nets": [
+          "$9N3119",
+          "ETH_CRS_DV"
+        ],
+        "series_resistor": "R32"
+      },
+      {
+        "logical_signal": "ETH_REF_CLK",
+        "physical_nets": [
+          "$9N2035",
+          "ETH_REF_CLK"
+        ],
+        "series_resistor": "R21"
+      }
+    ],
+    "grouping_changes_physical_net_names": false,
+    "instructions": "Create four Extended Net groups using the exact two-net pairs and preserve fitted series/bias components. Add the five direct signals. Verify all IC buffers and resistor values/connectivity in the generated circuit before transient analysis. Add no invented 50/100 ohm receiver terminations.",
+    "timing_scope": "One passive extraction can be reused for different stimuli and MDIO directions. An arbitrary simultaneous toggle case does not validate coherent RMII or management timing.",
+    "MDIO": "Extract both endpoints, then run separate MAC-write and PHY-read cases, or a verified direction/turnaround sequence. Never enable both output buffers together.",
+    "REF_CLK": "Clock-out behavior depends on the actual latched strap/reset mode. The pin 14 vendor-model function mismatch remains open.",
+    "suggested_diagnostic_duration_s": 2e-06,
+    "duration_scope": "A 2 us diagnostic captures five 2.5 MHz MDC cycles; this is a proposed waveform-reference duration, not a full MDIO transaction or approved timing margin."
+  },
+  "requested_extraction_reference": {
+    "copper_temperature_c": 20,
+    "preliminary_dk": {
+      "3313": 4.1,
+      "2116": 4.16,
+      "core": 4.41
+    },
+    "df": 0,
+    "physical_soldermask_omitted": true,
+    "solver_cores": 4,
+    "hpc": "workgroup",
+    "memory_limit_percent": 75,
+    "fresh_sparameter_required": true,
+    "normalization_is_measured_trace_impedance": false
+  },
+  "static_separate_checks": [
+    "PHY_NRST and R29 reset bias: check DC startup levels, reset pulse width and release; do not apply an arbitrary 50 MHz data source.",
+    "R22 nINTSEL low, R23 REGOFF low, R25/R26/R27 MODE pull-ups and R24 PHYAD pull-down: check reset-latched levels. RX strap pins later become outputs.",
+    "25 MHz X1, R20 and crystal load capacitors: use oscillator startup, drive-level and load checks, not digital IBIS pulse injection.",
+    "RBIAS 12.1 kohm and VDDCR 1.2 V decoupling: verify their static and power models separately."
+  ],
+  "remaining_limits": [
+    "The STM32 high-speed model is a diagnostic assumption; actual OSPEEDR is unverified.",
+    "Typical I/O model columns are not all process, voltage and temperature worst cases. Copper temperature does not replace vendor buffer temperature corners.",
+    "Receiver setup/hold and clock jitter require coherent sources and current datasheet limits; clock/data phase and simultaneous-switching cases remain to be configured.",
+    "LAN IBIS literal Vinl=0 / Vinh=3.3 V values are not an approved eye mask.",
+    "Analog MDI transmitter, transformer, ESD, cable and link-partner models are separate. This plan does not approve a complete Ethernet link."
+  ],
+  "sources": [
+    "models/stm32h723-lqfp144/u1-ibis-pin-map.csv",
+    "models/lan8742/model-readiness.json",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/NetsWorkspace.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/CosimulationusingSIwizard.htm",
+    "https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf#page=112"
+  ],
+  "board_pass": false
+}

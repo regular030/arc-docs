@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "status": "NATIVE_GOOGLE_SLIDES_CREATED_AND_VISUALLY_VERIFIED",
+  "presentation_title": "ARC Motherboard Design Review — 7 December 2026",
+  "presentation_url": "https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8",
+  "presentation_id": "1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8",
+  "verified_revision_id": "fnSI7MwfwlLlSA",
+  "slide_count": 10,
+  "slides_with_native_speaker_notes_and_sources": 10,
+  "audience": "ARC members without an electronics background",
+  "presenter_cheat_sheet": "presenter-cheat-sheet.txt",
+  "presenter_scripts": {
+    "script_count": 10,
+    "word_counts": [82, 83, 86, 84, 91, 89, 88, 93, 95, 89],
+    "intended_duration_each_seconds": "30–45 at a measured speaking pace",
+    "available_in_native_google_speaker_notes": true,
+    "engineering_detail_and_sources_retained_separately_in_notes": true
+  },
+  "scientific_plot_images": "Actual completed solver results from the repository; images remain scientific raster plots, while text, tables and architecture diagram shapes remain editable.",
+  "source_presentation": {
+    "destination": "Spaces",
+    "artifact_ref": "artifact_external_08e563e7-9e2d-479a-9242-e988483c2995",
+    "page_id": "page_28988e6125408191b821192c2c0bddb0",
+    "state": 7,
+    "preserved": true
+  },
+  "updates_after_conversion": [
+    "Slide 6 compares actual fresh U1 pin 73 / PB12 receiver baseline (−0.8558 to 4.0076 V) with ideal 33 Ω (−0.4870 to 3.5650 V), 47 Ω (−0.2664 to 3.4362 V) and 68 Ω (−0.0606 to 3.3204 V) diagnostics. All four native runs completed. The cleaner 68 Ω result is one typical-model diagnostic, not a hardware value, D1 or timing approval.",
+    "Slide 7 shows actual fresh coupled eight-port MDI copper-network insertion and return loss across 1–200 MHz. Matched 100 Ω normalization is explicitly distinguished from measured trace impedance and link acceptance.",
+    "Slide 10 states the exact Megastar connector's unresolved 2 A / 3 A listing discrepancy and illustrative module-only input demand of 3.70 A at 12 V and 90% efficiency. Speaker notes retain CN3 pin 1 GND, pins 2/3 NC, pin 4 VBAT and unqualified 15 A fuse coordination.",
+    "All remaining RMII, process/voltage/temperature corners, clock-relative timing and analog Ethernet link validation remain explicit open items.",
+    "Titles, explanations and speaker scripts use plain language: ringing means voltage bounces, insertion loss means signal lost on PCB copper, and higher return-loss dB means less reflection.",
+    "Preserved the original visual style and verified native Google rendering after edits."
+  ],
+  "verification": {
+    "native_full_readback": true,
+    "official_google_slides_issue_checker_total_issues": 0,
+    "google_rendered_pdf_export": true,
+    "all_ten_google_rendered_slides_visually_inspected": true,
+    "all_ten_slides_rerendered_and_inspected_after_final_write": true,
+    "visual_result": "Readable plots and labels; no observed clipping, overlap or missing images.",
+    "local_final_pdf": "arc-motherboard-meeting-2026-12-07.pdf",
+    "local_final_pdf_sha256": "5bdb310d75ff6da87c0cb97bcabc0cb3fdfd9df498fe40d46f87c0dbbc254060",
+    "local_checker_report": "google-conversion/.draft/google-audience-final-issues.json"
+  },
+  "engineering_scope": "Meeting presentation of completed diagnostic results and remaining qualification work. Conversion and review did not run a solver, alter CAD, select hardware values or establish board acceptance.",
+  "do_not_publish": "The google-conversion/.draft directory and connector export responses are private intermediates, not deliverables."
+}

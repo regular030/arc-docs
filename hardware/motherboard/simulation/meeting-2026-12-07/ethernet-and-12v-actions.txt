@@ -1,0 +1,129 @@
+ARC MEETING: ETHERNET AND 12 V ACTIONS
+7 December 2026; pinned 15:57 board export. Diagnostics, not board release.
+
+1. TXD0: CURRENT ROUTE AND THE CANDIDATE CHANGE
+
+  STM32 U1.73 / PB12 / AF11                 LAN8742 U9.17
+  ETH_TXD0 ---- [optional source-series R] ---- ETH_TXD0 at receiver
+                    ^ close to U1
+
+The resistor is an optional diagnostic design change, not present in the
+current board. In CAD, its two sides must be distinct nets; retain ETH_TXD0
+on one side and give the other a distinct name only if this change is chosen.
+Do not give both sides the same net label: that would bypass the resistor.
+TXD0 and TXD1 are independent single-ended RMII signals, not a differential pair.
+
+Actual fresh-pin73 typical IBIS / native transient results:
+  No added resistor:  -0.855765 to 4.007562 V at the PHY receiver.
+  Ideal 33 ohm:       -0.487035 to 3.564961 V at the PHY receiver.
+  Ideal 47 ohm:       -0.266412 to 3.436152 V at the PHY receiver.
+  Ideal 68 ohm:       -0.060564 to 3.320430 V at the PHY receiver.
+
+All four native cases completed with the same fresh pin73 channel and package,
+typical IBIS, passive fit, 50 ps maximum timestep and 400 ns duration. Each
+receiver export contains 8123 samples. Nominal 10-90% rise / 90-10% fall times:
+  No added R: 0.500 / 0.484 ns; 33 ohm: 0.621 / 0.563 ns;
+  47 ohm:     0.689 / 0.615 ns; 68 ohm: 0.818 / 0.722 ns.
+
+33 ohm noticeably reduces ringing but leaves approximately 13 mV to the
+-0.5 V boundary in this one typical diagnostic. This is not adequate evidence
+of corner margin, timing compliance, clamp-current compliance or hardware pass.
+68 ohm produced the strongest damping among these typical diagnostic cases;
+its first midpoint crossings moved approximately 0.140 ns rising and 0.121 ns
+falling relative to no added resistor. This does not select a final resistor.
+Before choosing R or a slower STM32 output setting, run relevant IBIS corners,
+verify the actual GPIO slew configuration and check setup/hold against REF_CLK.
+Do not infer the TXD1/TX_EN waveforms from the TXD0-only result.
+
+2. ANALOG ETHERNET: FOUR CHANNELS EXTRACTED, FULL LINK STILL OPEN
+
+  U9 PHY  -- ETH_TX_P/N --> U10 transformer primary
+  U9 PHY <-- ETH_RX_P/N -- U10 transformer primary
+  U10 secondary -- KETH_TX_P/N --> RJ1 pins 1/2
+  U10 secondary <-- KETH_RX_P/N -- RJ1 pins 3/6
+
+Native coupled 8-port copper model, 1 to 200 MHz, 100 ohm port normalization:
+  Channel       Maximum insertion loss   Minimum return loss
+  ETH_TX             0.083455 dB              18.619 dB
+  ETH_RX             0.094258 dB              18.487 dB
+  KETH_TX            0.029431 dB              28.209 dB
+  KETH_RX            0.055618 dB              23.644 dB
+
+The strongest sampled cross-channel transfer was -64.217 dB at 200 MHz.
+These are completed copper-network diagnostics. Imported discrete RLC models
+were disabled in this isolated derivative; dielectric loss was omitted under
+the agreed preliminary material assumption. The real transformer, ESD,
+terminations, cable, PHY analog waveform and link partner are not validated.
+100 ohm port normalization is not a measurement that every trace is 100 ohms.
+Local impedance warnings still require cross-section/return-plane review.
+
+Keep a continuous reference for PHY-to-magnetics routing. Preserve the required
+magnetics-to-RJ45 isolation boundary; do not fill every isolation keepout with
+ground simply to lower a reported impedance. Inspect the actual flagged route,
+pad and via transitions before choosing width/gap or changing plane contours.
+
+3. REMAINING DIGITAL ETHERNET CHECKS
+
+  ETH_TXD0    U1.73 -> U9.17                 native waveform completed above
+  ETH_TXD1    U1.74 -> U9.18                 waveform/timing pending
+  ETH_TX_EN   U1.126 -> U9.16                waveform/timing pending
+  ETH_MDC     U1.27 -> U9.13                 waveform/timing pending
+  ETH_RXD0    U9.8 -> R31 (10 ohm) -> U1.44 waveform/timing pending
+  ETH_RXD1    U9.7 -> R30 (10 ohm) -> U1.45 waveform/timing pending
+  ETH_CRS_DV  U9.11 -> R32 (10 ohm) -> U1.43 waveform/timing pending
+  ETH_REF_CLK U9.14 -> R21 (33 ohm) -> U1.35 clock model/timing pending
+  ETH_MDIO    U1.36 <-> U9.12, R28 1.5k pullup; both directions pending
+
+Preserve both physical nets around each existing series resistor in extraction.
+Confirm actual REF_CLK OUT mode, strap state and clock-model applicability.
+TX_EN has only a conditional 2 ns setup budget before board flight time and
+uncertainty; TXD has 3 ns under the cited OUT-mode datasheet assumptions.
+These are arithmetic budgets, not simulated slack. Do not length-match all RMII
+nets blindly. PB11 is already TOF_2_SDA, not an unused replacement for TX_EN.
+Check PHY reset/straps/crystal and actual firmware pinmux separately.
+
+4. 12 V: WHAT TO CHANGE DEPENDS ON THE MEASURED FAILURE
+
+Keep CN3 pin 1=GND, pins 2/3=NC, pin 4=raw 4S battery. Keep motor power in the
+external harness. Do not parallel the NC pins or silently change the cable.
+
+  Case A: connector or cable drop/temperature exceeds its documented limit
+    Resolve the exact header/socket/crimp/wire rating and reduce the allowed
+    whole-board battery load or design another rated power path. A wider PCB
+    trace cannot fix an overloaded mating contact. Coordinate F1 and the
+    upstream branch protection with the qualified cable and startup profile.
+
+  Case B: current-board output-copper drop or density is excessive
+    Widen the identified +12V necks and the corresponding GND return, shorten
+    the regulator-to-DC1 path, and add parallel vias at actual layer changes
+    after checking their fabrication/current limits. Re-extract the revised
+    copper and compare loaded connector voltage, current density and losses.
+    Do not change every trace based only on a field-color plot.
+
+  Case C: output droops at startup or during load steps despite acceptable IR
+    Check U6 current limit, inductor saturation, input availability, compensation,
+    actual capacitor effective capacitance/ESR and converter thermal capability.
+    Use a switching/transient model and bench load steps; copper-only DCIR
+    cannot choose or validate a regulator compensation/capacitor change.
+
+Historical output-copper stress only: ideal 12 V source, 5 A Jetson load plus
+the separately modeled U29 equivalent, uniform 100 C; Jetson terminal read
+11.913287 V (86.713 mV below the source). This is encouraging for that modeled
+copper but is not the fresh board, converter regulation, cable or carrier pass.
+Fresh current-board output and input-delivery helpers are prepared, not solved
+in this record. Check the actual carrier's input-voltage acceptance range.
+
+The exact C7429634 header is listed as 2 A by LCSC and 3 A by JLC; the complete
+existing cable rating remains unqualified. At 12 V and an illustrative 90%
+efficiency, a 40 W MODULE ALONE needs 3.704 A, before carrier and board loads.
+F1 is currently 15 A and is not coordinated protection for a 2/3 A branch.
+Retaining the mandatory four-pin connector does not establish full-NX support.
+
+The completed E/H case used full AC source/load phasors at 1 MHz, with no
+fitted AC decouplers. Its field maxima are not emissions limits or real ripple.
+Use voltage drop, current density, temperature, signal timing and applicable
+hardware requirements as the criteria for choosing changes.
+
+Detailed evidence: ../verification-report.md; ../fresh-mdi-eight-port-results-
+2026-12-07-1703.json; ../siwizard-pb12-damping-sweep-2026-12-07.json;
+12v-rail-fix-list.txt. No whole-board or Ethernet-link pass has been issued.

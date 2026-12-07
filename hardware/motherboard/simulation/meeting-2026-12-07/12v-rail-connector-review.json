@@ -1,0 +1,437 @@
+{
+  "status": "HOLD_FOR_FULL_FUTURE_NX_BATTERY_OPERATION_NOT_A_DESIGN_RELEASE",
+  "recorded_on": "2026-12-07",
+  "board_pass": false,
+  "solver_ran_for_this_review": false,
+  "constraints": {
+    "battery_connector": "Retain existing four-pin XH mating cable",
+    "pinout": {
+      "1": "GND",
+      "2": "NC",
+      "3": "NC",
+      "4": "VBAT / raw4S battery"
+    },
+    "motors_and_motor_servo_controller_power": "EXTERNAL_HARNESS_ONLY",
+    "jetson_power": "MOTHERBOARD_12V_OUTPUT"
+  },
+  "source": {
+    "current_cad": "hardware\\motherboard\\easyeda\\ARC Motherboard.eprj2",
+    "current_cad_sha256": "b54efa126e952547669603cf462e88872a193ddbae7a431e7a5a1c1caeecf7aa",
+    "current_raw_odb": "hardware\\motherboard\\simulation\\input\\odb++_pcb_2026-12-07.tgz",
+    "current_raw_odb_sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208",
+    "inventory": "current-12v-input-component-inventory.json",
+    "inventory_scope": "Saved active CAD pin/net and part identity; not physical contact or native simulation validation"
+  },
+  "connector": {
+    "reference": "CN3",
+    "mpn": "ZX-XH2.54-4PZZ",
+    "manufacturer": "Megastar",
+    "lcsc_code": "C7429634",
+    "genuine_jst_claim": false,
+    "pitch_mm": 2.5,
+    "primary_vendor_rating_conflict": {
+      "lcsc_listing_a": 2,
+      "jlc_listing_a": 3
+    },
+    "actual_mating_socket_crimp_wire_manufacturer": "TBD",
+    "wire_gauge_length_and_termination": "TBD",
+    "qualified_complete_assembly_current_a": "TBD",
+    "thicker_wire_upgrades_contact_rating": false,
+    "pin2_pin3_parallel_use_authorized": false,
+    "drawing_verification": "Vendor PDF downloads failed; indexed third-party exact-MPN drawing says3A but is not relied on to qualify unknown cable. Resolve exact lot/drawing with vendor."
+  },
+  "power_budget": {
+    "owner_confirmed_module_mode_w": 40,
+    "carrier_peripherals_w": "TBD",
+    "other_motherboard_rail_loads_and_startup_w": "TBD",
+    "formula": "I_battery=40W/(eta_12V*V_battery)+I_other(V_battery); I_other includes carrier/peripherals, PCB loads, cascaded conversion and losses not already counted",
+    "efficiency_status": "90percent illustrative assumption, not measured curve, guaranteed minimum, or release decision",
+    "at_battery_voltages": [
+      {
+        "battery_voltage_v": 12.0,
+        "module_only_power_w": 40.0,
+        "assumed_efficiency": 0.9,
+        "module_only_battery_current_a": 3.7037037037037033,
+        "extra_board_carrier_peripheral_input_current_a": "TBD",
+        "module_only_extra_battery_current_per_additional_12v_load_w_a": 0.09259259259259259,
+        "illustrative_output_power_ceiling_at_2a_w": 21.6,
+        "illustrative_output_power_ceiling_at_3a_w": 32.4,
+        "remaining_12v_output_power_for_all_other_loads_at_3a_w": -7.600000000000001,
+        "ceiling_is_not_operating_authorization": true
+      },
+      {
+        "battery_voltage_v": 14.8,
+        "module_only_power_w": 40.0,
+        "assumed_efficiency": 0.9,
+        "module_only_battery_current_a": 3.003003003003003,
+        "extra_board_carrier_peripheral_input_current_a": "TBD",
+        "module_only_extra_battery_current_per_additional_12v_load_w_a": 0.07507507507507508,
+        "illustrative_output_power_ceiling_at_2a_w": 26.64,
+        "illustrative_output_power_ceiling_at_3a_w": 39.96000000000001,
+        "remaining_12v_output_power_for_all_other_loads_at_3a_w": -0.03999999999999204,
+        "ceiling_is_not_operating_authorization": true
+      },
+      {
+        "battery_voltage_v": 16.8,
+        "module_only_power_w": 40.0,
+        "assumed_efficiency": 0.9,
+        "module_only_battery_current_a": 2.645502645502645,
+        "extra_board_carrier_peripheral_input_current_a": "TBD",
+        "module_only_extra_battery_current_per_additional_12v_load_w_a": 0.06613756613756613,
+        "illustrative_output_power_ceiling_at_2a_w": 30.240000000000002,
+        "illustrative_output_power_ceiling_at_3a_w": 45.36000000000001,
+        "remaining_12v_output_power_for_all_other_loads_at_3a_w": 5.3600000000000065,
+        "ceiling_is_not_operating_authorization": true
+      }
+    ],
+    "at_14v8_3a_margin_note": "39.96W illustrative output ceiling is already below40W module before overhead; 3A listing therefore does not resolve full4S operating range."
+  },
+  "current_12v_regulator": [
+    {
+      "reference": "U6",
+      "component_id": "3c4bf26c77a4b72b",
+      "value": "LM5176PWPR",
+      "footprint": "HTSSOP-28_L9.7-W4.4-P0.65-LS6.4-BL-EP",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "$3N4376",
+          "pad_id": "e10"
+        },
+        {
+          "number": "10",
+          "net": "GND",
+          "pad_id": "e19"
+        },
+        {
+          "number": "11",
+          "net": "$3N3394",
+          "pad_id": "e20"
+        },
+        {
+          "number": "12",
+          "net": "+12V",
+          "pad_id": "e21"
+        },
+        {
+          "number": "13",
+          "net": "$3N3262",
+          "pad_id": "e22"
+        },
+        {
+          "number": "14",
+          "net": "$3N3257",
+          "pad_id": "e23"
+        },
+        {
+          "number": "15",
+          "net": "$3N2511",
+          "pad_id": "e37"
+        },
+        {
+          "number": "16",
+          "net": "$3N2516",
+          "pad_id": "e36"
+        },
+        {
+          "number": "17",
+          "net": "$3N2488",
+          "pad_id": "e35"
+        },
+        {
+          "number": "18",
+          "net": "SW2",
+          "pad_id": "e34"
+        },
+        {
+          "number": "19",
+          "net": "HDRV2",
+          "pad_id": "e33"
+        },
+        {
+          "number": "2",
+          "net": "$3N4368",
+          "pad_id": "e11"
+        },
+        {
+          "number": "20",
+          "net": "$3N2012",
+          "pad_id": "e32"
+        },
+        {
+          "number": "21",
+          "net": "LVDR2",
+          "pad_id": "e31"
+        },
+        {
+          "number": "22",
+          "net": "GND",
+          "pad_id": "e30"
+        },
+        {
+          "number": "23",
+          "net": "VCC",
+          "pad_id": "e29"
+        },
+        {
+          "number": "24",
+          "net": "$3N2273",
+          "pad_id": "e28"
+        },
+        {
+          "number": "25",
+          "net": "LVDR1",
+          "pad_id": "e27"
+        },
+        {
+          "number": "26",
+          "net": "$3N1710",
+          "pad_id": "e26"
+        },
+        {
+          "number": "27",
+          "net": "HDRV1",
+          "pad_id": "e25"
+        },
+        {
+          "number": "28",
+          "net": "SW1",
+          "pad_id": "e24"
+        },
+        {
+          "number": "29",
+          "net": "GND",
+          "pad_id": "e38"
+        },
+        {
+          "number": "3",
+          "net": "$3N4243",
+          "pad_id": "e12"
+        },
+        {
+          "number": "4",
+          "net": "$3N4156",
+          "pad_id": "e13"
+        },
+        {
+          "number": "5",
+          "net": "GND",
+          "pad_id": "e14"
+        },
+        {
+          "number": "6",
+          "net": "$3N4086",
+          "pad_id": "e15"
+        },
+        {
+          "number": "7",
+          "net": "$3N3963",
+          "pad_id": "e16"
+        },
+        {
+          "number": "8",
+          "net": "$3N3871",
+          "pad_id": "e17"
+        },
+        {
+          "number": "9",
+          "net": "COMP",
+          "pad_id": "e18"
+        },
+        {
+          "number": "e100",
+          "net": "GND",
+          "pad_id": "e100"
+        },
+        {
+          "number": "e101",
+          "net": "GND",
+          "pad_id": "e101"
+        },
+        {
+          "number": "e102",
+          "net": "GND",
+          "pad_id": "e102"
+        },
+        {
+          "number": "e103",
+          "net": "GND",
+          "pad_id": "e103"
+        },
+        {
+          "number": "e104",
+          "net": "GND",
+          "pad_id": "e104"
+        },
+        {
+          "number": "e105",
+          "net": "GND",
+          "pad_id": "e105"
+        },
+        {
+          "number": "e106",
+          "net": "GND",
+          "pad_id": "e106"
+        },
+        {
+          "number": "e107",
+          "net": "GND",
+          "pad_id": "e107"
+        },
+        {
+          "number": "e96",
+          "net": "GND",
+          "pad_id": "e96"
+        },
+        {
+          "number": "e97",
+          "net": "GND",
+          "pad_id": "e97"
+        },
+        {
+          "number": "e98",
+          "net": "GND",
+          "pad_id": "e98"
+        },
+        {
+          "number": "e99",
+          "net": "GND",
+          "pad_id": "e99"
+        }
+      ]
+    }
+  ],
+  "observed_fuses": {
+    "battery_F1_mpn": "0997015.WXN",
+    "battery_F1_rating_a": 15,
+    "wall_U5_mpn": "AF2-10.0V125TM",
+    "wall_U5_rating_a": 10,
+    "battery_cable_coordination": "NOT_QUALIFIED:15A F1 does not enforce a2A/3A connector path limit",
+    "released_fuse_choice": "TBD: actual contacts/wire/source fault current/ambient/startup and fuse time-current coordination required"
+  },
+  "completed_historical_output_dcir": {
+    "status": "SOLVED_COPPER_CHARACTERIZATION",
+    "native_project": "runs/c5e3200da9692/p.siw",
+    "simulation": "c",
+    "temperature_c": 100,
+    "jetson_fixed_current_a": 5,
+    "jetson_local_voltage_v": 11.9132866445,
+    "source_fixture": {
+      "voltage_v": 12,
+      "positive": "QH2.5",
+      "negative": "U7.1",
+      "negative_ideal_reference": true
+    },
+    "u29_input_current_equivalent_a": 0.9166666666666667,
+    "u29_input_local_voltage_v": 11.9434537594,
+    "scope": "Earlier output copper only with ideal VRMs; excludes battery harness/header/fuse/ORing/shunt and active regulator behavior. Not a current15:57 rerun or full supply qualification."
+  },
+  "fresh_current_input_preparation": {
+    "script": "tools/siwave/siwave_gui_fresh_1557_input_path.py",
+    "source_project": "runs/n688a79830e79/p.siw",
+    "source_project_sha256": "202ab97cb197e67f6575567d67aea4c8a000f2cea9d08466aa55e2f8c7a13314",
+    "status": "OFFLINE_GUARD_TESTED_INPUT_AND_MATERIALS_INTEGRATED_NOT_NATIVE_RUN",
+    "solver_launch": false,
+    "default_case": "battery_12v_cold_reference",
+    "diagnostic_nominal_input_power_w": 78.90388735843281,
+    "diagnostic_fixed_input_current_at_12v_a": 6.575323946536067,
+    "hardware_operation_authorized": false,
+    "scope": "Four cold static equivalents + two fixed converter-input current sinks on six selected nets, not a switching regulator solve or all12V input-output simultaneous circuit",
+    "remaining_before_solve": [
+      "Native source/passive/pin/stack/disjoint readback must pass.",
+      "Review100C copper and actual sigma/mesh.",
+      "Cold fuse/FET/shunt resistances are not hot worst-case bounds.",
+      "Local-voltage-dependent constant-power sink iteration remains required for a power demand case."
+    ],
+    "script_sha256": "2d742fa9109a02190daf1b5bb2d74275932439c42686a2be84b7f92c871ffae1",
+    "reference_material_preparation": "Same execution applies exact reviewed preliminaryJLC Dk/DF0 through preserved material-only derivative and requests100cel; no Cu/material conductivity/thickness or geometry edits.",
+    "separate_current_output_preparation": {
+      "script": "tools/siwave/siwave_gui_fresh_1557_output12.py",
+      "sha256": "072e64a27115416adce6dac17b8206b34833bb92f407746ec0a91c01d463d336",
+      "status": "NATIVE_PREPARATION_IN_PROGRESS_NOT_SOLVED",
+      "voltage_v": 12,
+      "diagnostic_load_a": 5,
+      "source_pins": "QH2.5/U7.1",
+      "sink_pins": "DC1.1/DC1.2",
+      "current_source_parallel_r_ohm": 50000000,
+      "selected_nets": [
+        "+12V",
+        "GND"
+      ],
+      "temperature_request_c": 100,
+      "active_converter_and_input_path_simulated": false,
+      "sim_name": "v",
+      "material_preparation": "PreliminaryJLC Dk/DF0, conductor/thickness/geometry unchanged",
+      "observed_preparation_checkpoint": "SOURCE_AND_PHYSICAL_OUTPUT_ENDPOINTS_VERIFIED",
+      "observed_saved_derivative": "runs/o77e66dafb431/p.siw",
+      "native_solver_started": false
+    }
+  },
+  "alternatives_requiring_owner_decision": [
+    {
+      "option": "Keep mandatory XH as sole battery feed",
+      "conditions": "Use an independently established complete-cable current limit, reduced compute mode plus measured full-board budget and coordinated protection; cannot promise40WfutureNX over entire4S range from current evidence."
+    },
+    {
+      "option": "Retain XH unchanged and add a separate rated board-power feed",
+      "conditions": "Owner approval required for additional connector/harness. Keep pins2/3NC. Use explicit reverse-feed/source-isolation design; do not tie two uncoordinated supplies in parallel. This still does not route motor power through PCB."
+    },
+    {
+      "option": "Retain XH interface while use wall-power-only for high-load development",
+      "conditions": "Qualify independent two-wire wall source, terminal, fuse, ORing, input path and12Vconverter. Battery path must be disabled or load-managed so handover cannot force high load through XH."
+    }
+  ],
+  "fix_priorities": [
+    "Resolve vendor2A/3A discrepancy and actual cable socket/crimp/wire rating; no contact-rating increase from thicker wire.",
+    "Keep CN3pinout unchanged and document pin1physical orientation.",
+    "Do not release current15A battery fuse as protection for unknown2A/3A cable; coordinate protection to established cable/contact envelope and startup.",
+    "Measure/allocate carrier,peripheral,MCU,PHY,sensor and startup demands;40Wmode is module only.",
+    "Verify DC1matingplug dimensions/polarity/current. Exact PJ063BH is8A24V with2.5mmcenter and6.5mmoutside, not any generic barrel.",
+    "Run fresh input-delivery and separate output-copper cases, then regulator tolerance/current-limit/inrush/transient/thermal checks and bench bring-up."
+  ],
+  "primary_sources": [
+    {
+      "title": "LCSC exact Megastar C7429634 listing",
+      "url": "https://www.lcsc.com/product-detail/C7429634.html",
+      "observed": "2A listing; manufacturerMegastar"
+    },
+    {
+      "title": "JLC exact Megastar C7429634 listing",
+      "url": "https://jlcpcb.com/partdetail/Megastar-ZX_XH2_544PZZ/C7429634",
+      "observed": "3A listing; conflictsLCSC"
+    },
+    {
+      "title": "JST official XH family reference",
+      "url": "https://www.jst-mfg.com/product/index.php?series=277",
+      "observed": "3A withAWG22 forJSTXH only; not transferable to unknownMegastar/cable"
+    },
+    {
+      "title": "Littelfuse997MINI58V datasheet",
+      "url": "https://www.littelfuse.com/assetdocs/littelfuse-datasheet-997-mini58v?assetguid=f4bf5724-5a40-4a44-8f08-c52ae959a5ef",
+      "observed": "0997015 is15A member; fuse time-current performance applies, not ideal current limit"
+    },
+    {
+      "title": "Same Sky PJ063BH manufacturer datasheet",
+      "url": "https://www.sameskydevices.com/product/resource/pj-063bh.pdf",
+      "observed": "8A24V,2.5mmcenter; exact matingdrawing must be checked"
+    }
+  ],
+  "offline_validation": {
+    "full_tools_siwave_unittest_count": 332,
+    "full_suite_passed": true,
+    "new_input_focused_guard_tests": 6,
+    "new_output_focused_guard_tests": 4,
+    "ruff_passed": true,
+    "native_solver_claim": false
+  },
+  "native_python27_compile_fix": {
+    "status": "ACTUAL_ANSYS_IRONPYTHON_2_7_4_COMPILE_VERIFIED",
+    "old_output_script_sha256": "578bb59e2290926c147e052c5ff345ccaef65d018e835449e19cb3ca9ffc8bbe",
+    "old_failure": "Unqualified exec in a function with a closure; failed before any execution/mutation",
+    "correction": "Move embedded-source execution into module-level closure-free executor; preserve all source/model/material guards",
+    "fixed_input_sha256": "2d742fa9109a02190daf1b5bb2d74275932439c42686a2be84b7f92c871ffae1",
+    "fixed_output_sha256": "072e64a27115416adce6dac17b8206b34833bb92f407746ec0a91c01d463d336",
+    "native_project_mutation_for_this_compile_check": false
+  }
+}

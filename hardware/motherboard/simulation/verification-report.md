@@ -1,18 +1,84 @@
 # ARC motherboard SIwave verification
 
-**Latest update: the 15:57 revised ODB++ is received and imported; its waveform
-remains `NOT_RUN`.** The [updated source audit](updated-ethernet-route-audit-2026-12-07-1557.json)
-confirms TXD0 at `PB12 / U1 physical pin 73 / AF11`, TXD1 unchanged at
-`PB13 / physical pin 74`, and U1.128 now NC. The qualified/compatible archive
-was hash-verified and imported as pristine `runs/n688a79830e79/p.siw`, SHA-256
+## Fresh 15:57 Ethernet results
+
+**Both fresh PB12 waveform diagnostics and the shared eight-port MDI copper
+extraction completed.** The current source is the preserved
+`runs/n688a79830e79/p.siw` import, SHA-256
 `202ab97cb197e67f6575567d67aea4c8a000f2cea9d08466aa55e2f8c7a13314`.
-Fresh native endpoint, stack/material and model checks remain pending before
-rerun. All completed p/q/r diagnostics use the old `PG13 / U1.128 → U9.17`
-route; they are not simulations of the new PB12 route.
-The eight MDI-pair route geometries and known GND voids are unchanged in the
-source comparison, without transferring an impedance/timing pass. TX_EN's
-routed trace totals 74.1428 mm; PB11 remains occupied by ToF2 SDA and is not a
-free reassignment target.
+The [source audit](updated-ethernet-route-audit-2026-12-07-1557.json) confirms
+TXD0 at `U1.73 / PB12 / AF11`, TXD1 at `U1.74 / PB13 / AF11`, and U1.128 NC.
+The older p/q/r results below remain historical and use `U1.128 / PG13`.
+
+The [fresh four-case waveform record](siwizard-pb12-damping-sweep-2026-12-07.json)
+verifies native passive fits and a 50 ps maximum timestep for all four cases.
+Sampled U9.17 receiver extrema are:
+
+| Ideal driver-series candidate | Sampled minimum (V) | Sampled maximum (V) |
+| --- | --- | --- |
+| No added resistor, p73b | -0.855765 | 4.007562 |
+| 33 ohm, p73r | -0.487035 | 3.564961 |
+| 47 ohm, p73s | -0.266412 | 3.436152 |
+| 68 ohm, p73t | -0.060564 | 3.320430 |
+
+All retain a large-voltage-ratio warning. These are typical-model, synthetic
+alternating-pattern diagnostics over 400 ns; firmware slew/corners,
+continuous-time peaks, timing and electrical acceptance are unqualified.
+The 68 ohm case has less ringing in this diagnostic, but no resistor value or
+PCB change is approved by this comparison. PVT and clock-relative timing remain
+open. [Fresh four-case plot](plots/siwizard-pb12-damping-sweep-2026-12-07.png)
+· [Original33ohm subset](siwizard-pb12-33ohm-comparison-2026-12-07.json)
+· [Fresh baseline versus old pin128](siwizard-pb12-baseline-2026-12-07.json).
+
+The fresh `eth73` extraction in `runs/eth49c07c3daf27/p.siw` returned native
+solve/export code 0. The retrieved 680,321-byte S8P has SHA-256
+`dcc6e4716d8de7b53046b0f079fa0fe5c4a03c0c113e08d8076645c80ed2e72b`.
+All eight actual exported port names/order match the prepared endpoint map;
+200 finite frequency records cover 1–200 MHz. Metrics below use forward
+transmission and the lower return loss of the two channel endpoints across
+that band. No acceptance threshold is applied.
+
+| PCB copper segment | Maximum forward insertion loss (dB) | Minimum endpoint return loss (dB) |
+| --- | --- | --- |
+| PHY TX: U9 ↔ U10 | 0.083455 | 18.619221 |
+| PHY RX: U9 ↔ U10 | 0.094258 | 18.487214 |
+| RJ45 TX: U10 ↔ RJ1 | 0.029431 | 28.208634 |
+| RJ45 RX: U10 ↔ RJ1 | 0.055618 | 23.643935 |
+
+The largest observed directed cross-channel gain is **−64.217052 dB** at
+200 MHz, between the PHY-TX and PHY-RX endpoint ports. This is one coupled
+network of four PCB segments with other ports matched to 100 Ω. **100 Ω is
+port normalization, not extracted trace impedance.** Preliminary reference Dk,
+DF0 and omitted physical solder mask remain model limits. PHY, transformer,
+ESD, external cable and IBIS behavior are absent from this MDI network. Native
+completion/export is verified; final adaptive-error history was not retrieved.
+These results do not establish eye, BER, timing, actual attenuation or whole-link
+acceptance.
+[Sanitized numerical record](fresh-mdi-eight-port-results-2026-12-07-1703.json)
+· [Full matrix CSV](fresh-mdi-eight-port-results-2026-12-07-1703.csv)
+· [Wide channel plot](plots/fresh-mdi-meeting-summary-2026-12-07-1703.png)
+· [All endpoint curves](plots/fresh-mdi-eight-port-2026-12-07-1703.png)
+· [Cross-channel plot](plots/fresh-mdi-eight-port-2026-12-07-1703.cross-coupling.png).
+
+**Fresh input/output 12 V DCIR has not run.** The new current-source
+[input preparer](../../../tools/siwave/siwave_gui_fresh_1557_input_path.py) and
+[12 V output preparer](../../../tools/siwave/siwave_gui_fresh_1557_output12.py)
+are offline-tested, independently reviewed, source-preserving, prepare-only
+scripts with preliminary Dk/DF0 and a 100°C request. The corrected Python2
+output helper is now preparing natively: source/endpoints were verified and
+an isolated derivative `runs/o77e66dafb431/p.siw` was saved. Its final setup
+status is not yet confirmed and no DCIR solver has launched. The current-source
+input helper remains unexecuted. These are separate input-delivery and
+output-copper cases; neither simulates an active switching converter. Earlier completed output DCIR/E/H
+results below use an older snapshot.
+
+The required four-pin XH stays: pin1 GND, pins2/3 NC, pin4 VBAT. The exact
+Megastar header's primary vendor listings conflict at 2 A/3 A; the actual mating
+cable remains unqualified. Even at 3 A and an illustrative 90% efficiency,
+12.0 V permits only 32.4 W output before the 40 W module plus other loads.
+The current 15 A battery fuse is not coordinated protection for that cable.
+See the [connector/current review](meeting-2026-12-07/12v-rail-connector-review.json)
+and [exact fix list](meeting-2026-12-07/12v-rail-fix-list.txt).
 
 **Historical 13:22 import:** the [preserved raw ODB++](input/odb++_pcb_2026-12-07-1322.tgz)
 was imported through a qualified simulation derivative. Its three existing TOP
@@ -98,8 +164,9 @@ The [initial-run evidence](siwizard-t04-native-receiver-evidence-2026-12-07.json
 remains historical; its original nonpassive-fit/timestep issues are not the
 current p/q/r fit status.
 One preliminary PHY-TX two-port copper-reference solve also completed at
-1–200 MHz with 100 Ω normalization. Other channel extractions, AC rail and
-eye/timing analyses remain unrun. The separate normalized E/H diagnostic has
+1–200 MHz with 100 Ω normalization. Other channel extractions were then unrun; the fresh shared eight-port
+result above supersedes that state. AC rail impedance and eye/timing acceptance
+remain unqualified. The separate normalized E/H diagnostic has
 finite exports at 25/100/200 MHz and actual 100 MHz overlays below; neither it
 nor the normalized PHY-TX result establishes current-CAD KETH impedance.
 
@@ -315,8 +382,8 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 | Analysis | Current status and remaining inputs |
 | --- | --- |
 | All-net native connectivity | Historical initial-session summary: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`; native `DUMMY` is the unassigned group. Later reopening returned zero flags for the checked power/GND nets and all six input preparation guards passed. No refreshed all-net count, physical-open count or full DRC pass is inferred. |
-| Ethernet routing | Native `z` scan retrieved340 flagged leg records (186 violations,154 warnings), not a complete channel profile. Separate PHY-TX and old-route p/q/r diagnostics completed; other three MDI extractions and the full eight-port network remain `NOT_RUN`. The15:57 source audit confirms the PB12 repin and unchanged MDI route geometries/known GND voids. Its compatible copy is imported; fresh waveform still `NOT_RUN` pending native model checks. No complete link or timing pass. |
-| STM32 signal integrity | Old U1.128/PG13-to-U9.17 p/q/r diagnostics completed with generated bindings verified and all three native fits passive; all retain a large-voltage-ratio warning. q50ps receiver samples span −0.8771318–4.1423142 V; ideal33Ω r spans −0.3017837–3.4481166 V. p→q sampled extrema shift10.51/5.33mV, but common-grid waveform maximum difference is71.29mV; numerical signoff is not established. The15:57 source audit confirms TXD0 PB12/physical73/AF11 and TXD1 PB13/physical74; the fresh PB12 waveform is `NOT_RUN`. See [old-route comparison](siwizard-t04-refinement-comparison-2026-12-07.json), [plot](plots/siwizard-t04-refinement-comparison-2026-12-07.png) and [new source audit](updated-ethernet-route-audit-2026-12-07-1557.json). |
+| Ethernet routing | Fresh eth73 eight-balanced-port copper extraction completed and downloaded; all four PCB channels and 48 directed cross-channel transfers analyzed over 1-200 MHz. See [numeric record](fresh-mdi-eight-port-results-2026-12-07-1703.json) and [wide plot](plots/fresh-mdi-meeting-summary-2026-12-07-1703.png). 100 ohm is normalization, not Zdiff; no whole-link/timing pass. The earlier z scan 340 flagged records remain historical local cross-section observations. |
+| STM32 signal integrity | Fresh U1.73/PB12 to U9.17 p73b/p73r/p73s/p73t completed with verified typical bindings, passive fits and a 50 ps maximum timestep. Ideal series candidates 0/33/47/68 ohm all completed; the 68 ohm case samples -0.060564 to 3.320430 V but is not an approved hardware value. Large-voltage-ratio warnings, PVT and timing remain unresolved. See [fresh sweep](siwizard-pb12-damping-sweep-2026-12-07.json). Old PG13 results remain historical. |
 | Combined output-copper DCIR | `c` in `runs/c5e3200da9692/p.siw` completed at uniform 100°C, 10:09:42–10:10:46. Five passes reached 0.129611% against the 0.5% target. Eighteen native terminal voltages were read from nonempty source/load exports. Jetson reads 11.91328664450 V at 5 A; artificial sensor loads read 3.197882272639–3.286779106208 V. Local ideal output sources and shared physical GND do not qualify input delivery, regulator behavior or unallocated MCU/PHY loads. |
 | 12 V output-copper DCIR | Native GUI solve completed for an ideal 12 V source and a 5 A load at configured uniform 100°C. Native-console readings give 11.92579977842 V load voltage, 74.200 mV drop (0.618335%), 14.840 mΩ loop resistance and 0.371 W total loss. Eight iterations reached 0.031674% power-loss delta against a 0.5% target. Raw tables remain remote; current-density/via review is pending. No electrical pass is claimed. |
 | Whole-board input DCIR, including Jetson | `NOT_RUN`. Earlier13:22 native input guards passed and `runs/b0b7a3c09f8ad/p.siw` was prepared; its launch stopped on zero-Dk validation. Material-only `runs/m6b6b35a43c945/p.siw` reports `MATERIALS_PREPARED_REQUIRES_GUI_DC_REVIEW` / `STOPPED_BEFORE_DCIR_SOLVE`, geometry unchanged and source preserved. Preliminary JLC Dk/DF0 and100°C are requested; actual temperature/sigma, mesh and convergence remain unverified. That old-revision preparation does not qualify the new15:57 import. Fixed-current/cold-component limitations and the2A connector hold remain. |
@@ -841,7 +908,7 @@ transcript contains no Ethernet lines and warns that some nets may not be
 included. It is not complete Ethernet validation or a replacement for resolving
 the directly observed flags.
 
-## Current guarded extraction modes
+## Historical guarded extraction modes
 
 The current native entry point uses `RUN_MODE = "phy_tx_only"`. It accepts only
 the reviewed original corrected project or the reviewed fresh compatibility

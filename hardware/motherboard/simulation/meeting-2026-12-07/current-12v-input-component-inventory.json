@@ -1,0 +1,647 @@
+{
+  "inventory_only": true,
+  "source": {
+    "file": "ARC Motherboard.eprj2",
+    "sha256": "b54efa126e952547669603cf462e88872a193ddbae7a431e7a5a1c1caeecf7aa",
+    "format": "easyeda-pro-v3-sqlite"
+  },
+  "components": [
+    {
+      "reference": "CN3",
+      "component_id": "06bd853d1fea8602",
+      "value": "ZX-XH2.54-4PZZ",
+      "footprint": "CONN-TH_4P-P2.50_4PIN",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "GND",
+          "pad_id": "e23"
+        },
+        {
+          "number": "2",
+          "net": "",
+          "pad_id": "e22"
+        },
+        {
+          "number": "3",
+          "net": "",
+          "pad_id": "e21"
+        },
+        {
+          "number": "4",
+          "net": "VBAT",
+          "pad_id": "e20"
+        }
+      ]
+    },
+    {
+      "reference": "DC1",
+      "component_id": "fc9c247269da43f9",
+      "value": "PJ-063BH_C3095900",
+      "footprint": "DC-IN_PJ-063BH",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "0",
+          "net": "",
+          "pad_id": "e26"
+        },
+        {
+          "number": "0",
+          "net": "",
+          "pad_id": "e27"
+        },
+        {
+          "number": "1",
+          "net": "+12V",
+          "pad_id": "e25"
+        },
+        {
+          "number": "2",
+          "net": "GND",
+          "pad_id": "e24"
+        }
+      ]
+    },
+    {
+      "reference": "F1",
+      "component_id": "c37fba35b6d645d0",
+      "value": "0997015.WXN",
+      "footprint": "FUSE-TH_L10.9-W3.8_1",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "VBAT",
+          "pad_id": "e12"
+        },
+        {
+          "number": "2",
+          "net": "$2N4183",
+          "pad_id": "e11"
+        }
+      ]
+    },
+    {
+      "reference": "Q1",
+      "component_id": "a6fcf46281024ab5",
+      "value": "CSD18540Q5B",
+      "footprint": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "$2N4183",
+          "pad_id": "e16"
+        },
+        {
+          "number": "2",
+          "net": "$2N4183",
+          "pad_id": "e17"
+        },
+        {
+          "number": "3",
+          "net": "$2N4183",
+          "pad_id": "e18"
+        },
+        {
+          "number": "4",
+          "net": "$2N581",
+          "pad_id": "e19"
+        },
+        {
+          "number": "5",
+          "net": "LV_OR_RAW",
+          "pad_id": "e24"
+        },
+        {
+          "number": "6",
+          "net": "LV_OR_RAW",
+          "pad_id": "e23"
+        },
+        {
+          "number": "7",
+          "net": "LV_OR_RAW",
+          "pad_id": "e22"
+        },
+        {
+          "number": "8",
+          "net": "LV_OR_RAW",
+          "pad_id": "e20"
+        },
+        {
+          "number": "8",
+          "net": "LV_OR_RAW",
+          "pad_id": "e21"
+        }
+      ]
+    },
+    {
+      "reference": "Q2",
+      "component_id": "93b20edda9bc1ce6",
+      "value": "CSD18540Q5B",
+      "footprint": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "$2N4180",
+          "pad_id": "e16"
+        },
+        {
+          "number": "2",
+          "net": "$2N4180",
+          "pad_id": "e17"
+        },
+        {
+          "number": "3",
+          "net": "$2N4180",
+          "pad_id": "e18"
+        },
+        {
+          "number": "4",
+          "net": "$2N2474",
+          "pad_id": "e19"
+        },
+        {
+          "number": "5",
+          "net": "LV_OR_RAW",
+          "pad_id": "e24"
+        },
+        {
+          "number": "6",
+          "net": "LV_OR_RAW",
+          "pad_id": "e23"
+        },
+        {
+          "number": "7",
+          "net": "LV_OR_RAW",
+          "pad_id": "e22"
+        },
+        {
+          "number": "8",
+          "net": "LV_OR_RAW",
+          "pad_id": "e20"
+        },
+        {
+          "number": "8",
+          "net": "LV_OR_RAW",
+          "pad_id": "e21"
+        }
+      ]
+    },
+    {
+      "reference": "Q3",
+      "component_id": "687cd15d3dbd87af",
+      "value": "CSD18540Q5B",
+      "footprint": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "BOARD_PWR_RAW",
+          "pad_id": "e16"
+        },
+        {
+          "number": "2",
+          "net": "BOARD_PWR_RAW",
+          "pad_id": "e17"
+        },
+        {
+          "number": "3",
+          "net": "BOARD_PWR_RAW",
+          "pad_id": "e18"
+        },
+        {
+          "number": "4",
+          "net": "$2N2173",
+          "pad_id": "e19"
+        },
+        {
+          "number": "5",
+          "net": "LV_OR_RAW",
+          "pad_id": "e24"
+        },
+        {
+          "number": "6",
+          "net": "LV_OR_RAW",
+          "pad_id": "e23"
+        },
+        {
+          "number": "7",
+          "net": "LV_OR_RAW",
+          "pad_id": "e22"
+        },
+        {
+          "number": "8",
+          "net": "LV_OR_RAW",
+          "pad_id": "e20"
+        },
+        {
+          "number": "8",
+          "net": "LV_OR_RAW",
+          "pad_id": "e21"
+        }
+      ]
+    },
+    {
+      "reference": "QH1",
+      "component_id": "b8fc9f6c60523fdc",
+      "value": "CSD18540Q5B",
+      "footprint": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "SW1",
+          "pad_id": "e16"
+        },
+        {
+          "number": "2",
+          "net": "SW1",
+          "pad_id": "e17"
+        },
+        {
+          "number": "3",
+          "net": "SW1",
+          "pad_id": "e18"
+        },
+        {
+          "number": "4",
+          "net": "HDRV1",
+          "pad_id": "e19"
+        },
+        {
+          "number": "5",
+          "net": "LV_RUN_RAW",
+          "pad_id": "e24"
+        },
+        {
+          "number": "6",
+          "net": "LV_RUN_RAW",
+          "pad_id": "e23"
+        },
+        {
+          "number": "7",
+          "net": "LV_RUN_RAW",
+          "pad_id": "e22"
+        },
+        {
+          "number": "8",
+          "net": "LV_RUN_RAW",
+          "pad_id": "e20"
+        },
+        {
+          "number": "8",
+          "net": "LV_RUN_RAW",
+          "pad_id": "e21"
+        }
+      ]
+    },
+    {
+      "reference": "QH2",
+      "component_id": "e05347f3f72b6c99",
+      "value": "CSD18540Q5B",
+      "footprint": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "SW2",
+          "pad_id": "e16"
+        },
+        {
+          "number": "2",
+          "net": "SW2",
+          "pad_id": "e17"
+        },
+        {
+          "number": "3",
+          "net": "SW2",
+          "pad_id": "e18"
+        },
+        {
+          "number": "4",
+          "net": "HDRV2",
+          "pad_id": "e19"
+        },
+        {
+          "number": "5",
+          "net": "+12V",
+          "pad_id": "e24"
+        },
+        {
+          "number": "6",
+          "net": "+12V",
+          "pad_id": "e23"
+        },
+        {
+          "number": "7",
+          "net": "+12V",
+          "pad_id": "e22"
+        },
+        {
+          "number": "8",
+          "net": "+12V",
+          "pad_id": "e20"
+        },
+        {
+          "number": "8",
+          "net": "+12V",
+          "pad_id": "e21"
+        }
+      ]
+    },
+    {
+      "reference": "R68",
+      "component_id": "fc07d748f77c6f36",
+      "value": "WSL2512R0100FEA",
+      "footprint": "R2512",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "LV_RUN_RAW",
+          "pad_id": "e8"
+        },
+        {
+          "number": "2",
+          "net": "BOARD_PWR_RAW",
+          "pad_id": "e7"
+        }
+      ]
+    },
+    {
+      "reference": "U29",
+      "component_id": "286d26dc4fa718be",
+      "value": "TPSM863253RDXR",
+      "footprint": "QFN-7_L4.0-W3.3_TPSM863257RDXR",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "+12V",
+          "pad_id": "e14"
+        },
+        {
+          "number": "2",
+          "net": "",
+          "pad_id": "e16"
+        },
+        {
+          "number": "3",
+          "net": "LOGIC_3V3",
+          "pad_id": "e17"
+        },
+        {
+          "number": "4",
+          "net": "GND",
+          "pad_id": "e15"
+        },
+        {
+          "number": "5",
+          "net": "",
+          "pad_id": "e11"
+        },
+        {
+          "number": "6",
+          "net": "$3N5834",
+          "pad_id": "e12"
+        },
+        {
+          "number": "7",
+          "net": "LOGIC_3V3",
+          "pad_id": "e13"
+        }
+      ]
+    },
+    {
+      "reference": "U4",
+      "component_id": "df85dd470a29fa28",
+      "value": "LM74800QDRRRQ1",
+      "footprint": "WSON-12_L3.0-W3.0-P0.50-TL-EP-2",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "$2N2474",
+          "pad_id": "e8"
+        },
+        {
+          "number": "10",
+          "net": "LV_OR_RAW",
+          "pad_id": "e12"
+        },
+        {
+          "number": "11",
+          "net": "$2N4179",
+          "pad_id": "e13"
+        },
+        {
+          "number": "12",
+          "net": "LV_OR_RAW",
+          "pad_id": "e14"
+        },
+        {
+          "number": "13",
+          "net": "",
+          "pad_id": "e15"
+        },
+        {
+          "number": "2",
+          "net": "$2N4180",
+          "pad_id": "e9"
+        },
+        {
+          "number": "3",
+          "net": "LV_OR_RAW",
+          "pad_id": "e10"
+        },
+        {
+          "number": "4",
+          "net": "$2N2902",
+          "pad_id": "e16"
+        },
+        {
+          "number": "5",
+          "net": "$2N2910",
+          "pad_id": "e7"
+        },
+        {
+          "number": "6",
+          "net": "LV_OR_RAW",
+          "pad_id": "e6"
+        },
+        {
+          "number": "7",
+          "net": "GND",
+          "pad_id": "e4"
+        },
+        {
+          "number": "8",
+          "net": "$2N2173",
+          "pad_id": "e5"
+        },
+        {
+          "number": "9",
+          "net": "BOARD_PWR_RAW",
+          "pad_id": "e11"
+        }
+      ]
+    },
+    {
+      "reference": "U5",
+      "component_id": "03c410141c8f1b07",
+      "value": "AF2-10.0V125TM",
+      "footprint": "F2410",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "VWALL",
+          "pad_id": "e14"
+        },
+        {
+          "number": "2",
+          "net": "$2N4180",
+          "pad_id": "e13"
+        }
+      ]
+    },
+    {
+      "reference": "U7",
+      "component_id": "fd4820d1993914c6",
+      "value": "HoLLR2512-3W-8mR-1%",
+      "footprint": "R2512",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "GND",
+          "pad_id": "e8"
+        },
+        {
+          "number": "2",
+          "net": "LOW_SENSE",
+          "pad_id": "e7"
+        }
+      ]
+    },
+    {
+      "reference": "U8",
+      "component_id": "8cd6c409d77f2e0d",
+      "value": "LM5146RGYR",
+      "footprint": "VQFN-20_L4.5-W3.5-P0.50-BL-EP",
+      "layer_id": 1,
+      "pins": [
+        {
+          "number": "1",
+          "net": "LV_RUN_RAW",
+          "pad_id": "e34"
+        },
+        {
+          "number": "10",
+          "net": "",
+          "pad_id": "e25"
+        },
+        {
+          "number": "11",
+          "net": "$3N5806",
+          "pad_id": "e24"
+        },
+        {
+          "number": "12",
+          "net": "GND",
+          "pad_id": "e23"
+        },
+        {
+          "number": "13",
+          "net": "$3N5821",
+          "pad_id": "e22"
+        },
+        {
+          "number": "14",
+          "net": "$3N5829",
+          "pad_id": "e21"
+        },
+        {
+          "number": "15",
+          "net": "GND",
+          "pad_id": "e20"
+        },
+        {
+          "number": "16",
+          "net": "",
+          "pad_id": "e19"
+        },
+        {
+          "number": "17",
+          "net": "$3N5825",
+          "pad_id": "e18"
+        },
+        {
+          "number": "18",
+          "net": "$3N5819",
+          "pad_id": "e17"
+        },
+        {
+          "number": "19",
+          "net": "SW_5V",
+          "pad_id": "e16"
+        },
+        {
+          "number": "2",
+          "net": "$3N5812",
+          "pad_id": "e33"
+        },
+        {
+          "number": "20",
+          "net": "LV_RUN_RAW",
+          "pad_id": "e15"
+        },
+        {
+          "number": "21",
+          "net": "GND",
+          "pad_id": "e14"
+        },
+        {
+          "number": "3",
+          "net": "$3N5803",
+          "pad_id": "e32"
+        },
+        {
+          "number": "4",
+          "net": "$3N5805",
+          "pad_id": "e31"
+        },
+        {
+          "number": "5",
+          "net": "$3N5815",
+          "pad_id": "e30"
+        },
+        {
+          "number": "6",
+          "net": "GND",
+          "pad_id": "e29"
+        },
+        {
+          "number": "7",
+          "net": "",
+          "pad_id": "e28"
+        },
+        {
+          "number": "8",
+          "net": "GND",
+          "pad_id": "e27"
+        },
+        {
+          "number": "9",
+          "net": "",
+          "pad_id": "e26"
+        }
+      ]
+    }
+  ],
+  "scope": "Pin/net and BOM identity only; not contact geometry, DRC, rating or simulation qualification"
+}

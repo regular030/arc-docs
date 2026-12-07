@@ -1,0 +1,3007 @@
+{
+  "schema_version": 1,
+  "status": "NUMERIC_COPPER_NETWORK_ANALYZED_NOT_ELECTRICAL_ACCEPTANCE",
+  "source_touchstone": {
+    "sha256": "dcc6e4716d8de7b53046b0f079fa0fe5c4a03c0c113e08d8076645c80ed2e72b",
+    "size_bytes": 680321,
+    "file": "eth73.s8p"
+  },
+  "touchstone_schema": {
+    "ports": 8,
+    "frequency_points": 200,
+    "start_hz": 1000000.0,
+    "stop_hz": 200000000.0,
+    "reference_ohm": 100.0,
+    "data_format": "MA"
+  },
+  "port_order": [
+    {
+      "port": 1,
+      "name": "ARC_P01_ethernet_phy_tx_1",
+      "case": "ethernet_phy_tx",
+      "positive": {
+        "component": "U9",
+        "pin": "21",
+        "net": "ETH_TX_P"
+      },
+      "negative": {
+        "component": "U9",
+        "pin": "20",
+        "net": "ETH_TX_N"
+      }
+    },
+    {
+      "port": 2,
+      "name": "ARC_P02_ethernet_phy_tx_2",
+      "case": "ethernet_phy_tx",
+      "positive": {
+        "component": "U10",
+        "pin": "1",
+        "net": "ETH_TX_P"
+      },
+      "negative": {
+        "component": "U10",
+        "pin": "3",
+        "net": "ETH_TX_N"
+      }
+    },
+    {
+      "port": 3,
+      "name": "ARC_P03_ethernet_phy_rx_1",
+      "case": "ethernet_phy_rx",
+      "positive": {
+        "component": "U9",
+        "pin": "23",
+        "net": "ETH_RX_P"
+      },
+      "negative": {
+        "component": "U9",
+        "pin": "22",
+        "net": "ETH_RX_N"
+      }
+    },
+    {
+      "port": 4,
+      "name": "ARC_P04_ethernet_phy_rx_2",
+      "case": "ethernet_phy_rx",
+      "positive": {
+        "component": "U10",
+        "pin": "6",
+        "net": "ETH_RX_P"
+      },
+      "negative": {
+        "component": "U10",
+        "pin": "8",
+        "net": "ETH_RX_N"
+      }
+    },
+    {
+      "port": 5,
+      "name": "ARC_P05_ethernet_cable_tx_1",
+      "case": "ethernet_cable_tx",
+      "positive": {
+        "component": "U10",
+        "pin": "16",
+        "net": "KETH_TX_P"
+      },
+      "negative": {
+        "component": "U10",
+        "pin": "14",
+        "net": "KETH_TX_N"
+      }
+    },
+    {
+      "port": 6,
+      "name": "ARC_P06_ethernet_cable_tx_2",
+      "case": "ethernet_cable_tx",
+      "positive": {
+        "component": "RJ1",
+        "pin": "1",
+        "net": "KETH_TX_P"
+      },
+      "negative": {
+        "component": "RJ1",
+        "pin": "2",
+        "net": "KETH_TX_N"
+      }
+    },
+    {
+      "port": 7,
+      "name": "ARC_P07_ethernet_cable_rx_1",
+      "case": "ethernet_cable_rx",
+      "positive": {
+        "component": "U10",
+        "pin": "11",
+        "net": "KETH_RX_P"
+      },
+      "negative": {
+        "component": "U10",
+        "pin": "9",
+        "net": "KETH_RX_N"
+      }
+    },
+    {
+      "port": 8,
+      "name": "ARC_P08_ethernet_cable_rx_2",
+      "case": "ethernet_cable_rx",
+      "positive": {
+        "component": "RJ1",
+        "pin": "3",
+        "net": "KETH_RX_P"
+      },
+      "negative": {
+        "component": "RJ1",
+        "pin": "6",
+        "net": "KETH_RX_N"
+      }
+    }
+  ],
+  "port_order_evidence": "EXPORTED_NAMED_COMMENTS",
+  "data_order": "ROW_MAJOR_8PORT_Sij_IS_OUTPUT_i_FROM_INPUT_j",
+  "touchstone_order_reference": "https://ibis.org/touchstone_ver2.0/touchstone_ver2_0.pdf#page=17",
+  "reference_impedance_ohm": 100.0,
+  "reference_is_trace_impedance": false,
+  "differential_trace_impedance_ohm": null,
+  "channels": [
+    {
+      "channel": "ethernet_phy_tx",
+      "end1": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      },
+      "end2": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      },
+      "forward_end1_to_end2": {
+        "s_parameter": "S21",
+        "destination_port": 2,
+        "source_port": 1,
+        "minimum_magnitude": {
+          "value": 0.990437946953753,
+          "frequency_hz": 200000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.999308528327585,
+          "frequency_hz": 1000000.0
+        },
+        "finite_gain_db_min": -0.0834545749421629,
+        "finite_gain_db_max": -0.006008124097727056,
+        "finite_loss_db_min": 0.006008124097727056,
+        "finite_loss_db_max": 0.0834545749421629,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "reverse_end2_to_end1": {
+        "s_parameter": "S12",
+        "destination_port": 1,
+        "source_port": 2,
+        "minimum_magnitude": {
+          "value": 0.990437946953753,
+          "frequency_hz": 200000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.999308528327585,
+          "frequency_hz": 1000000.0
+        },
+        "finite_gain_db_min": -0.0834545749421629,
+        "finite_gain_db_max": -0.006008124097727056,
+        "finite_loss_db_min": 0.006008124097727056,
+        "finite_loss_db_max": 0.0834545749421629,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "end1_reflection": {
+        "s_parameter": "S11",
+        "destination_port": 1,
+        "source_port": 1,
+        "minimum_magnitude": {
+          "value": 0.0008431450111714159,
+          "frequency_hz": 1000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.1172300528955388,
+          "frequency_hz": 200000000.0
+        },
+        "finite_gain_db_min": -61.48195450666185,
+        "finite_gain_db_max": -18.619220781105092,
+        "finite_loss_db_min": 18.619220781105092,
+        "finite_loss_db_max": 61.48195450666185,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "end2_reflection": {
+        "s_parameter": "S22",
+        "destination_port": 2,
+        "source_port": 2,
+        "minimum_magnitude": {
+          "value": 0.0008429307461235028,
+          "frequency_hz": 1000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.11705213506335159,
+          "frequency_hz": 200000000.0
+        },
+        "finite_gain_db_min": -61.48416209734861,
+        "finite_gain_db_max": -18.632413204870343,
+        "finite_loss_db_min": 18.632413204870343,
+        "finite_loss_db_max": 61.48416209734861,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      }
+    },
+    {
+      "channel": "ethernet_phy_rx",
+      "end1": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      },
+      "end2": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      },
+      "forward_end1_to_end2": {
+        "s_parameter": "S43",
+        "destination_port": 4,
+        "source_port": 3,
+        "minimum_magnitude": {
+          "value": 0.989206842586614,
+          "frequency_hz": 200000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.9991372071834532,
+          "frequency_hz": 1000000.0
+        },
+        "finite_gain_db_min": -0.09425776357569646,
+        "finite_gain_db_max": -0.0074973579836402765,
+        "finite_loss_db_min": 0.0074973579836402765,
+        "finite_loss_db_max": 0.09425776357569646,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "reverse_end2_to_end1": {
+        "s_parameter": "S34",
+        "destination_port": 3,
+        "source_port": 4,
+        "minimum_magnitude": {
+          "value": 0.989206842586614,
+          "frequency_hz": 200000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.9991372071834532,
+          "frequency_hz": 1000000.0
+        },
+        "finite_gain_db_min": -0.09425776357569646,
+        "finite_gain_db_max": -0.0074973579836402765,
+        "finite_loss_db_min": 0.0074973579836402765,
+        "finite_loss_db_max": 0.09425776357569646,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "end1_reflection": {
+        "s_parameter": "S33",
+        "destination_port": 3,
+        "source_port": 3,
+        "minimum_magnitude": {
+          "value": 0.0009712835942007176,
+          "frequency_hz": 1000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.11871410533710122,
+          "frequency_hz": 200000000.0
+        },
+        "finite_gain_db_min": -60.25307893604851,
+        "finite_gain_db_max": -18.509953522151118,
+        "finite_loss_db_min": 18.509953522151118,
+        "finite_loss_db_max": 60.25307893604851,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "end2_reflection": {
+        "s_parameter": "S44",
+        "destination_port": 4,
+        "source_port": 4,
+        "minimum_magnitude": {
+          "value": 0.0009713673834569774,
+          "frequency_hz": 1000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.11902531002551711,
+          "frequency_hz": 200000000.0
+        },
+        "finite_gain_db_min": -60.252329666888436,
+        "finite_gain_db_max": -18.487213572881515,
+        "finite_loss_db_min": 18.487213572881515,
+        "finite_loss_db_max": 60.252329666888436,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      }
+    },
+    {
+      "channel": "ethernet_cable_tx",
+      "end1": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      },
+      "end2": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      },
+      "forward_end1_to_end2": {
+        "s_parameter": "S65",
+        "destination_port": 6,
+        "source_port": 5,
+        "minimum_magnitude": {
+          "value": 0.9966173982487048,
+          "frequency_hz": 200000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.9995070451368432,
+          "frequency_hz": 1000000.0
+        },
+        "finite_gain_db_min": -0.02943070979625731,
+        "finite_gain_db_max": -0.0042828072400058325,
+        "finite_loss_db_min": 0.0042828072400058325,
+        "finite_loss_db_max": 0.02943070979625731,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "reverse_end2_to_end1": {
+        "s_parameter": "S56",
+        "destination_port": 5,
+        "source_port": 6,
+        "minimum_magnitude": {
+          "value": 0.9966173982487048,
+          "frequency_hz": 200000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.9995070451368432,
+          "frequency_hz": 1000000.0
+        },
+        "finite_gain_db_min": -0.02943070979625731,
+        "finite_gain_db_max": -0.0042828072400058325,
+        "finite_loss_db_min": 0.0042828072400058325,
+        "finite_loss_db_max": 0.02943070979625731,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "end1_reflection": {
+        "s_parameter": "S55",
+        "destination_port": 5,
+        "source_port": 5,
+        "minimum_magnitude": {
+          "value": 0.0005003133350156632,
+          "frequency_hz": 1000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.038633303211673985,
+          "frequency_hz": 200000000.0
+        },
+        "finite_gain_db_min": -66.01515843137683,
+        "finite_gain_db_max": -28.26076314734335,
+        "finite_loss_db_min": 28.26076314734335,
+        "finite_loss_db_max": 66.01515843137683,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "end2_reflection": {
+        "s_parameter": "S66",
+        "destination_port": 6,
+        "source_port": 6,
+        "minimum_magnitude": {
+          "value": 0.0005003953701467383,
+          "frequency_hz": 1000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.03886586085384711,
+          "frequency_hz": 200000000.0
+        },
+        "finite_gain_db_min": -66.01373434444147,
+        "finite_gain_db_max": -28.20863417016431,
+        "finite_loss_db_min": 28.20863417016431,
+        "finite_loss_db_max": 66.01373434444147,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      }
+    },
+    {
+      "channel": "ethernet_cable_rx",
+      "end1": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      },
+      "end2": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      },
+      "forward_end1_to_end2": {
+        "s_parameter": "S87",
+        "destination_port": 8,
+        "source_port": 7,
+        "minimum_magnitude": {
+          "value": 0.9936172056368237,
+          "frequency_hz": 200000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.9992446708153497,
+          "frequency_hz": 1000000.0
+        },
+        "finite_gain_db_min": -0.05561793577272913,
+        "finite_gain_db_max": -0.006563184932998718,
+        "finite_loss_db_min": 0.006563184932998718,
+        "finite_loss_db_max": 0.05561793577272913,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "reverse_end2_to_end1": {
+        "s_parameter": "S78",
+        "destination_port": 7,
+        "source_port": 8,
+        "minimum_magnitude": {
+          "value": 0.9936172056368237,
+          "frequency_hz": 200000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.9992446708153497,
+          "frequency_hz": 1000000.0
+        },
+        "finite_gain_db_min": -0.05561793577272913,
+        "finite_gain_db_max": -0.006563184932998718,
+        "finite_loss_db_min": 0.006563184932998718,
+        "finite_loss_db_max": 0.05561793577272913,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "end1_reflection": {
+        "s_parameter": "S77",
+        "destination_port": 7,
+        "source_port": 7,
+        "minimum_magnitude": {
+          "value": 0.0007687476690304144,
+          "frequency_hz": 1000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.06558314371234682,
+          "frequency_hz": 200000000.0
+        },
+        "finite_gain_db_min": -62.28432376133902,
+        "finite_gain_db_max": -23.664155387306295,
+        "finite_loss_db_min": 23.664155387306295,
+        "finite_loss_db_max": 62.28432376133902,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      },
+      "end2_reflection": {
+        "s_parameter": "S88",
+        "destination_port": 8,
+        "source_port": 8,
+        "minimum_magnitude": {
+          "value": 0.0007688142523595638,
+          "frequency_hz": 1000000.0
+        },
+        "maximum_magnitude": {
+          "value": 0.06573599925389897,
+          "frequency_hz": 200000000.0
+        },
+        "finite_gain_db_min": -62.283571485360994,
+        "finite_gain_db_max": -23.64393461927316,
+        "finite_loss_db_min": 23.64393461927316,
+        "finite_loss_db_max": 62.283571485360994,
+        "zero_magnitude_samples": 0,
+        "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor."
+      }
+    }
+  ],
+  "cross_channel_transfers": [
+    {
+      "s_parameter": "S31",
+      "destination_port": 3,
+      "source_port": 1,
+      "minimum_magnitude": {
+        "value": 4.2537309249563955e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.0006153857122275913,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -107.42459970804788,
+      "finite_gain_db_max": -64.21705182484398,
+      "finite_loss_db_min": 64.21705182484398,
+      "finite_loss_db_max": 107.42459970804788,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S41",
+      "destination_port": 4,
+      "source_port": 1,
+      "minimum_magnitude": {
+        "value": 2.2769070992453454e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.709961519233722e-05,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -112.85309377599921,
+      "finite_gain_db_max": -83.46559940893721,
+      "finite_loss_db_min": 83.46559940893721,
+      "finite_loss_db_max": 112.85309377599921,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S51",
+      "destination_port": 5,
+      "source_port": 1,
+      "minimum_magnitude": {
+        "value": 1.3730159487551598e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 3.154643005071872e-09,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -257.2464883606381,
+      "finite_gain_db_max": -170.0209956108034,
+      "finite_loss_db_min": 170.0209956108034,
+      "finite_loss_db_max": 257.2464883606381,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S61",
+      "destination_port": 6,
+      "source_port": 1,
+      "minimum_magnitude": {
+        "value": 1.3745056373400366e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 3.1687142034629883e-09,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -257.2370694923921,
+      "finite_gain_db_max": -169.98233858922137,
+      "finite_loss_db_min": 169.98233858922137,
+      "finite_loss_db_max": 257.2370694923921,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S71",
+      "destination_port": 7,
+      "source_port": 1,
+      "minimum_magnitude": {
+        "value": 5.474235767530408e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 1.0031273362760936e-08,
+        "frequency_hz": 167000000.0
+      },
+      "finite_gain_db_min": -245.23353004157786,
+      "finite_gain_db_max": -159.97287868890484,
+      "finite_loss_db_min": 159.97287868890484,
+      "finite_loss_db_max": 245.23353004157786,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S81",
+      "destination_port": 8,
+      "source_port": 1,
+      "minimum_magnitude": {
+        "value": 5.48241146624144e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 1.0027115333516018e-08,
+        "frequency_hz": 167000000.0
+      },
+      "finite_gain_db_min": -245.220567457608,
+      "finite_gain_db_max": -159.9764797940781,
+      "finite_loss_db_min": 159.9764797940781,
+      "finite_loss_db_max": 245.220567457608,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S32",
+      "destination_port": 3,
+      "source_port": 2,
+      "minimum_magnitude": {
+        "value": 2.2767453526047747e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 7.465296493076119e-05,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -112.8537108250537,
+      "finite_gain_db_max": -82.53905878155254,
+      "finite_loss_db_min": 82.53905878155254,
+      "finite_loss_db_max": 112.8537108250537,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S42",
+      "destination_port": 4,
+      "source_port": 2,
+      "minimum_magnitude": {
+        "value": 4.248244103079614e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.0006090494290396353,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -107.43581073507269,
+      "finite_gain_db_max": -64.30694919207026,
+      "finite_loss_db_min": 64.30694919207026,
+      "finite_loss_db_max": 107.43581073507269,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S52",
+      "destination_port": 5,
+      "source_port": 2,
+      "minimum_magnitude": {
+        "value": 1.980157233296767e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 5.127326542323685e-09,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -254.06600646909266,
+      "finite_gain_db_max": -165.80218045823977,
+      "finite_loss_db_min": 165.80218045823977,
+      "finite_loss_db_max": 254.06600646909266,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S62",
+      "destination_port": 6,
+      "source_port": 2,
+      "minimum_magnitude": {
+        "value": 1.9824171391601752e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 5.148025948387396e-09,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -254.05609912441963,
+      "finite_gain_db_max": -165.7671854544165,
+      "finite_loss_db_min": 165.7671854544165,
+      "finite_loss_db_max": 254.05609912441963,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S72",
+      "destination_port": 7,
+      "source_port": 2,
+      "minimum_magnitude": {
+        "value": 6.826424412400682e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 1.8192779471349392e-08,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -243.31613428530295,
+      "finite_gain_db_max": -154.80201889739487,
+      "finite_loss_db_min": 154.80201889739487,
+      "finite_loss_db_max": 243.31613428530295,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S82",
+      "destination_port": 8,
+      "source_port": 2,
+      "minimum_magnitude": {
+        "value": 6.836580526375007e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 1.8193637028254164e-08,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -243.3032213277544,
+      "finite_gain_db_max": -154.801609478422,
+      "finite_loss_db_min": 154.801609478422,
+      "finite_loss_db_max": 243.3032213277544,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S13",
+      "destination_port": 1,
+      "source_port": 3,
+      "minimum_magnitude": {
+        "value": 4.2537309249563955e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.0006153857122275913,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -107.42459970804788,
+      "finite_gain_db_max": -64.21705182484398,
+      "finite_loss_db_min": 64.21705182484398,
+      "finite_loss_db_max": 107.42459970804788,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S23",
+      "destination_port": 2,
+      "source_port": 3,
+      "minimum_magnitude": {
+        "value": 2.2767453526047747e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 7.465296493076119e-05,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -112.8537108250537,
+      "finite_gain_db_max": -82.53905878155254,
+      "finite_loss_db_min": 82.53905878155254,
+      "finite_loss_db_max": 112.8537108250537,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S53",
+      "destination_port": 5,
+      "source_port": 3,
+      "minimum_magnitude": {
+        "value": 8.297723357207283e-11,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.949448639759155e-07,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -201.62082096941566,
+      "finite_gain_db_max": -123.16099300807922,
+      "finite_loss_db_min": 123.16099300807922,
+      "finite_loss_db_max": 201.62082096941566,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S63",
+      "destination_port": 6,
+      "source_port": 3,
+      "minimum_magnitude": {
+        "value": 8.307455895058966e-11,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.972746941063098e-07,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -201.61063911493835,
+      "finite_gain_db_max": -123.13192192347711,
+      "finite_loss_db_min": 123.13192192347711,
+      "finite_loss_db_max": 201.61063911493835,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S73",
+      "destination_port": 7,
+      "source_port": 3,
+      "minimum_magnitude": {
+        "value": 3.501474634425705e-10,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 2.9395686222737705e-06,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -189.11498030888924,
+      "finite_gain_db_max": -110.63432794081642,
+      "finite_loss_db_min": 110.63432794081642,
+      "finite_loss_db_max": 189.11498030888924,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S83",
+      "destination_port": 8,
+      "source_port": 3,
+      "minimum_magnitude": {
+        "value": 3.5066842417879065e-10,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 2.9402442585305963e-06,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -189.1020667651926,
+      "finite_gain_db_max": -110.63233178818126,
+      "finite_loss_db_min": 110.63233178818126,
+      "finite_loss_db_max": 189.1020667651926,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S14",
+      "destination_port": 1,
+      "source_port": 4,
+      "minimum_magnitude": {
+        "value": 2.2769070992453454e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.709961519233722e-05,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -112.85309377599921,
+      "finite_gain_db_max": -83.46559940893721,
+      "finite_loss_db_min": 83.46559940893721,
+      "finite_loss_db_max": 112.85309377599921,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S24",
+      "destination_port": 2,
+      "source_port": 4,
+      "minimum_magnitude": {
+        "value": 4.248244103079614e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.0006090494290396353,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -107.43581073507269,
+      "finite_gain_db_max": -64.30694919207026,
+      "finite_loss_db_min": 64.30694919207026,
+      "finite_loss_db_max": 107.43581073507269,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S54",
+      "destination_port": 5,
+      "source_port": 4,
+      "minimum_magnitude": {
+        "value": 8.290408599312397e-11,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.956855910207089e-07,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -201.62848128753814,
+      "finite_gain_db_max": -123.15173983237267,
+      "finite_loss_db_min": 123.15173983237267,
+      "finite_loss_db_max": 201.62848128753814,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S64",
+      "destination_port": 6,
+      "source_port": 4,
+      "minimum_magnitude": {
+        "value": 8.300129485894312e-11,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.980163218537327e-07,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -201.6183026474888,
+      "finite_gain_db_max": -123.12268844128651,
+      "finite_loss_db_min": 123.12268844128651,
+      "finite_loss_db_max": 201.6183026474888,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S74",
+      "destination_port": 7,
+      "source_port": 4,
+      "minimum_magnitude": {
+        "value": 3.504363329514732e-10,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 2.979672490321847e-06,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -189.10781745748093,
+      "finite_gain_db_max": -110.51662937258628,
+      "finite_loss_db_min": 110.51662937258628,
+      "finite_loss_db_max": 189.10781745748093,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S84",
+      "destination_port": 8,
+      "source_port": 4,
+      "minimum_magnitude": {
+        "value": 3.5095772120288173e-10,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 2.9803542254807883e-06,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -189.09490397006923,
+      "finite_gain_db_max": -110.514642308883,
+      "finite_loss_db_min": 110.514642308883,
+      "finite_loss_db_max": 189.09490397006923,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S15",
+      "destination_port": 1,
+      "source_port": 5,
+      "minimum_magnitude": {
+        "value": 1.3730159487551598e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 3.154643005071872e-09,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -257.2464883606381,
+      "finite_gain_db_max": -170.0209956108034,
+      "finite_loss_db_min": 170.0209956108034,
+      "finite_loss_db_max": 257.2464883606381,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S25",
+      "destination_port": 2,
+      "source_port": 5,
+      "minimum_magnitude": {
+        "value": 1.980157233296767e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 5.127326542323685e-09,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -254.06600646909266,
+      "finite_gain_db_max": -165.80218045823977,
+      "finite_loss_db_min": 165.80218045823977,
+      "finite_loss_db_max": 254.06600646909266,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S35",
+      "destination_port": 3,
+      "source_port": 5,
+      "minimum_magnitude": {
+        "value": 8.297723357207283e-11,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.949448639759155e-07,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -201.62082096941566,
+      "finite_gain_db_max": -123.16099300807922,
+      "finite_loss_db_min": 123.16099300807922,
+      "finite_loss_db_max": 201.62082096941566,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S45",
+      "destination_port": 4,
+      "source_port": 5,
+      "minimum_magnitude": {
+        "value": 8.290408599312397e-11,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.956855910207089e-07,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -201.62848128753814,
+      "finite_gain_db_max": -123.15173983237267,
+      "finite_loss_db_min": 123.15173983237267,
+      "finite_loss_db_max": 201.62848128753814,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S75",
+      "destination_port": 7,
+      "source_port": 5,
+      "minimum_magnitude": {
+        "value": 4.077496648490039e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.00014617273245125576,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -107.79212774514248,
+      "finite_gain_db_max": -76.70267269125983,
+      "finite_loss_db_min": 76.70267269125983,
+      "finite_loss_db_max": 107.79212774514248,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S85",
+      "destination_port": 8,
+      "source_port": 5,
+      "minimum_magnitude": {
+        "value": 5.936469466854835e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.0005369902670262322,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -104.52943523139189,
+      "finite_gain_db_max": -65.40067171673913,
+      "finite_loss_db_min": 65.40067171673913,
+      "finite_loss_db_max": 104.52943523139189,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S16",
+      "destination_port": 1,
+      "source_port": 6,
+      "minimum_magnitude": {
+        "value": 1.3745056373400366e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 3.1687142034629883e-09,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -257.2370694923921,
+      "finite_gain_db_max": -169.98233858922137,
+      "finite_loss_db_min": 169.98233858922137,
+      "finite_loss_db_max": 257.2370694923921,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S26",
+      "destination_port": 2,
+      "source_port": 6,
+      "minimum_magnitude": {
+        "value": 1.9824171391601752e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 5.148025948387396e-09,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -254.05609912441963,
+      "finite_gain_db_max": -165.7671854544165,
+      "finite_loss_db_min": 165.7671854544165,
+      "finite_loss_db_max": 254.05609912441963,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S36",
+      "destination_port": 3,
+      "source_port": 6,
+      "minimum_magnitude": {
+        "value": 8.307455895058966e-11,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.972746941063098e-07,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -201.61063911493835,
+      "finite_gain_db_max": -123.13192192347711,
+      "finite_loss_db_min": 123.13192192347711,
+      "finite_loss_db_max": 201.61063911493835,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S46",
+      "destination_port": 4,
+      "source_port": 6,
+      "minimum_magnitude": {
+        "value": 8.300129485894312e-11,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 6.980163218537327e-07,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -201.6183026474888,
+      "finite_gain_db_max": -123.12268844128651,
+      "finite_loss_db_min": 123.12268844128651,
+      "finite_loss_db_max": 201.6183026474888,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S76",
+      "destination_port": 7,
+      "source_port": 6,
+      "minimum_magnitude": {
+        "value": 5.936364615039105e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.0005390896879735367,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -104.52958864569779,
+      "finite_gain_db_max": -65.36677951067355,
+      "finite_loss_db_min": 65.36677951067355,
+      "finite_loss_db_max": 104.52958864569779,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S86",
+      "destination_port": 8,
+      "source_port": 6,
+      "minimum_magnitude": {
+        "value": 4.077158766096983e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.00012340880444959646,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -107.79284753255939,
+      "finite_gain_db_max": -78.17307709982,
+      "finite_loss_db_min": 78.17307709982,
+      "finite_loss_db_max": 107.79284753255939,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S17",
+      "destination_port": 1,
+      "source_port": 7,
+      "minimum_magnitude": {
+        "value": 5.474235767530408e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 1.0031273362760936e-08,
+        "frequency_hz": 167000000.0
+      },
+      "finite_gain_db_min": -245.23353004157786,
+      "finite_gain_db_max": -159.97287868890484,
+      "finite_loss_db_min": 159.97287868890484,
+      "finite_loss_db_max": 245.23353004157786,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S27",
+      "destination_port": 2,
+      "source_port": 7,
+      "minimum_magnitude": {
+        "value": 6.826424412400682e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 1.8192779471349392e-08,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -243.31613428530295,
+      "finite_gain_db_max": -154.80201889739487,
+      "finite_loss_db_min": 154.80201889739487,
+      "finite_loss_db_max": 243.31613428530295,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S37",
+      "destination_port": 3,
+      "source_port": 7,
+      "minimum_magnitude": {
+        "value": 3.501474634425705e-10,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 2.9395686222737705e-06,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -189.11498030888924,
+      "finite_gain_db_max": -110.63432794081642,
+      "finite_loss_db_min": 110.63432794081642,
+      "finite_loss_db_max": 189.11498030888924,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S47",
+      "destination_port": 4,
+      "source_port": 7,
+      "minimum_magnitude": {
+        "value": 3.504363329514732e-10,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 2.979672490321847e-06,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -189.10781745748093,
+      "finite_gain_db_max": -110.51662937258628,
+      "finite_loss_db_min": 110.51662937258628,
+      "finite_loss_db_max": 189.10781745748093,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S57",
+      "destination_port": 5,
+      "source_port": 7,
+      "minimum_magnitude": {
+        "value": 4.077496648490039e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.00014617273245125576,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -107.79212774514248,
+      "finite_gain_db_max": -76.70267269125983,
+      "finite_loss_db_min": 76.70267269125983,
+      "finite_loss_db_max": 107.79212774514248,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S67",
+      "destination_port": 6,
+      "source_port": 7,
+      "minimum_magnitude": {
+        "value": 5.936364615039105e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.0005390896879735367,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -104.52958864569779,
+      "finite_gain_db_max": -65.36677951067355,
+      "finite_loss_db_min": 65.36677951067355,
+      "finite_loss_db_max": 104.52958864569779,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 7,
+        "name": "ARC_P07_ethernet_cable_rx_1",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "11",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "9",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S18",
+      "destination_port": 1,
+      "source_port": 8,
+      "minimum_magnitude": {
+        "value": 5.48241146624144e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 1.0027115333516018e-08,
+        "frequency_hz": 167000000.0
+      },
+      "finite_gain_db_min": -245.220567457608,
+      "finite_gain_db_max": -159.9764797940781,
+      "finite_loss_db_min": 159.9764797940781,
+      "finite_loss_db_max": 245.220567457608,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 1,
+        "name": "ARC_P01_ethernet_phy_tx_1",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U9",
+          "pin": "21",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "20",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S28",
+      "destination_port": 2,
+      "source_port": 8,
+      "minimum_magnitude": {
+        "value": 6.836580526375007e-13,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 1.8193637028254164e-08,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -243.3032213277544,
+      "finite_gain_db_max": -154.801609478422,
+      "finite_loss_db_min": 154.801609478422,
+      "finite_loss_db_max": 243.3032213277544,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 2,
+        "name": "ARC_P02_ethernet_phy_tx_2",
+        "case": "ethernet_phy_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "1",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "3",
+          "net": "ETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S38",
+      "destination_port": 3,
+      "source_port": 8,
+      "minimum_magnitude": {
+        "value": 3.5066842417879065e-10,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 2.9402442585305963e-06,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -189.1020667651926,
+      "finite_gain_db_max": -110.63233178818126,
+      "finite_loss_db_min": 110.63233178818126,
+      "finite_loss_db_max": 189.1020667651926,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 3,
+        "name": "ARC_P03_ethernet_phy_rx_1",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U9",
+          "pin": "23",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U9",
+          "pin": "22",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S48",
+      "destination_port": 4,
+      "source_port": 8,
+      "minimum_magnitude": {
+        "value": 3.5095772120288173e-10,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 2.9803542254807883e-06,
+        "frequency_hz": 168000000.0
+      },
+      "finite_gain_db_min": -189.09490397006923,
+      "finite_gain_db_max": -110.514642308883,
+      "finite_loss_db_min": 110.514642308883,
+      "finite_loss_db_max": 189.09490397006923,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 4,
+        "name": "ARC_P04_ethernet_phy_rx_2",
+        "case": "ethernet_phy_rx",
+        "positive": {
+          "component": "U10",
+          "pin": "6",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "8",
+          "net": "ETH_RX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S58",
+      "destination_port": 5,
+      "source_port": 8,
+      "minimum_magnitude": {
+        "value": 5.936469466854835e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.0005369902670262322,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -104.52943523139189,
+      "finite_gain_db_max": -65.40067171673913,
+      "finite_loss_db_min": 65.40067171673913,
+      "finite_loss_db_max": 104.52943523139189,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 5,
+        "name": "ARC_P05_ethernet_cable_tx_1",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "U10",
+          "pin": "16",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "U10",
+          "pin": "14",
+          "net": "KETH_TX_N"
+        }
+      }
+    },
+    {
+      "s_parameter": "S68",
+      "destination_port": 6,
+      "source_port": 8,
+      "minimum_magnitude": {
+        "value": 4.077158766096983e-06,
+        "frequency_hz": 1000000.0
+      },
+      "maximum_magnitude": {
+        "value": 0.00012340880444959646,
+        "frequency_hz": 200000000.0
+      },
+      "finite_gain_db_min": -107.79284753255939,
+      "finite_gain_db_max": -78.17307709982,
+      "finite_loss_db_min": 78.17307709982,
+      "finite_loss_db_max": 107.79284753255939,
+      "zero_magnitude_samples": 0,
+      "zero_magnitude_convention": "Gain is -infinity and loss +infinity; JSON uses null for those dB samples, never an invented plot floor.",
+      "source_endpoint": {
+        "port": 8,
+        "name": "ARC_P08_ethernet_cable_rx_2",
+        "case": "ethernet_cable_rx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "6",
+          "net": "KETH_RX_N"
+        }
+      },
+      "destination_endpoint": {
+        "port": 6,
+        "name": "ARC_P06_ethernet_cable_tx_2",
+        "case": "ethernet_cable_tx",
+        "positive": {
+          "component": "RJ1",
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        "negative": {
+          "component": "RJ1",
+          "pin": "2",
+          "net": "KETH_TX_N"
+        }
+      }
+    }
+  ],
+  "maximum_reciprocity_complex_residual": 0.0,
+  "thresholds_applied": false,
+  "board_pass": false,
+  "definitions": {
+    "insertion_loss_db": "-20log10(abs(S_end2,end1)); reverse reported separately",
+    "return_loss_db": "-20log10(abs(S_end,end))",
+    "cross_coupling_db": "20log10(abs(S_destination,source)) for distinct channels",
+    "terminations": "All other balanced ports terminated in their 100 ohm reference impedances"
+  },
+  "limitations": [
+    "Each S8P port is already a balanced P-to-N terminal pair. No single-ended-to-differential conversion is applied; common-mode behavior is not measured.",
+    "100 ohm is the selected port normalization, not an extracted local trace differential impedance or 100 ohm routing verification.",
+    "Four PCB copper segments share a coupled network; disabled PHY/transformer/ESD/passive/cable/IBIS behavior is not restored by postprocessing.",
+    "DF0/reference dielectric and native geometry/material/convergence limitations remain; this is not actual link attenuation, BER, eye or timing acceptance.",
+    "Return/cross-channel metrics use matched other ports, not actual controller or cable terminations. No acceptance threshold or passivity bound is fabricated.",
+    "Native solve completion, source preservation, port ordering and convergence evidence must accompany the raw numerical export; finite data alone cannot prove those."
+  ],
+  "preparation_file": "fresh-mdi-preparation.json",
+  "preparation_sha256": "17b4330e08a5609fecfd1850ecee4d0e1826b4cebdfda0b6ae72109e18937811",
+  "native_completion_evidence": {
+    "simulation": "eth73",
+    "observed_native_solve_return_code": 0,
+    "observed_native_export_return_code": 0,
+    "s8p_sha256": "dcc6e4716d8de7b53046b0f079fa0fe5c4a03c0c113e08d8076645c80ed2e72b",
+    "s8p_bytes": 680321,
+    "actual_port_order": [
+      "ARC_P01_ethernet_phy_tx_1",
+      "ARC_P02_ethernet_phy_tx_2",
+      "ARC_P03_ethernet_phy_rx_1",
+      "ARC_P04_ethernet_phy_rx_2",
+      "ARC_P05_ethernet_cable_tx_1",
+      "ARC_P06_ethernet_cable_tx_2",
+      "ARC_P07_ethernet_cable_rx_1",
+      "ARC_P08_ethernet_cable_rx_2"
+    ]
+  },
+  "native_project": "runs/eth49c07c3daf27/p.siw",
+  "current_source_revision": "2026-12-07-1557 currentPB12 export; MDI geometry unchanged sourceaudit",
+  "native_final_adaptive_error_retrieved": false,
+  "plots": {
+    "full_channels": "plots/fresh-mdi-eight-port-2026-12-07-1703.png",
+    "cross_coupling": "plots/fresh-mdi-eight-port-2026-12-07-1703.cross-coupling.png",
+    "meeting_summary": "plots/fresh-mdi-meeting-summary-2026-12-07-1703.png"
+  },
+  "summary_table": [
+    {
+      "channel": "ethernet_phy_tx",
+      "forward_insertion_loss_max_db": 0.0834545749421629,
+      "lower_endpoint_return_loss_min_db": 18.619220781105092
+    },
+    {
+      "channel": "ethernet_phy_rx",
+      "forward_insertion_loss_max_db": 0.09425776357569646,
+      "lower_endpoint_return_loss_min_db": 18.487213572881515
+    },
+    {
+      "channel": "ethernet_cable_tx",
+      "forward_insertion_loss_max_db": 0.02943070979625731,
+      "lower_endpoint_return_loss_min_db": 28.20863417016431
+    },
+    {
+      "channel": "ethernet_cable_rx",
+      "forward_insertion_loss_max_db": 0.05561793577272913,
+      "lower_endpoint_return_loss_min_db": 23.64393461927316
+    }
+  ],
+  "source_odb_sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208",
+  "source_native_project_sha256": "202ab97cb197e67f6575567d67aea4c8a000f2cea9d08466aa55e2f8c7a13314",
+  "import_compat_sha256": "b4de2fb1299f578cfbc070ba3f7ce140d15c6cffde51159fdc22792603a0cc7e",
+  "source_preserved": true
+}

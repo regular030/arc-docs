@@ -1,0 +1,46 @@
+ARC motherboard simulation meeting bundle - 7 December 2026
+
+Start with completed-output-dcir-load-voltages.png. The associated CSV holds
+all 18 exact recorded native load voltages, source/load pins and declared
+stimulus currents. These are results of the completed combined output-copper
+case, not a rerun of the current 15:57 export.
+
+100 C is an imposed copper-temperature stress. The 5 A Jetson load and 3 A
+distributed sensor load are characterization stimuli, not measured worst-case
+operating demand. Ideal sources omit converter dynamics and tolerance.
+The input path and MCU/PHY operating-current budget are not qualified.
+
+historical-power-fields-1mhz-top-bottom-2026-12-07.png is plotted from retrieved
+native complex fields. It applies full supply/current AC phasors at 1 MHz on
+an observation cuboid outside the copper. It is not actual switching ripple,
+physical PCB-surface fields, an EMC test, or a pass/fail verdict.
+
+historical-3v3-3a-dcir-load-voltages-2026-12-07.png is an earlier isolated 3.3 V
+case. Its capacitor-ground source fixture differs from the combined-case
+regulator-PGND fixture. Do not merge the two datasets or infer a thermal fault.
+
+net-stimulus-status.csv covers all 209 names in the current audited ODB.
+Only the eleven explicitly audited Ethernet nets receive a source-positive-
+contact connectivity statement. That statement does not establish electrical
+performance or override native topology checks. Unknown values are TBD.
+Older planning categories were reused only after reconciling the entire net
+name set; old pin membership was not copied. No all-net simulation was run.
+
+source-provenance.json identifies every input by SHA256 and records artifact
+hashes, historical/current scope, convergence and limitations. DCIR values are
+recorded native GUI/console transcriptions; raw DCIR tables are not local.
+The bundle now includes actual fresh PB12 baseline/ideal33/47/68ohm transient
+diagnostics and the coupled eight-port MDI copper extraction. Nine current
+signal conductors have completed scoped diagnostics, not all-net or link
+acceptance. Other RMII remains unrun. These resistor diagnostics do not select
+an approved hardware value or establish process/voltage/temperature acceptance.
+The actual battery connector/cable remains a power-budget limitation.
+The newly added 12v-rail-connector-review.json
+and 12v-rail-fix-list.txt record the unresolved primary-listing discrepancy:
+LCSC says 2 A while JLC says 3 A for the exact Megastar header. Neither listing
+qualifies the actual unknown mating cable. Even 3 A cannot supply a 40 W module
+plus overhead over the full 4S battery range at the illustrative 90% efficiency.
+
+build_bundle.py reproduces the data/plots without launching a solver. It
+requires Python and matplotlib. test_build_bundle.py checks important failure
+guards and exact input/result reconciliation; it does not test the PCB.

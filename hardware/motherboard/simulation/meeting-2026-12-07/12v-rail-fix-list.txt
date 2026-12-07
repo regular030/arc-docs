@@ -1,0 +1,118 @@
+12 V RAIL: WHAT TO KEEP, WHAT TO RESOLVE, WHAT TO TEST
+Saved CAD checked: 7 December 2026, 15:57 export pair (B54EFA CAD).
+This review does not release the board or approve full NX battery operation.
+
+KEEP THESE CONNECTIONS AND THE FOUR-PIN CABLE
+
+  CN3 pin 1 -------------------------------- GND
+  CN3 pin 2 -------------------------------- NC
+  CN3 pin 3 -------------------------------- NC
+  CN3 pin 4 -- VBAT -- F1 -- Q1 -- LV_OR_RAW
+                                       |
+                Q3 -- BOARD_PWR_RAW -- R68 -- LV_RUN_RAW
+                                                  |
+                              U6 LM5176 buck/boost power stage
+                                                  |
+                                                 +12V
+                                          +-------+-------+
+                                          |               |
+                                       DC1 pin1       U29 input1
+                                       Jetson         3.3 V module
+  GND -------------------------------- DC1 pin2       U29 PGND4
+
+The diagram shows power-flow blocks, not FET pin orientation. Existing CAD
+identities/pin nets are in current-12v-input-component-inventory.json.
+Motor and motor/servo-controller power remains in the external heavy harness.
+Do not connect the unused CN3 pins in parallel or change their functions.
+
+FIRST REQUIRED FIX / DECISION: THE COMPLETE XH POWER PATH
+
+CN3 is Megastar ZX-XH2.54-4PZZ / C7429634, not a verified genuine JST part.
+The current LCSC exact-part listing says 2 A; JLC's listing says 3 A. The actual
+mating socket/crimp manufacturer, wire gauge, length and termination remain
+unknown. Resolve this rating discrepancy and qualify the actual complete cable.
+Thicker wire reduces wire resistance; it does not establish a higher rating
+for the mating contact, crimp or PCB header.
+
+Even using an optimistic 90% converter-efficiency assumption, the 40 W Jetson
+MODULE ALONE needs the following battery input current:
+
+  Battery V   Module-only input A   Remaining overhead
+     12.0          3.703704              TBD, additional
+     14.8          3.003003              TBD, additional
+     16.8          2.645503              TBD, additional
+
+Carrier, SSD, fan, peripherals, sensors, MCU, PHY, other logic, startup and
+unaccounted conversion losses must be added. These are not measured budgets.
+At 3 A and 90% efficiency, 12.0 V permits only 32.4 W output; 14.8 V permits
+39.96 W; 16.8 V permits 45.36 W. These are mathematical ceilings, not approved
+operating limits. A possible 3 A header rating therefore does not solve full
+40 W-module-plus-overhead operation over the battery range. At 2 A, even the
+module-only 40 W requirement exceeds all three illustrative ceilings.
+
+Keep the mandatory XH interface. The owner must choose either a measured lower
+load envelope within the independently qualified complete cable/protection
+limit, or an additional properly rated board-power path while retaining XH.
+Adding that path needs explicit isolation/back-feed and handover design; it is
+not permission to parallel two uncoordinated supplies. High-load wall-only
+development is another option only if the battery branch cannot unexpectedly
+inherit the high load during handover. No alternative is silently selected.
+
+SECOND REQUIRED FIX: BATTERY FUSE COORDINATION
+
+Current F1 is 0997015.WXN, a 15 A fuse. This does not enforce a 2 A or 3 A
+contact/cable limit. Do not retain 15 A as the released protection for this
+unqualified XH branch. Select coordinated protection from the actual cable and
+contact current/temperature envelope, source fault current and startup profile.
+A fuse's marked amperage is not an exact current clamp; use its time-current
+curve and let-through energy. The replacement fuse rating is TBD, not a guessed
+2 A or 3 A part. A fuse on the PCB also cannot protect an upstream unfused wire
+short; check branch protection near the battery splitter/source.
+
+THIRD: CHECK THE EXACT JETSON CABLE / PLUG
+
+Current DC1 is PJ-063BH / C3095900: the manufacturer rates it 8 A, 24 V. Its
+center pin is 2.5 mm and outside mating diameter is 6.5 mm. Verify the exact
+plug dimensions, insertion length, polarity and current rating on both ends.
+This is not interchangeable with every 5.5 mm barrel cable. Current CAD assigns
+DC1 pin1 to +12V and pin2 to GND; match the manufacturer's drawing and real plug.
+
+WHAT THE EXISTING RESULT ACTUALLY PROVES
+
+The completed historical combined output-copper case used 100 C copper stress,
+an ideal 12 V source at QH2.5/U7.1, a 5 A Jetson load and a separate 0.916667 A
+nominal U29-input equivalent. The Jetson local result was 11.9132866445 V.
+It characterizes the modeled output copper and shared return under those
+stimuli. It does not test the battery cable, CN3, F1, input ORing/shunt path,
+active switching controller, converter tolerances, startup or thermal behavior.
+It is not a rerun of today's 15:57 export, and it is not the actual full load.
+
+NEXT SIMULATION / BENCH WORK
+
+1. Prepare a new isolated input-delivery case from current n688 import. The
+   new guarded helper preserves the original and stops before solving. Its
+   approximately 79 W / 6.575 A fixed-current cold-component reference is a
+   diagnostic stress only, never permission to operate that load on XH.
+2. Review preliminary dielectric assignments, 100 C copper/sigma, contact
+   topology, mesh and selected nets, then solve and inspect loaded converter
+   input voltage/current density. Cold fuse/FET/shunt values are not hot bounds.
+3. Separately rerun current 12 V output copper from the regulator output to
+   Jetson and U29. These two cases do not simulate an active switching regulator.
+4. Qualify U6 LM5176 power stage against minimum loaded battery voltage, actual
+   load/startup, current limit, inductor saturation/RMS current, MOSFET drive/SOA,
+   feedback tolerance, losses, decoupling and transient/thermal performance.
+5. Bring up with a current-limited bench supply and electronic load; measure
+   actual carrier/peripheral currents and contact temperature/drop. Set limits
+   from the actual documented components and system requirements before motion.
+
+PRIMARY REFERENCES
+LCSC Megastar exact part (2 A listing):
+https://www.lcsc.com/product-detail/C7429634.html
+JLC Megastar exact part (3 A listing; unresolved conflict):
+https://jlcpcb.com/partdetail/Megastar-ZX_XH2_544PZZ/C7429634
+Official JST XH family (3 A with AWG22, not proof for this unknown cable):
+https://www.jst-mfg.com/product/index.php?series=277
+Littelfuse 997 58 V MINI fuse datasheet:
+https://www.littelfuse.com/assetdocs/littelfuse-datasheet-997-mini58v?assetguid=f4bf5724-5a40-4a44-8f08-c52ae959a5ef
+Same Sky / CUI PJ-063BH manufacturer datasheet:
+https://www.sameskydevices.com/product/resource/pj-063bh.pdf
