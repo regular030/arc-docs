@@ -7,6 +7,8 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 | --- | --- |
 | `siwave_gui_reference.py` | Native all-net inspection; guarded PHY-TX two-port default or explicit full eight-port preliminary extraction |
 | `siwave_gui_nearfield.py` | Prepare a separate normalized PHY-TX E/H diagnostic; stop for native GUI review before solving |
+| `siwave_gui_dcir.py` | Prepare an isolated 12 V / 5 A output-copper DCIR characterization; stop for solver-setting review |
+| `siwave_gui_rail_cases.py` | Prepare a selected 3.3 V / 5 V copper characterization from guarded embedded endpoint facts; stop before solving |
 | `normalize_odb_for_ansys.py` | Create an isolated nonstandard Ansys copper-unit import comparison and member-hash manifest; never fabrication input |
 | `audit_ethernet_contacts.py` | Reproduce the eight-net source copper-contact audit; does not validate the translated SIwave model |
 | `estimate_keth_cross_section.py` | Hypothetical continuous-plane cross-section reference with mesh/domain checks; actual KETH impedance remains unknown |

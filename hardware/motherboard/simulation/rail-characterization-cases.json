@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "status": "CHARACTERIZATION_CONFIGURATIONS_NOT_RUN",
+  "solver_ran": false,
+  "board_pass": false,
+  "source_inventory_sha256": "6be9e09282548baa4233a9890a1f6c4e2917ec2f08ea4f5b3c6fabdae14c209b",
+  "reviewed_native_source": "runs/i0824a/p.siw",
+  "reviewed_native_source_condition": "Corrected reviewed stack, all ports/voltage/current/RLC excitations inactive; verify again before Save As",
+  "source_preservation": "Each case needs a NEW derivative from the reviewed source; never reuse a solved case as another case source",
+  "sources": {
+    "3v3_output": {
+      "positive": {
+        "component": "C53",
+        "pin": "2",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "MCAST32MSB7226KPNA01",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "C53",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "MCAST32MSB7226KPNA01",
+        "native_identity_requires_readback": true
+      }
+    },
+    "5v_output": {
+      "positive": {
+        "component": "C21",
+        "pin": "2",
+        "net": "LOGIC_5V",
+        "part_name_hint": "GCJ32ER71C226KE01L",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "C21",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "GCJ32ER71C226KE01L",
+        "native_identity_requires_readback": true
+      }
+    }
+  },
+  "targets": {
+    "angle_1": {
+      "positive": {
+        "component": "U17",
+        "pin": "6",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U17",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "angle_2": {
+      "positive": {
+        "component": "U18",
+        "pin": "6",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U18",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "angle_3": {
+      "positive": {
+        "component": "U19",
+        "pin": "6",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U19",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "angle_4": {
+      "positive": {
+        "component": "U20",
+        "pin": "6",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U20",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "angle_5": {
+      "positive": {
+        "component": "U21",
+        "pin": "6",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U21",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "angle_6": {
+      "positive": {
+        "component": "U22",
+        "pin": "6",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U22",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "angle_7": {
+      "positive": {
+        "component": "U23",
+        "pin": "6",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U23",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "angle_8": {
+      "positive": {
+        "component": "U24",
+        "pin": "6",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U24",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "tof_1": {
+      "positive": {
+        "component": "U25",
+        "pin": "2",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U25",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "tof_2": {
+      "positive": {
+        "component": "U26",
+        "pin": "2",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U26",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "tof_3": {
+      "positive": {
+        "component": "U27",
+        "pin": "2",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U27",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "tof_4": {
+      "positive": {
+        "component": "U28",
+        "pin": "2",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U28",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B6B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "imu_cg": {
+      "positive": {
+        "component": "CN1",
+        "pin": "2",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B8B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "CN1",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B8B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "imu_front": {
+      "positive": {
+        "component": "CN2",
+        "pin": "2",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "B8B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "CN2",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "B8B-XH-A(LF)(SN)",
+        "native_identity_requires_readback": true
+      }
+    },
+    "five_volt_led_branch": {
+      "positive": {
+        "component": "R74",
+        "pin": "2",
+        "net": "LOGIC_5V",
+        "part_name_hint": "0603WAF2201T5E_C4190",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "5V0",
+        "pin": "2",
+        "net": "GND",
+        "part_name_hint": "KT-0603R",
+        "native_identity_requires_readback": true
+      }
+    },
+    "five_volt_feedback_branch": {
+      "positive": {
+        "component": "R46",
+        "pin": "1",
+        "net": "LOGIC_5V",
+        "part_name_hint": "RC0603FR-0710K5L",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "R47",
+        "pin": "1",
+        "net": "GND",
+        "part_name_hint": "0603WAF2001T5E",
+        "native_identity_requires_readback": true
+      }
+    },
+    "mcu_supply_pin_17": {
+      "positive": {
+        "component": "U1",
+        "pin": "17",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "STM32H723ZGT6",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U1",
+        "pin": "16",
+        "net": "GND",
+        "part_name_hint": "STM32H723ZGT6",
+        "native_identity_requires_readback": true
+      }
+    },
+    "phy_digital_input": {
+      "positive": {
+        "component": "U9",
+        "pin": "9",
+        "net": "LOGIC_3V3",
+        "part_name_hint": "LAN8742AI-CZ-TR",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U9",
+        "pin": "25",
+        "net": "GND",
+        "part_name_hint": "LAN8742AI-CZ-TR",
+        "native_identity_requires_readback": true
+      }
+    },
+    "phy_analog_after_bead": {
+      "positive": {
+        "component": "L3",
+        "pin": "2",
+        "net": "ETH_3V3A",
+        "part_name_hint": "BLM21PG221SN1D",
+        "native_identity_requires_readback": true
+      },
+      "negative": {
+        "component": "U9",
+        "pin": "25",
+        "net": "GND",
+        "part_name_hint": "LAN8742AI-CZ-TR",
+        "native_identity_requires_readback": true
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "3v3_cn2_1a",
+      "rail": "LOGIC_3V3",
+      "source_id": "3v3_output",
+      "voltage_v": 3.3,
+      "total_current_a": 1,
+      "loads": [
+        {
+          "target_id": "imu_front",
+          "current_a": 1
+        }
+      ],
+      "stimulus_kind": "CONCENTRATED_COPPER_STRESS",
+      "scope": "Converter-output-to-CN2 copper only; CN2 is not proven to be the worst location",
+      "actual_load_claim": false
+    },
+    {
+      "id": "3v3_external_equal_1a",
+      "rail": "LOGIC_3V3",
+      "source_id": "3v3_output",
+      "voltage_v": 3.3,
+      "total_current_a": 1,
+      "loads": [
+        {
+          "target_id": "angle_1",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "angle_2",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "angle_3",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "angle_4",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "angle_5",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "angle_6",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "angle_7",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "angle_8",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "tof_1",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "tof_2",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "tof_3",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "tof_4",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "imu_cg",
+          "current_a": 0.07142857142857142
+        },
+        {
+          "target_id": "imu_front",
+          "current_a": 0.07142857142857142
+        }
+      ],
+      "stimulus_kind": "EQUAL_EXTERNAL_CONNECTOR_COPPER_STRESS",
+      "scope": "Uniform stress allocation over eight angle, four ToF and two IMU connectors; excludes MCU/PHY demand",
+      "actual_load_claim": false
+    },
+    {
+      "id": "3v3_cn2_3a",
+      "rail": "LOGIC_3V3",
+      "source_id": "3v3_output",
+      "voltage_v": 3.3,
+      "total_current_a": 3,
+      "loads": [
+        {
+          "target_id": "imu_front",
+          "current_a": 3
+        }
+      ],
+      "stimulus_kind": "CONCENTRATED_COPPER_STRESS",
+      "scope": "Converter-output-to-CN2 copper only; CN2 is not proven to be the worst location",
+      "actual_load_claim": false
+    },
+    {
+      "id": "3v3_external_equal_3a",
+      "rail": "LOGIC_3V3",
+      "source_id": "3v3_output",
+      "voltage_v": 3.3,
+      "total_current_a": 3,
+      "loads": [
+        {
+          "target_id": "angle_1",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "angle_2",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "angle_3",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "angle_4",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "angle_5",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "angle_6",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "angle_7",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "angle_8",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "tof_1",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "tof_2",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "tof_3",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "tof_4",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "imu_cg",
+          "current_a": 0.21428571428571427
+        },
+        {
+          "target_id": "imu_front",
+          "current_a": 0.21428571428571427
+        }
+      ],
+      "stimulus_kind": "EQUAL_EXTERNAL_CONNECTOR_COPPER_STRESS",
+      "scope": "Uniform stress allocation over eight angle, four ToF and two IMU connectors; excludes MCU/PHY demand",
+      "actual_load_claim": false
+    },
+    {
+      "id": "5v_captured_healthy_branch_bound",
+      "rail": "LOGIC_5V",
+      "source_id": "5v_output",
+      "voltage_v": 5.0,
+      "total_current_a": 0.002699724517906336,
+      "loads": [
+        {
+          "target_id": "five_volt_led_branch",
+          "current_a": 0.002295684113865932,
+          "bound_reference": "5 V / (2.2 kohm * 0.99), LED forward voltage conservatively >=0 V"
+        },
+        {
+          "target_id": "five_volt_feedback_branch",
+          "current_a": 0.00040404040404040404,
+          "bound_reference": "5 V / ((10.5 kohm + 2 kohm) * 0.99)"
+        }
+      ],
+      "stimulus_kind": "CAPTURED_STEADY_BRANCH_UPPER_BOUND",
+      "scope": "Constant-current equivalents of captured LED and feedback branches, at ideal 5 V; excludes feedback bias, capacitor leakage, startup and any future external loads",
+      "actual_load_claim": false,
+      "collapsed_branch_models": true,
+      "must_deactivate_imported_RLC": true
+    }
+  ],
+  "native_setup_contract": {
+    "place_voltage_source_type": 5,
+    "place_current_source_type": 4,
+    "voltage_source_type_name": "vsource",
+    "current_source_type_name": "csource",
+    "positive_to_negative_load_current": true,
+    "current_source_parallel_resistance_ohm": 50000000.0,
+    "voltage_source_series_resistance_ohm": 0.0,
+    "ideal_ground": "Negative voltage-source terminal, node type1",
+    "select_power_ground_and_analysis_nets": [
+      "selected rail",
+      "GND"
+    ],
+    "required_native_endpoint_queries": "Two ScrGetPinsOnNet filters; then StringBuilder terminal-net readback; do not assume part_name_hint matches translated part name",
+    "temperature_c": null,
+    "temperature_status": "REQUIRES_GUI_SET_AND_RECORD; 75/100 C would be explicit stress scenarios, not measured vehicle temperatures",
+    "metal_conductivity_status": "REQUIRES_GUI_VERIFY",
+    "dc_adaptive_options": "REQUIRES_GUI_SET_AND_RECORD",
+    "required_outputs": [
+      "Load positive-minus-negative voltage",
+      "Ground rise at every load",
+      "Voltage-drop map",
+      "Current density and via current",
+      "Copper loss",
+      "Source/load current consistency",
+      "Solver convergence history"
+    ],
+    "radio_frequency_field_status": "NO_RF_FIELD_CLAIM_FROM_DC_CURRENT",
+    "total_current_definition": "total_current_a sums ideal sink magnitudes only; source current also includes each50 Mohm parallel parasitic branch (Vlocal/50e6)"
+  },
+  "unassigned_loads": {
+    "stm32": "Current depends on VOS, clock, active peripherals and IO activity; no total maximum selected",
+    "phy_digital": "U9.9 LOGIC_3V3 / U9.25 GND; current TBD",
+    "phy_analog": "ETH_3V3A behind L3; load TBD, explicit bead DCR model required",
+    "five_volt_additions": "No captured external connector/active IC demand found; future demand TBD",
+    "stm32_physical_3v3_pins": [
+      "108",
+      "121",
+      "131",
+      "143",
+      "144",
+      "17",
+      "30",
+      "32",
+      "33",
+      "39",
+      "52",
+      "6",
+      "62",
+      "72",
+      "84",
+      "95"
+    ],
+    "stm32_physical_ground_pins": [
+      "107",
+      "120",
+      "130",
+      "16",
+      "31",
+      "38",
+      "51",
+      "61",
+      "83",
+      "94"
+    ],
+    "stm32_pin_list_limit": "Physical net membership only; not a proposal to lump all internal supply current onto one pin"
+  },
+  "phy_bead_note": "L3 220 ohm at100MHz is NOT DC resistance; current power audit reports45 milliohm initial maximum DCR (90 milliohm after testing). Any modeled DCR must cite selected condition.",
+  "limitations": [
+    "1 A and3 A are selected copper stress levels, not verified actual system demand or a guaranteed worst-case budget",
+    "The 3 A module rating does not establish thermal/regulation margin at 3 A",
+    "Equal external connector current allocation is artificial; no MCU/PHY current is included",
+    "Concentrated CN2 load does not bound every other source-to-load or ground-return path",
+    "Ideal output voltage omits regulator tolerance, load regulation, current limit, ripple and stability",
+    "External cable/contact resistance and upstream2 A XH path are excluded",
+    "DC copper current is not high-frequency ripple current; AC rail and operating E/H models remain missing",
+    "5 V collapsed loads replace physical resistor branches; do not also activate those resistors and double-count current",
+    "Collapsed5Vload equivalents omit resistor/LED dissipation and intermediate branch-trace voltage; they characterize the5V/GND copper at the branch feed/return only"
+  ]
+}

@@ -5,7 +5,11 @@ SIwave 2026 R1. Simulation `txa` returned 0, exported a two-port Touchstone file
 and passed numerical validation for 200 finite points from 1 to 200 MHz at a
 100 Ω reference. This was a native-console continuation on an isolated prepared
 copy, not proof that the latest automatic script has run end to end. The other
-three Ethernet cases, STM32 IBIS and power analyses remain unrun. A separate
+three Ethernet cases and STM32 IBIS remain unrun. A separate **12 V, 5 A
+output-copper DCIR characterization completed** at configured uniform 100°C:
+the native load-terminal reading is **11.9258 V**, a **74.200 mV** loop drop.
+Current-density/via hotspot review and local raw-data retrieval are pending. Whole-board
+input DCIR, other rail cases and AC power analyses remain unrun. A separate
 normalized E/H diagnostic completed at 25/100/200 MHz, with verified finite
 field exports and actual 100 MHz overlays below.
 **This is not a board-level electrical pass or an actual KETH impedance result.**
@@ -21,15 +25,74 @@ field exports and actual 100 MHz overlays below.
 | Material scope | Owner confirmed JLC06161H-3313 and approved preliminary use of JLC's reference Dk with dielectric loss omitted. This does not establish the actual laminate or signal attenuation. |
 | Full net coverage | Native summary read inside SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`. The native list contains `DUMMY`, not literal `$NONE$`; its unassigned pad membership is reconciled below. These are not counts of physical PCB opens. The planning [coverage CSV](net-labels/all-net-simulation-coverage.csv) retains its unrun baseline; the remote solved summary updates only ETH_TX_P/N to preliminary copper-network status. |
 | STM32 | The official ST model for `stm32h723_730_733_lqfp144` and its 144-pin U1 mapping are saved under [models](models/stm32h723-lqfp144/). No IBIS drivers have been configured or simulated. |
-| Offline tests | 128 Python unit tests passed through the Nx target: 58 native-script tests, 15 importer-adapter tests and 55 existing tests. Ruff passed. These do not exercise the licensed solver. |
+| Offline tests | 170 Python unit tests passed through the Nx target, including the guarded DCIR and rail-case setup fixtures. These do not exercise the licensed solver. |
 | Native execution | `txa` on the isolated `runs/t0740a/p.siw` returned 0; native Touchstone export returned 0. Ordered port inventory and parser checks passed. The source project hash remained unchanged. The latest automatic script has not been verified end to end. |
-| Numerical results | Remote `runs/t0740a/txa.s2p`: two ports, 200 finite MA records, 1–200 MHz in 1 MHz steps, 100 Ω normalization. Raw data/report remain remote pending retrieval; actual native S11/S21 plot screenshots are saved locally below. No DCIR, eye, timing or AC rail result is claimed; the normalized field result is recorded separately below. The separate 72.15 Ω value is hypothetical; actual KETH impedance remains unknown. |
+| Numerical results | Remote `runs/t0740a/txa.s2p`: two ports, 200 finite MA records, 1–200 MHz in 1 MHz steps, 100 Ω normalization. Raw data/report remain remote pending retrieval; actual native S11/S21 plot screenshots are saved locally below. Native-console DCIR readings give 11.92579977842 V at the 5 A load and 0.371 W total loss. The DC HTML export was empty/failed; raw tables remain remote, with no independent local raw-data parse. No whole-board DCIR, eye, timing or AC rail pass is claimed. The separate 72.15 Ω value is hypothetical; actual KETH impedance remains unknown. |
+| 12 V DCIR characterization | Native GUI completed simulation `d` in `runs/d35570014298b/p.siw`, 08:40:25–08:41:17. Ideal 12 V at C27.2/C27.1, 5 A sink at DC1.1/DC1.2, uniform configured 100°C. Native readings imply 74.200 mV drop (0.618335%), 14.840 mΩ loop resistance; eight iterations reached 0.031674% power-loss delta against a 0.5% target. The solver reported copper conductivity 4.39394 × 10⁷ S/m at 100°C using its default thermal modifier. This is not voltage/current-capacity approval. |
 | E/H diagnostic | Separate `runs/n54b2b14c014e/p.siw` completed at 03:51:07 by native GUI/log evidence. Three finite NFD datasets match 25/100/200 MHz; actual 100 MHz top/bottom E/H screenshots are below. No final adaptive error/pass history or solver call return code was captured, so the configured 3% tolerance is not a verified convergence result. |
 
 The committed ODB++ input has SHA-256
 `bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd`.
 Other working inputs, imported projects, raw solver outputs and logs remain
 under ignored simulation folders.
+
+## Power integrity priority
+
+The completed 12 V, 5 A case gives **11.9258 V at the load**, a **74.200 mV
+loop drop (0.618335%)**, and **0.371 W** total loss in this copper model.
+Retrieve the raw tables and inspect return rise and current-density/via hotspots;
+then characterize the remaining rails
+and the upstream power path. The full setup, native convergence screenshot,
+current calculations and component model limits are in
+[the verification report](verification-report.md#power-integrity-priority-and-current-assumptions).
+**The board's operating voltages are not yet qualified.** The completed case
+uses an ideal converter-output source and excludes the input connector, fuses,
+ideal-diode stages and converter regulation/thermal behavior.
+Uniform imposed 100°C is not a solved temperature rise or a thermal-capacity pass.
+
+The 5 A load is a selected copper stress, not a measured worst case. The
+[working scope](../motherboard-scope.json) records 58 W of planned Jetson/carrier/
+peripheral demand, or 4.833 A at 12 V. Its 62.38 W whole-board proxy gives an
+illustrative 5.776 A battery input at 12 V with 90% efficiency. Startup, actual
+simultaneous loads and cascaded efficiency remain unresolved. Motor/controller/
+steering power is external to this board.
+
+The [characterization configurations](rail-characterization-cases.json) explicitly
+label 1 A/3 A 3.3 V allocations as artificial copper stress, not real sensor
+consumption. MCU/PHY loads and a guaranteed full-range 3.3 V budget remain TBD.
+The self-contained native [rail-case preparer](../../../tools/siwave/siwave_gui_rail_cases.py)
+embeds these endpoint facts and verifies their native identities before creating
+a fresh derivative of the reviewed empty-excitation source. It prepares one
+selected allocation and stops before solving; offline tests compare the embedded
+facts to the configurations. It does not model regulator behavior or establish a
+real worst-case load.
+The captured 5 V net powers its LED and feedback divider only: a conservative
+calculated steady branch bound at exactly 5 V is 2.700 mA, excluding leakage,
+feedback bias, startup and future loads. A regulator's current rating is not
+the load it supplies. [TI TPSM863253](https://www.ti.com/lit/ds/symlink/tpsm863253.pdf)
+
+The mandatory XH battery cable is recorded as **2 A**, pins 1/4 carrying power
+and pins 2/3 NC, while saved F1 is a **15 A** `0997015.WXN`. Full future NX
+battery operation remains **HOLD**: neither a larger fuse nor wider copper
+upgrades the existing contacts. Wall current rating and harness details also
+remain unresolved. No replacement design is selected here.
+[Connector record](../board-input-connector.json)
+· [Manufacturer drawing](https://atta.szlcsc.com/upload/public/pdf/source/20260512/44DCAD64372E1BD5858607BB49F0D805.pdf)
+· [Littelfuse 997 family](https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/mini/997)
+
+Whole-input DCIR needs explicit cable/contact/fuse resistance, Q1–Q3/controller
+states, R68 and return-path models. R68 is 10 mΩ; L3's 220 Ω at 100 MHz is not
+its DC resistance. Do not reuse a model with all imported RLC elements disabled
+as complete power-circuit qualification. The report links the primary component
+data and separates DCIR from converter transient and thermal validation.
+[Vishay shunt data](https://www.vishay.com/docs/30100/wsl.pdf)
+· [Murata L3 specification](https://www.murata.com/products/productdata/8796738977822/ENFA0005.pdf)
+
+No operating rail currents were applied in the completed normalized E/H case;
+its excitation was a 1 V PHY-TX differential phasor. A 5 A DCIR sink does not
+mean 5 A ripple at the field-solve frequencies. Powered-rail E/H requires a
+reviewed frequency spectrum and has not run. Remaining PI work and active-data
+SI across all nets are still incomplete.
 
 ## Run directly inside SIwave
 

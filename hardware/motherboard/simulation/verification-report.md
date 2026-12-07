@@ -4,8 +4,11 @@ Status recorded on **7 December 2026**. **One preliminary PHY-TX copper-referenc
 solve completed** in native SIwave 2026 R1. Simulation `txa` and its Touchstone
 export both returned 0; two ports and 200 finite frequency records were verified.
 This was a native-console continuation on an isolated prepared copy, not a fresh
-end-to-end run of the latest automatic script. Other Ethernet channels and all
-IBIS, DCIR, AC rail and eye/timing analyses remain unrun. A separate normalized
+end-to-end run of the latest automatic script. A separate **12 V, 5 A output-copper
+DCIR characterization completed** at a uniform configured 100°C. Native-console
+readings give **11.9258 V at the load**, **74.200 mV** loop drop and **0.371 W**
+total loss. Current-density/via review and local raw-data retrieval remain pending. Whole-board input DCIR,
+other Ethernet channels, IBIS, AC rail and eye/timing analyses remain unrun. A separate normalized
 near-field diagnostic also completed, with finite exports verified at
 25/100/200 MHz and actual 100 MHz E/H overlays below. No board-level
 pass or actual KETH impedance is claimed.
@@ -48,7 +51,8 @@ sentinel. The [coverage CSV](net-labels/all-net-simulation-coverage.csv) keeps a
 inputs. The raw summary was read inside SIwave: 209 entries, 111 `NOT_DISJOINT`,
 98 `DISJOINT` and 0 `UNKNOWN`. The native list contains `DUMMY`, not literal
 `$NONE$`. These counts must not be interpreted as 98 physical PCB opens. A local
-full-report copy has not yet been retrieved. Electrical analysis rows remain `NOT_RUN`.
+full-report copy has not yet been retrieved. The coverage CSV retains its unrun
+baseline; the completed scope-limited solves are recorded separately here.
 
 The source `$NONE$` group has 80 unique component-pin names. Native `DUMMY` has
 81 labels because the source's two `DC1` pads numbered 0 become `DC1.0` and
@@ -87,10 +91,145 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 | All-net native connectivity | Raw summary read in SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`; native `DUMMY` is the unassigned pad group. These are imported-model flags, not confirmed physical opens or full DRC. |
 | Ethernet routing | One isolated PHY-TX reference solve/export completed: native returns 0, exact two-port order and finite 200-point Touchstone validated. Other three channels remain `NOT_RUN`; full eight-port extraction remains guarded and unrun. |
 | STM32 signal integrity | Official model and all pin mappings prepared; waveform cases remain `NOT_RUN` pending the I/O configuration and endpoint models. |
-| Whole-board DCIR, including Jetson | `NOT_RUN`; actual source/load currents and reviewed passive paths are required. No invented Jetson load is used. |
+| 12 V output-copper DCIR | Native GUI solve completed for an ideal 12 V source and a 5 A load at configured uniform 100°C. Native-console readings give 11.92579977842 V load voltage, 74.200 mV drop (0.618335%), 14.840 mΩ loop resistance and 0.371 W total loss. Eight iterations reached 0.031674% power-loss delta against a 0.5% target. Raw tables remain remote; current-density/via review is pending. No electrical pass is claimed. |
+| Whole-board DCIR, including Jetson | `NOT_RUN`; the completed output-copper case excludes the battery/wall inputs, connector, fuses, ideal-diode switches and converter behavior. Actual load envelopes and reviewed component paths are still required. |
+| 3.3 V and 5 V output-copper DCIR | `NOT_RUN`; explicit characterization configurations and a captured 5 V branch-current bound are prepared below. They do not establish a whole-board worst case. |
 | AC rail impedance | `NOT_RUN`; source impedance, fitted decoupling models, excitations and a reviewed sweep are required. |
 | Top/bottom E and H | Normalized diagnostic `n54b2b14c014e` completed by native GUI/log evidence, with three finite frequency datasets and four actual 100 MHz overlays. No numeric final adaptive error/pass history or solver-call return code was captured; no 3% convergence pass, actual-emissions or board-pass claim follows. |
 | Power switching and functional safety | `NOT_RUN`; circuit/firmware models and separate verification are required. Routing extraction cannot validate these functions. |
+
+## Power integrity priority and current assumptions
+
+The current priority is to retrieve the 12 V raw tables and inspect its current
+density/return paths, characterize
+the remaining output rails, then build the upstream input and converter models.
+**All operating voltages are not yet qualified.** The owner-confirmed working scope keeps motor,
+motor-controller and steering-actuator power in the external harness; this
+motherboard powers the Jetson, logic and sensors. See the owner-confirmed
+[working scope](../motherboard-scope.json). The system
+[power budget](../../../systems/budgets/power.csv) and
+[power-rail ICD](../../../systems/icd/power-rails.md) still contain unresolved
+load and acceptance inputs; no simulation replaces those decisions.
+
+### Completed 12 V, 5 A output-copper characterization
+
+Native SIwave 2026 R1 launched the DCIR solve at desktop clock **08:40:25** and
+reported completion at **08:41:17** on 7 December 2026. The isolated project is
+`runs/d35570014298b/p.siw`, simulation `d`. An ideal 12 V source is placed at
+**C27.2 relative to C27.1**, and a 5 A sink at **DC1.1 relative to DC1.2**.
+This is an explicitly selected stress case, not a measured Jetson current or a
+verified worst-case whole-board load.
+
+| Setting | Observed native configuration |
+| --- | --- |
+| Temperature | Uniform 100°C, set in both the main DCIR dialog and its Temperature tab; a stress assumption, not a measured board temperature |
+| Copper conductivity | Native solver warning reported 4.39394 × 10⁷ S/m at 100°C using its default thermal modifier; this is a model assumption, not measured finished-board conductivity |
+| Geometry/void discard threshold | 0 mm² |
+| Snap tolerance | 0.1 µm |
+| Maximum mesh edge | 2 mm |
+| Adaptive passes | Minimum 2, maximum 10 |
+| Power-loss convergence target | 0.5% |
+| Via refinement | Enabled, 32 sides |
+| Observed convergence | Eight iterations; native final power-loss delta 0.031674%, below the configured target; the plotted endpoint is approximately 0.03% |
+
+![Native 12 V, 5 A DCIR convergence history, showing eight iterations and a final power-loss delta below the 0.5% target](plots/12v-5a-dcir-convergence-2026-12-07.jpg)
+
+Native-console inspection produced the following readings. The HTML result
+export was empty/failed; `loads.dc` and `sources.dc` remain on the remote desktop.
+These values are a transcription of native results, **not independently parsed
+local raw tables**.
+
+| Quantity | Native reading or calculation |
+| --- | --- |
+| Ideal source voltage | 12 V |
+| Imposed ideal load | 5 A |
+| Load positive-minus-negative terminal voltage | 11.92579977842 V |
+| Supply-and-return loop drop | 74.200 mV, calculated as 12 V minus the load-terminal voltage |
+| Drop relative to 12 V | 0.618335%, calculated |
+| Effective loop resistance at this operating point | 14.840 mΩ, calculated as loop drop / 5 A |
+| Native total power loss | 0.371 W |
+| Native voltage-source export current | 4.999998637345 A |
+| Native voltage-source export power | 59.99998367341 W delivered |
+| Native current-source export resistor current | 2.385159955685 × 10⁻⁷ A through its parallel 50 MΩ resistance; **not the ideal 5 A sink current** |
+
+The tiny current in the last row equals load voltage / 50 MΩ. It must not be
+misread as proof that the 5 A load was absent. The native source current is
+approximately 5 A. The source-preservation hash check returned `True` after the
+solve. Current-density hotspots, individual return rise and via currents still
+require inspection, and the raw exports still require retrieval and validation.
+
+The imposed uniform 100°C changes the electrical model; it does not solve
+self-heating, predict actual board temperature or establish thermal capacity.
+Neither convergence nor the 0.618335% loop drop alone establishes acceptable
+operating voltage against a released load requirement. The ideal source at C27 excludes the
+12 V converter's tolerance, ripple, current limit, stability and thermal behavior,
+and all upstream battery/wall delivery. SIwave's DC result maps must be read for
+both supply and return paths. [Ansys DCIR results](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingDCSolutionResultsinSIwave.htm)
+
+### Loads for the next cases
+
+| Rail or input | Traceable assumption and limit of the claim |
+| --- | --- |
+| Jetson 12 V | The working budget records a 40 W future Orin NX mode plus 18 W of carrier/peripheral estimates: **58 W, or 4.833 A at 12 V**. This is planning, not measured startup or peak demand. U29's 3.3 V converter input is another load on this rail and must not be omitted or double-counted. |
+| Whole motherboard input | The working scope's **62.38 W** proxy, with an illustrative 90% conversion efficiency, gives **5.776 A at 12 V** or **3.648 A at 19 V**. Cascaded efficiency, inrush, source impedance and the actual simultaneous loads remain unqualified. |
+| `LOGIC_3V3` | The prepared [characterization cases](rail-characterization-cases.json) use 1 A or 3 A copper stress levels, concentrated at CN2 or divided equally among the 14 sensor connectors. These are artificial allocations, exclude MCU/PHY demand, and do not identify the worst route. The module's 3 A rating is capability, not a system load budget or thermal pass. [TI TPSM863253](https://www.ti.com/lit/ds/symlink/tpsm863253.pdf) |
+| `LOGIC_5V` | The saved inventory has no external connector or active IC load on this net. Its LED branch is R74 = 2.2 kΩ to `5V0`; its feedback path is R46 = 10.5 kΩ plus R47 = 2 kΩ to ground. At exactly 5 V, taking both resistor paths at −1% and LED forward voltage conservatively ≥0 V gives **2.296 mA LED + 0.404 mA divider = 2.700 mA**. This calculated branch bound excludes feedback bias, capacitor leakage, startup and future loads. R49/C47 is capacitive feedforward and draws no ideal steady DC. Collapsed current-load equivalents must replace, not duplicate, the modeled resistor branches. |
+
+The complete 3.3 V operating envelope remains **TBD**. The LAN8742A supply table
+lists typical currents, not a guaranteed maximum. VL53L3CX's 18 mA ranging-average
+maximum and possible 40 mA peak are specified under stated 2.8 V/23°C conditions;
+they do not establish a 3.3 V, full-temperature bound. ISM330DHCX's 1.5 mA
+high-performance value is a characterization limit under its stated conditions.
+STM32H723 demand depends on clock, voltage scale, active peripherals and I/O
+activity; those operating settings and external cable loads still need definition.
+[Microchip LAN8742A](https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf)
+· [ST VL53L3CX](https://www.st.com/resource/en/datasheet/vl53l3cx.pdf)
+· [ST ISM330DHCX](https://www.st.com/resource/en/datasheet/ism330dhcx.pdf)
+· [ST STM32H723](https://www.st.com/resource/en/datasheet/stm32h723zg.pdf)
+
+### Known input qualification problems and missing power models
+
+The mandatory existing four-pin XH interface is recorded as **2 A**, with only
+pin 1 GND and pin 4 battery carrying current; pins 2/3 remain NC. That permits
+only 24 W at 12 V before losses, below the 58 W compute estimate alone. The saved
+F1 is `0997015.WXN`, a **15 A** fuse. It does not establish protection of the
+2 A contact/cable path. Full future NX battery operation remains **HOLD**; no
+alternative feed, connector substitution or load reduction is selected here.
+The wall supply rating, feed wire gauge and contact resistance are also unresolved.
+[Connector record](../board-input-connector.json)
+· [Connector manufacturer's drawing](https://atta.szlcsc.com/upload/public/pdf/source/20260512/44DCAD64372E1BD5858607BB49F0D805.pdf)
+· [Littelfuse 997 fuse family](https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/mini/997)
+
+The saved battery path uses Q1 and Q3; the wall path uses Q2 and Q3. Their
+current must not be assumed to share equally. The saved switch output is
+`BOARD_PWR_RAW`, followed by R68 to `LV_RUN_RAW`; retain these net names.
+A whole-input case requires the actual positive and return cable/contact/fuse
+resistances, temperature, source voltage/impedance, switch/controller state,
+R68, converter efficiency and quiescent currents. The PHY branch also requires
+an explicit L3 DC path. Relevant component data are:
+
+| Component | Sourced model input and caution |
+| --- | --- |
+| Q1–Q3, CSD18540Q5B | Maximum on-resistance **2.2 mΩ at VGS = 10 V, 25°C**, or **3.3 mΩ at 4.5 V**. Hot resistance and actual gate enhancement need treatment. [TI FET data](https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf) |
+| U2/U4 ideal-diode control | LM74700 regulates the forward drop near **20 mV**; LM74800 DGATE near **10.5 mV**. A fully enhanced resistance alone is not always a representative Q1/Q2 model. Q3's HGATE state must also be verified. [TI LM74700](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf?ts=1786351313368) · [TI LM74800](https://www.ti.com/lit/ds/symlink/lm7480-q1.pdf) |
+| R68, WSL2512R0100FEA | **10 mΩ ±1%, 1 W at 70°C**, derated above that temperature. At the illustrative 5.776 A, nominal drop is **57.8 mV**, dissipation **0.334 W**; this is arithmetic, not thermal qualification. [Vishay WSL](https://www.vishay.com/docs/30100/wsl.pdf) |
+| L1, FXL1360-4R7-M | **9 mΩ maximum DCR** is consistent in the available manufacturer data. Published current ratings differ between catalog revisions, so the selected revision/current envelope still needs confirmation. [Manufacturer FXL1360 sheet hosted by TI](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/FXL1360.pdf) · [Manufacturer catalog hosted by LCSC](https://datasheet.lcsc.com/datasheet/pdf/40dfb6cb4606b2ccaa4e89438a42f563.pdf?productCode=C53426745) |
+| L2, IHLP4040DZER6R8M8A | **22.36 mΩ maximum DCR at 25°C**; 8 A heating and 9 A saturation currents are typical values under the stated test criteria, not guaranteed hot operation. [Vishay exact 8A family](https://www.vishay.com/docs/34363/ihlp-4040dz-8a.pdf) |
+| L3, BLM21PG221SN1D | Initial **45 mΩ maximum DCR**, 90 mΩ after the specified tests. Its **220 Ω at 100 MHz is not DC resistance**. AC analysis needs the impedance/bias model. [Murata specification](https://www.murata.com/products/productdata/8796738977822/ENFA0005.pdf) |
+
+The copper-reference SI model deliberately deactivated 192 imported RLC elements.
+It cannot qualify the complete power circuit with those paths absent. Use a
+separate reviewed power derivative; capacitors are open for ideal steady DC,
+but shunts, ferrite DCR, fuse/contact paths and switch states must be represented.
+Never bridge switching nodes or shunt terminals to make a model solve. Converter
+voltage hold additionally needs active circuit models, effective capacitance,
+inductor loss/saturation, compensation, source/load transients and thermal data.
+
+The completed E/H diagnostic applied **no operating rail-current excitation**.
+It used a 1 V differential phasor on the PHY-TX copper network. A 5 A DCIR load
+is not a 5 A ripple source at 25/100/200 MHz. Operating power-rail E/H fields
+require the converter/load spectrum and return paths; no such powered-rail field
+case has run. Remaining PI analyses and all-net active-data SI remain incomplete.
 
 ## Native execution and unresolved connectivity
 
