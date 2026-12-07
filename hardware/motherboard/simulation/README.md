@@ -3,10 +3,12 @@
 Use the **university Windows desktop with full SIwave 2026 R1** for the current
 GUI workflow. The local Electronics Student installation does not include the
 SIwave solver. The routed ODB++ board has been imported and its copper thicknesses
-corrected in a saved SIwave inspection copy. The native script then inspected
-all 209 imported entries and stopped at its Ethernet connectivity guard.
-**No SIwave electromagnetic solve or board-level electrical pass has been
-verified.**
+corrected in a saved SIwave inspection copy. The initial full-mode run stopped
+at its connectivity guard. A later isolated PHY-TX setup passed its guards, and
+its first calls returned codes 64 (path length) and 61 (invalid zero-thickness
+mask-placeholder material). The current `txa` retry reached geometry preprocessing
+at 54%, with no completed result yet. **No completed SIwave electrical
+solve, Touchstone export or board-level electrical pass has been verified.**
 
 ## Current desktop status, 7 December 2026
 
@@ -19,8 +21,8 @@ verified.**
 | Material scope | Owner confirmed JLC06161H-3313 and approved preliminary use of JLC's reference Dk with dielectric loss omitted. This does not establish the actual laminate or signal attenuation. |
 | Full net coverage | Native summary read inside SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`. The native list contains `DUMMY`, not literal `$NONE$`; its unassigned pad membership is reconciled below. These are not counts of physical PCB opens. The [coverage CSV](net-labels/all-net-simulation-coverage.csv) still marks electrical analyses `NOT_RUN`. |
 | STM32 | The official ST model for `stm32h723_730_733_lqfp144` and its 144-pin U1 mapping are saved under [models](models/stm32h723-lqfp144/). No IBIS drivers have been configured or simulated. |
-| Offline tests | 108 Python unit tests passed locally: 38 native-script tests, 15 importer-adapter tests and 55 existing tests. These do not exercise the licensed solver. |
-| Native execution | Script revision `7347776` ran through Tools → Scripting → Run Script, then failed the Ethernet connectivity guard before Save As, material assignment, port creation or solver launch. Four of eight directly checked Ethernet nets returned SIwave's disjoint flag; import reconciliation remains open. |
+| Offline tests | 128 Python unit tests passed through the Nx target: 58 native-script tests, 15 importer-adapter tests and 55 existing tests. Ruff passed. These do not exercise the licensed solver. |
+| Native execution | PHY-TX setup and both ports were verified. Calls returned 64 for path length and 61 for imported Dk=0 mask placeholders. The placeholders now have AIR Dk=1/Df=0 at unchanged zero thickness. Simulation `txa` on `runs/t0740a/p.siw` reached geometry preprocessing at 54%; no completed result or export is verified. |
 | Numerical results | No SIwave Touchstone, DCIR, eye, timing, AC rail or field result is claimed. The separate [72.15 Ω calculation](preliminary-keth-cross-section.json) is a hypothetical continuous-plane reference only. Actual KETH impedance is unknown because sampled routing crosses a GND-plane void. |
 
 The committed ODB++ input has SHA-256
@@ -36,36 +38,64 @@ uses **Tools → Scripting → Run Script** in SIwave 2026 R1. It needs neither 
 terminal nor an external Python environment. It is an IronPython script for the
 native application, separate from the CPython launcher described below.
 
-The script is intentionally bound to the exact saved inspection path above. It
-checks the active project name, directory, all layer thicknesses, all net
-connectivity states, and the 16 Ethernet endpoint pin/net bindings. It refuses to
-proceed if a required Ethernet net is missing, disjoint or unknown. If the source
-moves or changes, review and update its source constants and guards first.
+The script accepts only the two reviewed projects in the fixed remote `runs/`
+directory: the original corrected inspection project above, or
+`arc-compat-import-20261207-0659-c3f5.siw`. It checks identity, stackup,
+all-net connectivity and the reconciled `DUMMY` pin membership before setup.
+Moving or replacing either source requires review of the source guards.
 
-After inspection, it saves a new timestamped derivative in `runs/`, disables the
-imported passive circuit behavior only in that derivative, assigns reference
-materials, and creates **one shared network with eight balanced ports** covering
-the four physical Ethernet routing channels. It uses a 1–200 MHz exploratory
-sweep with 1 MHz steps. This is not four independent two-port solves and does not
-include the transformer, PHY, ESD, cable or STM32 IBIS behavior. Each port's
-negative conductor is its return; 100 Ω is the port normalization, not a measured
-trace impedance.
+The native entry point now defaults to `RUN_MODE = "phy_tx_only"`. This is a
+separate two-port experiment on the non-disjoint PHY transmit pair. It checks
+`ETH_TX_P` and `ETH_TX_N`, with balanced endpoints U9.21/U9.20 and U10.1/U10.3.
+The other three Ethernet channels remain `NOT_RUN`; selecting this mode neither
+repairs nor qualifies their disjoint flags.
+
+For the full shared eight-port experiment, explicitly set
+`RUN_MODE = "all_ethernet"` in a reviewed script copy. That mode retains the
+strict guard on all eight Ethernet conductors and currently stops on the known
+disjoint flags. It is not four independent two-port solves.
+
+After the selected mode's guards pass, the current script saves a uniquely named
+`runs/r<12hex>/p.siw` derivative, disables imported passive circuit behavior only in that derivative,
+assigns reference materials and creates either two or eight balanced ports.
+PHY-TX-only selects its two signal nets plus the reviewed power/ground nets;
+other signal coupling is not qualified. The full mode selects all physical named
+nets. `DUMMY` is excluded only after its unassigned membership is checked.
+The exploratory sweep is 1–200 MHz in 1 MHz steps. No transformer, PHY, ESD,
+cable or STM32 IBIS behavior is included. Each port's negative conductor is its
+return; 100 Ω is port normalization, not measured trace impedance.
+
+Endpoint identities are checked through unique wildcard and exact-part
+`ScrGetPinsOnNet` queries, using plain Python list outputs. Both queries use the
+same native API; they are not an independent part-level check.
+`ScrGetPinsOnPart` still returns failure in this installation. After port
+creation, the script also reads back each port's positive and negative net names
+and rejects mismatches. Pin-array outputs use lists, but terminal-net name
+outputs require `System.Text.StringBuilder`; the script now uses a separate
+factory for those outputs. The running manual PHY-TX derivative has both port
+terminal pairs verified as ETH_TX_P/N. The current short-path `txa` retry has
+reached geometry preprocessing after the path and placeholder-material fixes; no
+completed solve or export is verified.
 
 The reference dielectric values are 4.10 for 3313, 4.16 for 2116 and 4.41 for the
 0.55 mm core. All assigned dielectric loss tangents are zero. Outer copper voids
-use air, inner L2/L5 voids use 3313, and inner L3/L4 voids use 2116. Zero-thickness
-solder masks are omitted. These are recorded modelling assumptions for the
+use air, inner L2/L5 voids use 3313, and inner L3/L4 voids use 2116. The imported
+top/bottom mask dielectric placeholders retain zero thickness and are assigned
+AIR Dk=1/Df=0 so material validation does not encounter imported Dk=0. Native
+warnings say these zero-thickness layers are ignored; physical solder mask
+remains omitted. These are recorded modelling assumptions for the
 owner-approved preliminary extraction, not fabrication-qualified materials.
 [JLC reference table](https://jlcpcb.com/jp/help/article/user-guide-to-the-jlcpcb-impedance-calculator)
 · [JLC material selection](https://jlcpcb.com/certifications)
 · [Ansys native scripting](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/RunningaScript.htm).
 
 A run is marked `SOLVED_PRELIMINARY_REFERENCE_NETWORK` only after successful native
-solve/export calls and validation of a fresh, finite 200-point `.s8p` file. Read
+solve/export calls and validation of a fresh, finite 200-point `.s2p` or `.s8p`
+file matching the selected mode. Read
 `reference-summary.json` in the generated run folder for port order, assumptions,
 status and errors. Its `board_pass` remains `false`; untested analysis classes
-remain `NOT_RUN`. The script has now run in the native application, but it
-stopped before setup or solver launch. The observed run summary is at:
+remain `NOT_RUN`. The **initial full-mode run** stopped before setup or solver
+launch. Its historical summary is at:
 
 ```text
 C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-prelim-reference-20261207T0611473411353Z\reference-summary.json
@@ -107,6 +137,65 @@ Native endpoint-list binding was also corrected: these output parameters need
 plain Python lists rather than CLR `StrongBox` references in this installation.
 Direct native `ScrGetPinsOnNet` reads with lists were observed to work. This fixes
 API inspection, not the imported copper connectivity discrepancy.
+
+## Current PHY-TX material-corrected retry
+
+The later automatic run of revision `4f3915d` used
+`runs/arc-prelim-reference-20261207T0725223289746Z/`. It passed source, stackup,
+all-net, selected-net and endpoint guards, configured the selected nets,
+deactivated all 192 imported RLC elements and assigned/read back the reference
+materials. It created the first port, then stopped because the terminal-net API
+requires `System.Text.StringBuilder` rather than list outputs.
+
+The first port and a manually added second port were both verified through that
+API in the native console: positive = `ETH_TX_P`, negative = `ETH_TX_N`, return
+code = 0. The active port inventory was exactly two and active RLC was empty.
+A new manual derivative was saved, preserving the earlier automatic project:
+
+```text
+C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-prelim-reference-20261207T0725223289746Z\MANUAL_PHY_TX_REFERENCE.siw
+```
+
+The 1–200 MHz sweep in 1 MHz steps and 100 Ω port normalization were configured
+and saved. The original source hash was rechecked unchanged. A separate
+`manual-phy-tx-summary.json` was saved in the same run folder. The native
+`ScrRunSyzParameterSimulation` call returned native `Int16` code **64**. The
+File System Error dialog said the solver input path may exceed Windows' 260-
+character limit and recommended shorter project/output/simulation names. The
+old manual report was preserved with `FAILED_WINDOWS_PATH_LENGTH`. No solve or
+export completed.
+
+The already-prepared model was saved to a separate short-path project:
+
+```text
+C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\t0740a\p.siw
+```
+
+The short-path call used simulation `tx` and report `runs/t0740a/summary.json`.
+It returned code **61** because the imported top/bottom zero-thickness mask
+placeholders still had Dk=0. Native warnings explicitly say zero-thickness
+layers are ignored. On the manual derivative only, both placeholders were
+assigned the existing `ARC_PRELIM_REF_AIR_DF0` material, then their material names
+and thicknesses of 0 were verified. This validates placeholder material data;
+it does not add a physical solder-mask model.
+
+Simulation `txa` was then launched on the same short-path `p.siw`, with report
+`runs/t0740a/air-summary.json`. Geometry preprocessing progressed from 41% to
+54%, processing traces. **No returned code, completed solve or Touchstone export
+has yet been observed.** No licence checkout or electrical pass is claimed.
+The other three Ethernet cases remain `NOT_RUN`.
+
+The automatic script now includes the same zero-thickness AIR assignment and
+separate `StringBuilder` terminal-output handling. The correction is committed
+in [575f998](https://github.com/regular030/arc-docs/commit/575f998de6a160580f63d8197fa1e36836096cf6).
+
+To prevent the same launch failure, the current script uses unique short
+`r<12hex>` run directories, project `p.siw`, and simulation names `tx` or `eth`.
+Before creating or changing a model it checks the native result-prefix length
+plus a conservative 128-character generated-suffix budget against 259 usable
+legacy-path characters. It rejects an over-budget path and existing output
+folders. Historical long-path project and report names remain preserved as
+evidence; new automatic runs use the shorter naming scheme.
 
 ## Fresh importer compatibility comparison
 
@@ -152,7 +241,9 @@ The helper checks the exact source hash and refuses existing output/manifest
 paths. For another comparison, pass fresh `--output` and `--manifest` paths under
 `hardware/motherboard/simulation/input/`. Import only into a new SIwave project
 and compare geometry and connectivity before assigning models. An optional
-strict PHY-TX-only two-port case is being prepared; it has no result yet.
+strict PHY-TX-only two-port case is now the script default. A manual derivative
+has a `txa` retry in geometry preprocessing after return codes 64 and 61 were
+addressed; no completed result is verified.
 
 ## Hypothetical continuous-plane cross-section reference
 
@@ -587,9 +678,10 @@ The runner checks process return status and exports fresh numerical results:
 validation of numerical result files. `prepared` is not `solved`, and neither
 means the board passed an electrical requirement. Investigate failures in
 `solver.log`, `export.log` and `status.json`. The local machine has not exercised
-the CPython solver/reporting path. The native GUI inspection stopped before
-solver launch, so a completed licensed solve/export still needs to verify the
-installed build's behavior.
+the CPython solver/reporting path. The current native PHY-TX `txa` retry reached
+geometry preprocessing after the path and zero-thickness material fixes; a
+completed licensed solve/export still needs to verify the installed build's
+behavior.
 
 Source exports are not modified. Inputs, local configuration, imported projects,
 results and logs are ignored by Git until a deliberate reviewed release. No

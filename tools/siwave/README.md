@@ -5,8 +5,9 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 
 | File | Purpose |
 | --- | --- |
-| `siwave_gui_reference.py` | Native SIwave 2026 R1 app-only preliminary Ethernet extraction and all-net connectivity inspection |
+| `siwave_gui_reference.py` | Native all-net inspection; guarded PHY-TX two-port default or explicit full eight-port preliminary extraction |
 | `normalize_odb_for_ansys.py` | Create an isolated nonstandard Ansys copper-unit import comparison and member-hash manifest; never fabrication input |
+| `audit_ethernet_contacts.py` | Reproduce the eight-net source copper-contact audit; does not validate the translated SIwave model |
 | `estimate_keth_cross_section.py` | Hypothetical continuous-plane cross-section reference with mesh/domain checks; actual KETH impedance remains unknown |
 | `test_siwave_gui_reference.py` | Offline native-API fixtures and result-validation regression tests |
 | `run_arc_siwave.ps1` | Windows entry point for preflight, inspection, validation, solves and reports |
@@ -24,10 +25,14 @@ reporting script for that console.
 `siwave_gui_reference.py` is the deliberate exception: run it through **Tools →
 Scripting → Run Script** in SIwave 2026 R1. It uses the native IronPython API,
 without launching processes, a terminal, installers or an external SDK. Its
-source path and stackup guards target the corrected 7 December inspection
-project; review them before using another project. It works on an isolated
-saved derivative and records all-net connectivity plus a preliminary shared
-eight-port Ethernet copper network. See the motherboard instructions for the
+source path and stackup guards accept only the original corrected inspection
+project or the reviewed fresh compatibility import. Review the guards before
+using another project. It inspects all nets and works on an isolated saved
+derivative. `RUN_MODE = "phy_tx_only"` is the native entry-point default: two
+balanced ports on ETH_TX_P/N, with selected-net disjointness, `DUMMY` membership,
+endpoint identity and port-terminal readback checks. Other Ethernet cases remain
+`NOT_RUN`. Explicit `RUN_MODE = "all_ethernet"` requests the shared eight-port
+network and retains its strict eight-conductor guard. See the motherboard instructions for the
 lossless reference assumptions, output checks and current result. Revision
 `7347776` ran in native SIwave and inspected 209 entries, then failed the
 Ethernet connectivity guard before Save As, material assignment, ports or a
@@ -39,7 +44,12 @@ saved to a separate `.siw`/`.anf` copy, preserving the corrected source. The fou
 Ethernet disjoint flags still need import reconciliation and do not by themselves
 prove physical PCB opens. Native endpoint-output binding now uses plain Python
 lists, which were observed to work; CLR `StrongBox` output references were not
-compatible with these native calls in this installation.
+compatible with these native calls in this installation. `ScrGetPinsOnPart`
+still fails, so endpoint confirmation uses wildcard and exact-part queries
+through the same `ScrGetPinsOnNet` API rather than claiming an independent
+part-level check. Created port terminal nets are read back separately using
+`System.Text.StringBuilder`, unlike pin-array outputs, which use Python lists.
+The script has separate output factories for these API argument types.
 
 `estimate_keth_cross_section.py` is a separate local Python calculation. Its
 [JSON result](../../hardware/motherboard/simulation/preliminary-keth-cross-section.json)
@@ -68,8 +78,31 @@ thicknesses before any GUI resizing, but all eight Ethernet flags were unchanged
 The fresh inventory retained 209 entries, 98 disjoint and 111 not disjoint,
 including one `DUMMY` unassigned group. The manifest records creation-time state;
 the later import outcome belongs to the separate native inspection record.
-No electrical solve followed. An optional strict PHY-TX two-port case remains
-in preparation with no result yet.
+No electrical solve was run during that import comparison. Later revision
+`4f3915d` passed the PHY-TX setup guards, disabled all 192 imported RLC elements
+and verified assigned materials, then failed a terminal-output binding call.
+Both ports were subsequently verified with `StringBuilder` outputs in a new
+manual derivative, with exactly two active ports and no active RLC. The sweep
+was saved. That solver call returned native `Int16` code 64 with a File System
+Error warning about Windows' 260-character path limit. The old report is
+preserved as `FAILED_WINDOWS_PATH_LENGTH`. The short-path `tx` call from
+`runs/t0740a/p.siw` then returned 61: its zero-thickness mask dielectric
+placeholders still had imported Dk=0. Both placeholders were assigned existing
+AIR Dk=1/Df=0 and verified at unchanged zero thickness. Native warnings say those
+layers are ignored; physical solder mask is still omitted.
+
+The current `txa` call on the same short-path project uses
+`runs/t0740a/air-summary.json`. Geometry preprocessing advanced 41%→54%,
+processing traces; no returned code, completed solve, licence checkout or
+Touchstone export is verified. The other three Ethernet cases remain `NOT_RUN`.
+The script's placeholder-only AIR correction is committed in
+[575f998](https://github.com/regular030/arc-docs/commit/575f998de6a160580f63d8197fa1e36836096cf6).
+
+The current script uses short unique `runs/r<12hex>/p.siw` paths and simulation
+names `tx`/`eth`. Before model mutation it checks the result-prefix length plus a
+128-character generated-suffix allowance against 259 usable legacy-path
+characters, and rejects existing output folders. Historical long-path results
+are preserved; new automatic runs use the short names.
 
 The every-net coverage CSV and 144-pin STM32 IBIS mapping are preparation
 artifacts, not simulation results. Drivers, loads and firmware behavior are not
