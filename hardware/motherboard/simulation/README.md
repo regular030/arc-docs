@@ -156,11 +156,17 @@ The unedited example intentionally fails validation. Do not set confirmation
 flags just to get past the input checks. Stackup changes are applied to simulation
 copies only, using distinct per-layer materials, then read back and checked.
 
-The saved nominal thickness sequence matches the published JLC06161H-3313
-option to the precision recorded in EasyEDA. Use this as a candidate when
-checking the fabrication order. The selected stackup code and revision, material
-Dk/Df with their frequency basis, copper conductivity and copper-void fill still
-need supporting fabrication data. [JLCPCB stackup table](https://jlcpcb.com/impedance)
+The saved nominal thickness sequence matches JLC06161H-3313 to the precision
+recorded in EasyEDA. Its center 2116 prepreg is 0.1088 mm. JLCPCB's six-layer
+“No requirement” option shows 0.1164 mm for that layer. Use the fabrication
+order or drawing to identify the option and revision. [JLCPCB stackup table](https://jlcpcb.com/impedance)
+
+JLCPCB's 4–8-layer impedance calculator uses reference Dk of 4.10 for 3313
+prepreg at 57% resin, 4.16 for 2116 at 54%, and 4.41 for 0.55 mm NP-155F core.
+The table does not specify a frequency or Df. These are reference values for
+planning. Confirm the production Dk/Df and their frequency basis, copper
+conductivity, and copper-void fill before completing the solver configuration.
+[JLCPCB calculator material table](https://jlcpcb.com/jp/help/article/user-guide-to-the-jlcpcb-impedance-calculator)
 
 ## Included cases
 
@@ -246,6 +252,30 @@ Source exports are not modified. Inputs, local configuration, imported projects,
 results and logs are ignored by Git until a deliberate reviewed release. No
 automatic pull request, club-main update, license configuration or fabrication
 approval is performed by these commands.
+
+## Signal integrity, power integrity and field deliverables
+
+| Analysis | Run and numerical checks | Images to capture |
+| --- | --- | --- |
+| Ethernet signal integrity | Run all four balanced routing cases. Check each Touchstone export and sweep grid. | Export or capture S11/S22 and S21/S12 versus frequency for each case. Include axis units, case name and reference impedance. |
+| DC power integrity | Run the 12 V copper-drop case with the traceable DC1 current. Record the voltages across the source and load terminals, their difference and any current-density hotspots by layer. | Capture voltage and current-density maps of the +12 V and return paths with the load current, layer, units and color bar visible. |
+| AC power integrity | At DC1, model the source impedance and fitted decoupling with documented component data. Extract power-to-return driving-point impedance over a range based on the regulator and load transients. Report resonances and compare to a target only if the rail has an approved ripple allowance and transient-current budget. | Capture impedance magnitude versus frequency in ohms and mark the resonances. Include the approved target when available. |
+| Near-field E and H | Use a separate SIwave Near Field solve. Record the driven ports or source spectrum, amplitudes, terminations, frequency points, and observation-surface offsets. Label a normalized port drive as such. For operating-field claims use a traceable source spectrum. | In the Near Field results, capture separate top and bottom magnitude views of E and H at the same selected frequencies and observation offsets. Keep frequency, orientation, quantity, units and color scale visible. |
+
+Use frequencies tied to the driven spectrum or identified peaks. For repeated
+views of the same field quantity, use the same color range where practical. Save
+PNG captures and the source exports in the ignored case run folders. Retain raw
+near-field data when the installed solver can export it. The compact report
+should identify the solver version, case, model and source assumptions, plot
+filenames and numerical findings. Keep any electrical acceptance decision tied to
+an explicit requirement and test scope.
+
+The existing Python runner automates the Ethernet routing and DCIR cases. Set
+up the AC power and near-field cases in the licensed SIwave desktop using copies
+of the imported layout. The status table above applies to these additional cases
+as well. [Ansys SYZ results](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingSYZParameterResultsinSIwave.htm)
+· [Ansys DCIR maps](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingDCSolutionResultsinSIwave.htm)
+· [Ansys near-field results](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingNearFieldResultsinSIwave.htm)
 
 ## Implementation references
 
