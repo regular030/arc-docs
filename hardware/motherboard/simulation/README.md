@@ -3,8 +3,10 @@
 Use the **university Windows desktop with full SIwave 2026 R1** for the current
 GUI workflow. The local Electronics Student installation does not include the
 SIwave solver. The routed ODB++ board has been imported and its copper thicknesses
-corrected in a saved SIwave inspection copy. **No electromagnetic solve or
-board-level electrical pass has been verified yet.**
+corrected in a saved SIwave inspection copy. The native script then inspected
+all 209 imported entries and stopped at its Ethernet connectivity guard.
+**No SIwave electromagnetic solve or board-level electrical pass has been
+verified.**
 
 ## Current desktop status, 7 December 2026
 
@@ -15,10 +17,11 @@ board-level electrical pass has been verified yet.**
 | Saved inspection project | `C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-gui-import-2026-12-07-0029.siw` was saved after the copper correction. |
 | Stackup correction | The translator treated copper numbers in micrometres as millimetres. All six copper thicknesses were corrected; the physical total changed from 132.1667918 mm to 1.538351 mm, matching the saved source. |
 | Material scope | Owner confirmed JLC06161H-3313 and approved preliminary use of JLC's reference Dk with dielectric loss omitted. This does not establish the actual laminate or signal attenuation. |
-| Full net coverage | [Coverage CSV](net-labels/all-net-simulation-coverage.csv) lists 208 physical named nets plus the ODB++ `$NONE$` sentinel, which is not an electrical net. All analysis rows are `NOT_RUN`. |
+| Full net coverage | Native inspection ran for all 209 imported entries. The [coverage CSV](net-labels/all-net-simulation-coverage.csv) lists 208 physical named nets plus the ODB++ `$NONE$` sentinel. Electrical analysis rows remain `NOT_RUN`; raw native JSON has not been retrieved for a full count breakdown. |
 | STM32 | The official ST model for `stm32h723_730_733_lqfp144` and its 144-pin U1 mapping are saved under [models](models/stm32h723-lqfp144/). No IBIS drivers have been configured or simulated. |
 | Offline tests | All 90 Python unit tests passed locally, including 35 tests for the native GUI script. These use fixtures and do not exercise the licensed solver. |
-| Numerical results | None verified. No Touchstone, DCIR, eye, timing, AC rail or field result is currently claimed. |
+| Native execution | Script revision `7347776` ran through Tools → Scripting → Run Script, then failed the Ethernet connectivity guard before Save As, material assignment, port creation or solver launch. Four of eight directly checked Ethernet nets returned SIwave's disjoint flag; import reconciliation remains open. |
+| Numerical results | No SIwave Touchstone, DCIR, eye, timing, AC rail or field result is claimed. A separate [local cross-section estimate](preliminary-keth-cross-section.json) gives 72.15 Ω under the assumptions below; it is not a SIwave solve or fabrication acceptance. |
 
 The committed ODB++ input has SHA-256
 `bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd`.
@@ -61,7 +64,41 @@ A run is marked `SOLVED_PRELIMINARY_REFERENCE_NETWORK` only after successful nat
 solve/export calls and validation of a fresh, finite 200-point `.s8p` file. Read
 `reference-summary.json` in the generated run folder for port order, assumptions,
 status and errors. Its `board_pass` remains `false`; untested analysis classes
-remain `NOT_RUN`. Native runtime behavior still requires the first licensed run.
+remain `NOT_RUN`. The script has now run in the native application, but it
+stopped before setup or solver launch. The observed run summary is at:
+
+```text
+C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-prelim-reference-20261207T0611473411353Z\reference-summary.json
+```
+
+The 28 KB summary was observed in the remote GUI; it has not been retrieved for
+local review. Direct native API reads returned disjoint flags for `ETH_RX_N`,
+`KETH_TX_N`, `KETH_RX_P` and `KETH_RX_N`; the other four Ethernet conductors
+returned zero. A flag of one means disjoint in SIwave. A separate ODB++ endpoint
+and drill graph did not reproduce those splits. This is an unresolved import or
+connectivity interpretation issue, not proof of physical opens. Reconcile the
+flagged geometry in native SIwave before rerunning a solve; do not bypass the
+connectivity guard.
+Browser work was stopped by the user; no further remote changes were made.
+
+## Local KETH cross-section estimate
+
+A separate [Python estimator](../../../tools/siwave/estimate_keth_cross_section.py)
+produced [preliminary-keth-cross-section.json](preliminary-keth-cross-section.json)
+with status `PRELIM_ESTIMATE_NOT_SIWAVE`. It estimates **72.15 Ω differential**
+for a uniform top-layer segment using the exported 0.254 mm width, 0.1524 mm edge
+gap, 0.0993902 mm substrate height, 0.0350012 mm copper and reference Dk 4.1.
+It assumes a continuous ideal L2 ground plane, omits solder mask and losses, and
+does not validate that return plane beneath the actual routed pair.
+
+The last mesh refinement changed the result by 0.07308%; doubling the truncated
+domain changed it by 0.005232%. These are numerical sensitivity checks, not
+estimates of laminate, manufacturing or model uncertainty. The model omits
+meanders, fanouts, pads, vias, nearby copper, ESD, magnetics, connectors and cable.
+It does not apply to the inner-layer ETH routing, predict link operation or
+establish fabrication acceptance. The result is a reason to reconcile geometry
+and impedance with the fabricator, not an instruction to replace routing with a
+new unreviewed width or gap.
 
 ## Every-net and STM32 model coverage
 
@@ -470,8 +507,9 @@ The runner checks process return status and exports fresh numerical results:
 validation of numerical result files. `prepared` is not `solved`, and neither
 means the board passed an electrical requirement. Investigate failures in
 `solver.log`, `export.log` and `status.json`. The local machine has not exercised
-the native solver/reporting runtime; the first licensed desktop run still needs
-to verify the installed build's behavior.
+the CPython solver/reporting path. The native GUI inspection stopped before
+solver launch, so a completed licensed solve/export still needs to verify the
+installed build's behavior.
 
 Source exports are not modified. Inputs, local configuration, imported projects,
 results and logs are ignored by Git until a deliberate reviewed release. No

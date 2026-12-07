@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "STOPPED_AT_NATIVE_CONNECTIVITY_GUARD",
+  "recorded_on": "2026-12-07",
+  "recording_method": "GUI transcription of actual native SIwave output; not a copy of the raw run report",
+  "application": "SIwave 2026.1.0",
+  "script_commit": "7347776103c1ef43cf8ae62de01c8bf8b3ed9a18",
+  "source_odb_sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
+  "remote_raw_report": "C:/Users/kunshpreetbaweja/arc/arc-docs/hardware/motherboard/simulation/runs/arc-prelim-reference-20261207T0611473411353Z/reference-summary.json",
+  "raw_report_observed_in_explorer": true,
+  "raw_report_retrieved_locally": false,
+  "error": "Critical Ethernet net is missing, disjoint or unknown",
+  "all_net_inspection": "Executed before the guard; full per-net records remain in the remote raw report",
+  "all_net_state_counts": null,
+  "native_method": "ScrNetIsDisjoint",
+  "native_return_definition": {"0": "NOT_DISJOINT", "1": "DISJOINT"},
+  "observed_ethernet_states": [
+    {"net": "ETH_TX_P", "native_integer": 0},
+    {"net": "ETH_TX_N", "native_integer": 0},
+    {"net": "ETH_RX_P", "native_integer": 0},
+    {"net": "ETH_RX_N", "native_integer": 1},
+    {"net": "KETH_TX_P", "native_integer": 0},
+    {"net": "KETH_TX_N", "native_integer": 1},
+    {"net": "KETH_RX_P", "native_integer": 1},
+    {"net": "KETH_RX_N", "native_integer": 1}
+  ],
+  "model_mutations_reached": false,
+  "solver_ran": false,
+  "touchstone_produced": false,
+  "ibis_simulated": false,
+  "board_pass": false,
+  "next_action": "Reconcile the native disjoint flags with source ODB geometry and native pad/via/trace representation before requesting the extraction",
+  "limitations": [
+    "Independent ODB geometry checks did not reproduce physical opens; these native flags are not a confirmed PCB defect diagnosis.",
+    "No automatic geometry healing, net bridging or routing modification was performed.",
+    "The 72.15 ohm result in the separate report is a local idealized cross-section estimate, not a native SIwave result.",
+    "The remote interaction ended after Computer Use reported a physical Escape stop."
+  ]
+}

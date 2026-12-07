@@ -9,14 +9,12 @@ import unittest
 
 import siwave_gui_reference as gui
 
-
 STAMP = "20261207T1200001234567Z"
 
 
 def touchstone():
     return "# MHz S RI R 100\n" + "\n".join(
-        str(frequency) + " " + " ".join(["0"] * 128)
-        for frequency in range(1, 201)
+        str(frequency) + " " + " ".join(["0"] * 128) for frequency in range(1, 201)
     )
 
 
@@ -62,7 +60,9 @@ class NativeDoc:
             for component, positive, negative in ends:
                 self.pins[(component, positive)] = prefix + "_P"
                 self.pins[(component, negative)] = prefix + "_N"
-        self.net_states = {net: False for net in gui.CRITICAL_NETS | set(gui.POWER_GROUND_NETS) | {"$NONE$"}}
+        self.net_states = {
+            net: False for net in gui.CRITICAL_NETS | set(gui.POWER_GROUND_NETS) | {"$NONE$"}
+        }
         self.power_ground_nets = []
         self.selected_nets = set()
         self.solver_options = {}
@@ -130,7 +130,11 @@ class NativeDoc:
         return True
 
     def ScrGetActiveComponentList(self, category):
-        return list(self.active_rlc) if category == "RLC" else self.active_excitations.get(category, [])
+        return (
+            list(self.active_rlc)
+            if category == "RLC"
+            else self.active_excitations.get(category, [])
+        )
 
     def ScrSetPowerGroundNets(self, names, append):
         assert append is False
@@ -208,8 +212,26 @@ class NativeDoc:
         self.fills[layer] = material
         return self.mutation("fill_material")
 
-    def ScrPlaceCircuitElement(self, name, part, kind, ptype, ppart, pref, ppin,
-                               ntype, npart, nref, npin, cap, ind, res, z, mag, phase):
+    def ScrPlaceCircuitElement(
+        self,
+        name,
+        part,
+        kind,
+        ptype,
+        ppart,
+        pref,
+        ppin,
+        ntype,
+        npart,
+        nref,
+        npin,
+        cap,
+        ind,
+        res,
+        z,
+        mag,
+        phase,
+    ):
         assert kind == 3 and ptype == ntype == 0 and z == 100.0
         assert ppart == "actual-part-" + pref and npart == "actual-part-" + nref
         assert self.pins[(pref, ppin)].endswith("_P")
@@ -275,9 +297,15 @@ class ReferenceWorkflowTests(unittest.TestCase):
         self.assertEqual(len(summary["ports"]), 8)
         self.assertEqual(summary["numerical_export"]["frequency_points"], 200)
         self.assertEqual(len(summary["case_mapping"]), 4)
-        self.assertTrue(all(item["status"] == "PART_OF_SHARED_8PORT_NETWORK"
-                            for item in summary["case_mapping"]))
-        self.assertTrue(all(value == "NOT_RUN" for value in summary["other_analysis_classes"].values()))
+        self.assertTrue(
+            all(
+                item["status"] == "PART_OF_SHARED_8PORT_NETWORK"
+                for item in summary["case_mapping"]
+            )
+        )
+        self.assertTrue(
+            all(value == "NOT_RUN" for value in summary["other_analysis_classes"].values())
+        )
         self.assertEqual(original, self.fs.digest(gui.SOURCE_FILE))
         self.assertNotEqual(self.doc.directory, gui.SOURCE_DIR)
 
@@ -431,22 +459,37 @@ class ReferenceWorkflowTests(unittest.TestCase):
         self.doc.active_rlc = ["R1"]
         summary = self.execute()
         self.assertEqual(summary["deactivated_imported_rlc"], ["R1"])
-        self.assertLess(self.doc.mutations.index("save_as"), self.doc.mutations.index("deactivate"))
+        self.assertLess(
+            self.doc.mutations.index("save_as"), self.doc.mutations.index("deactivate")
+        )
 
     def test_power_ground_and_solver_options_pinned_only_in_derivative(self):
         summary = self.execute()
         configuration = summary["solver_configuration"]
-        self.assertEqual(set(configuration["power_ground_nets_readback"]), set(gui.POWER_GROUND_NETS))
+        self.assertEqual(
+            set(configuration["power_ground_nets_readback"]), set(gui.POWER_GROUND_NETS)
+        )
         self.assertEqual(self.doc.selected_nets, set(self.doc.net_states) - {"$NONE$"})
-        self.assertEqual(self.doc.solver_options, {
-            "ScrEnableTraceCoupling": True, "ScrEnableCoPlaneCoupling": True,
-            "ScrEnableSplitPlaneCoupling": True, "ScrEnableCavityFieldCoupling": True,
-            "ScrSIwaveEnableReturnCurrentDistribution": True,
-            "ScrSetSyzInterpSweep": False, "ScrSIwaveSyzComputeExactDcPoint": False,
-            "ScrSIwaveSyzEnforceCausality": False, "ScrSIwaveSyzEnforcePassivity": True,
-        })
-        self.assertLess(self.doc.mutations.index("save_as"), self.doc.mutations.index("power_ground"))
-        self.assertLess(self.doc.mutations.index("ScrSetSyzInterpSweep"), self.doc.mutations.index("solve"))
+        self.assertEqual(
+            self.doc.solver_options,
+            {
+                "ScrEnableTraceCoupling": True,
+                "ScrEnableCoPlaneCoupling": True,
+                "ScrEnableSplitPlaneCoupling": True,
+                "ScrEnableCavityFieldCoupling": True,
+                "ScrSIwaveEnableReturnCurrentDistribution": True,
+                "ScrSetSyzInterpSweep": False,
+                "ScrSIwaveSyzComputeExactDcPoint": False,
+                "ScrSIwaveSyzEnforceCausality": False,
+                "ScrSIwaveSyzEnforcePassivity": True,
+            },
+        )
+        self.assertLess(
+            self.doc.mutations.index("save_as"), self.doc.mutations.index("power_ground")
+        )
+        self.assertLess(
+            self.doc.mutations.index("ScrSetSyzInterpSweep"), self.doc.mutations.index("solve")
+        )
 
     def test_missing_reviewed_power_net_blocks_before_mutation(self):
         del self.doc.net_states["BOARD_PWR_RAW"]

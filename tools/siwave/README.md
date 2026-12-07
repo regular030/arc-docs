@@ -6,6 +6,7 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 | File | Purpose |
 | --- | --- |
 | `siwave_gui_reference.py` | Native SIwave 2026 R1 app-only preliminary Ethernet extraction and all-net connectivity inspection |
+| `estimate_keth_cross_section.py` | Local preliminary quasi-TEM KETH cross-section estimate with mesh/domain checks; not a SIwave solve |
 | `test_siwave_gui_reference.py` | Offline native-API fixtures and result-validation regression tests |
 | `run_arc_siwave.ps1` | Windows entry point for preflight, inspection, validation, solves and reports |
 | `run_arc_siwave.py` | Launcher orchestration, inventory comparison and Ethernet plots |
@@ -26,7 +27,18 @@ source path and stackup guards target the corrected 7 December inspection
 project; review them before using another project. It works on an isolated
 saved derivative and records all-net connectivity plus a preliminary shared
 eight-port Ethernet copper network. See the motherboard instructions for the
-lossless reference assumptions, output checks and current unsolved status.
+lossless reference assumptions, output checks and current result. Revision
+`7347776` ran in native SIwave and inspected 209 entries, then failed the
+Ethernet connectivity guard before Save As, material assignment, ports or a
+solver run. The four directly observed disjoint flags need native import
+reconciliation; they do not by themselves prove PCB opens.
+
+`estimate_keth_cross_section.py` is a separate local Python calculation. Its
+[JSON result](../../hardware/motherboard/simulation/preliminary-keth-cross-section.json)
+is explicitly `PRELIM_ESTIMATE_NOT_SIWAVE`: 72.15 Ω for the exported uniform
+0.254 mm / 0.1524 mm top-layer geometry with an assumed continuous L2 ground
+plane and reference Dk 4.1. It omits solder mask and losses and does not assess
+fabrication acceptance or replace a routed-board solve.
 
 The every-net coverage CSV and 144-pin STM32 IBIS mapping are preparation
 artifacts, not simulation results. Drivers, loads and firmware behavior are not

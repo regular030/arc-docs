@@ -1,8 +1,10 @@
 # ARC motherboard SIwave verification
 
-Status recorded on **7 December 2026**. No electromagnetic solve, numerical
-result or whole-board electrical pass has been verified. This record separates
-the completed import and offline checks from the analyses that remain unrun.
+Status recorded on **7 December 2026**. The native SIwave script inspected the
+imported board, then stopped at its Ethernet connectivity guard before solver
+launch. No SIwave electromagnetic solve or whole-board electrical pass has been
+verified. A separate local cross-section estimate is reported below with its
+scope and assumptions.
 
 ## Routed import and stackup correction
 
@@ -29,16 +31,19 @@ C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-
 
 The export and source design store zero dielectric Dk/Df, so an unmodified import
 is not a usable electromagnetic material model. The owner approved preliminary
-JLC reference Dk values with dielectric loss omitted. The native script records
-those assumptions on a new derivative. This approval does not establish actual
-laminate loss, finished-board impedance or real signal attenuation.
+JLC reference Dk values with dielectric loss omitted. The native script is designed
+to record those assumptions on a new derivative; the actual run stopped before
+this step. This approval does not establish actual laminate loss, finished-board
+impedance or real signal attenuation.
 
 ## Saved-board and model checks
 
 The ODB++ coverage contains 208 physical named nets and the `$NONE$` unconnected
 sentinel. The [coverage CSV](net-labels/all-net-simulation-coverage.csv) keeps all
 209 entries visible with their pin identities, analysis classes and missing
-inputs. Every analysis row is `NOT_RUN`.
+inputs. Native inspection ran over all 209 entries. The raw summary has not been
+retrieved, so no full disjoint/connected/unknown count is claimed here. Electrical
+analysis rows remain `NOT_RUN`.
 
 All 16 Ethernet endpoint pin/net bindings match the ODB++ export. The saved
 optional DCIR source and DC1 load terminal assignments match the native pin
@@ -64,20 +69,75 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 
 | Analysis | Current status and remaining inputs |
 | --- | --- |
-| All-net native connectivity | Script prepared; runtime inspection not yet verified. Disjointness is not full DRC, clearance, shorts or timing sign-off. |
-| Ethernet routing | Native script prepared for one shared eight-balanced-port copper network, 1–200 MHz in 1 MHz steps. No solve/export verified. It omits transformer, PHY, ESD, cable and IBIS behavior. |
+| All-net native connectivity | Native inspection ran for all 209 entries. Raw summary awaits retrieval; no aggregate connectivity counts claimed. Disjointness is not full DRC, clearance, shorts or timing sign-off. |
+| Ethernet routing | Native execution stopped at the connectivity guard before Save As, materials, ports or solver launch. The intended shared eight-port extraction remains unrun; no Touchstone was produced. |
 | STM32 signal integrity | Official model and all pin mappings prepared; waveform cases remain `NOT_RUN` pending the I/O configuration and endpoint models. |
 | Whole-board DCIR, including Jetson | `NOT_RUN`; actual source/load currents and reviewed passive paths are required. No invented Jetson load is used. |
 | AC rail impedance | `NOT_RUN`; source impedance, fitted decoupling models, excitations and a reviewed sweep are required. |
 | Top/bottom E and H | `NOT_RUN`; driven spectra, terminations, frequencies and observation planes are required. |
 | Power switching and functional safety | `NOT_RUN`; circuit/firmware models and separate verification are required. Routing extraction cannot validate these functions. |
 
-The native script saves a timestamped derivative, checks the 16 endpoint
-bindings and relevant net connectivity, assigns the approved reference material
-model, disables imported passive behavior only in the derivative, and requests a
-native SYZ solve. It accepts success only after a fresh, finite 200-point `.s8p`
-export is validated. A completed extraction would remain a preliminary routing
-result; `board_pass` is always false and unrun classes remain `NOT_RUN`.
+## Native execution and unresolved connectivity
+
+Script revision `7347776` ran inside SIwave 2026 R1 through **Tools → Scripting →
+Run Script**. Its guard reported: `Critical Ethernet net is missing, disjoint or
+unknown`. The failure occurred before Save As, material assignment, port creation
+or solver launch. A solver licence checkout and native SYZ results remain
+unverified. The original corrected inspection project was preserved.
+
+A 28 KB `reference-summary.json` was observed in the remote GUI at:
+
+```text
+C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-prelim-reference-20261207T0611473411353Z\reference-summary.json
+```
+
+The raw JSON has not been retrieved. A separate
+[GUI transcription](native-inspection-2026-12-07.json) records the observed native
+error and direct API reads below; it is not the raw report.
+
+| Net | `ScrNetIsDisjoint` flag |
+| --- | --- |
+| `ETH_TX_P` | 0 |
+| `ETH_TX_N` | 0 |
+| `ETH_RX_P` | 0 |
+| `ETH_RX_N` | 1 |
+| `KETH_TX_P` | 0 |
+| `KETH_TX_N` | 1 |
+| `KETH_RX_P` | 1 |
+| `KETH_RX_N` | 1 |
+
+Flag 1 means disjoint in SIwave. A separate ODB++ endpoint and drill graph did not
+reproduce these splits. This discrepancy requires native import reconciliation;
+it is not proof that the source PCB contains physical opens. Do not suppress the
+guard, bridge nets or claim a routed solve while the discrepancy is unresolved.
+The user stopped browser work; no further remote GUI work was performed.
+
+## Separate local cross-section estimate
+
+[`estimate_keth_cross_section.py`](../../../tools/siwave/estimate_keth_cross_section.py)
+produced [preliminary-keth-cross-section.json](preliminary-keth-cross-section.json)
+with status **`PRELIM_ESTIMATE_NOT_SIWAVE`**. The uniform top-layer odd-mode model
+estimates **72.15 Ω differential** from the exported geometry:
+
+| Input | Value |
+| --- | --- |
+| Trace width | 0.254 mm |
+| Edge-to-edge gap | 0.1524 mm |
+| Substrate height | 0.0993902 mm |
+| Copper thickness | 0.0350012 mm |
+| Reference dielectric constant | 4.1 |
+| Return plane | Assumed continuous ideal L2 ground |
+| Solder mask and losses | Omitted |
+
+The expanded-domain result is 72.14923055466147 Ω. The last mesh refinement changed
+impedance by 0.07308%; domain expansion changed it by 0.005232%. These quantify
+numerical sensitivity, not model or manufacturing accuracy. Analytic parallel-
+plate checks passed. The actual routed return plane has not been proven
+continuous by this model. It omits solder mask, etch shape/tolerance, nearby
+copper, meanders, pads, vias, ESD, magnetics, connectors, cable and frequency
+dispersion. It does not apply to the inner-layer ETH routing. Fabrication
+acceptance is `NOT_ASSESSED`; this calculation cannot determine link operation,
+eye margin or board acceptance.
 
 ## Offline validation and next evidence
 
@@ -85,10 +145,16 @@ All **90 offline Python unit tests passed** locally, including 35 tests of the
 native script's guards and export validation. Fixtures do not validate the
 Ansys runtime or replace a licensed solve.
 
-Run [`siwave_gui_reference.py`](../../../tools/siwave/siwave_gui_reference.py)
-through SIwave **Tools → Scripting → Run Script** with the corrected inspection
-project open. Its source path is fixed to the file above. Review the actual
-`reference-summary.json`, native messages, port order and fresh Touchstone output
-before updating any result status. Retain raw projects, logs, exports and plots
-in the ignored `runs/` directory; commit only a concise evidence-backed report.
-The CPython launcher remains an alternative when process startup is available.
+The independent cross-section tool also passed its uniform and layered analytic
+plate checks. The native script, its tests and the cross-section tool pass the
+repository's Ruff checks. The firmware board description remains a peripheral
+configuration skeleton, so it cannot yet supply the pin directions, slew rates
+and external loads needed for representative STM32 waveform cases.
+
+Retrieve and review the raw native summary, then reconcile the four flagged nets
+against SIwave's imported pads, copper, vias and geometry. Keep the source and
+corrected inspection project unchanged. Only rerun the extraction after the
+connectivity discrepancy is resolved; the current guard must remain enabled.
+Keep raw projects, logs, numerical exports and plots under ignored `runs/` paths.
+Update result status only from actual fresh output and its observed setup. The
+CPython launcher remains an alternative when process startup is available.

@@ -1,0 +1,5321 @@
+{
+  "status": "PRELIM_ESTIMATE_NOT_SIWAVE",
+  "native_siwave_solver_ran": false,
+  "source_script_sha256": "4bee829ca58576c8b68a67635a946e7c8eb8da0d738c51dd9b99bf1e9158d1bd",
+  "scope": "Local uniform top-layer KETH cross-section only; not a routed-board signoff",
+  "method": "2D nonuniform conservative finite volume; odd-mode symmetry; matrix-free preconditioned CG; air-reference quasi-TEM capacitance relation",
+  "formula": "Zdiff=1/(c0*sqrt(Cdiff_dielectric*Cdiff_air)); Ldiff=1/(c0^2*Cdiff_air)",
+  "method_sources": [
+    "https://www.gb.nrao.edu/electronics/edir/edir168.pdf",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Q3DExtractor/Content/Q3D/CapacitanceMatrices.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v251/en/Subsystems/Q3DExtractor/Content/Q3D/FormulationoftheCapacitanceConductanceSolution.htm"
+  ],
+  "dielectric_source": "User-confirmed JLC06161H-3313; Dk4.1 published reference, not measured lot data",
+  "inputs": {
+    "width_mm": 0.254,
+    "edge_gap_mm": 0.15239999999999077,
+    "substrate_height_mm": 0.0993902,
+    "copper_thickness_mm": 0.035001199999999996,
+    "dielectric_constant": 4.1,
+    "soldermask": "OMITTED_UNKNOWN",
+    "reference": "ASSUMED continuous ideal L2 ground plane"
+  },
+  "geometry": {
+    "source": "hardware/motherboard/simulation/input/odb++_pcb_2026-12-06.tgz",
+    "sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
+    "coordinate_units": "mm",
+    "nets": {
+      "ETH_RX_P": {
+        "centreline_length_mm": 29.91949308418708,
+        "physical_via_subnets": 2,
+        "width_families": [
+          {
+            "layer": "top_layer",
+            "width_mm": 0.254,
+            "segments": 15,
+            "length_mm": 17.094496283498312
+          },
+          {
+            "layer": "inner_layer2",
+            "width_mm": 0.254,
+            "segments": 11,
+            "length_mm": 12.82499680068877
+          }
+        ],
+        "segments": [
+          {
+            "layer": "top_layer",
+            "feature_id": 2665,
+            "a_mm": [
+              16.51,
+              -179.947062
+            ],
+            "b_mm": [
+              16.51,
+              -178.435
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.512061999999986
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2679,
+            "a_mm": [
+              14.8385403,
+              -173.38000122
+            ],
+            "b_mm": [
+              14.37600122,
+              -173.8425403
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.654129040063574
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2680,
+            "a_mm": [
+              14.37600122,
+              -173.8425403
+            ],
+            "b_mm": [
+              14.37600122,
+              -173.84723168
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.004691379999997025
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2681,
+            "a_mm": [
+              14.37600122,
+              -173.84723168
+            ],
+            "b_mm": [
+              13.8268329,
+              -174.3964
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.7766412861696524
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2682,
+            "a_mm": [
+              16.4667946,
+              -172.7079096
+            ],
+            "b_mm": [
+              16.00854304,
+              -172.7079096
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.4582515600000008
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2683,
+            "a_mm": [
+              16.00854304,
+              -172.7079096
+            ],
+            "b_mm": [
+              15.33645142,
+              -173.38000122
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.9504810841613067
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2684,
+            "a_mm": [
+              15.33645142,
+              -173.38000122
+            ],
+            "b_mm": [
+              14.8385403,
+              -173.38000122
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.4979111199999995
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2685,
+            "a_mm": [
+              13.8268329,
+              -174.3964
+            ],
+            "b_mm": [
+              10.49966404,
+              -174.3964
+            ],
+            "width_mm": 0.254,
+            "length_mm": 3.3271688599999987
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2710,
+            "a_mm": [
+              9.525,
+              -171.00933286
+            ],
+            "b_mm": [
+              10.16129286,
+              -170.37304
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.8998539922531628
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2711,
+            "a_mm": [
+              10.16129286,
+              -170.37304
+            ],
+            "b_mm": [
+              10.534904,
+              -170.37304
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.3736111399999995
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1503,
+            "a_mm": [
+              10.65237392,
+              -172.02803796
+            ],
+            "b_mm": [
+              10.65237392,
+              -171.30796828
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.7200696799999946
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1504,
+            "a_mm": [
+              10.65237392,
+              -171.30796828
+            ],
+            "b_mm": [
+              10.23470394,
+              -170.89030084
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5906727542636083
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1505,
+            "a_mm": [
+              10.23470394,
+              -170.89030084
+            ],
+            "b_mm": [
+              9.64403202,
+              -170.89030084
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5906719200000001
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1506,
+            "a_mm": [
+              9.64403202,
+              -170.89030084
+            ],
+            "b_mm": [
+              9.525,
+              -171.00933286
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.16833669704065876
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1507,
+            "a_mm": [
+              14.99809802,
+              -179.01900188
+            ],
+            "b_mm": [
+              14.65599812,
+              -178.67690198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.48380231826647585
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1508,
+            "a_mm": [
+              14.65599812,
+              -178.67690198
+            ],
+            "b_mm": [
+              14.65599812,
+              -178.19309802
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.4838039599999888
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1509,
+            "a_mm": [
+              16.51,
+              -178.435
+            ],
+            "b_mm": [
+              15.92599812,
+              -179.01900188
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.8259033791473781
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1510,
+            "a_mm": [
+              15.92599812,
+              -179.01900188
+            ],
+            "b_mm": [
+              14.99809802,
+              -179.01900188
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.9279000999999987
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1511,
+            "a_mm": [
+              14.65599812,
+              -178.19309802
+            ],
+            "b_mm": [
+              14.90999812,
+              -177.93909802
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.35921024484277936
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1512,
+            "a_mm": [
+              14.90999812,
+              -177.93909802
+            ],
+            "b_mm": [
+              14.90999812,
+              -176.28566216
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.6534358600000019
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1513,
+            "a_mm": [
+              14.90999812,
+              -176.28566216
+            ],
+            "b_mm": [
+              10.65237392,
+              -172.02803796
+            ],
+            "width_mm": 0.254,
+            "length_mm": 6.021189887127885
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2722,
+            "a_mm": [
+              10.534904,
+              -170.37304
+            ],
+            "b_mm": [
+              10.534904,
+              -169.03446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.3385800000000074
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2723,
+            "a_mm": [
+              10.534904,
+              -169.03446
+            ],
+            "b_mm": [
+              11.938,
+              -167.631364
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.9842773925114447
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 3071,
+            "a_mm": [
+              10.49966404,
+              -174.3964
+            ],
+            "b_mm": [
+              8.89,
+              -172.78673596
+            ],
+            "width_mm": 0.254,
+            "length_mm": 2.276408716232277
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 3072,
+            "a_mm": [
+              8.89,
+              -172.78673596
+            ],
+            "b_mm": [
+              8.89,
+              -171.64433286
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.1424030999999957
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 3073,
+            "a_mm": [
+              8.89,
+              -171.64433286
+            ],
+            "b_mm": [
+              9.525,
+              -171.00933286
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.8980256121069088
+          }
+        ]
+      },
+      "ETH_RX_N": {
+        "centreline_length_mm": 30.15397605627538,
+        "physical_via_subnets": 2,
+        "width_families": [
+          {
+            "layer": "top_layer",
+            "width_mm": 0.254,
+            "segments": 31,
+            "length_mm": 19.066492196545454
+          },
+          {
+            "layer": "inner_layer2",
+            "width_mm": 0.254,
+            "segments": 25,
+            "length_mm": 11.087483859729925
+          }
+        ],
+        "segments": [
+          {
+            "layer": "top_layer",
+            "feature_id": 2664,
+            "a_mm": [
+              13.97,
+              -179.947062
+            ],
+            "b_mm": [
+              13.97,
+              -178.308
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.6390619999999956
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2686,
+            "a_mm": [
+              10.534904,
+              -173.856904
+            ],
+            "b_mm": [
+              10.668,
+              -173.99
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.18822616829762592
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2687,
+            "a_mm": [
+              10.668,
+              -173.99
+            ],
+            "b_mm": [
+              11.26667546,
+              -173.99
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5986754600000008
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2688,
+            "a_mm": [
+              11.26667546,
+              -173.99
+            ],
+            "b_mm": [
+              11.4462814,
+              -173.81039406
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540011562307798
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2689,
+            "a_mm": [
+              11.4462814,
+              -173.81039406
+            ],
+            "b_mm": [
+              11.4462814,
+              -173.15360594
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.6567881199999874
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2690,
+            "a_mm": [
+              11.4462814,
+              -173.15360594
+            ],
+            "b_mm": [
+              11.62588734,
+              -172.974
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540011562307798
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2691,
+            "a_mm": [
+              11.62588734,
+              -172.974
+            ],
+            "b_mm": [
+              11.77467546,
+              -172.974
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.14878811999999897
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2692,
+            "a_mm": [
+              11.77467546,
+              -172.974
+            ],
+            "b_mm": [
+              11.9542814,
+              -173.15360594
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540011562307798
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2693,
+            "a_mm": [
+              11.9542814,
+              -173.15360594
+            ],
+            "b_mm": [
+              11.9542814,
+              -173.81039406
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.6567881199999874
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2694,
+            "a_mm": [
+              11.9542814,
+              -173.81039406
+            ],
+            "b_mm": [
+              12.13388734,
+              -173.99
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540011562307798
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2695,
+            "a_mm": [
+              12.13388734,
+              -173.99
+            ],
+            "b_mm": [
+              12.28267546,
+              -173.99
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.14878812000000075
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2696,
+            "a_mm": [
+              12.28267546,
+              -173.99
+            ],
+            "b_mm": [
+              12.4622814,
+              -173.81039406
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540011562307798
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2697,
+            "a_mm": [
+              12.4622814,
+              -173.81039406
+            ],
+            "b_mm": [
+              12.4622814,
+              -173.15360594
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.6567881199999874
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2698,
+            "a_mm": [
+              12.4622814,
+              -173.15360594
+            ],
+            "b_mm": [
+              12.64188734,
+              -172.974
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540011562307798
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2699,
+            "a_mm": [
+              12.64188734,
+              -172.974
+            ],
+            "b_mm": [
+              12.79067546,
+              -172.974
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.14878811999999897
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2700,
+            "a_mm": [
+              12.79067546,
+              -172.974
+            ],
+            "b_mm": [
+              12.9702814,
+              -173.15360594
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540011562307798
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2701,
+            "a_mm": [
+              12.9702814,
+              -173.15360594
+            ],
+            "b_mm": [
+              12.9702814,
+              -173.81039406
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.6567881199999874
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2702,
+            "a_mm": [
+              12.9702814,
+              -173.81039406
+            ],
+            "b_mm": [
+              13.14988734,
+              -173.99
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540011562307798
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2703,
+            "a_mm": [
+              13.65849694,
+              -173.99
+            ],
+            "b_mm": [
+              13.96960122,
+              -173.67889572
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.43996789208831355
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2704,
+            "a_mm": [
+              13.96960122,
+              -173.67889572
+            ],
+            "b_mm": [
+              13.96960122,
+              -173.67420434
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.004691380000025447
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2705,
+            "a_mm": [
+              13.96960122,
+              -173.67420434
+            ],
+            "b_mm": [
+              14.67020434,
+              -172.97360122
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.9908024341448928
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2706,
+            "a_mm": [
+              14.67020434,
+              -172.97360122
+            ],
+            "b_mm": [
+              15.16811292,
+              -172.97360122
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.4979085800000007
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2707,
+            "a_mm": [
+              15.16811292,
+              -172.97360122
+            ],
+            "b_mm": [
+              15.93367654,
+              -172.2080376
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.0826704542634387
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2708,
+            "a_mm": [
+              15.93367654,
+              -172.2080376
+            ],
+            "b_mm": [
+              16.4667946,
+              -172.2080376
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5331180599999996
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2709,
+            "a_mm": [
+              13.14988734,
+              -173.99
+            ],
+            "b_mm": [
+              13.65849694,
+              -173.99
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5086095999999998
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2712,
+            "a_mm": [
+              10.534904,
+              -172.27296
+            ],
+            "b_mm": [
+              10.534904,
+              -173.10605714
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.8330971399999783
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2713,
+            "a_mm": [
+              10.534904,
+              -173.10605714
+            ],
+            "b_mm": [
+              10.534904,
+              -173.856904
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.7508468599999958
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2718,
+            "a_mm": [
+              13.208,
+              -167.631364
+            ],
+            "b_mm": [
+              11.34990872,
+              -169.48945528
+            ],
+            "width_mm": 0.254,
+            "length_mm": 2.6277378883031814
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2719,
+            "a_mm": [
+              11.34990872,
+              -169.48945528
+            ],
+            "b_mm": [
+              11.34990872,
+              -171.70456642
+            ],
+            "width_mm": 0.254,
+            "length_mm": 2.2151111400000048
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2720,
+            "a_mm": [
+              11.34990872,
+              -171.70456642
+            ],
+            "b_mm": [
+              10.78151514,
+              -172.27296
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.8038299096018112
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2721,
+            "a_mm": [
+              10.78151514,
+              -172.27296
+            ],
+            "b_mm": [
+              10.534904,
+              -172.27296
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.24661114000000062
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1645,
+            "a_mm": [
+              13.97,
+              -178.308
+            ],
+            "b_mm": [
+              14.24959812,
+              -178.02840188
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.39541145331802163
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1646,
+            "a_mm": [
+              14.24959812,
+              -178.02840188
+            ],
+            "b_mm": [
+              14.24959812,
+              -178.02476206
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.003639819999989413
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1647,
+            "a_mm": [
+              14.24959812,
+              -178.02476206
+            ],
+            "b_mm": [
+              14.50359812,
+              -177.77076206
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.35921024484275926
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1648,
+            "a_mm": [
+              14.50359812,
+              -177.77076206
+            ],
+            "b_mm": [
+              14.50359812,
+              -177.07475126
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.6960108000000105
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1649,
+            "a_mm": [
+              14.50359812,
+              -177.07475126
+            ],
+            "b_mm": [
+              14.23987246,
+              -176.81102306
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.3729662011733454
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1650,
+            "a_mm": [
+              14.23987246,
+              -176.81102306
+            ],
+            "b_mm": [
+              13.85725956,
+              -176.81102306
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.3826129000000016
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1651,
+            "a_mm": [
+              13.85725956,
+              -176.81102306
+            ],
+            "b_mm": [
+              13.6893554,
+              -176.6431189
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.23745234025086587
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1652,
+            "a_mm": [
+              13.6893554,
+              -176.6431189
+            ],
+            "b_mm": [
+              13.6893554,
+              -176.26050854
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.38261036000000104
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1653,
+            "a_mm": [
+              13.6893554,
+              -176.26050854
+            ],
+            "b_mm": [
+              13.28260234,
+              -175.85375294
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5752374900427829
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1654,
+            "a_mm": [
+              13.28260234,
+              -175.85375294
+            ],
+            "b_mm": [
+              13.02860234,
+              -175.85375294
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.25399999999999956
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1655,
+            "a_mm": [
+              13.02860234,
+              -175.85375294
+            ],
+            "b_mm": [
+              12.46267764,
+              -176.41967764
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.8003383860219327
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1656,
+            "a_mm": [
+              12.46267764,
+              -176.41967764
+            ],
+            "b_mm": [
+              12.20867764,
+              -176.41967764
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.25400000000000134
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1657,
+            "a_mm": [
+              12.20867764,
+              -176.41967764
+            ],
+            "b_mm": [
+              12.1034683,
+              -176.3144683
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.14878847551633353
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1658,
+            "a_mm": [
+              12.1034683,
+              -176.3144683
+            ],
+            "b_mm": [
+              12.1034683,
+              -176.0604683
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2539999999999907
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1659,
+            "a_mm": [
+              12.1034683,
+              -176.0604683
+            ],
+            "b_mm": [
+              12.66939046,
+              -175.4945436
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.8003365899727246
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1660,
+            "a_mm": [
+              12.66939046,
+              -175.4945436
+            ],
+            "b_mm": [
+              12.66939046,
+              -175.2405436
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2539999999999907
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1661,
+            "a_mm": [
+              12.66939046,
+              -175.2405436
+            ],
+            "b_mm": [
+              12.56418112,
+              -175.13533426
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.14878847551631344
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1662,
+            "a_mm": [
+              12.56418112,
+              -175.13533426
+            ],
+            "b_mm": [
+              12.31018112,
+              -175.13533426
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.25400000000000134
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1663,
+            "a_mm": [
+              12.31018112,
+              -175.13533426
+            ],
+            "b_mm": [
+              11.74425642,
+              -175.70125642
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.8003365899727058
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1664,
+            "a_mm": [
+              11.74425642,
+              -175.70125642
+            ],
+            "b_mm": [
+              11.49025642,
+              -175.70125642
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.25399999999999956
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1665,
+            "a_mm": [
+              11.49025642,
+              -175.70125642
+            ],
+            "b_mm": [
+              11.38504708,
+              -175.59604708
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.14878847551631344
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1666,
+            "a_mm": [
+              11.38504708,
+              -175.59604708
+            ],
+            "b_mm": [
+              11.38504708,
+              -175.34204708
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540000000000191
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1667,
+            "a_mm": [
+              11.38504708,
+              -175.34204708
+            ],
+            "b_mm": [
+              11.95096924,
+              -174.77612238
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.8003365899727033
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1668,
+            "a_mm": [
+              11.95096924,
+              -174.77612238
+            ],
+            "b_mm": [
+              11.95096924,
+              -174.52212238
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2539999999999907
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1669,
+            "a_mm": [
+              11.95096924,
+              -174.52212238
+            ],
+            "b_mm": [
+              10.534904,
+              -173.10605714
+            ],
+            "width_mm": 0.254,
+            "length_mm": 2.0026186676131283
+          }
+        ]
+      },
+      "ETH_TX_P": {
+        "centreline_length_mm": 23.986916501094004,
+        "physical_via_subnets": 2,
+        "width_families": [
+          {
+            "layer": "top_layer",
+            "width_mm": 0.254,
+            "segments": 12,
+            "length_mm": 12.320769763718369
+          },
+          {
+            "layer": "inner_layer2",
+            "width_mm": 0.254,
+            "segments": 6,
+            "length_mm": 11.666146737375637
+          }
+        ],
+        "segments": [
+          {
+            "layer": "top_layer",
+            "feature_id": 2670,
+            "a_mm": [
+              22.86,
+              -179.947062
+            ],
+            "b_mm": [
+              22.86,
+              -178.435
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.512061999999986
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2677,
+            "a_mm": [
+              15.3652982,
+              -172.27296
+            ],
+            "b_mm": [
+              15.9300926,
+              -171.7081656
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.7987399004323826
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2678,
+            "a_mm": [
+              15.9300926,
+              -171.7081656
+            ],
+            "b_mm": [
+              16.4667946,
+              -171.7081656
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.536702
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2714,
+            "a_mm": [
+              12.833096,
+              -172.27296
+            ],
+            "b_mm": [
+              13.99365248,
+              -172.27296
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.1605564800000003
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2715,
+            "a_mm": [
+              13.99365248,
+              -172.27296
+            ],
+            "b_mm": [
+              15.3652982,
+              -172.27296
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.37164572
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1525,
+            "a_mm": [
+              13.99365248,
+              -172.27296
+            ],
+            "b_mm": [
+              14.92359982,
+              -172.27296
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.92994734
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1526,
+            "a_mm": [
+              19.17883388,
+              -176.52819406
+            ],
+            "b_mm": [
+              21.37553002,
+              -176.52819406
+            ],
+            "width_mm": 0.254,
+            "length_mm": 2.1966961400000002
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1527,
+            "a_mm": [
+              21.37553002,
+              -176.52819406
+            ],
+            "b_mm": [
+              21.7932,
+              -176.94586404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5906745503120986
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1528,
+            "a_mm": [
+              21.7932,
+              -176.94586404
+            ],
+            "b_mm": [
+              21.7932,
+              -177.3682
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.42233595999999807
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1529,
+            "a_mm": [
+              21.7932,
+              -177.3682
+            ],
+            "b_mm": [
+              22.86,
+              -178.435
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.5086830283396186
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2724,
+            "a_mm": [
+              12.543028,
+              -172.563028
+            ],
+            "b_mm": [
+              12.833096,
+              -172.27296
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.4102180996104323
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2725,
+            "a_mm": [
+              12.18152758,
+              -169.82803728
+            ],
+            "b_mm": [
+              11.8040023,
+              -170.20556256
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5339013711147096
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2726,
+            "a_mm": [
+              11.8040023,
+              -170.20556256
+            ],
+            "b_mm": [
+              11.8040023,
+              -171.8240023
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.6184397399999852
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2727,
+            "a_mm": [
+              11.8040023,
+              -171.8240023
+            ],
+            "b_mm": [
+              12.543028,
+              -172.563028
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.045140167882279
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2728,
+            "a_mm": [
+              14.605,
+              -167.631364
+            ],
+            "b_mm": [
+              14.43780704,
+              -167.631364
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.16719296000000128
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2729,
+            "a_mm": [
+              14.43780704,
+              -167.631364
+            ],
+            "b_mm": [
+              12.24113376,
+              -169.82803728
+            ],
+            "width_mm": 0.254,
+            "length_mm": 3.10656514467859
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2730,
+            "a_mm": [
+              12.24113376,
+              -169.82803728
+            ],
+            "b_mm": [
+              12.18152758,
+              -169.82803728
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.059606180000001174
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1670,
+            "a_mm": [
+              14.92359982,
+              -172.27296
+            ],
+            "b_mm": [
+              19.17883388,
+              -176.52819406
+            ],
+            "width_mm": 0.254,
+            "length_mm": 6.017809718723923
+          }
+        ]
+      },
+      "ETH_TX_N": {
+        "centreline_length_mm": 23.80033665507977,
+        "physical_via_subnets": 2,
+        "width_families": [
+          {
+            "layer": "top_layer",
+            "width_mm": 0.254,
+            "segments": 10,
+            "length_mm": 9.743567019307536
+          },
+          {
+            "layer": "inner_layer2",
+            "width_mm": 0.254,
+            "segments": 11,
+            "length_mm": 14.056769635772238
+          }
+        ],
+        "segments": [
+          {
+            "layer": "top_layer",
+            "feature_id": 2666,
+            "a_mm": [
+              20.32,
+              -179.947062
+            ],
+            "b_mm": [
+              20.32,
+              -178.435
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.512061999999986
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2674,
+            "a_mm": [
+              16.00123038,
+              -171.13715582
+            ],
+            "b_mm": [
+              16.39591082,
+              -171.13715582
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.3946804400000019
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2675,
+            "a_mm": [
+              16.39591082,
+              -171.13715582
+            ],
+            "b_mm": [
+              16.4667946,
+              -171.2080396
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.10024480302827193
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2676,
+            "a_mm": [
+              15.23711456,
+              -170.37304
+            ],
+            "b_mm": [
+              16.00123038,
+              -171.13715582
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.0806229558678384
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2716,
+            "a_mm": [
+              12.833096,
+              -170.37304
+            ],
+            "b_mm": [
+              13.9993116,
+              -170.37304
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.166215600000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2717,
+            "a_mm": [
+              13.9993116,
+              -170.37304
+            ],
+            "b_mm": [
+              15.23711456,
+              -170.37304
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.2378029599999998
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1514,
+            "a_mm": [
+              21.3868,
+              -177.1142
+            ],
+            "b_mm": [
+              21.20719406,
+              -176.93459406
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.254001156230781
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1515,
+            "a_mm": [
+              21.20719406,
+              -176.93459406
+            ],
+            "b_mm": [
+              18.96652036,
+              -176.93459406
+            ],
+            "width_mm": 0.254,
+            "length_mm": 2.2406736999999985
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1516,
+            "a_mm": [
+              20.32,
+              -178.435
+            ],
+            "b_mm": [
+              21.3868,
+              -177.3682
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.5086830283396186
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1517,
+            "a_mm": [
+              21.3868,
+              -177.3682
+            ],
+            "b_mm": [
+              21.3868,
+              -177.1142
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2539999999999907
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1518,
+            "a_mm": [
+              18.96652036,
+              -176.93459406
+            ],
+            "b_mm": [
+              16.33200188,
+              -174.30007558
+            ],
+            "width_mm": 0.254,
+            "length_mm": 3.7257717647385498
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1519,
+            "a_mm": [
+              16.33200188,
+              -174.30007558
+            ],
+            "b_mm": [
+              16.33200188,
+              -174.25609802
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.04397756000000186
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1520,
+            "a_mm": [
+              16.33200188,
+              -174.25609802
+            ],
+            "b_mm": [
+              15.98990198,
+              -173.91399812
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.4838023182664746
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1521,
+            "a_mm": [
+              15.98990198,
+              -173.91399812
+            ],
+            "b_mm": [
+              14.80878674,
+              -173.91399812
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.1811152400000005
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1522,
+            "a_mm": [
+              14.80878674,
+              -173.91399812
+            ],
+            "b_mm": [
+              13.4096506,
+              -172.51486198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.9786773047943382
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1523,
+            "a_mm": [
+              13.4096506,
+              -172.51486198
+            ],
+            "b_mm": [
+              13.4096506,
+              -170.962701
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.5521609799999965
+          },
+          {
+            "layer": "inner_layer2",
+            "feature_id": 1524,
+            "a_mm": [
+              13.4096506,
+              -170.962701
+            ],
+            "b_mm": [
+              13.9993116,
+              -170.37304
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.833906583402486
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2731,
+            "a_mm": [
+              12.833096,
+              -170.37304
+            ],
+            "b_mm": [
+              14.89253308,
+              -168.31360292
+            ],
+            "width_mm": 0.254,
+            "length_mm": 2.9124838493900516
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2732,
+            "a_mm": [
+              14.89253308,
+              -168.31360292
+            ],
+            "b_mm": [
+              15.15256812,
+              -168.31360292
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.26003504
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2733,
+            "a_mm": [
+              15.15256812,
+              -168.31360292
+            ],
+            "b_mm": [
+              15.70780704,
+              -167.758364
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.785226411021386
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2734,
+            "a_mm": [
+              15.70780704,
+              -167.758364
+            ],
+            "b_mm": [
+              16.002,
+              -167.758364
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2941929599999984
+          }
+        ]
+      },
+      "KETH_RX_P": {
+        "centreline_length_mm": 32.39276714454599,
+        "physical_via_subnets": 0,
+        "width_families": [
+          {
+            "layer": "top_layer",
+            "width_mm": 0.254,
+            "segments": 29,
+            "length_mm": 32.392767144546
+          }
+        ],
+        "segments": [
+          {
+            "layer": "top_layer",
+            "feature_id": 2297,
+            "a_mm": [
+              16.51,
+              -188.352938
+            ],
+            "b_mm": [
+              16.51,
+              -187.0259404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.3269975999999986
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2298,
+            "a_mm": [
+              16.51,
+              -187.0259404
+            ],
+            "b_mm": [
+              15.4432,
+              -185.9591404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.50868302833962
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2299,
+            "a_mm": [
+              15.4432,
+              -185.9591404
+            ],
+            "b_mm": [
+              15.4432,
+              -185.7051404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2539999999999907
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2300,
+            "a_mm": [
+              15.4432,
+              -185.7051404
+            ],
+            "b_mm": [
+              15.62280594,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.2540011562307798
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2301,
+            "a_mm": [
+              15.62280594,
+              -185.52553446
+            ],
+            "b_mm": [
+              27.2181574,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 11.59535146
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2302,
+            "a_mm": [
+              27.2181574,
+              -185.52553446
+            ],
+            "b_mm": [
+              27.36662294,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305795
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2303,
+            "a_mm": [
+              27.36662294,
+              -185.674
+            ],
+            "b_mm": [
+              27.7261574,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.35953446000000255
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2304,
+            "a_mm": [
+              27.7261574,
+              -185.674
+            ],
+            "b_mm": [
+              27.87462294,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305545
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2305,
+            "a_mm": [
+              27.87462294,
+              -185.52553446
+            ],
+            "b_mm": [
+              28.2341574,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.35953446000000255
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2306,
+            "a_mm": [
+              28.2341574,
+              -185.52553446
+            ],
+            "b_mm": [
+              28.38262294,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305795
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2307,
+            "a_mm": [
+              28.38262294,
+              -185.674
+            ],
+            "b_mm": [
+              28.7421574,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.359534459999999
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2308,
+            "a_mm": [
+              28.7421574,
+              -185.674
+            ],
+            "b_mm": [
+              28.89062294,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305795
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2309,
+            "a_mm": [
+              28.89062294,
+              -185.52553446
+            ],
+            "b_mm": [
+              29.2501574,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.359534459999999
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2310,
+            "a_mm": [
+              29.2501574,
+              -185.52553446
+            ],
+            "b_mm": [
+              29.39862294,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305795
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2311,
+            "a_mm": [
+              29.39862294,
+              -185.674
+            ],
+            "b_mm": [
+              29.7581574,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.35953446000000255
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2312,
+            "a_mm": [
+              29.7581574,
+              -185.674
+            ],
+            "b_mm": [
+              29.90662294,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305545
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2313,
+            "a_mm": [
+              29.90662294,
+              -185.52553446
+            ],
+            "b_mm": [
+              30.2661574,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.35953446000000255
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2314,
+            "a_mm": [
+              30.2661574,
+              -185.52553446
+            ],
+            "b_mm": [
+              30.41462294,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305795
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2315,
+            "a_mm": [
+              30.41462294,
+              -185.674
+            ],
+            "b_mm": [
+              30.7741574,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.359534459999999
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2316,
+            "a_mm": [
+              30.7741574,
+              -185.674
+            ],
+            "b_mm": [
+              30.92262294,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305795
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2317,
+            "a_mm": [
+              30.92262294,
+              -185.52553446
+            ],
+            "b_mm": [
+              31.2821574,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.359534459999999
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2318,
+            "a_mm": [
+              31.2821574,
+              -185.52553446
+            ],
+            "b_mm": [
+              31.43062294,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305795
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2319,
+            "a_mm": [
+              31.43062294,
+              -185.674
+            ],
+            "b_mm": [
+              31.7901574,
+              -185.674
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.359534459999999
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2320,
+            "a_mm": [
+              31.7901574,
+              -185.674
+            ],
+            "b_mm": [
+              31.93862294,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.20996198021305795
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2321,
+            "a_mm": [
+              37.465,
+              -185.52553446
+            ],
+            "b_mm": [
+              38.30936204,
+              -186.36989904
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.1941100445736017
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2322,
+            "a_mm": [
+              38.30936204,
+              -186.36989904
+            ],
+            "b_mm": [
+              38.30936204,
+              -188.45774602
+            ],
+            "width_mm": 0.254,
+            "length_mm": 2.087846979999995
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2323,
+            "a_mm": [
+              38.30936204,
+              -188.45774602
+            ],
+            "b_mm": [
+              38.608,
+              -188.75638398
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.4223378532714348
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2324,
+            "a_mm": [
+              38.608,
+              -188.75638398
+            ],
+            "b_mm": [
+              38.608,
+              -191.644016
+            ],
+            "width_mm": 0.254,
+            "length_mm": 2.887632019999984
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2325,
+            "a_mm": [
+              31.93862294,
+              -185.52553446
+            ],
+            "b_mm": [
+              37.465,
+              -185.52553446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 5.526377060000005
+          }
+        ]
+      },
+      "KETH_RX_N": {
+        "centreline_length_mm": 32.4628131369699,
+        "physical_via_subnets": 0,
+        "width_families": [
+          {
+            "layer": "top_layer",
+            "width_mm": 0.254,
+            "segments": 7,
+            "length_mm": 32.4628131369699
+          }
+        ],
+        "segments": [
+          {
+            "layer": "top_layer",
+            "feature_id": 2290,
+            "a_mm": [
+              13.97,
+              -187.0259404
+            ],
+            "b_mm": [
+              13.97,
+              -188.352938
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.3269975999999986
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2291,
+            "a_mm": [
+              15.45446998,
+              -185.11913446
+            ],
+            "b_mm": [
+              15.0368,
+              -185.53680444
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5906745503120998
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2292,
+            "a_mm": [
+              15.0368,
+              -185.9591404
+            ],
+            "b_mm": [
+              13.97,
+              -187.0259404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.5086830283396175
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2293,
+            "a_mm": [
+              15.0368,
+              -185.53680444
+            ],
+            "b_mm": [
+              15.0368,
+              -185.9591404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.42233595999999807
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2294,
+            "a_mm": [
+              37.63333596,
+              -185.11913446
+            ],
+            "b_mm": [
+              15.45446998,
+              -185.11913446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 22.178865979999998
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2295,
+            "a_mm": [
+              42.418,
+              -189.104016
+            ],
+            "b_mm": [
+              41.6182175,
+              -189.104016
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.7997824999999992
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2296,
+            "a_mm": [
+              41.6182175,
+              -189.104016
+            ],
+            "b_mm": [
+              37.63333596,
+              -185.11913446
+            ],
+            "width_mm": 0.254,
+            "length_mm": 5.63547351831819
+          }
+        ]
+      },
+      "KETH_TX_P": {
+        "centreline_length_mm": 19.904213374296113,
+        "physical_via_subnets": 0,
+        "width_families": [
+          {
+            "layer": "top_layer",
+            "width_mm": 0.254,
+            "segments": 37,
+            "length_mm": 19.904213374296113
+          }
+        ],
+        "segments": [
+          {
+            "layer": "top_layer",
+            "feature_id": 2333,
+            "a_mm": [
+              36.068,
+              -191.644016
+            ],
+            "b_mm": [
+              36.068,
+              -190.02638398
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.617632020000002
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2334,
+            "a_mm": [
+              36.068,
+              -190.02638398
+            ],
+            "b_mm": [
+              32.88401602,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 4.502833326894661
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2335,
+            "a_mm": [
+              32.88401602,
+              -186.8424
+            ],
+            "b_mm": [
+              32.46084186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.42317415999999497
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2336,
+            "a_mm": [
+              32.46084186,
+              -186.8424
+            ],
+            "b_mm": [
+              32.10524186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798813
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2337,
+            "a_mm": [
+              32.10524186,
+              -187.198
+            ],
+            "b_mm": [
+              31.95284186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2338,
+            "a_mm": [
+              31.95284186,
+              -187.198
+            ],
+            "b_mm": [
+              31.59724186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2339,
+            "a_mm": [
+              31.59724186,
+              -186.8424
+            ],
+            "b_mm": [
+              31.44484186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2340,
+            "a_mm": [
+              31.44484186,
+              -186.8424
+            ],
+            "b_mm": [
+              31.08924186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2341,
+            "a_mm": [
+              31.08924186,
+              -187.198
+            ],
+            "b_mm": [
+              30.93684186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2342,
+            "a_mm": [
+              30.93684186,
+              -187.198
+            ],
+            "b_mm": [
+              30.58124186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798813
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2343,
+            "a_mm": [
+              30.58124186,
+              -186.8424
+            ],
+            "b_mm": [
+              30.42884186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2344,
+            "a_mm": [
+              30.42884186,
+              -186.8424
+            ],
+            "b_mm": [
+              30.07324186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2345,
+            "a_mm": [
+              30.07324186,
+              -187.198
+            ],
+            "b_mm": [
+              29.92084186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2346,
+            "a_mm": [
+              29.92084186,
+              -187.198
+            ],
+            "b_mm": [
+              29.56524186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2347,
+            "a_mm": [
+              29.56524186,
+              -186.8424
+            ],
+            "b_mm": [
+              29.41284186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2348,
+            "a_mm": [
+              29.41284186,
+              -186.8424
+            ],
+            "b_mm": [
+              29.05724186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2349,
+            "a_mm": [
+              29.05724186,
+              -187.198
+            ],
+            "b_mm": [
+              28.90484186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2350,
+            "a_mm": [
+              28.90484186,
+              -187.198
+            ],
+            "b_mm": [
+              28.54924186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798813
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2351,
+            "a_mm": [
+              28.54924186,
+              -186.8424
+            ],
+            "b_mm": [
+              28.39684186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2352,
+            "a_mm": [
+              28.39684186,
+              -186.8424
+            ],
+            "b_mm": [
+              28.04124186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2353,
+            "a_mm": [
+              28.04124186,
+              -187.198
+            ],
+            "b_mm": [
+              27.88884186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2354,
+            "a_mm": [
+              27.88884186,
+              -187.198
+            ],
+            "b_mm": [
+              27.53324186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2355,
+            "a_mm": [
+              27.53324186,
+              -186.8424
+            ],
+            "b_mm": [
+              27.38084186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2356,
+            "a_mm": [
+              27.38084186,
+              -186.8424
+            ],
+            "b_mm": [
+              27.02524186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2357,
+            "a_mm": [
+              27.02524186,
+              -187.198
+            ],
+            "b_mm": [
+              26.87284186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2358,
+            "a_mm": [
+              26.87284186,
+              -187.198
+            ],
+            "b_mm": [
+              26.51724186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798813
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2359,
+            "a_mm": [
+              26.51724186,
+              -186.8424
+            ],
+            "b_mm": [
+              26.36484186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2360,
+            "a_mm": [
+              26.36484186,
+              -186.8424
+            ],
+            "b_mm": [
+              26.00924186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2361,
+            "a_mm": [
+              26.00924186,
+              -187.198
+            ],
+            "b_mm": [
+              25.85684186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2362,
+            "a_mm": [
+              25.85684186,
+              -187.198
+            ],
+            "b_mm": [
+              25.50124186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2363,
+            "a_mm": [
+              25.50124186,
+              -186.8424
+            ],
+            "b_mm": [
+              25.34884186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2364,
+            "a_mm": [
+              25.34884186,
+              -186.8424
+            ],
+            "b_mm": [
+              24.99324186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798788
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2365,
+            "a_mm": [
+              24.99324186,
+              -187.198
+            ],
+            "b_mm": [
+              24.84084186,
+              -187.198
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.1524000000000001
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2366,
+            "a_mm": [
+              24.84084186,
+              -187.198
+            ],
+            "b_mm": [
+              24.48524186,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.5028943427798813
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2367,
+            "a_mm": [
+              23.0435404,
+              -186.8424
+            ],
+            "b_mm": [
+              22.86,
+              -187.0259404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.25956532292338286
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2368,
+            "a_mm": [
+              22.86,
+              -187.0259404
+            ],
+            "b_mm": [
+              22.86,
+              -188.352938
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.3269975999999986
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2369,
+            "a_mm": [
+              24.48524186,
+              -186.8424
+            ],
+            "b_mm": [
+              23.0435404,
+              -186.8424
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.4417014599999973
+          }
+        ]
+      },
+      "KETH_TX_N": {
+        "centreline_length_mm": 20.089530753835845,
+        "physical_via_subnets": 0,
+        "width_families": [
+          {
+            "layer": "top_layer",
+            "width_mm": 0.254,
+            "segments": 7,
+            "length_mm": 20.089530753835845
+          }
+        ],
+        "segments": [
+          {
+            "layer": "top_layer",
+            "feature_id": 2326,
+            "a_mm": [
+              20.32,
+              -188.352938
+            ],
+            "b_mm": [
+              20.32,
+              -187.0259404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.3269975999999986
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2327,
+            "a_mm": [
+              20.32,
+              -187.0259404
+            ],
+            "b_mm": [
+              21.3868,
+              -185.9591404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.5086830283396186
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2328,
+            "a_mm": [
+              21.3868,
+              -185.9591404
+            ],
+            "b_mm": [
+              23.23514784,
+              -185.9591404
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.8483478399999989
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2329,
+            "a_mm": [
+              23.23514784,
+              -185.9591404
+            ],
+            "b_mm": [
+              23.71200744,
+              -186.436
+            ],
+            "width_mm": 0.254,
+            "length_mm": 0.6743813136678181
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2330,
+            "a_mm": [
+              35.72036798,
+              -189.104016
+            ],
+            "b_mm": [
+              37.338,
+              -189.104016
+            ],
+            "width_mm": 0.254,
+            "length_mm": 1.617632020000002
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2331,
+            "a_mm": [
+              33.05235198,
+              -186.436
+            ],
+            "b_mm": [
+              35.72036798,
+              -189.104016
+            ],
+            "width_mm": 0.254,
+            "length_mm": 3.7731444118284125
+          },
+          {
+            "layer": "top_layer",
+            "feature_id": 2332,
+            "a_mm": [
+              23.71200744,
+              -186.436
+            ],
+            "b_mm": [
+              33.05235198,
+              -186.436
+            ],
+            "width_mm": 0.254,
+            "length_mm": 9.340344539999997
+          }
+        ]
+      }
+    },
+    "parallel_segment_evidence": {
+      "ETH_RX": [
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1513,
+          "n_feature_id": 1669,
+          "overlap_mm": 2.0026186676131283,
+          "centre_spacing_mm": 0.8453384494446141,
+          "edge_gap_mm": 0.5913384494446141,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.90999812,
+            -176.28566216
+          ],
+          "p_b_mm": [
+            10.65237392,
+            -172.02803796
+          ],
+          "n_a_mm": [
+            11.95096924,
+            -174.52212238
+          ],
+          "n_b_mm": [
+            10.534904,
+            -173.10605714
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2723,
+          "n_feature_id": 2718,
+          "overlap_mm": 1.7297122761962678,
+          "centre_spacing_mm": 0.8980256121069164,
+          "edge_gap_mm": 0.6440256121069164,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            10.534904,
+            -169.03446
+          ],
+          "p_b_mm": [
+            11.938,
+            -167.631364
+          ],
+          "n_a_mm": [
+            13.208,
+            -167.631364
+          ],
+          "n_b_mm": [
+            11.34990872,
+            -169.48945528
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2665,
+          "n_feature_id": 2664,
+          "overlap_mm": 1.512061999999986,
+          "centre_spacing_mm": 2.540000000000001,
+          "edge_gap_mm": 2.286000000000001,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            16.51,
+            -179.947062
+          ],
+          "p_b_mm": [
+            16.51,
+            -178.435
+          ],
+          "n_a_mm": [
+            13.97,
+            -179.947062
+          ],
+          "n_b_mm": [
+            13.97,
+            -178.308
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2722,
+          "n_feature_id": 2719,
+          "overlap_mm": 0.883584720000016,
+          "centre_spacing_mm": 0.815004720000001,
+          "edge_gap_mm": 0.561004720000001,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            10.534904,
+            -170.37304
+          ],
+          "p_b_mm": [
+            10.534904,
+            -169.03446
+          ],
+          "n_a_mm": [
+            11.34990872,
+            -169.48945528
+          ],
+          "n_b_mm": [
+            11.34990872,
+            -171.70456642
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2710,
+          "n_feature_id": 2720,
+          "overlap_mm": 0.7988009661740065,
+          "centre_spacing_mm": 1.7820096957429197,
+          "edge_gap_mm": 1.5280096957429197,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            9.525,
+            -171.00933286
+          ],
+          "p_b_mm": [
+            10.16129286,
+            -170.37304
+          ],
+          "n_a_mm": [
+            11.34990872,
+            -171.70456642
+          ],
+          "n_b_mm": [
+            10.78151514,
+            -172.27296
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2683,
+          "n_feature_id": 2707,
+          "overlap_mm": 0.7821461831718701,
+          "centre_spacing_mm": 0.40640149075897686,
+          "edge_gap_mm": 0.15240149075897685,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            16.00854304,
+            -172.7079096
+          ],
+          "p_b_mm": [
+            15.33645142,
+            -173.38000122
+          ],
+          "n_a_mm": [
+            15.16811292,
+            -172.97360122
+          ],
+          "n_b_mm": [
+            15.93367654,
+            -172.2080376
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1512,
+          "n_feature_id": 1648,
+          "overlap_mm": 0.6960108000000105,
+          "centre_spacing_mm": 0.40639999999999965,
+          "edge_gap_mm": 0.15239999999999965,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.90999812,
+            -177.93909802
+          ],
+          "p_b_mm": [
+            14.90999812,
+            -176.28566216
+          ],
+          "n_a_mm": [
+            14.50359812,
+            -177.77076206
+          ],
+          "n_b_mm": [
+            14.50359812,
+            -177.07475126
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2679,
+          "n_feature_id": 2705,
+          "overlap_mm": 0.654129040063574,
+          "centre_spacing_mm": 0.406399694707765,
+          "edge_gap_mm": 0.152399694707765,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.8385403,
+            -173.38000122
+          ],
+          "p_b_mm": [
+            14.37600122,
+            -173.8425403
+          ],
+          "n_a_mm": [
+            13.96960122,
+            -173.67420434
+          ],
+          "n_b_mm": [
+            14.67020434,
+            -172.97360122
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2685,
+          "n_feature_id": 2687,
+          "overlap_mm": 0.5986754600000008,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            13.8268329,
+            -174.3964
+          ],
+          "p_b_mm": [
+            10.49966404,
+            -174.3964
+          ],
+          "n_a_mm": [
+            10.668,
+            -173.99
+          ],
+          "n_b_mm": [
+            11.26667546,
+            -173.99
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1513,
+          "n_feature_id": 1653,
+          "overlap_mm": 0.575237490039979,
+          "centre_spacing_mm": 0.8453384494446018,
+          "edge_gap_mm": 0.5913384494446018,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.90999812,
+            -176.28566216
+          ],
+          "p_b_mm": [
+            10.65237392,
+            -172.02803796
+          ],
+          "n_a_mm": [
+            13.6893554,
+            -176.26050854
+          ],
+          "n_b_mm": [
+            13.28260234,
+            -175.85375294
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 3072,
+          "n_feature_id": 2712,
+          "overlap_mm": 0.5137759599999754,
+          "centre_spacing_mm": 1.6449039999999986,
+          "edge_gap_mm": 1.3909039999999986,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            8.89,
+            -172.78673596
+          ],
+          "p_b_mm": [
+            8.89,
+            -171.64433286
+          ],
+          "n_a_mm": [
+            10.534904,
+            -172.27296
+          ],
+          "n_b_mm": [
+            10.534904,
+            -173.10605714
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2685,
+          "n_feature_id": 2709,
+          "overlap_mm": 0.5086095999999998,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            13.8268329,
+            -174.3964
+          ],
+          "p_b_mm": [
+            10.49966404,
+            -174.3964
+          ],
+          "n_a_mm": [
+            13.14988734,
+            -173.99
+          ],
+          "n_b_mm": [
+            13.65849694,
+            -173.99
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2682,
+          "n_feature_id": 2708,
+          "overlap_mm": 0.4582515600000008,
+          "centre_spacing_mm": 0.4998719999999821,
+          "edge_gap_mm": 0.2458719999999821,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            16.4667946,
+            -172.7079096
+          ],
+          "p_b_mm": [
+            16.00854304,
+            -172.7079096
+          ],
+          "n_a_mm": [
+            15.93367654,
+            -172.2080376
+          ],
+          "n_b_mm": [
+            16.4667946,
+            -172.2080376
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2681,
+          "n_feature_id": 2703,
+          "overlap_mm": 0.4399678920883135,
+          "centre_spacing_mm": 0.40639969470775295,
+          "edge_gap_mm": 0.15239969470775294,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.37600122,
+            -173.84723168
+          ],
+          "p_b_mm": [
+            13.8268329,
+            -174.3964
+          ],
+          "n_a_mm": [
+            13.65849694,
+            -173.99
+          ],
+          "n_b_mm": [
+            13.96960122,
+            -173.67889572
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1511,
+          "n_feature_id": 1655,
+          "overlap_mm": 0.35921024484277936,
+          "centre_spacing_mm": 2.8049093613157474,
+          "edge_gap_mm": 2.5509093613157474,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.65599812,
+            -178.19309802
+          ],
+          "p_b_mm": [
+            14.90999812,
+            -177.93909802
+          ],
+          "n_a_mm": [
+            13.02860234,
+            -175.85375294
+          ],
+          "n_b_mm": [
+            12.46267764,
+            -176.41967764
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1512,
+          "n_feature_id": 1652,
+          "overlap_mm": 0.3574567400000035,
+          "centre_spacing_mm": 1.220642719999999,
+          "edge_gap_mm": 0.966642719999999,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.90999812,
+            -177.93909802
+          ],
+          "p_b_mm": [
+            14.90999812,
+            -176.28566216
+          ],
+          "n_a_mm": [
+            13.6893554,
+            -176.6431189
+          ],
+          "n_b_mm": [
+            13.6893554,
+            -176.26050854
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2684,
+          "n_feature_id": 2706,
+          "overlap_mm": 0.3295726200000004,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            15.33645142,
+            -173.38000122
+          ],
+          "p_b_mm": [
+            14.8385403,
+            -173.38000122
+          ],
+          "n_a_mm": [
+            14.67020434,
+            -172.97360122
+          ],
+          "n_b_mm": [
+            15.16811292,
+            -172.97360122
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2685,
+          "n_feature_id": 2721,
+          "overlap_mm": 0.24661114000000062,
+          "centre_spacing_mm": 2.123439999999988,
+          "edge_gap_mm": 1.869439999999988,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            13.8268329,
+            -174.3964
+          ],
+          "p_b_mm": [
+            10.49966404,
+            -174.3964
+          ],
+          "n_a_mm": [
+            10.78151514,
+            -172.27296
+          ],
+          "n_b_mm": [
+            10.534904,
+            -172.27296
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1513,
+          "n_feature_id": 1651,
+          "overlap_mm": 0.23745234025086576,
+          "centre_spacing_mm": 1.1158848295528347,
+          "edge_gap_mm": 0.8618848295528347,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.90999812,
+            -176.28566216
+          ],
+          "p_b_mm": [
+            10.65237392,
+            -172.02803796
+          ],
+          "n_a_mm": [
+            13.85725956,
+            -176.81102306
+          ],
+          "n_b_mm": [
+            13.6893554,
+            -176.6431189
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1511,
+          "n_feature_id": 1647,
+          "overlap_mm": 0.1908735478021148,
+          "centre_spacing_mm": 0.4063996947077717,
+          "edge_gap_mm": 0.1523996947077717,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.65599812,
+            -178.19309802
+          ],
+          "p_b_mm": [
+            14.90999812,
+            -177.93909802
+          ],
+          "n_a_mm": [
+            14.24959812,
+            -178.02476206
+          ],
+          "n_b_mm": [
+            14.50359812,
+            -177.77076206
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 3071,
+          "n_feature_id": 2686,
+          "overlap_mm": 0.18822616829762595,
+          "centre_spacing_mm": 0.4063996947077677,
+          "edge_gap_mm": 0.1523996947077677,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            10.49966404,
+            -174.3964
+          ],
+          "p_b_mm": [
+            8.89,
+            -172.78673596
+          ],
+          "n_a_mm": [
+            10.534904,
+            -173.856904
+          ],
+          "n_b_mm": [
+            10.668,
+            -173.99
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2681,
+          "n_feature_id": 2698,
+          "overlap_mm": 0.16790564474687408,
+          "centre_spacing_mm": 1.8436717263726323,
+          "edge_gap_mm": 1.5896717263726323,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.37600122,
+            -173.84723168
+          ],
+          "p_b_mm": [
+            13.8268329,
+            -174.3964
+          ],
+          "n_a_mm": [
+            12.4622814,
+            -173.15360594
+          ],
+          "n_b_mm": [
+            12.64188734,
+            -172.974
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2681,
+          "n_feature_id": 2705,
+          "overlap_mm": 0.16501939042953653,
+          "centre_spacing_mm": 0.4097170013188872,
+          "edge_gap_mm": 0.15571700131888722,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.37600122,
+            -173.84723168
+          ],
+          "p_b_mm": [
+            13.8268329,
+            -174.3964
+          ],
+          "n_a_mm": [
+            13.96960122,
+            -173.67420434
+          ],
+          "n_b_mm": [
+            14.67020434,
+            -172.97360122
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 3073,
+          "n_feature_id": 2690,
+          "overlap_mm": 0.1576789290761642,
+          "centre_spacing_mm": 2.8747811420913525,
+          "edge_gap_mm": 2.6207811420913525,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            8.89,
+            -171.64433286
+          ],
+          "p_b_mm": [
+            9.525,
+            -171.00933286
+          ],
+          "n_a_mm": [
+            11.4462814,
+            -173.15360594
+          ],
+          "n_b_mm": [
+            11.62588734,
+            -172.974
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1513,
+          "n_feature_id": 1657,
+          "overlap_mm": 0.14878847551633334,
+          "centre_spacing_mm": 2.0048852842580773,
+          "edge_gap_mm": 1.7508852842580773,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.90999812,
+            -176.28566216
+          ],
+          "p_b_mm": [
+            10.65237392,
+            -172.02803796
+          ],
+          "n_a_mm": [
+            12.20867764,
+            -176.41967764
+          ],
+          "n_b_mm": [
+            12.1034683,
+            -176.3144683
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1513,
+          "n_feature_id": 1661,
+          "overlap_mm": 0.14878847551631358,
+          "centre_spacing_mm": 0.8453384494446026,
+          "edge_gap_mm": 0.5913384494446026,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.90999812,
+            -176.28566216
+          ],
+          "p_b_mm": [
+            10.65237392,
+            -172.02803796
+          ],
+          "n_a_mm": [
+            12.66939046,
+            -175.2405436
+          ],
+          "n_b_mm": [
+            12.56418112,
+            -175.13533426
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1513,
+          "n_feature_id": 1665,
+          "overlap_mm": 0.14878847551631313,
+          "centre_spacing_mm": 2.0048852842580676,
+          "edge_gap_mm": 1.7508852842580676,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.90999812,
+            -176.28566216
+          ],
+          "p_b_mm": [
+            10.65237392,
+            -172.02803796
+          ],
+          "n_a_mm": [
+            11.49025642,
+            -175.70125642
+          ],
+          "n_b_mm": [
+            11.38504708,
+            -175.59604708
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2685,
+          "n_feature_id": 2695,
+          "overlap_mm": 0.14878812000000075,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            13.8268329,
+            -174.3964
+          ],
+          "p_b_mm": [
+            10.49966404,
+            -174.3964
+          ],
+          "n_a_mm": [
+            12.13388734,
+            -173.99
+          ],
+          "n_b_mm": [
+            12.28267546,
+            -173.99
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2685,
+          "n_feature_id": 2691,
+          "overlap_mm": 0.14878811999999897,
+          "centre_spacing_mm": 1.4224000000000103,
+          "edge_gap_mm": 1.1684000000000103,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            13.8268329,
+            -174.3964
+          ],
+          "p_b_mm": [
+            10.49966404,
+            -174.3964
+          ],
+          "n_a_mm": [
+            11.62588734,
+            -172.974
+          ],
+          "n_b_mm": [
+            11.77467546,
+            -172.974
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2685,
+          "n_feature_id": 2699,
+          "overlap_mm": 0.14878811999999897,
+          "centre_spacing_mm": 1.4224000000000103,
+          "edge_gap_mm": 1.1684000000000103,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            13.8268329,
+            -174.3964
+          ],
+          "p_b_mm": [
+            10.49966404,
+            -174.3964
+          ],
+          "n_a_mm": [
+            12.64188734,
+            -172.974
+          ],
+          "n_b_mm": [
+            12.79067546,
+            -172.974
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 3071,
+          "n_feature_id": 2692,
+          "overlap_mm": 0.10421946438747176,
+          "centre_spacing_mm": 1.9073579067320403,
+          "edge_gap_mm": 1.6533579067320403,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            10.49966404,
+            -174.3964
+          ],
+          "p_b_mm": [
+            8.89,
+            -172.78673596
+          ],
+          "n_a_mm": [
+            11.77467546,
+            -172.974
+          ],
+          "n_b_mm": [
+            11.9542814,
+            -173.15360594
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1513,
+          "n_feature_id": 1649,
+          "overlap_mm": 0.10236414347283684,
+          "centre_spacing_mm": 0.8453384494446117,
+          "edge_gap_mm": 0.5913384494446117,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.90999812,
+            -176.28566216
+          ],
+          "p_b_mm": [
+            10.65237392,
+            -172.02803796
+          ],
+          "n_a_mm": [
+            14.50359812,
+            -177.07475126
+          ],
+          "n_b_mm": [
+            14.23987246,
+            -176.81102306
+          ]
+        }
+      ],
+      "ETH_TX": [
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1670,
+          "n_feature_id": 1518,
+          "overlap_mm": 3.5885318985939287,
+          "centre_spacing_mm": 0.43749652560379104,
+          "edge_gap_mm": 0.18349652560379104,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.92359982,
+            -172.27296
+          ],
+          "p_b_mm": [
+            19.17883388,
+            -176.52819406
+          ],
+          "n_a_mm": [
+            18.96652036,
+            -176.93459406
+          ],
+          "n_b_mm": [
+            16.33200188,
+            -174.30007558
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2729,
+          "n_feature_id": 2731,
+          "overlap_mm": 2.912483849390051,
+          "centre_spacing_mm": 0.8039556331875006,
+          "edge_gap_mm": 0.5499556331875006,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.43780704,
+            -167.631364
+          ],
+          "p_b_mm": [
+            12.24113376,
+            -169.82803728
+          ],
+          "n_a_mm": [
+            12.833096,
+            -170.37304
+          ],
+          "n_b_mm": [
+            14.89253308,
+            -168.31360292
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1526,
+          "n_feature_id": 1515,
+          "overlap_mm": 2.02836018,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            19.17883388,
+            -176.52819406
+          ],
+          "p_b_mm": [
+            21.37553002,
+            -176.52819406
+          ],
+          "n_a_mm": [
+            21.20719406,
+            -176.93459406
+          ],
+          "n_b_mm": [
+            18.96652036,
+            -176.93459406
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2670,
+          "n_feature_id": 2666,
+          "overlap_mm": 1.512061999999986,
+          "centre_spacing_mm": 2.539999999999999,
+          "edge_gap_mm": 2.285999999999999,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            22.86,
+            -179.947062
+          ],
+          "p_b_mm": [
+            22.86,
+            -178.435
+          ],
+          "n_a_mm": [
+            20.32,
+            -179.947062
+          ],
+          "n_b_mm": [
+            20.32,
+            -178.435
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2715,
+          "n_feature_id": 2717,
+          "overlap_mm": 1.2378029599999998,
+          "centre_spacing_mm": 1.8999200000000087,
+          "edge_gap_mm": 1.6459200000000087,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            13.99365248,
+            -172.27296
+          ],
+          "p_b_mm": [
+            15.3652982,
+            -172.27296
+          ],
+          "n_a_mm": [
+            13.9993116,
+            -170.37304
+          ],
+          "n_b_mm": [
+            15.23711456,
+            -170.37304
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2714,
+          "n_feature_id": 2716,
+          "overlap_mm": 1.1605564800000003,
+          "centre_spacing_mm": 1.8999200000000087,
+          "edge_gap_mm": 1.6459200000000087,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            12.833096,
+            -172.27296
+          ],
+          "p_b_mm": [
+            13.99365248,
+            -172.27296
+          ],
+          "n_a_mm": [
+            12.833096,
+            -170.37304
+          ],
+          "n_b_mm": [
+            13.9993116,
+            -170.37304
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1670,
+          "n_feature_id": 1522,
+          "overlap_mm": 1.0792040754007024,
+          "centre_spacing_mm": 1.2415742902745306,
+          "edge_gap_mm": 0.9875742902745306,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.92359982,
+            -172.27296
+          ],
+          "p_b_mm": [
+            19.17883388,
+            -176.52819406
+          ],
+          "n_a_mm": [
+            14.80878674,
+            -173.91399812
+          ],
+          "n_b_mm": [
+            13.4096506,
+            -172.51486198
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2677,
+          "n_feature_id": 2731,
+          "overlap_mm": 0.7987399004323826,
+          "centre_spacing_mm": 3.1339836626674504,
+          "edge_gap_mm": 2.8799836626674504,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            15.3652982,
+            -172.27296
+          ],
+          "p_b_mm": [
+            15.9300926,
+            -171.7081656
+          ],
+          "n_a_mm": [
+            12.833096,
+            -170.37304
+          ],
+          "n_b_mm": [
+            14.89253308,
+            -168.31360292
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1670,
+          "n_feature_id": 1520,
+          "overlap_mm": 0.4838023182664748,
+          "centre_spacing_mm": 0.40639969470775117,
+          "edge_gap_mm": 0.15239969470775117,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.92359982,
+            -172.27296
+          ],
+          "p_b_mm": [
+            19.17883388,
+            -176.52819406
+          ],
+          "n_a_mm": [
+            16.33200188,
+            -174.25609802
+          ],
+          "n_b_mm": [
+            15.98990198,
+            -173.91399812
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2678,
+          "n_feature_id": 2674,
+          "overlap_mm": 0.3946804400000019,
+          "centre_spacing_mm": 0.5710097799999971,
+          "edge_gap_mm": 0.31700977999999713,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            15.9300926,
+            -171.7081656
+          ],
+          "p_b_mm": [
+            16.4667946,
+            -171.7081656
+          ],
+          "n_a_mm": [
+            16.00123038,
+            -171.13715582
+          ],
+          "n_b_mm": [
+            16.39591082,
+            -171.13715582
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1527,
+          "n_feature_id": 1514,
+          "overlap_mm": 0.254001156230781,
+          "centre_spacing_mm": 0.406399694707764,
+          "edge_gap_mm": 0.152399694707764,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            21.37553002,
+            -176.52819406
+          ],
+          "p_b_mm": [
+            21.7932,
+            -176.94586404
+          ],
+          "n_a_mm": [
+            21.3868,
+            -177.1142
+          ],
+          "n_b_mm": [
+            21.20719406,
+            -176.93459406
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1528,
+          "n_feature_id": 1517,
+          "overlap_mm": 0.2539999999999907,
+          "centre_spacing_mm": 0.4063999999999979,
+          "edge_gap_mm": 0.15239999999999787,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            21.7932,
+            -176.94586404
+          ],
+          "p_b_mm": [
+            21.7932,
+            -177.3682
+          ],
+          "n_a_mm": [
+            21.3868,
+            -177.3682
+          ],
+          "n_b_mm": [
+            21.3868,
+            -177.1142
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2728,
+          "n_feature_id": 2717,
+          "overlap_mm": 0.16719296000000128,
+          "centre_spacing_mm": 2.7416760000000124,
+          "edge_gap_mm": 2.4876760000000124,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            14.605,
+            -167.631364
+          ],
+          "p_b_mm": [
+            14.43780704,
+            -167.631364
+          ],
+          "n_a_mm": [
+            13.9993116,
+            -170.37304
+          ],
+          "n_b_mm": [
+            15.23711456,
+            -170.37304
+          ]
+        },
+        {
+          "layer": "inner_layer2",
+          "p_feature_id": 1525,
+          "n_feature_id": 1521,
+          "overlap_mm": 0.11481307999999935,
+          "centre_spacing_mm": 1.6410381199999904,
+          "edge_gap_mm": 1.3870381199999904,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            13.99365248,
+            -172.27296
+          ],
+          "p_b_mm": [
+            14.92359982,
+            -172.27296
+          ],
+          "n_a_mm": [
+            15.98990198,
+            -173.91399812
+          ],
+          "n_b_mm": [
+            14.80878674,
+            -173.91399812
+          ]
+        }
+      ],
+      "KETH_RX": [
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2301,
+          "n_feature_id": 2294,
+          "overlap_mm": 11.59535146,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            15.62280594,
+            -185.52553446
+          ],
+          "p_b_mm": [
+            27.2181574,
+            -185.52553446
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2325,
+          "n_feature_id": 2294,
+          "overlap_mm": 5.526377060000005,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            31.93862294,
+            -185.52553446
+          ],
+          "p_b_mm": [
+            37.465,
+            -185.52553446
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2297,
+          "n_feature_id": 2290,
+          "overlap_mm": 1.3269975999999986,
+          "centre_spacing_mm": 2.540000000000001,
+          "edge_gap_mm": 2.286000000000001,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            16.51,
+            -188.352938
+          ],
+          "p_b_mm": [
+            16.51,
+            -187.0259404
+          ],
+          "n_a_mm": [
+            13.97,
+            -187.0259404
+          ],
+          "n_b_mm": [
+            13.97,
+            -188.352938
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2321,
+          "n_feature_id": 2296,
+          "overlap_mm": 1.1941100445736017,
+          "centre_spacing_mm": 0.40640791778345875,
+          "edge_gap_mm": 0.15240791778345875,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            37.465,
+            -185.52553446
+          ],
+          "p_b_mm": [
+            38.30936204,
+            -186.36989904
+          ],
+          "n_a_mm": [
+            41.6182175,
+            -189.104016
+          ],
+          "n_b_mm": [
+            37.63333596,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2323,
+          "n_feature_id": 2296,
+          "overlap_mm": 0.4223378532714348,
+          "centre_spacing_mm": 1.8827322483969033,
+          "edge_gap_mm": 1.6287322483969033,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            38.30936204,
+            -188.45774602
+          ],
+          "p_b_mm": [
+            38.608,
+            -188.75638398
+          ],
+          "n_a_mm": [
+            41.6182175,
+            -189.104016
+          ],
+          "n_b_mm": [
+            37.63333596,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2303,
+          "n_feature_id": 2294,
+          "overlap_mm": 0.35953446000000255,
+          "centre_spacing_mm": 0.5548655400000087,
+          "edge_gap_mm": 0.30086554000000865,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            27.36662294,
+            -185.674
+          ],
+          "p_b_mm": [
+            27.7261574,
+            -185.674
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2305,
+          "n_feature_id": 2294,
+          "overlap_mm": 0.35953446000000255,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            27.87462294,
+            -185.52553446
+          ],
+          "p_b_mm": [
+            28.2341574,
+            -185.52553446
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2311,
+          "n_feature_id": 2294,
+          "overlap_mm": 0.35953446000000255,
+          "centre_spacing_mm": 0.5548655400000087,
+          "edge_gap_mm": 0.30086554000000865,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            29.39862294,
+            -185.674
+          ],
+          "p_b_mm": [
+            29.7581574,
+            -185.674
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2313,
+          "n_feature_id": 2294,
+          "overlap_mm": 0.35953446000000255,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            29.90662294,
+            -185.52553446
+          ],
+          "p_b_mm": [
+            30.2661574,
+            -185.52553446
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2307,
+          "n_feature_id": 2294,
+          "overlap_mm": 0.359534459999999,
+          "centre_spacing_mm": 0.5548655400000087,
+          "edge_gap_mm": 0.30086554000000865,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            28.38262294,
+            -185.674
+          ],
+          "p_b_mm": [
+            28.7421574,
+            -185.674
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2309,
+          "n_feature_id": 2294,
+          "overlap_mm": 0.359534459999999,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            28.89062294,
+            -185.52553446
+          ],
+          "p_b_mm": [
+            29.2501574,
+            -185.52553446
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2315,
+          "n_feature_id": 2294,
+          "overlap_mm": 0.359534459999999,
+          "centre_spacing_mm": 0.5548655400000087,
+          "edge_gap_mm": 0.30086554000000865,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            30.41462294,
+            -185.674
+          ],
+          "p_b_mm": [
+            30.7741574,
+            -185.674
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2317,
+          "n_feature_id": 2294,
+          "overlap_mm": 0.359534459999999,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            30.92262294,
+            -185.52553446
+          ],
+          "p_b_mm": [
+            31.2821574,
+            -185.52553446
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2319,
+          "n_feature_id": 2294,
+          "overlap_mm": 0.359534459999999,
+          "centre_spacing_mm": 0.5548655400000087,
+          "edge_gap_mm": 0.30086554000000865,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            31.43062294,
+            -185.674
+          ],
+          "p_b_mm": [
+            31.7901574,
+            -185.674
+          ],
+          "n_a_mm": [
+            37.63333596,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.45446998,
+            -185.11913446
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2300,
+          "n_feature_id": 2291,
+          "overlap_mm": 0.2540011562307798,
+          "centre_spacing_mm": 0.4063996947077453,
+          "edge_gap_mm": 0.15239969470774528,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            15.4432,
+            -185.7051404
+          ],
+          "p_b_mm": [
+            15.62280594,
+            -185.52553446
+          ],
+          "n_a_mm": [
+            15.45446998,
+            -185.11913446
+          ],
+          "n_b_mm": [
+            15.0368,
+            -185.53680444
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2299,
+          "n_feature_id": 2293,
+          "overlap_mm": 0.2539999999999907,
+          "centre_spacing_mm": 0.40639999999999965,
+          "edge_gap_mm": 0.15239999999999965,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            15.4432,
+            -185.9591404
+          ],
+          "p_b_mm": [
+            15.4432,
+            -185.7051404
+          ],
+          "n_a_mm": [
+            15.0368,
+            -185.53680444
+          ],
+          "n_b_mm": [
+            15.0368,
+            -185.9591404
+          ]
+        }
+      ],
+      "KETH_TX": [
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2334,
+          "n_feature_id": 2331,
+          "overlap_mm": 3.6048077147877544,
+          "centre_spacing_mm": 0.4063996947077544,
+          "edge_gap_mm": 0.15239969470775439,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            36.068,
+            -190.02638398
+          ],
+          "p_b_mm": [
+            32.88401602,
+            -186.8424
+          ],
+          "n_a_mm": [
+            33.05235198,
+            -186.436
+          ],
+          "n_b_mm": [
+            35.72036798,
+            -189.104016
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2368,
+          "n_feature_id": 2326,
+          "overlap_mm": 1.3269975999999986,
+          "centre_spacing_mm": 2.539999999999999,
+          "edge_gap_mm": 2.285999999999999,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            22.86,
+            -187.0259404
+          ],
+          "p_b_mm": [
+            22.86,
+            -188.352938
+          ],
+          "n_a_mm": [
+            20.32,
+            -188.352938
+          ],
+          "n_b_mm": [
+            20.32,
+            -187.0259404
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2369,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.7732344199999979,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            24.48524186,
+            -186.8424
+          ],
+          "p_b_mm": [
+            23.0435404,
+            -186.8424
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2335,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.42317415999999497,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            32.88401602,
+            -186.8424
+          ],
+          "p_b_mm": [
+            32.46084186,
+            -186.8424
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2369,
+          "n_feature_id": 2328,
+          "overlap_mm": 0.19160743999999852,
+          "centre_spacing_mm": 0.8832596000000024,
+          "edge_gap_mm": 0.6292596000000024,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            24.48524186,
+            -186.8424
+          ],
+          "p_b_mm": [
+            23.0435404,
+            -186.8424
+          ],
+          "n_a_mm": [
+            21.3868,
+            -185.9591404
+          ],
+          "n_b_mm": [
+            23.23514784,
+            -185.9591404
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2337,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.7620000000000005,
+          "edge_gap_mm": 0.5080000000000005,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            32.10524186,
+            -187.198
+          ],
+          "p_b_mm": [
+            31.95284186,
+            -187.198
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2339,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            31.59724186,
+            -186.8424
+          ],
+          "p_b_mm": [
+            31.44484186,
+            -186.8424
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2341,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.7620000000000005,
+          "edge_gap_mm": 0.5080000000000005,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            31.08924186,
+            -187.198
+          ],
+          "p_b_mm": [
+            30.93684186,
+            -187.198
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2343,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            30.58124186,
+            -186.8424
+          ],
+          "p_b_mm": [
+            30.42884186,
+            -186.8424
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2345,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.7620000000000005,
+          "edge_gap_mm": 0.5080000000000005,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            30.07324186,
+            -187.198
+          ],
+          "p_b_mm": [
+            29.92084186,
+            -187.198
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2347,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            29.56524186,
+            -186.8424
+          ],
+          "p_b_mm": [
+            29.41284186,
+            -186.8424
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2349,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.7620000000000005,
+          "edge_gap_mm": 0.5080000000000005,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            29.05724186,
+            -187.198
+          ],
+          "p_b_mm": [
+            28.90484186,
+            -187.198
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2351,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            28.54924186,
+            -186.8424
+          ],
+          "p_b_mm": [
+            28.39684186,
+            -186.8424
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2353,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.7620000000000005,
+          "edge_gap_mm": 0.5080000000000005,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            28.04124186,
+            -187.198
+          ],
+          "p_b_mm": [
+            27.88884186,
+            -187.198
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2355,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            27.53324186,
+            -186.8424
+          ],
+          "p_b_mm": [
+            27.38084186,
+            -186.8424
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2357,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.7620000000000005,
+          "edge_gap_mm": 0.5080000000000005,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            27.02524186,
+            -187.198
+          ],
+          "p_b_mm": [
+            26.87284186,
+            -187.198
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2359,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            26.51724186,
+            -186.8424
+          ],
+          "p_b_mm": [
+            26.36484186,
+            -186.8424
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2361,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.7620000000000005,
+          "edge_gap_mm": 0.5080000000000005,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            26.00924186,
+            -187.198
+          ],
+          "p_b_mm": [
+            25.85684186,
+            -187.198
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2363,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.40639999999999077,
+          "edge_gap_mm": 0.15239999999999077,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            25.50124186,
+            -186.8424
+          ],
+          "p_b_mm": [
+            25.34884186,
+            -186.8424
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        },
+        {
+          "layer": "top_layer",
+          "p_feature_id": 2365,
+          "n_feature_id": 2332,
+          "overlap_mm": 0.1524000000000001,
+          "centre_spacing_mm": 0.7620000000000005,
+          "edge_gap_mm": 0.5080000000000005,
+          "p_width_mm": 0.254,
+          "n_width_mm": 0.254,
+          "p_a_mm": [
+            24.99324186,
+            -187.198
+          ],
+          "p_b_mm": [
+            24.84084186,
+            -187.198
+          ],
+          "n_a_mm": [
+            23.71200744,
+            -186.436
+          ],
+          "n_b_mm": [
+            33.05235198,
+            -186.436
+          ]
+        }
+      ]
+    },
+    "substrate_height_mm": 0.0993902,
+    "copper_thickness_mm": 0.035001199999999996,
+    "notes": [
+      "Trace lengths are summed line centrelines; they omit device/pad propagation.",
+      "Parallel candidates include fanout/meander pieces, not a constant-gap claim.",
+      "Only KETH top-layer long coupled sections are used for the cross-section estimate.",
+      "ETH nets also use inner_layer2 (physical L3); the top-layer model does not apply there."
+    ]
+  },
+  "analytic_validation": {
+    "tests": [
+      {
+        "test": "analytic parallel plate V=y, width2/height1",
+        "max_potential_error_v": 1.0345208578677045e-09,
+        "relative_energy_error": 0.0,
+        "cg_iterations": 111,
+        "cg_relative_residual": 8.822843020083789e-10
+      },
+      {
+        "test": "analytic layered parallel plate: epsilon4.1 below y0.4; air above",
+        "max_potential_error_v": 6.333622515342086e-10,
+        "relative_energy_error": 2.220446049250313e-16,
+        "cg_iterations": 110,
+        "cg_relative_residual": 9.918982993017507e-10
+      }
+    ],
+    "result": "PASS"
+  },
+  "mesh_refinement": [
+    {
+      "cells_per_substrate_height": 16,
+      "domain_extent_h": 20,
+      "grid_nodes_x": 98,
+      "grid_nodes_y": 66,
+      "unknown_nodes": 5850,
+      "x_domain_mm": 2.3180039999999953,
+      "y_domain_mm": 2.1221954,
+      "z_diff_ohm": 71.70120012361915,
+      "effective_permittivity_odd": 2.7620077423475236,
+      "c_diff_dielectric_f_per_m": 7.731527732475198e-11,
+      "c_diff_air_f_per_m": 2.799241875369948e-11,
+      "l_diff_h_per_m": 3.9748264194089006e-07,
+      "materials": [
+        {
+          "er": 4.1,
+          "c_diff_f_per_m": 7.731527732475198e-11,
+          "charge_energy_relative_difference": 1.3322676295501878e-15,
+          "cg_iterations": 410,
+          "cg_relative_residual": 9.338985981772143e-10
+        },
+        {
+          "er": 1.0,
+          "c_diff_f_per_m": 2.799241875369948e-11,
+          "charge_energy_relative_difference": 6.439293542825908e-15,
+          "cg_iterations": 462,
+          "cg_relative_residual": 9.40429316362634e-10
+        }
+      ],
+      "runtime_s": 0.0824443000019528
+    },
+    {
+      "cells_per_substrate_height": 32,
+      "domain_extent_h": 20,
+      "grid_nodes_x": 160,
+      "grid_nodes_y": 97,
+      "unknown_nodes": 13931,
+      "x_domain_mm": 2.3180039999999953,
+      "y_domain_mm": 2.1221954,
+      "z_diff_ohm": 71.97252580799221,
+      "effective_permittivity_odd": 2.756843000619491,
+      "c_diff_dielectric_f_per_m": 7.695176227133513e-11,
+      "c_diff_air_f_per_m": 2.7913001304043528e-11,
+      "l_diff_h_per_m": 3.986135507013493e-07,
+      "materials": [
+        {
+          "er": 4.1,
+          "c_diff_f_per_m": 7.695176227133513e-11,
+          "charge_energy_relative_difference": 4.440892098500626e-15,
+          "cg_iterations": 769,
+          "cg_relative_residual": 9.616554705958766e-10
+        },
+        {
+          "er": 1.0,
+          "c_diff_f_per_m": 2.7913001304043528e-11,
+          "charge_energy_relative_difference": 5.084821452783217e-14,
+          "cg_iterations": 832,
+          "cg_relative_residual": 9.869180390122588e-10
+        }
+      ],
+      "runtime_s": 0.2955233000102453
+    },
+    {
+      "cells_per_substrate_height": 64,
+      "domain_extent_h": 20,
+      "grid_nodes_x": 276,
+      "grid_nodes_y": 149,
+      "unknown_nodes": 36318,
+      "x_domain_mm": 2.3180039999999953,
+      "y_domain_mm": 2.1221954,
+      "z_diff_ohm": 72.09276745168326,
+      "effective_permittivity_odd": 2.7540721409796283,
+      "c_diff_dielectric_f_per_m": 7.678479972622631e-11,
+      "c_diff_air_f_per_m": 2.7880460567352395e-11,
+      "l_diff_h_per_m": 3.9907879332399377e-07,
+      "materials": [
+        {
+          "er": 4.1,
+          "c_diff_f_per_m": 7.678479972622631e-11,
+          "charge_energy_relative_difference": 5.88418203051333e-15,
+          "cg_iterations": 1468,
+          "cg_relative_residual": 9.959506735759112e-10
+        },
+        {
+          "er": 1.0,
+          "c_diff_f_per_m": 2.7880460567352395e-11,
+          "charge_energy_relative_difference": 1.6719958750854857e-13,
+          "cg_iterations": 1541,
+          "cg_relative_residual": 9.846634976091817e-10
+        }
+      ],
+      "runtime_s": 2.4119101999967825
+    },
+    {
+      "cells_per_substrate_height": 128,
+      "domain_extent_h": 20,
+      "grid_nodes_x": 498,
+      "grid_nodes_y": 245,
+      "unknown_nodes": 105065,
+      "x_domain_mm": 2.3180039999999953,
+      "y_domain_mm": 2.1221954,
+      "z_diff_ohm": 72.14545554885788,
+      "effective_permittivity_odd": 2.7526569439603374,
+      "c_diff_dielectric_f_per_m": 7.670900720062477e-11,
+      "c_diff_air_f_per_m": 2.7867260164378137e-11,
+      "l_diff_h_per_m": 3.992678323920358e-07,
+      "materials": [
+        {
+          "er": 4.1,
+          "c_diff_f_per_m": 7.670900720062477e-11,
+          "charge_energy_relative_difference": 2.864375403532904e-14,
+          "cg_iterations": 2856,
+          "cg_relative_residual": 9.871183708533631e-10
+        },
+        {
+          "er": 1.0,
+          "c_diff_f_per_m": 2.7867260164378137e-11,
+          "charge_energy_relative_difference": 2.986499936241671e-13,
+          "cg_iterations": 2917,
+          "cg_relative_residual": 9.982335807654045e-10
+        }
+      ],
+      "runtime_s": 64.425745799992
+    }
+  ],
+  "expanded_domain_check": {
+    "cells_per_substrate_height": 128,
+    "domain_extent_h": 40,
+    "grid_nodes_x": 507,
+    "grid_nodes_y": 254,
+    "unknown_nodes": 111797,
+    "x_domain_mm": 4.305807999999995,
+    "y_domain_mm": 4.1099993999999995,
+    "z_diff_ohm": 72.14923055466147,
+    "effective_permittivity_odd": 2.752841185427681,
+    "c_diff_dielectric_f_per_m": 7.670756059249784e-11,
+    "c_diff_air_f_per_m": 2.786486957495173e-11,
+    "l_diff_h_per_m": 3.9930208647156244e-07,
+    "materials": [
+      {
+        "er": 4.1,
+        "c_diff_f_per_m": 7.670756059249784e-11,
+        "charge_energy_relative_difference": 2.3314683517128287e-14,
+        "cg_iterations": 3853,
+        "cg_relative_residual": 9.88524615838653e-10
+      },
+      {
+        "er": 1.0,
+        "c_diff_f_per_m": 2.786486957495173e-11,
+        "charge_energy_relative_difference": 3.044231533522179e-13,
+        "cg_iterations": 3984,
+        "cg_relative_residual": 9.95833589949645e-10
+      }
+    ],
+    "runtime_s": 59.2672066000232
+  },
+  "last_mesh_relative_impedance_change": 0.0007308374894878789,
+  "expanded_domain_relative_impedance_change": 5.232492850537618e-05,
+  "estimated_z_diff_ohm": 72.14923055466147,
+  "difference_from_100_ohm_percent": -27.85076944533853,
+  "fabrication_acceptance": "NOT_ASSESSED",
+  "limitations": [
+    "No soldermask thickness or Dk, copper trapezoid, roughness or etch tolerance.",
+    "The actual reference plane beneath the routed run has not been proven continuous by this model.",
+    "Nearby same-layer copper is omitted; this is not a coplanar model.",
+    "All dielectric/conductor losses and frequency dispersion are omitted.",
+    "The actual meanders/fanouts change spacing; pads/vias/ESD/magnetics/RJ45/cable/peer PHY are omitted.",
+    "Inner-layer ETH routing requires its own stackup and field model.",
+    "Grid/domain refinement measures numerical sensitivity, not laminate/fabrication/model uncertainty.",
+    "A local estimate cannot determine Ethernet link operation, eye margin or manufacturing acceptance."
+  ]
+}
