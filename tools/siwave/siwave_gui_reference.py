@@ -31,8 +31,13 @@ REVIEWED_SOURCES = {
     ),
 }
 DUMMY_NORMALIZED_SHA256 = "34810c0ec90eb37cf3e02349e6ef9d004ba86cfc738708f8f6af126db44b18b6"
+# Native solver exit 64 reported the legacy 260-character Windows path limit.
+# Reserve this many characters for generated solver suffixes below its run path.
+# This is a conservative preflight budget, not a claim about every Ansys filename.
+GENERATED_SOLVER_SUFFIX_BUDGET = 128
+MAX_LEGACY_PATH_CHARACTERS = 259  # Excludes the terminating NUL.
 STACKUP = [
-    ("top_solder_mask_layer", 0.0, None),
+    ("top_solder_mask_layer", 0.0, "AIR"),
     ("top_layer", 0.0350012, "AIR"),
     ("dielectric_1", 0.0993902, "3313"),
     ("inner_layer1", 0.0151892, "3313"),
@@ -44,7 +49,7 @@ STACKUP = [
     ("inner_layer4", 0.0151892, "3313"),
     ("dielectric_5", 0.0993902, "3313"),
     ("bottom_layer", 0.0350012, "AIR"),
-    ("bottom_solder_mask_layer", 0.0, None),
+    ("bottom_solder_mask_layer", 0.0, "AIR"),
 ]
 DK = {"AIR": 1.0, "3313": 4.10, "2116": 4.16, "CORE": 4.41}
 POWER_GROUND_NETS = (
@@ -116,6 +121,29 @@ def normalized_path(value):
 
 def native_path(value):
     return str(value).replace("/", chr(92))
+
+
+def reference_paths(root, stamp, port_count, digest_text):
+    key = digest_text(stamp)
+    require(re.match(r"^[0-9a-f]{64}$", key) is not None, "Invalid run identifier hash")
+    folder = root + "/r" + key[:12]
+    derivative = folder + "/p"
+    simulation = "tx" if port_count == 2 else "eth"
+    solver_prefix = native_path(derivative + ".siwaveresults/" + simulation + "/")
+    budgeted_length = len(solver_prefix) + GENERATED_SOLVER_SUFFIX_BUDGET
+    require(
+        budgeted_length <= MAX_LEGACY_PATH_CHARACTERS,
+        "Native solver path budget exceeds the legacy Windows path limit",
+    )
+    return {
+        "folder": folder,
+        "derivative": derivative,
+        "simulation": simulation,
+        "solver_prefix": solver_prefix,
+        "generated_suffix_budget": GENERATED_SOLVER_SUFFIX_BUDGET,
+        "budgeted_characters": budgeted_length,
+        "maximum_legacy_characters": MAX_LEGACY_PATH_CHARACTERS,
+    }
 
 
 def output_values(values):
@@ -389,8 +417,9 @@ def configure_reference_solver(doc, net_names, selected_signal_nets=None):
     }
 
 
-def run(app, fs, make_ref, stamp, mode="all_ethernet"):
+def run(app, fs, make_ref, stamp, mode="all_ethernet", make_text=None):
     require(re.match(r"^\d{8}T\d{13}Z$", stamp) is not None, "Invalid unique run timestamp")
+    require(callable(make_text), "A separate native output-text factory is required")
     require(mode in ("all_ethernet", "phy_tx_only"), "Unknown explicit extraction mode")
     cases = CASES if mode == "all_ethernet" else CASES[:1]
     selected_nets = set(prefix + suffix for _, _, prefix in cases for suffix in ("_P", "_N"))
@@ -408,7 +437,8 @@ def run(app, fs, make_ref, stamp, mode="all_ethernet"):
     source_file = SOURCE_DIR + "/" + source_stem + ".siw"
     require(fs.exists(source_file), "Reviewed saved source file is absent")
     source_hash = fs.digest(source_file)
-    folder = SOURCE_DIR + "/arc-prelim-reference-" + stamp
+    paths = reference_paths(SOURCE_DIR, stamp, port_count, fs.digest_text)
+    folder = paths["folder"]
     require(not fs.exists(folder), "Run folder already exists; refusing overwrite")
     fs.mkdir(folder)
     summary_path = folder + "/reference-summary.json"
@@ -418,6 +448,7 @@ def run(app, fs, make_ref, stamp, mode="all_ethernet"):
         "source": source_file,
         "source_provenance": REVIEWED_SOURCES[source_stem],
         "extraction_mode": mode,
+        "native_path_preflight": paths,
         "source_sha256": source_hash,
         "run_utc": stamp,
         "board_pass": False,
@@ -438,7 +469,8 @@ def run(app, fs, make_ref, stamp, mode="all_ethernet"):
         "assumptions": [
             "JLC06161H-3313 reference Dk; laminate identity is unconfirmed",
             "Dielectric loss omitted (Df=0); no real attenuation claim",
-            "Zero-thickness solder masks omitted; no manufacturing-match claim",
+            "Zero-thickness dielectric mask placeholders use air (Dk=1,Df=0) for validation; "
+            "physical solder mask remains omitted; no manufacturing-match claim",
             "Outer copper fill is air; L2/L5 fill uses 3313; L3/L4 uses 2116",
             "No PHY, transformer, ESD, cable, driver, receiver or IBIS behavior",
         ],
@@ -510,11 +542,11 @@ def run(app, fs, make_ref, stamp, mode="all_ethernet"):
                 "Existing active excitation would contaminate extraction: " + category,
             )
         fs.write(summary_path, json.dumps(summary, indent=2, sort_keys=True))
-        derivative = folder + "/PRELIM_REFERENCE"
+        derivative = paths["derivative"]
         require(not fs.exists(derivative + ".siw"), "Derivative already exists")
         ok_bool(doc.ScrSaveProjectAs(native_path(derivative)))
         require(
-            str(doc.GetName()) in ("PRELIM_REFERENCE", "PRELIM_REFERENCE.siw")
+            str(doc.GetName()) in ("p", "p.siw")
             and normalized_path(doc.GetFileDir()) == normalized_path(folder),
             "Save As did not switch to the isolated derivative",
         )
@@ -534,7 +566,7 @@ def run(app, fs, make_ref, stamp, mode="all_ethernet"):
         for name, _, key in STACKUP:
             if key is None:
                 continue
-            if name.startswith("dielectric_"):
+            if name.startswith("dielectric_") or name.endswith("_solder_mask_layer"):
                 ok_bool(doc.ScrSetLayerMaterial(name, materials[key]))
                 require(
                     str(doc.ScrGetLayerMaterial(name)) == materials[key],
@@ -572,14 +604,16 @@ def run(app, fs, make_ref, stamp, mode="all_ethernet"):
                     0.0,
                 )
             )
-            positive, negative = make_ref(), make_ref()
+            # Unlike Structured Array pin queries, this native 2026 R1 binding
+            # requires System.Text.StringBuilder output arguments, not lists.
+            positive, negative = make_text(), make_text()
             ok_zero(doc.ScrGetCktElemTerminalNetNames(port["name"], "port", positive, negative))
             require(
-                output_values(positive) == [p["net"]] and output_values(negative) == [n["net"]],
+                str(positive) == p["net"] and str(negative) == n["net"],
                 "Native port terminal net readback differs: " + port["name"],
             )
             port["terminal_net_readback"] = {"positive": p["net"], "negative": n["net"]}
-        simulation = "PRELIM_REFERENCE_LOSS_OMITTED_%dPORT" % port_count
+        simulation = paths["simulation"]
         ok_bool(doc.ScrClearAllSweeps("syz"))
         ok_bool(doc.ScrAppendSteppedSweep("syz", 1e6, 200e6, 1e6))
         ok_bool(doc.ScrSetSimulationName("syz", simulation))
@@ -641,7 +675,7 @@ def native_main(app):
     from System import BitConverter, DateTime
     from System.IO import Directory, File
     from System.Security.Cryptography import SHA256
-    from System.Text import Encoding
+    from System.Text import Encoding, StringBuilder
 
     class NativeFiles(object):
         def exists(self, path):
@@ -686,6 +720,7 @@ def native_main(app):
         list,
         str(DateTime.UtcNow.ToString("yyyyMMddTHHmmssfffffffZ")),
         RUN_MODE,
+        StringBuilder,
     )
 
 

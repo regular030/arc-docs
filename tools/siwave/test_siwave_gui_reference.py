@@ -30,6 +30,20 @@ def touchstone(port_count=8):
     )
 
 
+class TextBuilder:
+    """Synthetic mutable text output; models the observed StringBuilder binder."""
+
+    def __init__(self):
+        self.value = ""
+
+    def Append(self, value):
+        self.value += str(value)
+        return self
+
+    def __str__(self):
+        return self.value
+
+
 class Files:
     def __init__(self):
         self.files = {gui.SOURCE_FILE: "synthetic source, not an SIwave project"}
@@ -273,9 +287,11 @@ class NativeDoc:
 
     def ScrGetCktElemTerminalNetNames(self, name, kind, positive, negative):
         assert kind == "port"
+        if not isinstance(positive, TextBuilder) or not isinstance(negative, TextBuilder):
+            raise TypeError("Native terminal outputs require StringBuilder, not list")
         p, n = self.port_terminals[name]
-        positive[:] = [p]
-        negative[:] = [n]
+        positive.Append(p)
+        negative.Append(n)
         return self.native_results.get("terminal_readback", 0)
 
     def ScrClearAllSweeps(self, kind):
@@ -323,7 +339,7 @@ class ReferenceWorkflowTests(unittest.TestCase):
 
     def execute(self, mode="all_ethernet"):
         with contextlib.redirect_stdout(io.StringIO()):
-            return gui.run(self.doc, self.fs, list, STAMP, mode)
+            return gui.run(self.doc, self.fs, list, STAMP, mode, TextBuilder)
 
     def rejected_before_mutation(self):
         with self.assertRaises(RuntimeError):
@@ -359,7 +375,9 @@ class ReferenceWorkflowTests(unittest.TestCase):
         self.rejected_before_mutation()
 
     def test_existing_run_directory_rejected(self):
-        self.fs.directories.add(gui.SOURCE_DIR + "/arc-prelim-reference-" + STAMP)
+        self.fs.directories.add(
+            gui.reference_paths(gui.SOURCE_DIR, STAMP, 8, self.fs.digest_text)["folder"]
+        )
         self.rejected_before_mutation()
 
     def test_thousandfold_copper_error_rejected(self):
@@ -386,6 +404,38 @@ class ReferenceWorkflowTests(unittest.TestCase):
     def test_nonzero_mask_rejected(self):
         self.doc.layers["top_solder_mask_layer"] = 0.02
         self.rejected_before_mutation()
+
+    def test_zero_thickness_mask_placeholders_receive_valid_air_material(self):
+        summary = self.execute()
+        for name in ("top_solder_mask_layer", "bottom_solder_mask_layer"):
+            self.assertEqual(self.doc.layers[name], 0.0)
+            self.assertEqual(self.doc.materials[name], "ARC_PRELIM_REF_AIR_DF0")
+            self.assertNotIn(name, self.doc.fills)
+            actual = next(layer for layer in summary["stackup"]["layers"] if layer["name"] == name)
+            self.assertEqual(actual["thickness_mm"], 0.0)
+        self.assertEqual(
+            summary["material_model"]["ARC_PRELIM_REF_AIR_DF0"],
+            {"relative_permittivity": 1.0, "loss_tangent": 0.0},
+        )
+        self.assertTrue(
+            any(
+                "physical solder mask remains omitted" in assumption
+                for assumption in summary["assumptions"]
+            )
+        )
+
+    def test_mask_material_readback_mismatch_blocks_solver(self):
+        original = self.doc.ScrSetLayerMaterial
+
+        def unchanged(name, material):
+            if name == "bottom_solder_mask_layer":
+                return True
+            return original(name, material)
+
+        self.doc.ScrSetLayerMaterial = unchanged
+        with self.assertRaisesRegex(RuntimeError, "Layer material readback failed"):
+            self.execute()
+        self.assertNotIn("solve", self.doc.mutations)
 
     def test_critical_disjoint_net_blocks_before_model_mutation(self):
         self.doc.net_states["KETH_RX_N"] = True
@@ -699,7 +749,7 @@ class ReferenceWorkflowTests(unittest.TestCase):
 
         def swapped(name, kind, positive, negative):
             result = original(name, kind, positive, negative)
-            positive[:], negative[:] = negative[:], positive[:]
+            positive.value, negative.value = negative.value, positive.value
             return result
 
         self.doc.ScrGetCktElemTerminalNetNames = swapped
@@ -713,6 +763,54 @@ class ReferenceWorkflowTests(unittest.TestCase):
             gui.parse_touchstone(touchstone(8), 2)
         with self.assertRaises(RuntimeError):
             gui.parse_touchstone(touchstone(2), 8)
+
+    def test_terminal_text_factory_is_distinct_from_pin_list_factory(self):
+        summary = self.execute()
+        self.assertEqual(
+            summary["ports"][0]["terminal_net_readback"],
+            {"positive": "ETH_TX_P", "negative": "ETH_TX_N"},
+        )
+        with self.assertRaisesRegex(TypeError, "StringBuilder"):
+            self.doc.ScrGetCktElemTerminalNetNames(self.doc.port_names[0], "port", [], [])
+
+    def test_missing_text_factory_rejected_before_model_changes(self):
+        with self.assertRaisesRegex(RuntimeError, "output-text factory"):
+            gui.run(self.doc, self.fs, list, STAMP)
+        self.assertEqual(self.doc.mutations, [])
+
+    def test_native_solver_names_are_short_and_path_budget_is_recorded(self):
+        summary = self.execute()
+        paths = summary["native_path_preflight"]
+        self.assertRegex(paths["folder"].rsplit("/", 1)[1], r"^r[0-9a-f]{12}$")
+        self.assertTrue(summary["project"].endswith("/p.siw"))
+        self.assertEqual(summary["simulation_name"], "eth")
+        self.assertEqual(
+            paths["budgeted_characters"],
+            len(paths["solver_prefix"]) + paths["generated_suffix_budget"],
+        )
+        self.assertLessEqual(paths["budgeted_characters"], 259)
+
+    def test_long_solver_path_fails_before_creating_output_or_changing_model(self):
+        original = gui.SOURCE_DIR
+        try:
+            gui.SOURCE_DIR = original + "/" + ("long_project_path" * 15)
+            self.doc.directory = gui.SOURCE_DIR
+            source = gui.SOURCE_DIR + "/" + gui.SOURCE_STEM + ".siw"
+            self.fs.files[source] = "synthetic source under an overlong root"
+            with self.assertRaisesRegex(RuntimeError, "solver path budget"):
+                self.execute()
+            self.assertEqual(self.doc.mutations, [])
+            self.assertEqual(self.fs.directories, set())
+        finally:
+            gui.SOURCE_DIR = original
+
+    def test_run_directory_hash_is_unique_and_does_not_overwrite(self):
+        first = gui.reference_paths(gui.SOURCE_DIR, STAMP, 2, self.fs.digest_text)
+        later = gui.reference_paths(
+            gui.SOURCE_DIR, "20261207T1200011234567Z", 2, self.fs.digest_text
+        )
+        self.assertNotEqual(first["folder"], later["folder"])
+        self.assertEqual(first["simulation"], "tx")
 
 
 if __name__ == "__main__":
