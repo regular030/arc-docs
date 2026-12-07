@@ -1,0 +1,26 @@
+NONSTANDARD ANSYS IMPORT EXPERIMENT -- NEVER FABRICATION INPUT
+
+Original routed export (keep unchanged):
+odb++_pcb_2026-12-06.tgz
+SHA-256 bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd
+
+Experimental derivative for a separate, fresh SIwave import:
+odb++_pcb_2026-12-06.ansys-copper-mm-compat.tgz
+SHA-256 be96605a6cadb97734bcad5cbf90363eadaf98a95a79b21f5798053cb0d18fdd
+
+The source metric .copper_weight encoding is standards-correct in micrometres.
+The observed Ansys import instead treated its numbers as millimetres. The
+experiment changes only six copper attribute numbers by a factor of 0.001,
+using deliberately nonstandard, importer-specific encoding. Every geometry,
+component, netlist, drill and dielectric member remains byte-identical.
+The accompanying manifest records all member hashes and six exact edits.
+
+Purpose: compare a fresh import with the earlier import whose copper thickness
+was corrected afterward in the GUI. This tests an import-conversion hypothesis;
+it does not repair or alter the source PCB. Expected total thickness is
+1.538351 mm before any GUI thickness edit. Check actual layer thicknesses,
+net/pin inventories, pad/via elevations and connectivity before using the model.
+No native import, solve or board acceptance is established by this file.
+
+Use the original design/export for manufacturing. This derivative is only for
+the explicitly labelled Ansys import experiment.

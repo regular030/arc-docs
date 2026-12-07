@@ -1,0 +1,698 @@
+{
+  "status": "ANSYS_IMPORT_COMPATIBILITY_EXPERIMENT_NOT_IMPORTED_NOT_SIMULATED",
+  "warning": "NONSTANDARD ANSYS-IMPORT-ONLY ENCODING. NOT FOR FABRICATION. The original metric copper-thickness encoding is standards-correct and remains unchanged; this is not a whole-archive compliance claim.",
+  "source": {
+    "filename": "odb++_pcb_2026-12-06.tgz",
+    "sha256": "bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd",
+    "size_bytes": 519366
+  },
+  "derivative": {
+    "filename": "odb++_pcb_2026-12-06.ansys-copper-mm-compat.tgz",
+    "sha256": "be96605a6cadb97734bcad5cbf90363eadaf98a95a79b21f5798053cb0d18fdd",
+    "size_bytes": 513981
+  },
+  "changes": [
+    {
+      "member": "job/steps/pcb/layers/top_layer/attrlist",
+      "source_numeric_token": "35.0012",
+      "source_standard_unit": "micrometre",
+      "source_intended_thickness_mm": "0.0350012",
+      "derivative_numeric_token": "0.0350012",
+      "derivative_encoding": "NONSTANDARD: value chosen for an importer observed to treat copper_weight as mm",
+      "scale_factor": "0.001"
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer1/attrlist",
+      "source_numeric_token": "15.1892",
+      "source_standard_unit": "micrometre",
+      "source_intended_thickness_mm": "0.0151892",
+      "derivative_numeric_token": "0.0151892",
+      "derivative_encoding": "NONSTANDARD: value chosen for an importer observed to treat copper_weight as mm",
+      "scale_factor": "0.001"
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer2/attrlist",
+      "source_numeric_token": "15.1892",
+      "source_standard_unit": "micrometre",
+      "source_intended_thickness_mm": "0.0151892",
+      "derivative_numeric_token": "0.0151892",
+      "derivative_encoding": "NONSTANDARD: value chosen for an importer observed to treat copper_weight as mm",
+      "scale_factor": "0.001"
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer3/attrlist",
+      "source_numeric_token": "15.1892",
+      "source_standard_unit": "micrometre",
+      "source_intended_thickness_mm": "0.0151892",
+      "derivative_numeric_token": "0.0151892",
+      "derivative_encoding": "NONSTANDARD: value chosen for an importer observed to treat copper_weight as mm",
+      "scale_factor": "0.001"
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer4/attrlist",
+      "source_numeric_token": "15.1892",
+      "source_standard_unit": "micrometre",
+      "source_intended_thickness_mm": "0.0151892",
+      "derivative_numeric_token": "0.0151892",
+      "derivative_encoding": "NONSTANDARD: value chosen for an importer observed to treat copper_weight as mm",
+      "scale_factor": "0.001"
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_layer/attrlist",
+      "source_numeric_token": "35.0012",
+      "source_standard_unit": "micrometre",
+      "source_intended_thickness_mm": "0.0350012",
+      "derivative_numeric_token": "0.0350012",
+      "derivative_encoding": "NONSTANDARD: value chosen for an importer observed to treat copper_weight as mm",
+      "scale_factor": "0.001"
+    }
+  ],
+  "member_audit": [
+    {
+      "member": "job/fonts/standard",
+      "changed": false,
+      "source_sha256": "9d1cbdf5478441bae1bd16a2c963834247007885fc1c12c4a9da14934d0b65fe",
+      "derivative_sha256": "9d1cbdf5478441bae1bd16a2c963834247007885fc1c12c4a9da14934d0b65fe",
+      "source_size_bytes": 26153,
+      "derivative_size_bytes": 26153
+    },
+    {
+      "member": "job/steps/pcb/profile",
+      "changed": false,
+      "source_sha256": "5457812d7b42fe95acc11e19a2a9ce56d242134368a2f2f8c7332ad3f04606d6",
+      "derivative_sha256": "5457812d7b42fe95acc11e19a2a9ce56d242134368a2f2f8c7332ad3f04606d6",
+      "source_size_bytes": 190,
+      "derivative_size_bytes": 190
+    },
+    {
+      "member": "job/steps/pcb/stephdr",
+      "changed": false,
+      "source_sha256": "d8c9e3005836b478e930857c7a00861c5b2c5b7cd38dcb5d6d4e773a0c17cfb8",
+      "derivative_sha256": "d8c9e3005836b478e930857c7a00861c5b2c5b7cd38dcb5d6d4e773a0c17cfb8",
+      "source_size_bytes": 326,
+      "derivative_size_bytes": 326
+    },
+    {
+      "member": "job/symbols/symbol0/features",
+      "changed": false,
+      "source_sha256": "512723f0e816f775665f980271936cc7026c2e4888dee1c11a7b766f36ae7a2c",
+      "derivative_sha256": "512723f0e816f775665f980271936cc7026c2e4888dee1c11a7b766f36ae7a2c",
+      "source_size_bytes": 586,
+      "derivative_size_bytes": 586
+    },
+    {
+      "member": "job/symbols/symbol1/features",
+      "changed": false,
+      "source_sha256": "4490dc7b1eb152347f8a43b997a2fe7668d05e5f247a6b5a8ef3e0b898385e0f",
+      "derivative_sha256": "4490dc7b1eb152347f8a43b997a2fe7668d05e5f247a6b5a8ef3e0b898385e0f",
+      "source_size_bytes": 971,
+      "derivative_size_bytes": 971
+    },
+    {
+      "member": "job/symbols/symbol2/features",
+      "changed": false,
+      "source_sha256": "512723f0e816f775665f980271936cc7026c2e4888dee1c11a7b766f36ae7a2c",
+      "derivative_sha256": "512723f0e816f775665f980271936cc7026c2e4888dee1c11a7b766f36ae7a2c",
+      "source_size_bytes": 586,
+      "derivative_size_bytes": 586
+    },
+    {
+      "member": "job/symbols/symbol3/features",
+      "changed": false,
+      "source_sha256": "3d64645f18d80a35899659af59e6c1e400a09027838bf49d24fdab0d8ac73fa6",
+      "derivative_sha256": "3d64645f18d80a35899659af59e6c1e400a09027838bf49d24fdab0d8ac73fa6",
+      "source_size_bytes": 463,
+      "derivative_size_bytes": 463
+    },
+    {
+      "member": "job/symbols/symbol4/features",
+      "changed": false,
+      "source_sha256": "eddcb7c0ea73ed90fbb95762ee9de2793f26dc9f1d336f92a3f0b7c06f9eb1ea",
+      "derivative_sha256": "eddcb7c0ea73ed90fbb95762ee9de2793f26dc9f1d336f92a3f0b7c06f9eb1ea",
+      "source_size_bytes": 888,
+      "derivative_size_bytes": 888
+    },
+    {
+      "member": "job/symbols/symbol5/features",
+      "changed": false,
+      "source_sha256": "3d64645f18d80a35899659af59e6c1e400a09027838bf49d24fdab0d8ac73fa6",
+      "derivative_sha256": "3d64645f18d80a35899659af59e6c1e400a09027838bf49d24fdab0d8ac73fa6",
+      "source_size_bytes": 463,
+      "derivative_size_bytes": 463
+    },
+    {
+      "member": "job/symbols/symbol6/features",
+      "changed": false,
+      "source_sha256": "47b872ad14cf854ee0800519023e3f2c8c7e49b81847ac2a68e89ea59b051dab",
+      "derivative_sha256": "47b872ad14cf854ee0800519023e3f2c8c7e49b81847ac2a68e89ea59b051dab",
+      "source_size_bytes": 601,
+      "derivative_size_bytes": 601
+    },
+    {
+      "member": "job/symbols/symbol7/features",
+      "changed": false,
+      "source_sha256": "869c3c803839a01abef1e9fd0535bb8ada5fc14edfb1c9905d1a30af07c55c04",
+      "derivative_sha256": "869c3c803839a01abef1e9fd0535bb8ada5fc14edfb1c9905d1a30af07c55c04",
+      "source_size_bytes": 1160,
+      "derivative_size_bytes": 1160
+    },
+    {
+      "member": "job/symbols/symbol8/features",
+      "changed": false,
+      "source_sha256": "47b872ad14cf854ee0800519023e3f2c8c7e49b81847ac2a68e89ea59b051dab",
+      "derivative_sha256": "47b872ad14cf854ee0800519023e3f2c8c7e49b81847ac2a68e89ea59b051dab",
+      "source_size_bytes": 601,
+      "derivative_size_bytes": 601
+    },
+    {
+      "member": "job/symbols/symbol9/features",
+      "changed": false,
+      "source_sha256": "79692b58310ae3a916874cd8e2a0b4806df03511375a8765a6defcc50b091e26",
+      "derivative_sha256": "79692b58310ae3a916874cd8e2a0b4806df03511375a8765a6defcc50b091e26",
+      "source_size_bytes": 582,
+      "derivative_size_bytes": 582
+    },
+    {
+      "member": "job/symbols/symbol10/features",
+      "changed": false,
+      "source_sha256": "7e897f851177fbed0199b5a5138767b6f407449a23de146d6a49abc564f49a6a",
+      "derivative_sha256": "7e897f851177fbed0199b5a5138767b6f407449a23de146d6a49abc564f49a6a",
+      "source_size_bytes": 1136,
+      "derivative_size_bytes": 1136
+    },
+    {
+      "member": "job/symbols/symbol11/features",
+      "changed": false,
+      "source_sha256": "79692b58310ae3a916874cd8e2a0b4806df03511375a8765a6defcc50b091e26",
+      "derivative_sha256": "79692b58310ae3a916874cd8e2a0b4806df03511375a8765a6defcc50b091e26",
+      "source_size_bytes": 582,
+      "derivative_size_bytes": 582
+    },
+    {
+      "member": "job/symbols/symbol12/features",
+      "changed": false,
+      "source_sha256": "11fabe49b8b6679fda04e33ab246dad1099f88906c0e73256dd2f8711c318c53",
+      "derivative_sha256": "11fabe49b8b6679fda04e33ab246dad1099f88906c0e73256dd2f8711c318c53",
+      "source_size_bytes": 306,
+      "derivative_size_bytes": 306
+    },
+    {
+      "member": "job/symbols/symbol13/features",
+      "changed": false,
+      "source_sha256": "1f447858d8a26d44524d277193039bf22e23366343425b81d09e961e65cc0138",
+      "derivative_sha256": "1f447858d8a26d44524d277193039bf22e23366343425b81d09e961e65cc0138",
+      "source_size_bytes": 455,
+      "derivative_size_bytes": 455
+    },
+    {
+      "member": "job/symbols/symbol14/features",
+      "changed": false,
+      "source_sha256": "745352b30ae23c2f437572d34aadf38e6b613433275eb601aa89bf263abc0433",
+      "derivative_sha256": "745352b30ae23c2f437572d34aadf38e6b613433275eb601aa89bf263abc0433",
+      "source_size_bytes": 306,
+      "derivative_size_bytes": 306
+    },
+    {
+      "member": "job/symbols/symbol15/features",
+      "changed": false,
+      "source_sha256": "d949eb3bb5669f23c6527c047452a3cac90ec4d25636b66a99b9aa047744c158",
+      "derivative_sha256": "d949eb3bb5669f23c6527c047452a3cac90ec4d25636b66a99b9aa047744c158",
+      "source_size_bytes": 394,
+      "derivative_size_bytes": 394
+    },
+    {
+      "member": "job/symbols/symbol16/features",
+      "changed": false,
+      "source_sha256": "d3add2919194380d7dadf1f72ea6561e5b16ccb716439eec65c8b9d90c779ea7",
+      "derivative_sha256": "d3add2919194380d7dadf1f72ea6561e5b16ccb716439eec65c8b9d90c779ea7",
+      "source_size_bytes": 304,
+      "derivative_size_bytes": 304
+    },
+    {
+      "member": "job/symbols/symbol17/features",
+      "changed": false,
+      "source_sha256": "7a36e3be9c677f3cfbd62eca561d520e3facb5014a2cec44e14f5cd089f34f95",
+      "derivative_sha256": "7a36e3be9c677f3cfbd62eca561d520e3facb5014a2cec44e14f5cd089f34f95",
+      "source_size_bytes": 395,
+      "derivative_size_bytes": 395
+    },
+    {
+      "member": "job/symbols/symbol18/features",
+      "changed": false,
+      "source_sha256": "1aae7b313ba55b208e8fc95a46b1ca0cf1b9acfae762e001b91509692537a824",
+      "derivative_sha256": "1aae7b313ba55b208e8fc95a46b1ca0cf1b9acfae762e001b91509692537a824",
+      "source_size_bytes": 300,
+      "derivative_size_bytes": 300
+    },
+    {
+      "member": "job/symbols/symbol19/features",
+      "changed": false,
+      "source_sha256": "eb597ee6c0562f6430d9bee961d0c945a9b86421cabe4d9d9eda18c435414eaa",
+      "derivative_sha256": "eb597ee6c0562f6430d9bee961d0c945a9b86421cabe4d9d9eda18c435414eaa",
+      "source_size_bytes": 441,
+      "derivative_size_bytes": 441
+    },
+    {
+      "member": "job/steps/pcb/layers/top_layer/features",
+      "changed": false,
+      "source_sha256": "72a27c27c9d5a7116d90cd88465c2f5d818a9131f03623ec4a60624b61a53db7",
+      "derivative_sha256": "72a27c27c9d5a7116d90cd88465c2f5d818a9131f03623ec4a60624b61a53db7",
+      "source_size_bytes": 154295,
+      "derivative_size_bytes": 154295
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer1/features",
+      "changed": false,
+      "source_sha256": "da13b6d568d3b6c1f2ff9b71a697600ad43bd88e738f07e733639e94217feb12",
+      "derivative_sha256": "da13b6d568d3b6c1f2ff9b71a697600ad43bd88e738f07e733639e94217feb12",
+      "source_size_bytes": 182581,
+      "derivative_size_bytes": 182581
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer2/features",
+      "changed": false,
+      "source_sha256": "110e29f260fe3a5f0159fe75956165c56caaca107f4cf76842b8b2ab83fa03c8",
+      "derivative_sha256": "110e29f260fe3a5f0159fe75956165c56caaca107f4cf76842b8b2ab83fa03c8",
+      "source_size_bytes": 86364,
+      "derivative_size_bytes": 86364
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer3/features",
+      "changed": false,
+      "source_sha256": "41e9135724a0c5d13c051d7a10568a359c0a5c61f3f5dbc12e3df0726203febf",
+      "derivative_sha256": "41e9135724a0c5d13c051d7a10568a359c0a5c61f3f5dbc12e3df0726203febf",
+      "source_size_bytes": 182581,
+      "derivative_size_bytes": 182581
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer4/features",
+      "changed": false,
+      "source_sha256": "7971afba2ae4dbe9e10cd938a3e0c7ccc5f31eb61d6de4d177c3e42456b739e0",
+      "derivative_sha256": "7971afba2ae4dbe9e10cd938a3e0c7ccc5f31eb61d6de4d177c3e42456b739e0",
+      "source_size_bytes": 216521,
+      "derivative_size_bytes": 216521
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_layer/features",
+      "changed": false,
+      "source_sha256": "3fbe7273ac087816216b6d5b20d74952804b77e396d0f84aef7f66c53a7bd187",
+      "derivative_sha256": "3fbe7273ac087816216b6d5b20d74952804b77e396d0f84aef7f66c53a7bd187",
+      "source_size_bytes": 49294,
+      "derivative_size_bytes": 49294
+    },
+    {
+      "member": "job/steps/pcb/layers/top_silkscreen_layer/features",
+      "changed": false,
+      "source_sha256": "1ab9a3a82ae61d10f29160dd18e3a496dc1af7c8f388c45be09e8ac06f258fec",
+      "derivative_sha256": "1ab9a3a82ae61d10f29160dd18e3a496dc1af7c8f388c45be09e8ac06f258fec",
+      "source_size_bytes": 338419,
+      "derivative_size_bytes": 338419
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_silkscreen_layer/features",
+      "changed": false,
+      "source_sha256": "5b303812ffe06a73f2dddf608960ea4aca5d928b16f38cf810d945e2ee829764",
+      "derivative_sha256": "5b303812ffe06a73f2dddf608960ea4aca5d928b16f38cf810d945e2ee829764",
+      "source_size_bytes": 146415,
+      "derivative_size_bytes": 146415
+    },
+    {
+      "member": "job/steps/pcb/layers/top_solder_mask_layer/features",
+      "changed": false,
+      "source_sha256": "92852ef93be66bbe443743cbfd81dce5e199b23a842ab40f951d65b16b43d5a5",
+      "derivative_sha256": "92852ef93be66bbe443743cbfd81dce5e199b23a842ab40f951d65b16b43d5a5",
+      "source_size_bytes": 128696,
+      "derivative_size_bytes": 128696
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_solder_mask_layer/features",
+      "changed": false,
+      "source_sha256": "550d31c760cd1880d3dcb0ad5e0c1af993c3dc972f46fb9e276fbe7a9e9e47e7",
+      "derivative_sha256": "550d31c760cd1880d3dcb0ad5e0c1af993c3dc972f46fb9e276fbe7a9e9e47e7",
+      "source_size_bytes": 17842,
+      "derivative_size_bytes": 17842
+    },
+    {
+      "member": "job/steps/pcb/layers/top_paste_mask_layer/features",
+      "changed": false,
+      "source_sha256": "70c3507746ffdd9d227923aff0f133ec978efcc016cecd290b705b75ab3ad640",
+      "derivative_sha256": "70c3507746ffdd9d227923aff0f133ec978efcc016cecd290b705b75ab3ad640",
+      "source_size_bytes": 136252,
+      "derivative_size_bytes": 136252
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_paste_mask_layer/features",
+      "changed": false,
+      "source_sha256": "fb07528b985263aac64d2bfa577b21241ffdae19176847255bb75b9e69a2285b",
+      "derivative_sha256": "fb07528b985263aac64d2bfa577b21241ffdae19176847255bb75b9e69a2285b",
+      "source_size_bytes": 340,
+      "derivative_size_bytes": 340
+    },
+    {
+      "member": "job/steps/pcb/layers/top_assembly_layer/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_assembly_layer/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/board_outline_layer/features",
+      "changed": false,
+      "source_sha256": "75acf627c8a64bced98366ab1d585f321efd0a095663d29ab6770655befdf224",
+      "derivative_sha256": "75acf627c8a64bced98366ab1d585f321efd0a095663d29ab6770655befdf224",
+      "source_size_bytes": 461,
+      "derivative_size_bytes": 461
+    },
+    {
+      "member": "job/steps/pcb/layers/document_layer/features",
+      "changed": false,
+      "source_sha256": "9b114c2031442cc3fee7d4b040b8ae45f4b91b84994ec0aa8066067646541010",
+      "derivative_sha256": "9b114c2031442cc3fee7d4b040b8ae45f4b91b84994ec0aa8066067646541010",
+      "source_size_bytes": 17936,
+      "derivative_size_bytes": 17936
+    },
+    {
+      "member": "job/steps/pcb/layers/mechanical_layer/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/drill_drawing_layer/features",
+      "changed": false,
+      "source_sha256": "18eb23dfe669ecc880d4bbc12a82fc001246a10f48da3a11e3db05e98e7127c9",
+      "derivative_sha256": "18eb23dfe669ecc880d4bbc12a82fc001246a10f48da3a11e3db05e98e7127c9",
+      "source_size_bytes": 310833,
+      "derivative_size_bytes": 310833
+    },
+    {
+      "member": "job/steps/pcb/layers/drill_npth_through/features",
+      "changed": false,
+      "source_sha256": "4844ed05c28c66d34acef4965f4dbd83a69ec86db981b16753e8b35bb3ce5131",
+      "derivative_sha256": "4844ed05c28c66d34acef4965f4dbd83a69ec86db981b16753e8b35bb3ce5131",
+      "source_size_bytes": 904,
+      "derivative_size_bytes": 904
+    },
+    {
+      "member": "job/steps/pcb/layers/drill_npth_through/tools",
+      "changed": false,
+      "source_sha256": "03d6e49a05609fdbfdb62c866f71f7062e2b7ec5340b10f9d338563c5530bcd5",
+      "derivative_sha256": "03d6e49a05609fdbfdb62c866f71f7062e2b7ec5340b10f9d338563c5530bcd5",
+      "source_size_bytes": 225,
+      "derivative_size_bytes": 225
+    },
+    {
+      "member": "job/steps/pcb/layers/drill_pth_through/features",
+      "changed": false,
+      "source_sha256": "d79c716d80c5c00b9522e95fa7ef680d8bdf14aa265f441d54c7e85cc0f298f9",
+      "derivative_sha256": "d79c716d80c5c00b9522e95fa7ef680d8bdf14aa265f441d54c7e85cc0f298f9",
+      "source_size_bytes": 23062,
+      "derivative_size_bytes": 23062
+    },
+    {
+      "member": "job/steps/pcb/layers/drill_pth_through/tools",
+      "changed": false,
+      "source_sha256": "43850c797e67ca8ea81d1816e4c6e28f28b01f5342a25dc05d349db92ae215ed",
+      "derivative_sha256": "43850c797e67ca8ea81d1816e4c6e28f28b01f5342a25dc05d349db92ae215ed",
+      "source_size_bytes": 2288,
+      "derivative_size_bytes": 2288
+    },
+    {
+      "member": "job/matrix/matrix",
+      "changed": false,
+      "source_sha256": "e5d88df875c9b7fef3dcb2a6630bbc7e46c93ec5f3c756688fe9f33e605a114a",
+      "derivative_sha256": "e5d88df875c9b7fef3dcb2a6630bbc7e46c93ec5f3c756688fe9f33e605a114a",
+      "source_size_bytes": 4432,
+      "derivative_size_bytes": 4432
+    },
+    {
+      "member": "job/misc/info",
+      "changed": false,
+      "source_sha256": "afaff8a1ed36c721ac983b40b630a920bf3ebace4d0cc04ccb5578d8806afd21",
+      "derivative_sha256": "afaff8a1ed36c721ac983b40b630a920bf3ebace4d0cc04ccb5578d8806afd21",
+      "source_size_bytes": 187,
+      "derivative_size_bytes": 187
+    },
+    {
+      "member": "job/steps/pcb/eda/data",
+      "changed": false,
+      "source_sha256": "0ce1167b3d46d45e78ee1243ad5f3337f3cefd5e287b6c1b317086d71ba097df",
+      "derivative_sha256": "0ce1167b3d46d45e78ee1243ad5f3337f3cefd5e287b6c1b317086d71ba097df",
+      "source_size_bytes": 316630,
+      "derivative_size_bytes": 316630
+    },
+    {
+      "member": "job/steps/pcb/layers/top_layer/attrlist",
+      "changed": true,
+      "source_sha256": "f96cb7a197c8a0799c673828f08a90a2bb7444cca2f750a1032fa136f86c6581",
+      "derivative_sha256": "ebb351a18edfaacf85fb87278fa35eaf19b72296b1dbb8d2a631c4095571439d",
+      "source_size_bytes": 123,
+      "derivative_size_bytes": 125
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer1/attrlist",
+      "changed": true,
+      "source_sha256": "0a5830cf9123eaea8de284cb2550945ec1d35310ff36888ff24c49cc710f64c2",
+      "derivative_sha256": "baa9a16544f27c55938c7e2c1cf76e71bd5bae753c95ceaf782d66ce8039fb76",
+      "source_size_bytes": 126,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer2/attrlist",
+      "changed": true,
+      "source_sha256": "c9de734ffb10079015fba0d5d6401757df900712d4573e8dbc6e04489e1a79b9",
+      "derivative_sha256": "140ba2eaafdb9d66ceb1fb3672ff6d2b8e14ae012dc309a970d952586dc926be",
+      "source_size_bytes": 126,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer3/attrlist",
+      "changed": true,
+      "source_sha256": "e9b0abba6879c219e398628606a19a44774b439da339a54b9adf16a95b49bc97",
+      "derivative_sha256": "3ba26bb08ccd14bc7b2991437e5b2776608943473f834794439f6ee079df8e9d",
+      "source_size_bytes": 126,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/layers/inner_layer4/attrlist",
+      "changed": true,
+      "source_sha256": "9541b87be8fa51bc031c4be4fe02aee4ac3e5300e970e7b827ba22d6f4475c94",
+      "derivative_sha256": "efddd518729b968b1176d3f21830104fad3da4e8eb3410d68bea859bfb2369af",
+      "source_size_bytes": 126,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_layer/attrlist",
+      "changed": true,
+      "source_sha256": "31fa3a4f248f39e30f0336a991271a706e1f2bf41080714a574d15ee10b2bb5e",
+      "derivative_sha256": "83d98ff52ae73821a9aa742775f1eda6db76ba9b5bfad34dd19e920a3b379dcb",
+      "source_size_bytes": 126,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/layers/top_silkscreen_layer/attrlist",
+      "changed": false,
+      "source_sha256": "40ef259377657a4420eb0cc6d03fc4b3707d3ab15bb34bdb9c090442fa4b6ccf",
+      "derivative_sha256": "40ef259377657a4420eb0cc6d03fc4b3707d3ab15bb34bdb9c090442fa4b6ccf",
+      "source_size_bytes": 130,
+      "derivative_size_bytes": 130
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_silkscreen_layer/attrlist",
+      "changed": false,
+      "source_sha256": "df58ff5bc7a37ced1622023fbdda91b30151dcc81e65e37c9b2a72a517b3b275",
+      "derivative_sha256": "df58ff5bc7a37ced1622023fbdda91b30151dcc81e65e37c9b2a72a517b3b275",
+      "source_size_bytes": 133,
+      "derivative_size_bytes": 133
+    },
+    {
+      "member": "job/steps/pcb/layers/top_solder_mask_layer/attrlist",
+      "changed": false,
+      "source_sha256": "36ea4f2bad6dd282f08d3c44795c14c558b81f50bf41a43a62027ec7a2d14494",
+      "derivative_sha256": "36ea4f2bad6dd282f08d3c44795c14c558b81f50bf41a43a62027ec7a2d14494",
+      "source_size_bytes": 131,
+      "derivative_size_bytes": 131
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_solder_mask_layer/attrlist",
+      "changed": false,
+      "source_sha256": "23bcf14d9bbda10d18cd7dc42b3b07fd9f7096e83e653a9b55b2c6cdf9f78439",
+      "derivative_sha256": "23bcf14d9bbda10d18cd7dc42b3b07fd9f7096e83e653a9b55b2c6cdf9f78439",
+      "source_size_bytes": 134,
+      "derivative_size_bytes": 134
+    },
+    {
+      "member": "job/steps/pcb/layers/top_paste_mask_layer/attrlist",
+      "changed": false,
+      "source_sha256": "ef7470c66e65a88d67fc27d25eafdf025cdcddb1582d39c36d8368598225d902",
+      "derivative_sha256": "ef7470c66e65a88d67fc27d25eafdf025cdcddb1582d39c36d8368598225d902",
+      "source_size_bytes": 130,
+      "derivative_size_bytes": 130
+    },
+    {
+      "member": "job/steps/pcb/layers/bottom_paste_mask_layer/attrlist",
+      "changed": false,
+      "source_sha256": "ca9667e1a24eed3332cb03797aaebd299c4c9289530f1e8bda729708d2de130e",
+      "derivative_sha256": "ca9667e1a24eed3332cb03797aaebd299c4c9289530f1e8bda729708d2de130e",
+      "source_size_bytes": 133,
+      "derivative_size_bytes": 133
+    },
+    {
+      "member": "job/steps/pcb/layers/comp_+_top/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/comp_+_top/components",
+      "changed": false,
+      "source_sha256": "c00bbb6c9678bb6437ec361af85494fa1fdcb006a7159eeb059f1f28947bb3f2",
+      "derivative_sha256": "c00bbb6c9678bb6437ec361af85494fa1fdcb006a7159eeb059f1f28947bb3f2",
+      "source_size_bytes": 87262,
+      "derivative_size_bytes": 87262
+    },
+    {
+      "member": "job/steps/pcb/layers/comp_+_bot/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/comp_+_bot/components",
+      "changed": false,
+      "source_sha256": "ad48a07cd3d2683753102ed09bec768466852b395918d05c2d05bf7002d1d2b4",
+      "derivative_sha256": "ad48a07cd3d2683753102ed09bec768466852b395918d05c2d05bf7002d1d2b4",
+      "source_size_bytes": 1135,
+      "derivative_size_bytes": 1135
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_1/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_1/attrlist",
+      "changed": false,
+      "source_sha256": "f216a5bd9031dd3501a5db08ce1b03c169b204a801043ad1e9da9168ff80ad1b",
+      "derivative_sha256": "f216a5bd9031dd3501a5db08ce1b03c169b204a801043ad1e9da9168ff80ad1b",
+      "source_size_bytes": 128,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_2/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_2/attrlist",
+      "changed": false,
+      "source_sha256": "e171fd308807622aeab90becb13e061514061a8c93e402c0c8ffb9760876c82f",
+      "derivative_sha256": "e171fd308807622aeab90becb13e061514061a8c93e402c0c8ffb9760876c82f",
+      "source_size_bytes": 128,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_3/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_3/attrlist",
+      "changed": false,
+      "source_sha256": "6f3eb4f136fe0b701fc956d296054da394a7a8fc681e0696b7f52d635ff52b7a",
+      "derivative_sha256": "6f3eb4f136fe0b701fc956d296054da394a7a8fc681e0696b7f52d635ff52b7a",
+      "source_size_bytes": 128,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_4/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_4/attrlist",
+      "changed": false,
+      "source_sha256": "de00bf54866a17da3cc72c2475508e1758376851031bb3f03b6b99529070cd06",
+      "derivative_sha256": "de00bf54866a17da3cc72c2475508e1758376851031bb3f03b6b99529070cd06",
+      "source_size_bytes": 128,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_5/features",
+      "changed": false,
+      "source_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "derivative_sha256": "11efe937f105e4c414eba9631783a240460086eb6d787479fdc8815f34febd88",
+      "source_size_bytes": 75,
+      "derivative_size_bytes": 75
+    },
+    {
+      "member": "job/steps/pcb/layers/dielectric_5/attrlist",
+      "changed": false,
+      "source_sha256": "a42178acb0b2d076b8b59709235c451d25482f0d7a786a9d2e52c627ab0e0404",
+      "derivative_sha256": "a42178acb0b2d076b8b59709235c451d25482f0d7a786a9d2e52c627ab0e0404",
+      "source_size_bytes": 128,
+      "derivative_size_bytes": 128
+    },
+    {
+      "member": "job/steps/pcb/netlists/cadnet/netlist",
+      "changed": false,
+      "source_sha256": "d8a58250b0c35cd23e2e015410ca000eb4c633cb953895c1429384c56acc6c46",
+      "derivative_sha256": "d8a58250b0c35cd23e2e015410ca000eb4c633cb953895c1429384c56acc6c46",
+      "source_size_bytes": 96439,
+      "derivative_size_bytes": 96439
+    }
+  ],
+  "verification": {
+    "changed_member_count": 6,
+    "all_other_member_contents_byte_identical": true,
+    "features_eda_components_netlists_drills_unchanged": true,
+    "source_archive_unchanged": true,
+    "no_cad_route_material_selection_or_dielectric_change": true,
+    "native_import_performed": false,
+    "native_geometry_connectivity_accepted": false
+  },
+  "expected_stackup_check": {
+    "intended_source_copper_total_mm": "0.1307592",
+    "unchanged_dielectric_total_mm": "1.4075918",
+    "intended_native_total_mm": "1.5383510",
+    "observed_bad_import_interpretation_total_mm": "132.1667918",
+    "note": "Source-export dimensions, not a new fabrication stackup choice; actual native values must be inspected."
+  },
+  "ab_procedure": [
+    "Keep original ODB and previous SIwave projects unchanged.",
+    "Import this derivative into a new separate native SIwave project with the same import options.",
+    "Before GUI thickness edits, inspect all conductor/dielectric thicknesses and pad/via elevations. Compare total with the source-intended stackup.",
+    "Compare original/derivative net names, component pins, hole/pad counts and ScrNetIsDisjoint results for all eight ETH/KETH nets.",
+    "Do not change Dk, loss, routing or conductors during this import-only comparison.",
+    "If connectivity changes, record an import-conversion finding, not a physical CAD repair or fabrication acceptance.",
+    "Use this experimental model for later solves only after native geometry/material/port checks pass; do not send it for fabrication."
+  ],
+  "unit_semantics_source": "https://odbplusplus.com/wp-content/uploads/sites/2/2024/08/odb_spec_user.pdf#page=24"
+}
