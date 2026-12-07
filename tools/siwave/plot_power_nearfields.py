@@ -127,7 +127,8 @@ def plot(rows, outline, tracks, output):
     fig.text(
         0.5, 0.925,
         "3 ideal VRMs; 18 fixed-current sinks; all phases 0 degrees; "
-        "full-load amplitudes, not actual converter ripple",
+        "full-load amplitudes, not actual converter ripple\n"
+        "Fitted AC decoupler models are absent; source/return fixture sensitivity remains unqualified.",
         ha="center", fontsize=10,
     )
     fig.text(

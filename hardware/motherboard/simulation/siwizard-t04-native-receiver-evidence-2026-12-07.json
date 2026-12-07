@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "status": "NATIVE_TRANSIENT_COMPLETED_NUMERICAL_REFINEMENT_REQUIRED",
+  "recorded_on": "2026-12-07",
+  "net": "ETH_TXD0",
+  "native_case": "t04",
+  "scope": "One RMII digital signal, STM32 U1.128 to LAN8742 U9.17; not Ethernet MDI or a packet/link test",
+  "source_artifacts": [
+    {
+      "file": "t04.sp",
+      "bytes": 1564,
+      "sha256": "7052d8f8c541dbc8e0713389edf982cebbc2bff927040dc17d93733988f56087"
+    },
+    {
+      "file": "t04.aedt",
+      "bytes": 105498,
+      "sha256": "9f908a10d592ec78cc6e0b28dd5fc248443f0ea4652d0e0ecc1d09ccebd9cc35"
+    },
+    {
+      "file": "t04.s2p",
+      "bytes": 181117,
+      "sha256": "0c3c6c143e5ca7d07e473e9bea82230bd9c3adb829d51318438205487deab458"
+    },
+    {
+      "file": "t04-receiver.csv",
+      "bytes": 51998,
+      "sha256": "4a310fecb446421285d39a65f9db0faf74b73b46aaaa69258b8766d4f8e142a7"
+    },
+    {
+      "file": "circuit-DV2_S0_V0.cir.log",
+      "bytes": 2939,
+      "sha256": "84bb77cb6dca1b7224a1c053914b9d2a0762b9e4508ee5907d622f49da84816e"
+    },
+    {
+      "file": "solver.cfg",
+      "bytes": 19588,
+      "sha256": "0767ee95abc6c4f487eba45a942de29a27fefb79188c360bf9cce5ffb6498866"
+    },
+    {
+      "file": "solver.simlog",
+      "bytes": 43503,
+      "sha256": "c900983b003df7a1c9ace550316aa07f04cabb6fdd690352dcda2c1dc7be214c"
+    }
+  ],
+  "sanitization": "No native absolute paths, workstation identifiers, proprietary IBIS tables, or account metadata are reproduced",
+  "generated_netlist_binding_review": {
+    "source": "t04.sp",
+    "driver": {
+      "instance": "b_io8_1",
+      "reference": "U1",
+      "pin": "128",
+      "component": "stm32h723_730_733_lqfp144",
+      "model": "io8_ft_hs_3v3",
+      "corner": "typ",
+      "buffer": "input_output",
+      "buffer_mode": "__output__",
+      "use_buffer_mode": true,
+      "pkg_selector": 2,
+      "line_range": [
+        6,
+        18
+      ]
+    },
+    "receiver": {
+      "instance": "b_io8_2",
+      "reference": "U9",
+      "pin": "17",
+      "component": "lan8742i",
+      "model": "diosh8_pupd_3vo_3p3i",
+      "corner": "typ",
+      "buffer": "input_output",
+      "buffer_mode": "__input__",
+      "use_buffer_mode": true,
+      "pkg_selector": 2,
+      "line_range": [
+        20,
+        32
+      ]
+    },
+    "ibis_instance_count": 2,
+    "extra_explicit_package_rlc_elements": 0,
+    "package_enum_interpretation": {
+      "value": 2,
+      "meaning": "Pin",
+      "corroboration": "Installed Ansys 2025 R2 official USB.aedt differential IBIS formatter explicitly maps None=0, Package=1, Pin=2. Exact 2026 scalar formatter was not independently retrieved.",
+      "official_semantics": "Pin uses per-pin RLC when available, otherwise global Package RLC; C_comp is die capacitance, separate from package capacitance."
+    },
+    "s_element_terminal_order": [
+      "U9.17 receiver",
+      "U1.128 driver"
+    ],
+    "receiver_input_mode_verified": true,
+    "electrical_binding_review_method": "Review of complete 39-line generated native netlist, including instance continuation records and zero-volt terminal connections; not lexical token presence alone"
+  },
+  "actual_excitation": {
+    "element": "AEYESOURCEEYESRC0",
+    "type": "EYE_SOURCE",
+    "ui_s": 2e-08,
+    "alternating_datalist": "10101010",
+    "repeat_count": 5,
+    "phase_delay_s": 1e-09,
+    "logic_low_v": 0,
+    "logic_high_v": 1,
+    "interpretation": "Alternating 20 ns symbols; 40 ns waveform period; internal IBIS logic drive, not a 1 V receiver supply, PRBS eye, or real Ethernet frames"
+  },
+  "actual_transient": {
+    "requested_tstep_s": 1e-10,
+    "stop_s": 4e-07,
+    "native_maximum_step_s": 1.5e-09,
+    "native_steps": 1462,
+    "exported_samples": 1463,
+    "converged": 1,
+    "simulation_succeeded": true,
+    "simulator_total_seconds": 6,
+    "reltol": 0.001,
+    "voltage_absolute_tolerance_v": 5e-05,
+    "current_absolute_tolerance_a": 1e-09,
+    "timesteps_refinement_completed": false
+  },
+  "warnings": {
+    "s_element_enforce_passivity": 0,
+    "nonpassive_fit_maximum_violation": 9.6081e-06,
+    "s_element_final_fit_error": 0.0016712,
+    "large_voltage_ratio": true,
+    "ibis_tab_character_parser_warning": true,
+    "netlist_num_threads_ignored": true,
+    "solver_cpu_request": 4,
+    "actual_parallel_cpu_use_verified": false
+  },
+  "all_samples": {
+    "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+    "source": {
+      "file": "t04-receiver.csv",
+      "bytes": 51998,
+      "sha256": "4a310fecb446421285d39a65f9db0faf74b73b46aaaa69258b8766d4f8e142a7"
+    },
+    "explicit_units": {
+      "time": "ns",
+      "voltage": "V"
+    },
+    "selected_samples": 1463,
+    "actual_time_window_s": [
+      0.0,
+      4.0000000000000003e-07
+    ],
+    "nominal_reference_levels_v": [
+      0,
+      3.3
+    ],
+    "columns": {
+      "V(ETH_TXD0_17_LAN8742AI-CZ-TR_U9) [V]": {
+        "sample_min_v": -0.880302827682439,
+        "sample_max_v": 4.13623380531588,
+        "time_weighted_mean_v": 1.6654185150743122,
+        "sample_overshoot_above_nominal_v": 0.8362338053158798,
+        "sample_undershoot_below_nominal_v": 0.880302827682439,
+        "diagnostic_midpoint_v": 1.65,
+        "rising_midpoint_crossings_s": [
+          4.301783551419572e-08,
+          8.300582366807335e-08,
+          1.2300791646637086e-07,
+          1.6300529182227298e-07,
+          2.0300593523296314e-07,
+          2.430069292353573e-07,
+          2.830013116364923e-07,
+          3.2300664121113204e-07,
+          3.6300169498241434e-07
+        ],
+        "falling_midpoint_crossings_s": [
+          2.3008969398024522e-08,
+          6.300488734595258e-08,
+          1.0299994797180723e-07,
+          1.4299394370971424e-07,
+          1.8300075162717873e-07,
+          2.2300101978712984e-07,
+          2.6300127775131387e-07,
+          3.0300556616013e-07,
+          3.430005726261211e-07,
+          3.8300072989170327e-07
+        ],
+        "median_rising_crossing_interval_s": 3.999900938329614e-08
+      }
+    },
+    "limitations": [
+      "Column names are caller-selected; no automatic circuit-node or buffer binding",
+      "Extrema are sampled values, not guaranteed continuous-time peaks",
+      "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+      "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+    ],
+    "board_pass": false
+  },
+  "post_40ns_samples": {
+    "status": "NUMERIC_CHARACTERIZATION_NOT_ELECTRICAL_ACCEPTANCE",
+    "source": {
+      "file": "t04-receiver.csv",
+      "bytes": 51998,
+      "sha256": "4a310fecb446421285d39a65f9db0faf74b73b46aaaa69258b8766d4f8e142a7"
+    },
+    "explicit_units": {
+      "time": "ns",
+      "voltage": "V"
+    },
+    "selected_samples": 1345,
+    "actual_time_window_s": [
+      4.027520020395631e-08,
+      4.0000000000000003e-07
+    ],
+    "nominal_reference_levels_v": [
+      0,
+      3.3
+    ],
+    "columns": {
+      "V(ETH_TXD0_17_LAN8742AI-CZ-TR_U9) [V]": {
+        "sample_min_v": -0.880302827682439,
+        "sample_max_v": 4.13623380531588,
+        "time_weighted_mean_v": 1.6436265988745906,
+        "sample_overshoot_above_nominal_v": 0.8362338053158798,
+        "sample_undershoot_below_nominal_v": 0.880302827682439,
+        "diagnostic_midpoint_v": 1.65,
+        "rising_midpoint_crossings_s": [
+          4.301783551419572e-08,
+          8.300582366807335e-08,
+          1.2300791646637086e-07,
+          1.6300529182227298e-07,
+          2.0300593523296314e-07,
+          2.430069292353573e-07,
+          2.830013116364923e-07,
+          3.2300664121113204e-07,
+          3.6300169498241434e-07
+        ],
+        "falling_midpoint_crossings_s": [
+          6.300488734595258e-08,
+          1.0299994797180723e-07,
+          1.4299394370971424e-07,
+          1.8300075162717873e-07,
+          2.2300101978712984e-07,
+          2.6300127775131387e-07,
+          3.0300556616013e-07,
+          3.430005726261211e-07,
+          3.8300072989170327e-07
+        ],
+        "median_rising_crossing_interval_s": 3.999900938329614e-08
+      }
+    },
+    "limitations": [
+      "Column names are caller-selected; no automatic circuit-node or buffer binding",
+      "Extrema are sampled values, not guaranteed continuous-time peaks",
+      "Midpoint crossings are diagnostics, not receiver VIH/VIL or setup/hold acceptance",
+      "Uniform sampling is not assumed; no eye, jitter, packet or whole-board pass"
+    ],
+    "board_pass": false
+  },
+  "sampled_extrema_locations": {
+    "minimum": {
+      "time_ns": 63.6209571062851,
+      "voltage_v": -0.880302827682439
+    },
+    "maximum": {
+      "time_ns": 323.854065924032,
+      "voltage_v": 4.13623380531588
+    }
+  },
+  "plot": "plots/siwizard-t04-receiver-waveform-2026-12-07.png",
+  "metric_helper": "../../../tools/siwave/inspect_siwizard_outputs.py",
+  "official_references": [
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Circuit/Content/Circuit/TimestepControl.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Circuit/Content/Circuit/GlobalAnalysisOptionsReference.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Circuit/Content/3DLayout/PackageSupportProperties.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Circuit/Content/3DLayout/PackageRLCparasitics.htm"
+  ],
+  "limitations": [
+    "Nonpassive N-port fit and coarse maximum timestep require a separate passivity-enforced, smaller-maxstep convergence check before interpreting numerical peaks.",
+    "No receiver voltage-limit, timing, BER, eye-mask, complete Ethernet link, or board acceptance comparison has been made.",
+    "High-speed driver model selection is a diagnostic assumption; actual firmware OSPEEDR is not matched.",
+    "Typical buffer corners only; ideal internal buffer supplies do not include coupled PDN noise.",
+    "Preliminary dielectric constants, zero dielectric loss, and omitted solder mask limit physical attenuation and impedance accuracy.",
+    "Exported extrema are sampled and not guaranteed continuous-time peaks."
+  ],
+  "board_pass": false
+}

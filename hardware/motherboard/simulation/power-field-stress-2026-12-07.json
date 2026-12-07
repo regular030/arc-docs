@@ -48,7 +48,9 @@
   "raw_field_results_verified": true,
   "solver_completion_verified": true,
   "board_pass": false,
+  "passive_behavior": "Inherited output DCIR fixture disables the 192 imported passives and retains the added static bead resistance. Fitted capacitor AC models were not restored for this field screen.",
   "limitations": [
+    "No fitted AC decoupler models participate; the strongest fields cannot justify capacitor, copper, shielding or thermal changes without source/return and realistic-ripple sensitivity checks.",
     "Full-load AC-phasor stress screening at 1 MHz, not actual converter ripple or a guaranteed emissions bound.",
     "All sources are co-phasal references; this is not a guaranteed maximum over phase, frequency or traffic.",
     "No battery/wall input excitation or full-input DCIR qualification; LV_OR_RAW is included geometry, not a powered input path.",

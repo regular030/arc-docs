@@ -7,11 +7,19 @@ The separate Ansys compatibility copy changes six copper thickness attributes.
 Native readback matches all13 reviewed layer thicknesses and209 net entries.
 The original export and saved CAD were not edited.
 
-Native connectivity remains unresolved. The diagnostic separates `R66.1`,
+The initial native connectivity diagnostic separated `R66.1`,
 `U4.9`, nine 3.3 V pads including `U1.33` and `U1.121`, and `R74.2` on 5 V.
 The downloaded native ANF shows exact shared trace endpoints at one flagged
-R66 break, so these are not established physical PCB opens. No full-input DCIR
+R66 break. A separate source audit verifies positive same-net TOP pad/trace
+contact for all 11 other flagged pads in both CAD and ODB++; minimum overlap
+is 0.127 mm. R74.2 reaches the 5 V output inductor and capacitors entirely on
+TOP. These flags do not establish physical PCB opens. Reopening the pristine
+native import then returned zero disjoint flags for all five checked power/GND
+nets, before any Boolean operation. Input preparation must rerun all participating
+net/stack/endpoint guards on the preserved pre-unite model. No full-input DCIR
 or automatic copper bridging was performed.
+[Flagged-pad source contact evidence](source-flagged-power-pad-contact-audit-2026-12-07.json)
+· [Native reopen readback](native-reopen-connectivity-2026-12-07.json)
 [Updated native import evidence](qualified-input-import-2026-12-07.json)
 · [Metadata-only derivative manifest](input/odb++_pcb_2026-12-07.fill-net-qualified.manifest.json)
 
@@ -22,6 +30,8 @@ below the PCB. The three VRMs and 18 fixed-current sinks include 5 A Jetson,
 3 A total artificial sensor demand, the U29 input equivalent and two small 5 V
 branches; all phases are 0°. These are full-load AC phasors, not actual
 converter ripple, a guaranteed emissions bound or a current-board pass.
+The inherited DCIR fixture has no fitted AC decoupler models; source/return
+fixture sensitivity must be checked before choosing a PCB change from these fields.
 Battery/wall paths are unexcited and the earlier output-only snapshot is used.
 [Field-case record](power-field-stress-2026-12-07.json)
 · [Actual exported-field plot](plots/power-fields-1mhz-top-bottom-2026-12-07.png)
@@ -48,9 +58,11 @@ Earlier isolated output-copper cases remain below as separate comparisons.
 **Ethernet remains not signed off.** A native local-cross-section scan of the
 exported copper completed at 100 MHz and showed selected flagged records from
 168.688 to 235.192 Ω. These are observed local values, not full pair ranges or
-current-CAD qualification. A configured `ETH_TXD0` SIwizard extraction is now
-running on a four-core Workgroup retry; generated models and transient
-waveforms are not yet verified. See the [native case](siwizard-rmii-txd0-2026-12-07.json).
+current-CAD qualification. The first `ETH_TXD0` SIwizard extraction and Nexxim
+transient have completed. The actual receiver CSV spans −0.8803 to 4.1362 V,
+but passivity and timestep refinement are still required before interpreting
+these edge extrema. See the [native case](siwizard-rmii-txd0-2026-12-07.json)
+and [generated-circuit evidence](siwizard-t04-native-receiver-evidence-2026-12-07.json).
 One preliminary PHY-TX two-port copper-reference solve also completed at
 1–200 MHz with 100 Ω normalization. Other channel extractions, AC rail and
 eye/timing analyses remain unrun. The separate normalized E/H diagnostic has
@@ -263,7 +275,7 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 | Analysis | Current status and remaining inputs |
 | --- | --- |
 | All-net native connectivity | Raw summary read in SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`; native `DUMMY` is the unassigned pad group. These are imported-model flags, not confirmed physical opens or full DRC. |
-| Ethernet routing | Native local-cross-section scan `z` completed; its retrieved flagged CSV contains 340 leg records (186 violations, 154 warnings), not a complete channel profile. One isolated PHY-TX reference extraction also completed. Other three MDI channel extractions and the full eight-port network remain `NOT_RUN`. One separate RMII `ETH_TXD0` SIwizard extraction is running; no waveform or timing pass is claimed. |
+| Ethernet routing | Native local-cross-section scan `z` completed; its retrieved flagged CSV contains 340 leg records (186 violations, 154 warnings), not a complete channel profile. One isolated PHY-TX reference extraction also completed. Other three MDI channel extractions and the full eight-port network remain `NOT_RUN`. One separate RMII `ETH_TXD0` SIwizard extraction and transient completed; fit/timestep refinement remains open, with no timing pass. |
 | STM32 signal integrity | Official model and pin mappings prepared. U1.128-to-U9.17 `ETH_TXD0` has configured typical 3.3 V IBIS models and a pulse stimulus; the four-core native extraction is running after a Pack-licence failure. Generated models and transient waveforms are not yet verified; other waveform cases remain `NOT_RUN`. See [case](siwizard-rmii-txd0-2026-12-07.json). |
 | Combined output-copper DCIR | `c` in `runs/c5e3200da9692/p.siw` completed at uniform 100°C, 10:09:42–10:10:46. Five passes reached 0.129611% against the 0.5% target. Eighteen native terminal voltages were read from nonempty source/load exports. Jetson reads 11.91328664450 V at 5 A; artificial sensor loads read 3.197882272639–3.286779106208 V. Local ideal output sources and shared physical GND do not qualify input delivery, regulator behavior or unallocated MCU/PHY loads. |
 | 12 V output-copper DCIR | Native GUI solve completed for an ideal 12 V source and a 5 A load at configured uniform 100°C. Native-console readings give 11.92579977842 V load voltage, 74.200 mV drop (0.618335%), 14.840 mΩ loop resistance and 0.371 W total loss. Eight iterations reached 0.031674% power-loss delta against a 0.5% target. Raw tables remain remote; current-density/via review is pending. No electrical pass is claimed. |
@@ -1063,26 +1075,36 @@ complete processed-segment profile or an electrical channel acceptance result.
 calculation on the exported copper, with reference Dk, Df=0 and omitted physical
 solder mask. It is not full 3D launch/via extraction, TDR or a data waveform.
 Current-CAD qualification remains open. **A separate `ETH_TXD0` SIwizard
-extraction is running**, with configured typical STM32 and LAN8742 IBIS models;
-generated models and transient waveforms remain unverified. No complete range
+extraction and transient completed**, with generated STM32 output and LAN8742
+input bindings verified. Passive-fit and timestep refinement remain open. No complete range
 or validated rerouting dimension follows from the flagged subset.
 
-## Running RMII SIwizard diagnostic
+## First completed RMII SIwizard diagnostic
 
 The [native case record](siwizard-rmii-txd0-2026-12-07.json) identifies
 U1.128 `io8_ft_hs_3v3` as driver and U9.17 `diosh8_pupd_3vo_3p3i` as receiver,
-both at the typical corner with ideal internal model supplies. The requested
-package RLC inclusion and generated buffer definitions still need verification.
+both at the typical corner with ideal internal model supplies. The downloaded
+netlist confirms output and input buffer modes and the correct two pin bindings.
+Both use `pkg_selector=2`, corroborated as Pin by an installed official Ansys
+example; the exact 2026 scalar enum implementation is not independently retrieved.
 The 1 V `Source-1` is a logic-control pulse, not a specified 1 V PCB output swing:
 40 ns period, 50% duty cycle, 1 ns delay, with a 400 ns transient window and
-100 ps step. The extraction spans DC to 5 GHz; this is a diagnostic alternating
+100 ps first interval. The actual solver maximum step was 1.5 ns; the first
+`.TRAN` argument is not that maximum. The extraction spans DC to 5 GHz; this is a diagnostic alternating
 pattern, not packet traffic or a PRBS eye.
 
 The initial 16-core Pack attempt failed on missing `anshpc_pack`
 (FlexNet −5,234). The retry uses four Workgroup cores and a 75% memory limit;
-native trace processing has started. Actual waveforms, model inclusion and
-timing margins have not yet been verified. The selected high-speed I/O model
-does not establish the firmware's slew setting or an all-net SI pass.
+the native extraction completed at 15:00:09 and Nexxim transient at 15:02:11.
+The [actual receiver export](siwizard-t04-native-receiver-evidence-2026-12-07.json)
+has 1,463 samples, with sampled extrema −0.8803028 and 4.1362338 V. The fitted
+S-element was not passive (reported violation 9.6081e−6; fit error 0.0016712),
+and the solver also warned about a large voltage ratio. A passive-fit rerun and
+maximum-step refinement are required before recommending damping or treating
+these sampled extrema as device-limit violations. The selected high-speed I/O
+model does not establish the firmware's slew setting or an all-net SI pass.
+
+![Actual sampled receiver waveform, numerical refinement pending](plots/siwizard-t04-receiver-waveform-2026-12-07.png)
 
 ## Hypothetical continuous-plane cross-section reference
 

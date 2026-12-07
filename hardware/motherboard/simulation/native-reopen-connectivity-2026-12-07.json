@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "REOPENED_NATIVE_POWER_FLAGS_CLEAR_INPUT_SOLVE_NOT_RUN",
+  "recorded_on": "2026-12-07",
+  "source": "runs/fe2d5f481ed39/p.siw",
+  "source_sha256": "48804de46781170d25090b7949c066e79085b860163b63d7595c952cf71ebbc3",
+  "source_hash_unchanged_after_diagnostic": true,
+  "pre_unite_derivative": "runs/uddb18f41bd68/p.siw",
+  "pre_unite_derivative_sha256": "6c74f3a8a644df25f4bc4c6b72416096d191059954dc8c2cdef50e70e94066f4c",
+  "sequence": "Reopen the pristine qualified import, Save As a new derivative, read flags, export before.anf, unite only LOGIC_5V, reread flags, export after.anf, Save As united.siw. The flags were already zero before BooleanUnite.",
+  "before_boolean_unite_disjoint_flags": {
+    "BOARD_PWR_RAW": 0,
+    "LV_RUN_RAW": 0,
+    "LOGIC_3V3": 0,
+    "LOGIC_5V": 0,
+    "GND": 0
+  },
+  "boolean_unite_nets": ["LOGIC_5V"],
+  "boolean_unite_return": 1,
+  "after_boolean_unite_disjoint_flags": {
+    "BOARD_PWR_RAW": 0,
+    "LV_RUN_RAW": 0,
+    "LOGIC_3V3": 0,
+    "LOGIC_5V": 0,
+    "GND": 0
+  },
+  "before_anf_export_return": 1,
+  "after_anf_export_return": 1,
+  "after_project": "runs/uddb18f41bd68/united.siw",
+  "before_after_geometry_equivalence_verified": false,
+  "full_input_dcir_ran": false,
+  "board_pass": false,
+  "interpretation": "Reopening refreshed the native flags before the Boolean operation. This is consistent with a native representation/cache issue; it is not evidence that BooleanUnite fixed the source PCB. Use the preserved pre-unite model and rerun all participating-net, stack and endpoint guards before preparing an input case.",
+  "limitations": [
+    "Only the five listed power/ground nets were read in this check; other input-path nets still require guard readback.",
+    "The after-unite model is diagnostic only; exported geometry equivalence has not yet been checked.",
+    "No source CAD, ODB++ or pristine native source was edited, and no copper bridge or misalignment correction was applied."
+  ]
+}
