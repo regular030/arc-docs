@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "COMPLETED_FRESH_OUTPUT12_COPPER_CHARACTERIZATION",
+  "board_pass": false,
+  "actual_load_claim": false,
+  "source_revision": "Current15:57 export, not the earlier combined output case",
+  "native_project": "runs/m5ead8b51a265/p.siw",
+  "simulation_name": "v",
+  "source_native_sha256": "202ab97cb197e67f6575567d67aea4c8a000f2cea9d08466aa55e2f8c7a13314",
+  "source_odb_sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208",
+  "source_preserved_at_preparation": true,
+  "source_fixture": {
+    "positive": "QH2.5",
+    "negative": "U7.1",
+    "negative_is_sole_ideal_reference": true
+  },
+  "load_fixture": {
+    "positive": "DC1.1",
+    "negative": "DC1.2",
+    "ground_uses_physical_copper": true
+  },
+  "nominal_source_voltage_v": 12.0,
+  "ideal_load_current_a": 5.0,
+  "load_terminal_voltage_v": 11.91641430959,
+  "nominal_to_load_drop_v": 0.08358569041000052,
+  "nominal_to_load_drop_mv": 83.58569041000052,
+  "nominal_to_load_drop_percent": 0.6965474200833377,
+  "effective_loop_resistance_ohm_at_nominal5a": 0.016717138082000104,
+  "current_source_parallel_resistance_ohm": 50000000.0,
+  "parallel_resistor_current_a": 2.383282861918e-07,
+  "exported_vrm_current_a": 5.000003966416,
+  "exported_vrm_series_resistor_voltage_v": 5.000003966416e-09,
+  "exported_vrm_power_w": 60.00004762199,
+  "source_minus_ideal_and_parallel_sink_current_a": 3.7280877138978233e-06,
+  "native_completed_marker_verified": true,
+  "native_convergence_verified": true,
+  "adaptive_passes": 6,
+  "adaptive_error_percent_by_pass": [
+    100.0,
+    2.345019,
+    1.903131,
+    1.376202,
+    0.989308,
+    0.039069
+  ],
+  "final_error_percent": 0.039069,
+  "requested_error_percent": 0.5,
+  "actual_temperature_c_from_native_log": 100.0,
+  "actual_copper_conductivity_s_per_m_from_native_log": 43939400.0,
+  "mask_and_dummy_warnings": "Zero-thickness masks and DUMMY ignored, as in prepared model",
+  "input_evidence": [
+    {
+      "file": "fresh-output12-summary.json",
+      "bytes": 37419,
+      "sha256": "294864d66c0bb89ea57dfb5735d9efe3217388dc59fa9c4845120864debe7640"
+    },
+    {
+      "file": "current-sources.csv",
+      "bytes": 123,
+      "sha256": "d9835d4b34185c93dc16e9d00038902d7fd4103f00d68768416570a95855778c"
+    },
+    {
+      "file": "voltage-sources.csv",
+      "bytes": 156,
+      "sha256": "7b9f5d2ea658c9b23fe56bdc6ca07ed0119d749d30ddb7c92bd7547391b678c7"
+    },
+    {
+      "file": "0000_v.simlog",
+      "bytes": 14986,
+      "sha256": "c17ca42a400f8e3eb19fccc34dc2e08b606957770c4a3442db92f2664562982e"
+    }
+  ],
+  "limitations": [
+    "One artificial5A Jetson-terminal copper load; U29 and other operating demand not included.",
+    "100C is imposed copper stress, not a solved operating temperature.",
+    "Input harness/header/fuses/ORing/shunt, jack/cable contacts and active switching regulator omitted.",
+    "No whole-input/current-capacity/thermal/transient/fuse/connector or whole-board qualification.",
+    "Nominal-to-load drop references the12V setting; exported source series drop is separately retained.",
+    "Tiny exported current-balance residual is retained rather than forcing exact conservation."
+  ],
+  "plot": "plots/fresh-output12-dcir-2026-12-07.png",
+  "analysis_helper": "../../../tools/siwave/analyze_fresh_output12.py",
+  "solver_ran": true,
+  "native_export_return_codes": {
+    "Current Sources": 0,
+    "Voltage Sources": 0
+  },
+  "native_export_return_code_evidence": "Native console/GUI observation from root plus independently parsed nonempty saved exports",
+  "gui_reviewed_dc_options": {
+    "uniform_temperature_c": 100,
+    "cpu_count": 4,
+    "hpc": "workgroup",
+    "memory_percent": 75,
+    "geometry_and_void_threshold_mm2": 1e-06,
+    "snap_um": 0.1,
+    "initial_maximum_edge_mm": 1,
+    "minimum_adaptive_passes": 3,
+    "maximum_adaptive_passes": 10,
+    "energy_error_percent": 0.5,
+    "local_refinement_percent": 20,
+    "via_sides": 8,
+    "mesh_vias": true,
+    "refine_along_vias": true,
+    "contact_resolution_um": 100,
+    "evidence": "Native GUI setup as reported by root; final error and temperature/sigma independently verified in native simlog"
+  }
+}

@@ -77,7 +77,17 @@ plug dimensions, insertion length, polarity and current rating on both ends.
 This is not interchangeable with every 5.5 mm barrel cable. Current CAD assigns
 DC1 pin1 to +12V and pin2 to GND; match the manufacturer's drawing and real plug.
 
-WHAT THE EXISTING RESULT ACTUALLY PROVES
+WHAT THE COMPLETED OUTPUT RESULTS ACTUALLY PROVE
+
+The fresh current-board output-only case has completed. Its one artificial
+5 A Jetson load reads 11.91641430959 V at DC1.1/DC1.2 from the nominal 12 V
+regulator-output fixture at QH2.5/U7.1: 83.58569041 mV drop, or 0.696547%.
+The native log verifies 100 C imposed copper stress and conductivity
+4.39394e7 S/m. Six passes converge to 0.039069% against the 0.5% target.
+U29 and all other device loads are absent from this isolated fixture. It
+characterizes current output copper, without qualifying the input cable,
+connector, fuse, active converter, real load profile or operating temperature.
+See ../fresh-output12-dcir-2026-12-07.json and its dated plot.
 
 The completed historical combined output-copper case used 100 C copper stress,
 an ideal 12 V source at QH2.5/U7.1, a 5 A Jetson load and a separate 0.916667 A
@@ -96,8 +106,10 @@ NEXT SIMULATION / BENCH WORK
 2. Review preliminary dielectric assignments, 100 C copper/sigma, contact
    topology, mesh and selected nets, then solve and inspect loaded converter
    input voltage/current density. Cold fuse/FET/shunt values are not hot bounds.
-3. Separately rerun current 12 V output copper from the regulator output to
-   Jetson and U29. These two cases do not simulate an active switching regulator.
+3. The fresh isolated 12 V/5 A Jetson-only output rerun is completed above.
+   Add a separately reviewed actual U29/other-load budget for a future combined
+   current-board case. Input/output copper cases do not simulate an active
+   switching regulator, startup or load-step response.
 4. Qualify U6 LM5176 power stage against minimum loaded battery voltage, actual
    load/startup, current limit, inductor saturation/RMS current, MOSFET drive/SOA,
    feedback tolerance, losses, decoupling and transient/thermal performance.

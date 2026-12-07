@@ -5,6 +5,13 @@ all 18 exact recorded native load voltages, source/load pins and declared
 stimulus currents. These are results of the completed combined output-copper
 case, not a rerun of the current 15:57 export.
 
+NEW: fresh-output12-dcir-2026-12-07.png / .json show the completed current-board
+12 V output copper case: 11.91641430959 V at one artificial 5 A Jetson load,
+83.58569041 mV below the nominal 12 V source. Six native passes converged at
+0.039069%; the native log confirms imposed 100 C copper. U29 and all other
+loads are absent in this case. It is not the earlier combined output case,
+and it does not qualify the battery input, connector, fuse or active converter.
+
 100 C is an imposed copper-temperature stress. The 5 A Jetson load and 3 A
 distributed sensor load are characterization stimuli, not measured worst-case
 operating demand. Ideal sources omit converter dynamics and tolerance.
@@ -31,7 +38,8 @@ hashes, historical/current scope, convergence and limitations. DCIR values are
 recorded native GUI/console transcriptions; raw DCIR tables are not local.
 The bundle now includes actual fresh PB12 baseline/ideal33/47/68ohm transient
 diagnostics and the coupled eight-port MDI copper extraction. Nine current
-signal conductors have completed scoped diagnostics, not all-net or link
+signal conductors have completed scoped diagnostics, plus two output-power
+net groups in the fresh 12 V DCIR case, not all-net or link
 acceptance. Other RMII remains unrun. These resistor diagnostics do not select
 an approved hardware value or establish process/voltage/temperature acceptance.
 The actual battery connector/cable remains a power-budget limitation.

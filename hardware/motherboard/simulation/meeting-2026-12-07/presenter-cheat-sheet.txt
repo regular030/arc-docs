@@ -21,10 +21,10 @@ https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-
 
 A rail simply means a power line. Current, measured in amps, describes how much that line is carrying. We deliberately used a five-amp Jetson output test, which is sixty watts at twelve volts, and a three-amp load spread across fourteen sensor connections. Those are test conditions, not a claim that the car normally consumes exactly that much. The Ethernet chip and other onboard devices still need their own complete operating-current budget. Clear assumptions make the results useful without pretending that missing loads have already been checked.
 
-SLIDE 4: Voltage at the end of the power traces
+SLIDE 4: Fresh 12 V test: 11.916 V arrives at the Jetson
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p4
 
-PCB copper has resistance, so voltage drops a little while current flows through it. This earlier completed test started with an ideal twelve-volt source and delivered about eleven-point-nine-one volts at the Jetson connection. The table shows the other modeled outputs as well. We set the copper to one hundred degrees to stress its resistance; this does not predict that the board will actually reach that temperature. The result checks the output copper paths. Battery wiring, real converter behavior and heating still need separate checks.
+The newest power test starts with twelve volts and delivers eleven-point-nine-one-six volts at the Jetson connection. That is a drop of about zero-point-seven percent along the modeled PCB path. The test uses a five-amp artificial load, with copper resistance evaluated at one hundred degrees. This does not predict the board’s actual temperature. It checks the output copper only, without the battery cable, input protection or active converter behavior. The three-point-three-volt and five-volt results remain earlier tests. The connector and fuse questions still need to be resolved.
 
 SLIDE 5: Fields around the board in a deliberate AC test
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p5

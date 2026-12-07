@@ -60,7 +60,9 @@ class MeetingEvidenceTests(unittest.TestCase):
             for row in rows
             if row["current_revision_simulation_status"].startswith("COMPLETED_")
         ]
-        self.assertEqual(len(completed), 9)
+        self.assertEqual(len(completed), 11)
+        self.assertEqual(by_name["+12V"]["current_case_applied_total_load_current_a"], 5)
+        self.assertEqual(by_name["ETH_TXD0"]["current_case_applied_total_load_current_a"], "TBD")
         self.assertTrue(
             by_name["ETH_TX_EN"]["current_revision_simulation_status"].startswith("NOT_RUN")
         )

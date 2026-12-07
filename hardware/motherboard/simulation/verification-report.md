@@ -1,5 +1,23 @@
 # ARC motherboard SIwave verification
 
+## Fresh 12 V output result
+
+**The current-export 12 V output-copper DCIR case completed.** Native simulation
+`v` in `runs/m5ead8b51a265/p.siw` converged after **six passes**, with a final
+**0.039069%** energy-change measure against the configured 0.5% target. The native
+log verifies **100°C copper** and adjusted conductivity **4.39394×10⁷ S/m**.
+The 12 V ideal-source setting gives **11.91641430959 V** at the artificial
+5 A Jetson load: **83.58569041 mV drop (0.6965474%)** relative to that setting.
+
+This case uses QH2.5/U7.1 as source terminals and DC1.1/DC1.2 as the load.
+**Only the 5 A Jetson fixture is loaded; U29 and other operating demand are
+absent.** It is separate from the earlier combined output case. The battery
+input/harness/header/fuses, jack contacts and active converter remain
+unqualified. 100°C is imposed electrical stress, not predicted operating
+heat. The battery-input DCIR case remains `NOT_RUN`.
+[Verified fresh result](fresh-output12-dcir-2026-12-07.json)
+· [Fresh wide chart](plots/fresh-output12-dcir-2026-12-07.png).
+
 ## Fresh 15:57 Ethernet results
 
 **Both fresh PB12 waveform diagnostics and the shared eight-port MDI copper
@@ -60,17 +78,13 @@ acceptance.
 · [All endpoint curves](plots/fresh-mdi-eight-port-2026-12-07-1703.png)
 · [Cross-channel plot](plots/fresh-mdi-eight-port-2026-12-07-1703.cross-coupling.png).
 
-**Fresh input/output 12 V DCIR has not run.** The new current-source
-[input preparer](../../../tools/siwave/siwave_gui_fresh_1557_input_path.py) and
-[12 V output preparer](../../../tools/siwave/siwave_gui_fresh_1557_output12.py)
-are offline-tested, independently reviewed, source-preserving, prepare-only
-scripts with preliminary Dk/DF0 and a 100°C request. The corrected Python2
-output helper is now preparing natively: source/endpoints were verified and
-an isolated derivative `runs/o77e66dafb431/p.siw` was saved. Its final setup
-status is not yet confirmed and no DCIR solver has launched. The current-source
-input helper remains unexecuted. These are separate input-delivery and
-output-copper cases; neither simulates an active switching converter. Earlier completed output DCIR/E/H
-results below use an older snapshot.
+**Fresh output12V DCIR is now complete as recorded above.** The
+[current-source input helper](../../../tools/siwave/siwave_gui_fresh_1557_input_path.py)
+remains unexecuted; no battery/wall-input or active switching-converter solve
+has completed. The [output helper](../../../tools/siwave/siwave_gui_fresh_1557_output12.py)
+preserved the original source and prepared only isolated electrical/material
+derivatives before the separate GUI solver launch. Historical 3.3 V/5 V and
+combined E/H results below still use the earlier output snapshot.
 
 The required four-pin XH stays: pin1 GND, pins2/3 NC, pin4 VBAT. The exact
 Megastar header's primary vendor listings conflict at 2 A/3 A; the actual mating

@@ -24,6 +24,7 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 | `siwave_prepare_rmii_batch.py` | Preserve imported series parts and prepare the thirteen physical nets for nine logical RMII/management signals; stop before manual SIwizard model review |
 | `siwave_gui_fresh_1557_input_path.py` | Prepare a source-preserving current-board input-delivery reference and preliminary material derivative; stop before DCIR review/solve |
 | `siwave_gui_fresh_1557_output12.py` | Prepare a separate current-board 12 V/5 A output-copper case with guarded material assignments; not an active converter simulation |
+| `analyze_fresh_output12.py` | Verify actual native source/load tables and completed convergence log; publish the fresh Jetson-only output-copper result and plot |
 | `qualify_odb_20261207_1557.py` | Create and verify separately named simulation import copies for the pinned 15:57 CAD/ODB pair; leave originals unchanged |
 | `plot_power_nearfields.py` | Validate native AND/NFD exports and plot actual top/bottom E/H samples with board-location context; does not launch a solver |
 | `normalize_odb_for_ansys.py` | Create an isolated nonstandard Ansys copper-unit import comparison and member-hash manifest; never fabrication input |

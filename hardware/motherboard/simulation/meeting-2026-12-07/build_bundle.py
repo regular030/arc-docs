@@ -231,6 +231,13 @@ def net_rows(raw, coverage_path, audit, result, mdi=None, pb12=None):
     }
     if len(mdi_nets) != 8:
         raise ValueError("Expected eight current MDI conductor names")
+    dc12 = read_json(SIM / "fresh-output12-dcir-2026-12-07.json")
+    if (
+        dc12.get("status") != "COMPLETED_FRESH_OUTPUT12_COPPER_CHARACTERIZATION"
+        or not dc12.get("native_convergence_verified")
+        or dc12.get("source_odb_sha256") != audit["sources"]["current_odb"]["sha256"]
+    ):
+        raise ValueError("Fresh12V completion/source evidence differs")
     connectivity = {}
     for section in ("current_source_contact_audit", "changed_rmii_source_contact_audit"):
         for entry in audit[section]["nets"]:
@@ -270,7 +277,14 @@ def net_rows(raw, coverage_path, audit, result, mdi=None, pb12=None):
             status = "NOT_RUN_OR_NOT_COMPLETED_FOR_CURRENT_REVISION_IN_THIS_BUNDLE"
             contact = connectivity.get(name, "NOT_VERIFIED_FOR_THIS_NET")
         scope = "TBD_UNLESS_EXPLICIT_HISTORICAL_CASE_NOT_REAL_DEMAND"
-        if name in mdi_nets:
+        current_load = "TBD"
+        if name in ("+12V", "GND"):
+            status = "COMPLETED_FRESH_OUTPUT12_COPPER_DCIR_NOT_SUPPLY_OR_INPUT_ACCEPTANCE"
+            model = "FRESH_QH2_U7_IDEAL12V_SOURCE_DC1_5A_ONLY_U29_ABSENT"
+            scope = "ACTUAL100C_OUTPUT_COPPER_ONLY_NO_INPUT_CONNECTOR_OR_ACTIVE_CONVERTER_MODEL"
+            current_load = dc12["ideal_load_current_a"]
+            contact = "CURRENT_NATIVE_OUTPUT_TOPOLOGY_GUARD_AND_DC_SOLUTION_NOT_DRC"
+        elif name in mdi_nets:
             status = "COMPLETED_NATIVE_COUPLED_COPPER_EXTRACTION_NOT_ELECTRICAL_ACCEPTANCE"
             model = "FRESH_8_BALANCED_PORT_COPPER_NETWORK_100_OHM_REFERENCE_DF0"
             scope = "ACTUAL_1_TO_200_MHZ_EXTRACTION_NO_PHY_MAGNETICS_ESD_CABLE_IBIS_MODELS"
@@ -290,6 +304,7 @@ def net_rows(raw, coverage_path, audit, result, mdi=None, pb12=None):
                 ),
                 "known_nominal_voltage_v": voltage,
                 "historical_applied_total_load_current_a": current,
+                "current_case_applied_total_load_current_a": current_load,
                 "model_or_stimulus": model,
                 "source_connectivity_status": contact,
                 "current_revision_simulation_status": status,
@@ -336,6 +351,7 @@ def main():
         "siwizard-pb12-baseline-2026-12-07.json",
         "siwizard-pb12-33ohm-comparison-2026-12-07.json",
         "siwizard-pb12-damping-sweep-2026-12-07.json",
+        "fresh-output12-dcir-2026-12-07.json",
     ]
     fresh_plots = [
         "fresh-mdi-eight-port-2026-12-07-1703.png",
@@ -345,6 +361,8 @@ def main():
         "siwizard-pb12-baseline-vs-pin128-2026-12-07.png",
         "siwizard-pb12-33ohm-comparison-2026-12-07.png",
         "siwizard-pb12-damping-sweep-2026-12-07.png",
+        "fresh-output12-dcir-2026-12-07.png",
+        "fresh-output12-dcir-2026-12-07.svg",
     ]
     for name in fresh_files:
         shutil.copyfile(SIM / name, HERE / name)
@@ -366,7 +384,7 @@ def main():
             "current-12v-input-component-inventory.json",
             "ethernet-and-12v-actions.txt",
             "google-slides-delivery.json",
-        "presenter-cheat-sheet.txt",
+            "presenter-cheat-sheet.txt",
             "arc-motherboard-meeting-2026-12-07.pdf",
         ]
         + fresh_files
@@ -387,7 +405,8 @@ def main():
             row["source_connectivity_status"].startswith("SOURCE_AUDIT") for row in census
         ),
         "result_source_kind": (
-            "RECORDED_NATIVE_GUI_AND_CONSOLE_TRANSCRIPTIONS_FOR_DCIR; "
+            "RECORDED_NATIVE_TRANSCRIPTIONS_FOR_HISTORICAL_DCIR; "
+            "PARSED_NATIVE_TABLES_AND_SIMLOG_FOR_FRESH_OUTPUT12; "
             "DOWNLOADED_NATIVE_COMPLEX_FIELD_DATA_FOR_POWER_PLOT; "
             "DOWNLOADED_FRESH_NATIVE_S8P_AND_PB12_WAVEFORM_EXPORTS"
         ),
@@ -404,6 +423,8 @@ def main():
         "current_1557_waveform_status": "FRESH_PB12_0_33_47_68_OHM_DIAGNOSTICS_COMPLETED",
         "current_1557_mdi_status": "ACTUAL_COUPLED_8PORT_COPPER_EXTRACTION_COMPLETED",
         "current_completed_signal_net_count": 9,
+        "current_completed_output_power_net_count": 2,
+        "fresh_output12_status": "COMPLETED_5A_JETSON_ONLY_COPPER_CHARACTERIZATION",
         "current_not_run_signal_nets_remain": True,
         "inputs": [{"path": rel(path), "sha256": digest(path)} for path in inputs],
         "artifacts": [
@@ -411,8 +432,8 @@ def main():
             for path in sorted(HERE / name for name in allowlist)
         ],
         "limits": [
-            "All numerical DCIR voltages are transcribed native results, "
-            "not locally re-parsed raw tables.",
+            "Historical DCIR voltages are native transcriptions; "
+            "fresh12V values are independently parsed from downloaded native tables/log.",
             "Historical solved cases are not reruns of the current 15:57 export.",
             "100 C is an imposed copper stress, not predicted operating temperature.",
             "5 A Jetson and 3 A sensor loads characterize copper; "

@@ -110,8 +110,12 @@ Historical output-copper stress only: ideal 12 V source, 5 A Jetson load plus
 the separately modeled U29 equivalent, uniform 100 C; Jetson terminal read
 11.913287 V (86.713 mV below the source). This is encouraging for that modeled
 copper but is not the fresh board, converter regulation, cable or carrier pass.
-Fresh current-board output and input-delivery helpers are prepared, not solved
-in this record. Check the actual carrier's input-voltage acceptance range.
+The fresh current-board output-only case has now completed: one 5 A Jetson
+load, imposed 100 C copper, 11.91641430959 V at DC1 (83.58569041 mV drop,
+0.696547%). Six adaptive passes reached 0.039069% against the 0.5% target.
+This case excludes U29 and all other operating loads. The input-delivery case
+remains unrun. Check the actual carrier's input-voltage acceptance range;
+neither this result nor the older combined result qualifies the real converter.
 
 The exact C7429634 header is listed as 2 A by LCSC and 3 A by JLC; the complete
 existing cable rating remains unqualified. At 12 V and an illustrative 90%
@@ -126,4 +130,5 @@ hardware requirements as the criteria for choosing changes.
 
 Detailed evidence: ../verification-report.md; ../fresh-mdi-eight-port-results-
 2026-12-07-1703.json; ../siwizard-pb12-damping-sweep-2026-12-07.json;
-12v-rail-fix-list.txt. No whole-board or Ethernet-link pass has been issued.
+../fresh-output12-dcir-2026-12-07.json; 12v-rail-fix-list.txt.
+No whole-board or Ethernet-link pass has been issued.

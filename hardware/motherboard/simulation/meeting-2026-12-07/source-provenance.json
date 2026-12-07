@@ -5,7 +5,7 @@
   "board_pass": false,
   "current_source_net_count": 209,
   "current_source_connectivity_audited_net_count": 11,
-  "result_source_kind": "RECORDED_NATIVE_GUI_AND_CONSOLE_TRANSCRIPTIONS_FOR_DCIR; DOWNLOADED_NATIVE_COMPLEX_FIELD_DATA_FOR_POWER_PLOT; DOWNLOADED_FRESH_NATIVE_S8P_AND_PB12_WAVEFORM_EXPORTS",
+  "result_source_kind": "RECORDED_NATIVE_TRANSCRIPTIONS_FOR_HISTORICAL_DCIR; PARSED_NATIVE_TABLES_AND_SIMLOG_FOR_FRESH_OUTPUT12; DOWNLOADED_NATIVE_COMPLEX_FIELD_DATA_FOR_POWER_PLOT; DOWNLOADED_FRESH_NATIVE_S8P_AND_PB12_WAVEFORM_EXPORTS",
   "combined_dcir": {
     "project": "runs/c5e3200da9692/p.siw",
     "simulation_name": "c",
@@ -19,6 +19,8 @@
   "current_1557_waveform_status": "FRESH_PB12_0_33_47_68_OHM_DIAGNOSTICS_COMPLETED",
   "current_1557_mdi_status": "ACTUAL_COUPLED_8PORT_COPPER_EXTRACTION_COMPLETED",
   "current_completed_signal_net_count": 9,
+  "current_completed_output_power_net_count": 2,
+  "fresh_output12_status": "COMPLETED_5A_JETSON_ONLY_COPPER_CHARACTERIZATION",
   "current_not_run_signal_nets_remain": true,
   "inputs": [
     {
@@ -64,24 +66,28 @@
     {
       "path": "hardware/motherboard/simulation/siwizard-pb12-damping-sweep-2026-12-07.json",
       "sha256": "9a3b93bf446a8712f729ee9c49d009bbcd4d8c521a64e1c5dbcd475de516eb4f"
+    },
+    {
+      "path": "hardware/motherboard/simulation/fresh-output12-dcir-2026-12-07.json",
+      "sha256": "a7d43fa268b5481dbeb4f1d282a09aacd5383ddd2d8ea59270028ee8f5de6c51"
     }
   ],
   "artifacts": [
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/12v-rail-connector-review.json",
-      "sha256": "6e5cd89bf964a9d14ee451788792ac42b765a02b18a2699c688a83b4d933de6a"
+      "sha256": "01f520b13225f2a9bbef7a0269a3c47e0d651074c8b2f63fcf424c655ac020f4"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/12v-rail-fix-list.txt",
-      "sha256": "2cf2a30afb597f95df10117a04aafbbb12448ab52c48669da272586101c6760d"
+      "sha256": "2adebe8ed74741e242d9f9f021efb6a9b3e26225f6bf0478878372a8f02c4009"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/arc-motherboard-meeting-2026-12-07.pdf",
-      "sha256": "5bdb310d75ff6da87c0cb97bcabc0cb3fdfd9df498fe40d46f87c0dbbc254060"
+      "sha256": "af096fa2bbc9c63becfd36933274a7d0ca74bafe7c8fe75e679f4052dfe3e0bd"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/build_bundle.py",
-      "sha256": "7f40b10715206560dcf0b0ce9a1b4098f22b60db754124db1472584d1b2ad177"
+      "sha256": "9cd8eebbe82eb4f5a732026a84b616e87b294d3041da26a2feec3e969a3c5256"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/completed-output-dcir-load-voltages.png",
@@ -89,7 +95,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/completed-output-dcir-load-voltages.svg",
-      "sha256": "1311b31c74960a35b79f4d7bae55e754f3ddf1db63c6332ee2c31fdc906a1585"
+      "sha256": "3d90a5419444e836c8e15653d085a0f5c703393862e3bcbd65438428083748f3"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/current-12v-input-component-inventory.json",
@@ -101,7 +107,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/ethernet-and-12v-actions.txt",
-      "sha256": "3c0542eb8ef0c6721e68c3d81b59b575a7fbd23c92e1bd370c2e7afbb4c27305"
+      "sha256": "53c834bffbedfbdea3c74f84f823eb45591ff88cae5a923cb387c47c8a80e88c"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-mdi-eight-port-2026-12-07-1703.cross-coupling.png",
@@ -128,8 +134,20 @@
       "sha256": "6c515f49ee08ac27ac82109f436deda17e60932377d83a01831552ed682cbb39"
     },
     {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-output12-dcir-2026-12-07.json",
+      "sha256": "a7d43fa268b5481dbeb4f1d282a09aacd5383ddd2d8ea59270028ee8f5de6c51"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-output12-dcir-2026-12-07.png",
+      "sha256": "635879009347b096f5799ff162c81c99ba30bb0e2b2cf9aafb99e4eae572c5c7"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/fresh-output12-dcir-2026-12-07.svg",
+      "sha256": "96bc8fac37a35a9aeed17592d2e779ffa7c5cb9be6edb13dd890ab13a42d6168"
+    },
+    {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/google-slides-delivery.json",
-      "sha256": "5da94f7e104e4b2dda20c97143ed24f446900296449576086ae601b242724e84"
+      "sha256": "f859114310a718b883a1f4e5a7a9d7918c024c350356bdcafb54200dff8aa063"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/historical-3v3-3a-dcir-load-voltages-2026-12-07.png",
@@ -141,15 +159,15 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/net-stimulus-status.csv",
-      "sha256": "67344bb78e739300dacb5ac4d5f3f79af14a0259ce6f6fcd38d7b4a4e2738ca3"
+      "sha256": "b1c6f9cac3300f9d6fc29d4f0e9e799c4abb63f5e8f344014fab60be7db11c1a"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/presenter-cheat-sheet.txt",
-      "sha256": "1ffae43b2ae08bc5c08b5c5a2649612a8d7ee4dac641ba866b506b8628effdb3"
+      "sha256": "cc94b7c454144fdbb38337d41e9402d8fd9ee45a2733b4d323a68b04f6b5ee19"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/READ-ME.txt",
-      "sha256": "e989fff0e8cba717d6a0355738670d2b9c9f2f2befdd114a62c232f3ffdd4edd"
+      "sha256": "37e7db3d21064124a088948f2863322f9201a24567dc9eb4136c8ef2ceb92542"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb12-33ohm-comparison-2026-12-07.json",
@@ -177,11 +195,11 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/test_build_bundle.py",
-      "sha256": "7dbee33c0a2811a620c368fd26dd0e3b07a28991c86086d4c7bec16c47a5654f"
+      "sha256": "12aca49ddea0776b3456ec1253bca8dd71ba3c14885a282d5116c554ae632f67"
     }
   ],
   "limits": [
-    "All numerical DCIR voltages are transcribed native results, not locally re-parsed raw tables.",
+    "Historical DCIR voltages are native transcriptions; fresh12V values are independently parsed from downloaded native tables/log.",
     "Historical solved cases are not reruns of the current 15:57 export.",
     "100 C is an imposed copper stress, not predicted operating temperature.",
     "5 A Jetson and 3 A sensor loads characterize copper; actual complete worst-case device demand remains unallocated.",

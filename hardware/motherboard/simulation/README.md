@@ -1,5 +1,23 @@
 # Motherboard SIwave workflow
 
+## Fresh 12 V output result
+
+**The current-export 12 V output-copper DCIR case completed.** Native simulation
+`v` in `runs/m5ead8b51a265/p.siw` converged after **six passes**, with a final
+**0.039069%** energy-change measure against the configured 0.5% target. The native
+log verifies **100°C copper** and adjusted conductivity **4.39394×10⁷ S/m**.
+The 12 V ideal-source setting gives **11.91641430959 V** at the artificial
+5 A Jetson load: **83.58569041 mV drop (0.6965474%)** relative to that setting.
+
+This case uses QH2.5/U7.1 as source terminals and DC1.1/DC1.2 as the load.
+**Only the 5 A Jetson fixture is loaded; U29 and other operating demand are
+absent.** It is separate from the earlier combined output case. The battery
+input/harness/header/fuses, jack contacts and active converter remain
+unqualified. 100°C is imposed electrical stress, not predicted operating
+heat. The battery-input DCIR case remains `NOT_RUN`.
+[Verified fresh result](fresh-output12-dcir-2026-12-07.json)
+· [Fresh wide chart](plots/fresh-output12-dcir-2026-12-07.png).
+
 ## Fresh 15:57 Ethernet results
 
 **Both fresh PB12 waveform diagnostics and the shared eight-port MDI copper
@@ -60,17 +78,13 @@ acceptance.
 · [All endpoint curves](plots/fresh-mdi-eight-port-2026-12-07-1703.png)
 · [Cross-channel plot](plots/fresh-mdi-eight-port-2026-12-07-1703.cross-coupling.png).
 
-**Fresh input/output 12 V DCIR has not run.** The new current-source
-[input preparer](../../../tools/siwave/siwave_gui_fresh_1557_input_path.py) and
-[12 V output preparer](../../../tools/siwave/siwave_gui_fresh_1557_output12.py)
-are offline-tested, independently reviewed, source-preserving, prepare-only
-scripts with preliminary Dk/DF0 and a 100°C request. The corrected Python2
-output helper is now preparing natively: source/endpoints were verified and
-an isolated derivative `runs/o77e66dafb431/p.siw` was saved. Its final setup
-status is not yet confirmed and no DCIR solver has launched. The current-source
-input helper remains unexecuted. These are separate input-delivery and
-output-copper cases; neither simulates an active switching converter. Earlier completed output DCIR/E/H
-results below use an older snapshot.
+**Fresh output12V DCIR is now complete as recorded above.** The
+[current-source input helper](../../../tools/siwave/siwave_gui_fresh_1557_input_path.py)
+remains unexecuted; no battery/wall-input or active switching-converter solve
+has completed. The [output helper](../../../tools/siwave/siwave_gui_fresh_1557_output12.py)
+preserved the original source and prepared only isolated electrical/material
+derivatives before the separate GUI solver launch. Historical 3.3 V/5 V and
+combined E/H results below still use the earlier output snapshot.
 
 The required four-pin XH stays: pin1 GND, pins2/3 NC, pin4 VBAT. The exact
 Megastar header's primary vendor listings conflict at 2 A/3 A; the actual mating
@@ -193,7 +207,7 @@ The separate normalized E/H diagnostic completed at
 
 | Item | Verified state |
 | --- | --- |
-| Application | University SIwave 2026 R1 completed fresh PB12 p73b/p73r/p73s/p73t waveform diagnostics and the shared eight-balanced-port MDI extraction from the 15:57 import. The current-source output12V helper is preparing natively; source/endpoints verified and an isolated derivative saved, with no final setup/solve result yet. The input helper remains unexecuted. Earlier output DCIR/E/H cases remain historical. |
+| Application | Fresh 12 V output-copper simulation v completed at 100 C:11.91641430959V at the artificial 5 A Jetson fixture;6 passes, 0.039069% final change. Fresh PB12 four-candidate and 8-port MDI cases also completed. Input-delivery and active-converter qualification remain open. See [fresh12V evidence](fresh-output12-dcir-2026-12-07.json). |
 | Routed input | The current [15:57 user ODB++](input/odb++_pcb_2026-12-07.tgz) has SHA0e2dc4… and source-audited TXD0 at U1.73/PB12. Its [simulation-only compatible copy](input/odb++_pcb_2026-12-07-1557.fill-net-qualified.ansys-compat.tgz) was imported. The [13:22 raw export](input/odb++_pcb_2026-12-07-1322.tgz), SHA1a402…, is preserved separately; earlier output results use the [6 December export](input/odb++_pcb_2026-12-06.tgz). |
 | Saved inspection project | `C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-gui-import-2026-12-07-0029.siw` was saved after the copper correction. |
 | Stackup correction | The translator treated copper numbers in micrometres as millimetres. All six copper thicknesses were corrected; the physical total changed from 132.1667918 mm to 1.538351 mm, matching the saved source. |
@@ -201,10 +215,10 @@ The separate normalized E/H diagnostic completed at
 | Full net coverage | Historical initial-session summary: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`; these are not physical-open counts. Later source reopening returned zero flags for the checked power/GND nets and the six-net input preparation guards passed. No new all-net count or full DRC pass follows. The native `DUMMY` membership is reconciled below; the planning [coverage CSV](net-labels/all-net-simulation-coverage.csv) retains its unrun baseline. |
 | STM32 | Fresh U1.73/PB12 to U9.17 p73b/p73r/p73s/p73t completed with verified typical bindings, passive fits and a 50 ps maximum timestep. Ideal series candidates 0/33/47/68 ohm all completed; the 68 ohm case samples -0.060564 to 3.320430 V but is not an approved hardware value. Large-voltage-ratio warnings, PVT and timing remain unresolved. See [fresh sweep](siwizard-pb12-damping-sweep-2026-12-07.json). Old PG13 results remain historical. |
 | Offline tests | 335 Python unit tests passed without skips after adding the fresh input/output helpers; Ruff passed for the new scripts. These fixtures validate preparation/parser guards, not the licensed solver or PCB. |
-| Native execution | Fresh PB12 diagnostics and native eth73 eight-port solve/export completed. The corrected 15:57 output12V helper is preparing natively; no DCIR solve has started. The input helper remains unexecuted. Earlier input/material preparers completed only setup; their input solve stopped before execution. Native preparation and numerical completion do not establish a board pass. |
+| Native execution | Fresh 12 V output-copper simulation v completed at 100 C:11.91641430959V at the artificial 5 A Jetson fixture;6 passes, 0.039069% final change. Fresh PB12 four-candidate and 8-port MDI cases also completed. Input-delivery and active-converter qualification remain open. See [fresh12V evidence](fresh-output12-dcir-2026-12-07.json). |
 | Numerical results | Fresh MDI forward loss maxima across 1-200 MHz are 0.083455/0.094258/0.029431/0.055618 dB for PHY TX/PHY RX/RJ45 TX/RJ45 RX; the [full record](fresh-mdi-eight-port-results-2026-12-07-1703.json) retains exact values/order/hash and limitations. These are matched 100 ohm copper segments, not measured Zdiff or a whole-link pass. Historical combined DCIR gives 11.91328664450 V at the 5 A Jetson load and 3.197882272639-3.286779106208 V across 14 artificial sensor loads. |
 | Combined output-copper DCIR | Native GUI completed `c` in `runs/c5e3200da9692/p.siw`, 10:09:42–10:10:46, at uniform 100°C. Local ideal sources are 12 V at QH2.5/U7.1, 3.3 V at U29.3/U29.4 and 5 V at L2.2/R41.2. Only the 12 V source negative is the absolute reference; other returns use physical GND copper. Five passes reached 0.129611%; the native dialog reports 0.724 W copper loss. Baseline hash preservation was verified. The 5 A Jetson, 3 A artificial external-sensor allocation, nominal 0.916666667 A U29 input equivalent and 2.6997245 mA captured 5 V loads do not qualify the battery/wall input path or unallocated MCU/PHY loads. |
-| Input-path preparation | All input solves remain NOT_RUN. Earlier 13:22 input/material derivatives are setup-only. New 15:57 [input](../../../tools/siwave/siwave_gui_fresh_1557_input_path.py) and [output 12 V](../../../tools/siwave/siwave_gui_fresh_1557_output12.py) helpers include preliminary materials/100 C preparation. Output preparation is in progress with source/endpoints verified; no solver has launched, and input remains unexecuted. Header 2 A/3 A listing conflict, actual cable rating, fuse coordination and full compute load remain unresolved. |
+| Input-path preparation | Battery/wall input solves remain NOT_RUN. Fresh 12 V output-only DCIR completed separately, without U29/other loads. Header 2 A/3 A listing conflict, unknown mating cable rating, 15 A fuse coordination and full compute load remain unresolved. |
 | 12 V DCIR characterization | Native GUI completed simulation `d` in `runs/d35570014298b/p.siw`, 08:40:25–08:41:17. Ideal 12 V at C27.2/C27.1, 5 A sink at DC1.1/DC1.2, uniform configured 100°C. Native readings imply 74.200 mV drop (0.618335%), 14.840 mΩ loop resistance; eight iterations reached 0.031674% power-loss delta against a 0.5% target. The solver reported copper conductivity 4.39394 × 10⁷ S/m at 100°C using its default thermal modifier. This is not voltage/current-capacity approval. |
 | 3.3 V DCIR characterization | Native GUI completed simulation `r` in `runs/m611a4ad5bc6d/p.siw`, 09:14:24–09:15:40. Ideal 3.3 V at C53.2/C53.1, 3 A divided equally among 14 sensor connector loads, uniform 100°C. Native-console load readings span 3.188624230878–3.280568817591 V; the largest loop drop is 111.376 mV (3.375023%). Six passes reached 0.489550% against a 0.5% target. This artificial allocation excludes MCU/PHY demand, cable/contact losses and converter behavior. |
 | 5 V DCIR characterization | Native GUI completed simulation `r` in `runs/m09b032473d69/p.siw`, 09:30:06–09:30:35, at uniform 100°C. The captured-branch equivalents total 2.6997245 mA. Native load readings are 4.999918485614 V and 4.99984912658 V; six passes reached 0.293599% against a 0.5% target. Source-current balance differs by approximately 0.028% when the ideal sinks and parallel resistors are included; no microwatt-resolution loss claim is made. |
@@ -354,7 +368,7 @@ completed waveform simulation or confirmation of current-part compatibility.
 | [Wide MDI figure](../../../tools/siwave/plot_mdi_meeting_summary.py) | Plot four forward curves and the lower-endpoint return-loss envelope from the same S8P. |
 | [PB12 waveform analysis](../../../tools/siwave/analyze_pb12_siwizard.py) | Analyze the actual pin73 baseline and circuit-only resistor candidates. |
 | [Fresh input 12 V preparation](../../../tools/siwave/siwave_gui_fresh_1557_input_path.py) | Current-source input-delivery diagnostic plus reference materials; prepare-only, not natively run. |
-| [Fresh output 12 V preparation](../../../tools/siwave/siwave_gui_fresh_1557_output12.py) | Separate 12 V/5 A copper diagnostic plus reference materials; native preparation in progress, no solve. |
+| [Fresh output 12 V preparation](../../../tools/siwave/siwave_gui_fresh_1557_output12.py) | Separate 12 V/5 A copper diagnostic plus reference materials; native preparation and separate5A output solve completed; not whole-input qualification. |
 | [Power E/H plotter](../../../tools/siwave/plot_power_nearfields.py) | Plot retrieved native complex field samples without inventing PCB-surface fields. |
 
 The older direct-execution instructions below describe historical source-pinned

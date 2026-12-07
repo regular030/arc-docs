@@ -349,7 +349,7 @@
     "separate_current_output_preparation": {
       "script": "tools/siwave/siwave_gui_fresh_1557_output12.py",
       "sha256": "072e64a27115416adce6dac17b8206b34833bb92f407746ec0a91c01d463d336",
-      "status": "NATIVE_PREPARATION_IN_PROGRESS_NOT_SOLVED",
+      "status": "COMPLETED_FRESH_OUTPUT12_COPPER_CHARACTERIZATION",
       "voltage_v": 12,
       "diagnostic_load_a": 5,
       "source_pins": "QH2.5/U7.1",
@@ -363,9 +363,15 @@
       "active_converter_and_input_path_simulated": false,
       "sim_name": "v",
       "material_preparation": "PreliminaryJLC Dk/DF0, conductor/thickness/geometry unchanged",
-      "observed_preparation_checkpoint": "SOURCE_AND_PHYSICAL_OUTPUT_ENDPOINTS_VERIFIED",
+      "observed_preparation_checkpoint": "NATIVE_SOLVER_COMPLETED_CONVERGED_AND_EXPORTS_VERIFIED",
       "observed_saved_derivative": "runs/o77e66dafb431/p.siw",
-      "native_solver_started": false
+      "native_solver_started": true,
+      "native_project": "runs/m5ead8b51a265/p.siw",
+      "result_reference": "../fresh-output12-dcir-2026-12-07.json",
+      "load_terminal_voltage_v": 11.91641430959,
+      "nominal_to_load_drop_mv": 83.58569041000052,
+      "adaptive_passes": 6,
+      "final_error_percent": 0.039069
     }
   },
   "alternatives_requiring_owner_decision": [
