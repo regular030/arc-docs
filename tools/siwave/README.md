@@ -6,6 +6,7 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 | File | Purpose |
 | --- | --- |
 | `siwave_gui_reference.py` | Native all-net inspection; guarded PHY-TX two-port default or explicit full eight-port preliminary extraction |
+| `siwave_gui_nearfield.py` | Prepare a separate normalized PHY-TX E/H diagnostic; stop for native GUI review before solving |
 | `normalize_odb_for_ansys.py` | Create an isolated nonstandard Ansys copper-unit import comparison and member-hash manifest; never fabrication input |
 | `audit_ethernet_contacts.py` | Reproduce the eight-net source copper-contact audit; does not validate the translated SIwave model |
 | `estimate_keth_cross_section.py` | Hypothetical continuous-plane cross-section reference with mesh/domain checks; actual KETH impedance remains unknown |
@@ -116,6 +117,23 @@ are preserved; new automatic runs use the short names.
 The every-net coverage CSV and 144-pin STM32 IBIS mapping are preparation
 artifacts, not simulation results. Drivers, loads and firmware behavior are not
 inferred from net names.
+
+`siwave_gui_nearfield.py` also runs inside native SIwave, using the completed
+`runs/t0740a/p.siw` as its guarded source. It creates a new derivative, deactivates
+the SYZ ports and adds an ideal 1 V differential source and a 100 Ω load. It
+prepares 25/100/200 MHz fields on a cuboid offset 5 mm from the design. Before
+launch, confirm project-defined sources, select **Manual Maximum Edge Length →
+2 mm**, and record the actual adaptive settings. The numeric spacing setter
+alone did not select that radio button in the observed GUI.
+
+The reviewed native GUI continuation completed in `runs/n54b2b14c014e/p.siw`.
+All three exported NFD files had matching frequency headers and 29,510 finite
+records each; the source file hash remained unchanged. Actual top/bottom
+observation-surface screenshots at 100 MHz and the numerical summary are in the
+[verification report](../../hardware/motherboard/simulation/verification-report.md).
+Final adaptive error/pass history was not reported in the inspected log, so
+achievement of the configured 3% tolerance is not independently verified. These
+are normalized copper diagnostics, not actual PHY/car emissions or board acceptance.
 
 Offline tests, from the repository root:
 

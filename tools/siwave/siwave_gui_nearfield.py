@@ -3,6 +3,10 @@
 Run with Tools > Scripting > Run Script. This prepares a NEW derivative and
 stops before solving: the GUI must confirm project-defined excitations and
 record the actual adaptive settings. No process launching or external SDK.
+The native edge-spacing setter changes the numeric value but did not select
+the Manual Maximum Edge Length radio in the observed 2026 R1 GUI; select it
+explicitly before launch. Material checks read names, not numeric Dk/Df, and
+the complete selected-net set is inherited rather than independently verified.
 
 Native API contracts:
 https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ScrPlaceCircuitElement.htm
@@ -190,6 +194,13 @@ def inspect_model(doc, make_text):
         "bounding_box_mm": bbox,
         "top_observation_z_m": (bbox[5] + 5.0) / 1000.0,
         "bottom_observation_z_m": (bbox[2] - 5.0) / 1000.0,
+        "material_verification_limit": (
+            "Reference material names read back; numeric Dk/Df were not independently queried"
+        ),
+        "net_selection_verification_limit": (
+            "DUMMY unselected and PHY TX connectivity checked; "
+            "complete selected-net set not queried"
+        ),
     }
 
 
@@ -267,13 +278,15 @@ def prepare(app, fs, make_text, stamp):
         "frequencies_hz": list(FREQUENCIES),
         "cuboid_offsets_mm": [5.0] * 6,
         "maximum_observation_mesh_edge_mm": 2.0,
+        "observation_mesh_edge_selection": "REQUIRES_GUI_SELECT_MANUAL",
         "assumptions": [
             "Ideal 1 V differential phasor source, phase 0 degrees",
             "No RMS/peak convention inferred; not 1 W incident power",
             "100 ohm load; no real PHY, cable, transformer or ESD behavior",
             "JLC reference dielectric names retained, Df=0; no real attenuation claim",
             "Zero-thickness air mask placeholders; physical solder mask omitted",
-            "Only PHY TX and reviewed power/ground copper participation retained",
+            "Intended PHY TX and reviewed power/ground selection inherited; "
+            "complete selected-net set not independently verified",
         ],
         "adaptive_settings": {
             "status": "REQUIRES_GUI_RECORD",
@@ -351,6 +364,8 @@ def prepare(app, fs, make_text, stamp):
         summary["gui_steps_required"] = [
             "Simulation > Compute Near Field: select Use sources defined in the project",
             "Verify n: 25/100/200 MHz, six offsets of 5 mm, maximum mesh edge 2 mm",
+            "Select Manual Maximum Edge Length radio and verify 2 mm; "
+            "native spacing setter only sets the numeric value",
             "Record actual Min/Max Adapt Passes and Global Error Tolerance from the GUI",
             "Confirm export path from this report; save settings and launch only after review",
             "After solve: verify return code/convergence and exported frequencies/top/bottom Z",

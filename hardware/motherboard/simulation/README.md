@@ -5,8 +5,10 @@ SIwave 2026 R1. Simulation `txa` returned 0, exported a two-port Touchstone file
 and passed numerical validation for 200 finite points from 1 to 200 MHz at a
 100 Ω reference. This was a native-console continuation on an isolated prepared
 copy, not proof that the latest automatic script has run end to end. The other
-three Ethernet cases, STM32 IBIS and power/field analyses remain unrun. **This is
-not a board-level electrical pass or an actual KETH impedance result.**
+three Ethernet cases, STM32 IBIS and power analyses remain unrun. A separate
+normalized E/H diagnostic completed at 25/100/200 MHz, with verified finite
+field exports and actual 100 MHz overlays below.
+**This is not a board-level electrical pass or an actual KETH impedance result.**
 
 ## Current desktop status, 7 December 2026
 
@@ -21,7 +23,8 @@ not a board-level electrical pass or an actual KETH impedance result.**
 | STM32 | The official ST model for `stm32h723_730_733_lqfp144` and its 144-pin U1 mapping are saved under [models](models/stm32h723-lqfp144/). No IBIS drivers have been configured or simulated. |
 | Offline tests | 128 Python unit tests passed through the Nx target: 58 native-script tests, 15 importer-adapter tests and 55 existing tests. Ruff passed. These do not exercise the licensed solver. |
 | Native execution | `txa` on the isolated `runs/t0740a/p.siw` returned 0; native Touchstone export returned 0. Ordered port inventory and parser checks passed. The source project hash remained unchanged. The latest automatic script has not been verified end to end. |
-| Numerical results | Remote `runs/t0740a/txa.s2p`: two ports, 200 finite MA records, 1–200 MHz in 1 MHz steps, 100 Ω normalization. Raw data/report remain remote pending retrieval. No DCIR, eye, timing, AC rail or field result is claimed. The separate 72.15 Ω value is hypothetical; actual KETH impedance remains unknown. |
+| Numerical results | Remote `runs/t0740a/txa.s2p`: two ports, 200 finite MA records, 1–200 MHz in 1 MHz steps, 100 Ω normalization. Raw data/report remain remote pending retrieval; actual native S11/S21 plot screenshots are saved locally below. No DCIR, eye, timing or AC rail result is claimed; the normalized field result is recorded separately below. The separate 72.15 Ω value is hypothetical; actual KETH impedance remains unknown. |
+| E/H diagnostic | Separate `runs/n54b2b14c014e/p.siw` completed at 03:51:07 by native GUI/log evidence. Three finite NFD datasets match 25/100/200 MHz; actual 100 MHz top/bottom E/H screenshots are below. No final adaptive error/pass history or solver call return code was captured, so the configured 3% tolerance is not a verified convergence result. |
 
 The committed ODB++ input has SHA-256
 `bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd`.
@@ -70,7 +73,7 @@ same native API; they are not an independent part-level check.
 creation, the script also reads back each port's positive and negative net names
 and rejects mismatches. Pin-array outputs use lists, but terminal-net name
 outputs require `System.Text.StringBuilder`; the script now uses a separate
-factory for those outputs. The running manual PHY-TX derivative has both port
+factory for those outputs. The completed manual PHY-TX derivative has both port
 terminal pairs verified as ETH_TX_P/N. The short-path `txa` continuation then
 completed and exported validated two-port data. This confirms the observed
 manual continuation, not a fresh end-to-end run of the latest script.
@@ -194,8 +197,8 @@ Ethernet cases remain `NOT_RUN`.
 This result came from a native-console continuation on the isolated copy of the
 `4f3915d` preparation. It does not prove that a fresh run of the latest script
 completes end to end. Raw data and the report remain on the remote desktop
-pending retrieval; plots and detailed numerical interpretation have not yet
-been verified locally. The result uses reference Dk, Df=0 and no physical mask,
+pending retrieval. Actual native S11/S21 screenshots have been captured,
+saved locally and visually checked; they do not replace the raw numerical file. The result uses reference Dk, Df=0 and no physical mask,
 PHY, transformer, ESD, cable or IBIS behavior. It is one preliminary copper
 routing result, not board acceptance or actual KETH impedance.
 
@@ -210,6 +213,63 @@ plus a conservative 128-character generated-suffix budget against 259 usable
 legacy-path characters. It rejects an over-budget path and existing output
 folders. Historical long-path project and report names remain preserved as
 evidence; new automatic runs use the shorter naming scheme.
+
+## First PHY-TX result: what it supports
+
+The native plot/point readings give approximately −0.006 dB S21 and −61.5 dB S11
+at 1 MHz. At 200 MHz, |S21| = 0.99044369 (−0.0834 dB) and |S11| = 0.11718948
+(−18.62 dB). These are values of the normalized copper-reference model, using
+100 Ω ports and Df=0, with no active PHY, transformer, ESD, cable or IBIS behavior.
+They do not verify real attenuation, eye margin or Ethernet compliance. They do
+not by themselves justify rerouting, and the hypothetical continuous-plane
+72.15 Ω calculation is not actual KETH impedance. See the
+[verification report](verification-report.md#first-phy-tx-interpretation-and-next-checks)
+for the result scope and next checks.
+
+These are actual native Ansys NDE screenshots of the validated 1–200 MHz sweep,
+not recreated curves. S21 is transmission and S11 is reflection; both use the
+100 Ω reference and the preliminary model assumptions above.
+
+![Native PHY-TX S21 magnitude in dB versus frequency in MHz](plots/phy-tx-s21-2026-12-07.jpg)
+
+![Native PHY-TX S11 magnitude in dB versus frequency in MHz](plots/phy-tx-s11-2026-12-07.jpg)
+
+The separate near-field diagnostic **completed** at native log time 03:51:07.
+All three exported NFD headers match their descriptor frequencies of 25, 100 and
+200 MHz. Each has 29,510 records with 16 columns; all coordinates and 12 field
+components were finite. The source `runs/t0740a/p.siw` hash remained unchanged.
+The remote summary is `SOLVED_NORMALIZED_FIELD_DIAGNOSTIC`. The 3% adaptive error
+was a configured target; final error/pass history was not in the log, and no GUI
+solver-call return code was captured. No convergence-tolerance pass is claimed.
+
+The diagnostic uses a 1 V phasor source and 100 Ω load, 5 mm offsets on all six
+faces, a manual 2 mm maximum mesh edge, minimum 1/maximum 10 adaptive passes and
+20% triangles added per pass. It models normalized PHY-TX copper behavior, not
+actual emissions or a 1 W excitation. At 100 MHz, parsed maximum complex-vector
+magnitudes on the sampled faces were:
+
+| Face | Maximum E, V/m | Maximum H, A/m |
+| --- | --- | --- |
+| Top | 1.95547 | 0.00396146 |
+| Bottom | 0.00164330 | 0.000382846 |
+
+These are actual native viewer screenshots with the PCB overlaid. Both face
+datasets use the same top-camera projection. E uses a logarithmic range of
+10⁻⁵–2 V/m and H uses 10⁻⁸–0.005 A/m, with 51% plot opacity and the same range for
+both faces of each quantity. The native rendering is pixelated and color-legend tick labels are not legible;
+use the visible numeric range controls for display ranges and parsed field data
+for quantitative values, not screenshot colors or apparent hotspots.
+
+![Native 100 MHz normalized E field, top face, top-camera projection](plots/phy-tx-E-top-100MHz-2026-12-07.jpg)
+
+![Native 100 MHz normalized E field, bottom face, top-camera projection](plots/phy-tx-E-bottom-100MHz-2026-12-07.jpg)
+
+![Native 100 MHz normalized H field, top face, top-camera projection](plots/phy-tx-H-top-100MHz-2026-12-07.jpg)
+
+![Native 100 MHz normalized H field, bottom face, top-camera projection](plots/phy-tx-H-bottom-100MHz-2026-12-07.jpg)
+
+The other three Ethernet cases remain `NOT_RUN`. Neither these normalized fields
+nor the first PHY-TX result alone justifies a routing change or a board pass.
 
 ## Fresh importer compatibility comparison
 

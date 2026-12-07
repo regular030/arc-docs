@@ -5,7 +5,9 @@ solve completed** in native SIwave 2026 R1. Simulation `txa` and its Touchstone
 export both returned 0; two ports and 200 finite frequency records were verified.
 This was a native-console continuation on an isolated prepared copy, not a fresh
 end-to-end run of the latest automatic script. Other Ethernet channels and all
-IBIS, DCIR, AC rail, eye/timing and field analyses remain unrun. No board-level
+IBIS, DCIR, AC rail and eye/timing analyses remain unrun. A separate normalized
+near-field diagnostic also completed, with finite exports verified at
+25/100/200 MHz and actual 100 MHz E/H overlays below. No board-level
 pass or actual KETH impedance is claimed.
 
 ## Routed import and stackup correction
@@ -87,7 +89,7 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 | STM32 signal integrity | Official model and all pin mappings prepared; waveform cases remain `NOT_RUN` pending the I/O configuration and endpoint models. |
 | Whole-board DCIR, including Jetson | `NOT_RUN`; actual source/load currents and reviewed passive paths are required. No invented Jetson load is used. |
 | AC rail impedance | `NOT_RUN`; source impedance, fitted decoupling models, excitations and a reviewed sweep are required. |
-| Top/bottom E and H | `NOT_RUN`; driven spectra, terminations, frequencies and observation planes are required. |
+| Top/bottom E and H | Normalized diagnostic `n54b2b14c014e` completed by native GUI/log evidence, with three finite frequency datasets and four actual 100 MHz overlays. No numeric final adaptive error/pass history or solver-call return code was captured; no 3% convergence pass, actual-emissions or board-pass claim follows. |
 | Power switching and functional safety | `NOT_RUN`; circuit/firmware models and separate verification are required. Routing extraction cannot validate these functions. |
 
 ## Native execution and unresolved connectivity
@@ -286,8 +288,9 @@ remain `NOT_RUN`.
 
 This was a **native-console continuation on the isolated copy of the `4f3915d`
 preparation**. It does not establish a fresh end-to-end pass for the latest
-`575f998` script. The raw report and Touchstone remain remote pending retrieval;
-local plots and detailed numerical findings have not yet been verified. The
+`575f998` script. The raw report and Touchstone remain remote pending retrieval.
+Actual native S11/S21 screenshots are now saved locally and visually checked
+below; detailed raw-data review still awaits retrieval. The
 reference-Dk, Df=0 model omits physical solder mask, PHY, transformer, ESD, cable
 and IBIS behavior. It provides one preliminary routing result, not a board pass,
 Ethernet compliance decision or actual KETH impedance.
@@ -305,6 +308,104 @@ path characters before mutation, and rejects existing output folders. This
 launch-path guard is separately tested; the completed result above came from the
 observed native-console continuation. Historical long-path
 projects and reports remain intact.
+
+## First PHY-TX interpretation and next checks
+
+The following values were read from the native result plots/points. Full native
+S11/S21 sweep screenshots have been saved and visually checked; the raw 45 KB
+Touchstone file remains remote, so local full-data retrieval and review remain
+separate work. dB values use
+20 log10 of the reported S-parameter magnitude.
+
+| Frequency | S21 magnitude, dB | S11 magnitude, dB |
+| --- | --- | --- |
+| 1 MHz | −0.006, approximate | −61.5, approximate |
+| 200 MHz | −0.0834 from magnitude 0.99044369 | −18.62 from magnitude 0.11718948 |
+
+The table's S11 column is reflection magnitude in dB; positive return loss at
+200 MHz is 18.62 dB. These two frequency readings show transmission close to unity
+in the solved reference model and greater reflection at 200 MHz than at 1 MHz.
+They are not a pass against an approved electrical criterion. The 100 Ω reference,
+Df=0 and omitted active devices, transformer, ESD, cable and IBIS behavior prevent
+claims about actual channel attenuation, receiver eye margin or link compliance.
+No trace reroute is justified solely by these values or by the hypothetical
+continuous-plane 72.15 Ω reference. Actual KETH impedance remains unknown.
+
+The screenshots below are the actual Ansys NDE displays of all 200 sweep points.
+Their axes show frequency in MHz and S-parameter magnitude in dB. The screenshots
+are evidence of the native plots, not substituted or regenerated simulation data.
+
+![Native PHY-TX S21 transmission magnitude in dB across the 1–200 MHz sweep](plots/phy-tx-s21-2026-12-07.jpg)
+
+![Native PHY-TX S11 reflection magnitude in dB across the 1–200 MHz sweep](plots/phy-tx-s11-2026-12-07.jpg)
+
+Next checks are to review the whole exported curve and port ordering, retain the
+source/material/normalization record, reconcile the still-flagged channels
+before full-network extraction, and complete realistic source/load models before
+making claims about signal quality in the operating hardware. These are verification steps,
+not new routing dimensions or part choices.
+
+## Completed normalized E/H diagnostic
+
+The separate derivative `runs/n54b2b14c014e/p.siw` was launched through the native
+GUI at desktop clock 03:39. Native GUI results and the simulation log confirm
+completion at 03:51:07. The remote summary was saved with status
+`SOLVED_NORMALIZED_FIELD_DIAGNOSTIC`. The source `runs/t0740a/p.siw` hash was
+rechecked unchanged after the field solve.
+
+| Setting | Observed configuration |
+| --- | --- |
+| Excitation and termination | Ideal 1 V differential phasor source, phase 0°, and 100 Ω load; RMS/peak convention not inferred and not 1 W incident power |
+| Frequencies | 25, 100 and 200 MHz |
+| Observation surface | All six cuboid faces offset 5 mm from the design bounding box |
+| Maximum observation-mesh edge | Manually specified 2 mm |
+| Adaptive settings | Minimum 1 pass; maximum 10 passes; 3% global error tolerance; 20% triangles added per pass |
+
+Native-console validation found that all three NFD headers match their descriptor
+frequencies. Each dataset has 29,510 records with 16 columns; all x/y/z coordinates
+and 12 real/imaginary field components were finite. The top observation face is
+at z = 6.538351058959961 mm and the bottom at z = −5 mm. At 100 MHz the parsed
+face subsets contain 17,371 top and 8,848 bottom records.
+
+The following maxima are computed from complex-vector magnitudes of the sampled
+field components at 100 MHz, not from screenshot colors:
+
+| Face | Maximum E, V/m | Maximum H, A/m |
+| --- | --- | --- |
+| Top | 1.95547 | 0.00396146 |
+| Bottom | 0.00164330 | 0.000382846 |
+
+The native log contains no numeric final adaptive-error or pass-history entries,
+and the GUI launch did not capture a scripting return code. Therefore completion
+and finite exports are verified, but **meeting the configured 3% convergence
+target is not verified**. This distinction remains part of the result record.
+The raw field datasets remain remote; the native screenshots below are saved
+locally. Rounded maxima and record counts are retained in the
+[native result record](native-inspection-2026-12-07.json).
+
+All four screenshots are actual native 3D-viewer captures at 100 MHz, with the
+PCB overlaid and quantity/face/frequency/units/range controls visible. Both top-
+and bottom-face datasets use a top-camera projection. E uses a logarithmic range
+of 10⁻⁵–2 V/m; H uses 10⁻⁸–0.005 A/m. Plot opacity is 51%, and each quantity uses
+the same range for both faces. The native rendering is pixelated, the color-
+legend tick labels are not legible, and these are not publication-quality spatial
+maps. Numeric range controls remain visible; no quantitative pixel or hotspot
+inference is made.
+
+![Native normalized E field at 100 MHz, top face, top-camera projection](plots/phy-tx-E-top-100MHz-2026-12-07.jpg)
+
+![Native normalized E field at 100 MHz, bottom face, top-camera projection](plots/phy-tx-E-bottom-100MHz-2026-12-07.jpg)
+
+![Native normalized H field at 100 MHz, top face, top-camera projection](plots/phy-tx-H-top-100MHz-2026-12-07.jpg)
+
+![Native normalized H field at 100 MHz, bottom face, top-camera projection](plots/phy-tx-H-bottom-100MHz-2026-12-07.jpg)
+
+The reference-Dk/Df=0, copper-only model still omits physical mask, real PHY,
+transformer, ESD, cable and IBIS behavior. These normalized field results are not
+actual board emissions, regulatory compliance or a board pass. No hardware or
+routing change is justified by the first PHY-TX result alone. The other three
+Ethernet cases remain `NOT_RUN` and require their own validated models and
+connectivity reconciliation.
 
 ## Hypothetical continuous-plane cross-section reference
 
@@ -355,8 +456,8 @@ repository's Ruff checks. The firmware board description remains a peripheral
 configuration skeleton, so it cannot yet supply the pin directions, slew rates
 and external loads needed for representative STM32 waveform cases.
 
-Retrieve local copies of `txa.s2p` and the solved remote summary for plotting
-and detailed numerical review. Reconcile the four flagged nets against SIwave's imported pads, copper, vias and geometry. Include the actual
+Retrieve local copies of `txa.s2p` and the solved remote summary for detailed
+numerical review. Actual native S11/S21 plot screenshots are already saved locally. Reconcile the four flagged nets against SIwave's imported pads, copper, vias and geometry. Include the actual
 GND-plane voids in any subsequent impedance model. Keep the source and
 corrected inspection project unchanged. Full eight-port extraction must wait for
 connectivity reconciliation. The separate PHY-TX-only case may be exercised with

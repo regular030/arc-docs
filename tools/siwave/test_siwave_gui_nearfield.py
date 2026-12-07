@@ -144,6 +144,17 @@ class NearFieldPreparationTests(unittest.TestCase):
         self.assertAlmostEqual(summary["reviewed_model"]["top_observation_z_m"], 0.006538351)
         self.assertAlmostEqual(summary["reviewed_model"]["bottom_observation_z_m"], -0.005)
 
+    def test_manual_edge_radio_and_verification_limits_remain_explicit(self):
+        summary = self.execute()
+        self.assertEqual(summary["observation_mesh_edge_selection"],
+                         "REQUIRES_GUI_SELECT_MANUAL")
+        self.assertTrue(any("Select Manual Maximum Edge Length radio" in step
+                            for step in summary["gui_steps_required"]))
+        self.assertIn("numeric Dk/Df were not independently queried",
+                      summary["reviewed_model"]["material_verification_limit"])
+        self.assertIn("complete selected-net set not queried",
+                      summary["reviewed_model"]["net_selection_verification_limit"])
+
     def test_wrong_source_rejected_without_derivative(self):
         self.doc.directory += "/other"
         with self.assertRaisesRegex(RuntimeError, "reviewed completed"):
