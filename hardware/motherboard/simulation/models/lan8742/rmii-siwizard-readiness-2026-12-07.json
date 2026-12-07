@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "status": "OFFLINE_FIRST_BATCH_PLAN_NO_SOLVE",
+  "scope": "Prepare real IBIS-buffer interconnect waveforms after PI. This file is not a native import schema or executable simulation configuration.",
+  "cases": [
+    {
+      "net": "ETH_TXD0",
+      "case_scope": "RMII_ELECTRICAL_CHARACTERIZATION_NOT_ETHERNET_FRAME_SIMULATION",
+      "native_component_pins": [
+        "U1.128",
+        "U9.17"
+      ],
+      "driver": {
+        "component": "U1",
+        "part": "STM32H723ZGT6",
+        "pin": 128,
+        "signal": "PG13",
+        "ibis_component": "stm32h723_730_733_lqfp144",
+        "selector": "io8_hslv_ft",
+        "models_available_not_selected": [
+          "io8_ft_hs_3v3",
+          "io8_ft_fs_3v3",
+          "io8_ft_ms_3v3",
+          "io8_ft_ls_3v3"
+        ],
+        "siwizard_type": "Driver (active)",
+        "package_rlcs": true
+      },
+      "receiver": {
+        "component": "U9",
+        "part": "LAN8742AI-CZ-TR",
+        "pin": 17,
+        "signal": "TXD0",
+        "ibis_component": "lan8742i",
+        "selector": "diosh8_pupd_3vo",
+        "candidate_model": "diosh8_pupd_3vo_3p3i",
+        "siwizard_type": "Receiver",
+        "package_rlcs": true,
+        "nexxim_buffer_mode": "Internal -> Input Buffer (verify; I/O defaults may be Output Buffer)"
+      },
+      "power": {
+        "U1": "LOGIC_3V3",
+        "U9_VDDIO_pin9": "LOGIC_3V3",
+        "return": "GND",
+        "nominal_characterization_v": 3.3,
+        "actual_voltage_from_pi_case": "Not connected to PI result by this offline metadata"
+      },
+      "firmware_direction": "UNVERIFIED; protocol role inferred from datasheet, not running firmware",
+      "stm32_slew": "NOT_SELECTED; no OSPEEDR mapping guessed",
+      "stimulus_selected": false,
+      "actual_data_result": false,
+      "solver_run": false
+    },
+    {
+      "net": "ETH_TXD1",
+      "case_scope": "RMII_ELECTRICAL_CHARACTERIZATION_NOT_ETHERNET_FRAME_SIMULATION",
+      "native_component_pins": [
+        "U1.74",
+        "U9.18"
+      ],
+      "driver": {
+        "component": "U1",
+        "part": "STM32H723ZGT6",
+        "pin": 74,
+        "signal": "PB13",
+        "ibis_component": "stm32h723_730_733_lqfp144",
+        "selector": "io8_hslv_ft",
+        "models_available_not_selected": [
+          "io8_ft_hs_3v3",
+          "io8_ft_fs_3v3",
+          "io8_ft_ms_3v3",
+          "io8_ft_ls_3v3"
+        ],
+        "siwizard_type": "Driver (active)",
+        "package_rlcs": true
+      },
+      "receiver": {
+        "component": "U9",
+        "part": "LAN8742AI-CZ-TR",
+        "pin": 18,
+        "signal": "TXD1",
+        "ibis_component": "lan8742i",
+        "selector": "diosh8_pupd_3vo",
+        "candidate_model": "diosh8_pupd_3vo_3p3i",
+        "siwizard_type": "Receiver",
+        "package_rlcs": true,
+        "nexxim_buffer_mode": "Internal -> Input Buffer (verify; I/O defaults may be Output Buffer)"
+      },
+      "power": {
+        "U1": "LOGIC_3V3",
+        "U9_VDDIO_pin9": "LOGIC_3V3",
+        "return": "GND",
+        "nominal_characterization_v": 3.3,
+        "actual_voltage_from_pi_case": "Not connected to PI result by this offline metadata"
+      },
+      "firmware_direction": "UNVERIFIED; protocol role inferred from datasheet, not running firmware",
+      "stm32_slew": "NOT_SELECTED; no OSPEEDR mapping guessed",
+      "stimulus_selected": false,
+      "actual_data_result": false,
+      "solver_run": false
+    },
+    {
+      "net": "ETH_TX_EN",
+      "case_scope": "RMII_ELECTRICAL_CHARACTERIZATION_NOT_ETHERNET_FRAME_SIMULATION",
+      "native_component_pins": [
+        "U1.126",
+        "U9.16"
+      ],
+      "driver": {
+        "component": "U1",
+        "part": "STM32H723ZGT6",
+        "pin": 126,
+        "signal": "PG11",
+        "ibis_component": "stm32h723_730_733_lqfp144",
+        "selector": "io8_hslv_ft",
+        "models_available_not_selected": [
+          "io8_ft_hs_3v3",
+          "io8_ft_fs_3v3",
+          "io8_ft_ms_3v3",
+          "io8_ft_ls_3v3"
+        ],
+        "siwizard_type": "Driver (active)",
+        "package_rlcs": true
+      },
+      "receiver": {
+        "component": "U9",
+        "part": "LAN8742AI-CZ-TR",
+        "pin": 16,
+        "signal": "TXEN",
+        "ibis_component": "lan8742i",
+        "selector": "diosh8_pupd_3vo",
+        "candidate_model": "diosh8_pupd_3vo_3p3i",
+        "siwizard_type": "Receiver",
+        "package_rlcs": true,
+        "nexxim_buffer_mode": "Internal -> Input Buffer (verify; I/O defaults may be Output Buffer)"
+      },
+      "power": {
+        "U1": "LOGIC_3V3",
+        "U9_VDDIO_pin9": "LOGIC_3V3",
+        "return": "GND",
+        "nominal_characterization_v": 3.3,
+        "actual_voltage_from_pi_case": "Not connected to PI result by this offline metadata"
+      },
+      "firmware_direction": "UNVERIFIED; protocol role inferred from datasheet, not running firmware",
+      "stm32_slew": "NOT_SELECTED; no OSPEEDR mapping guessed",
+      "stimulus_selected": false,
+      "actual_data_result": false,
+      "solver_run": false
+    },
+    {
+      "net": "ETH_MDC",
+      "case_scope": "MANAGEMENT_CLOCK_ELECTRICAL_CHARACTERIZATION",
+      "native_component_pins": [
+        "U1.27",
+        "U9.13"
+      ],
+      "driver": {
+        "component": "U1",
+        "part": "STM32H723ZGT6",
+        "pin": 27,
+        "signal": "PC1",
+        "ibis_component": "stm32h723_730_733_lqfp144",
+        "selector": "io8_hslv_ft",
+        "models_available_not_selected": [
+          "io8_ft_hs_3v3",
+          "io8_ft_fs_3v3",
+          "io8_ft_ms_3v3",
+          "io8_ft_ls_3v3"
+        ],
+        "siwizard_type": "Driver (active)",
+        "package_rlcs": true
+      },
+      "receiver": {
+        "component": "U9",
+        "part": "LAN8742AI-CZ-TR",
+        "pin": 13,
+        "signal": "MDC",
+        "ibis_component": "lan8742i",
+        "selector": "diosh8_pupd_3vo",
+        "candidate_model": "diosh8_pupd_3vo_3p3i",
+        "siwizard_type": "Receiver",
+        "package_rlcs": true,
+        "nexxim_buffer_mode": "Internal -> Input Buffer (verify; I/O defaults may be Output Buffer)"
+      },
+      "power": {
+        "U1": "LOGIC_3V3",
+        "U9_VDDIO_pin9": "LOGIC_3V3",
+        "return": "GND",
+        "nominal_characterization_v": 3.3,
+        "actual_voltage_from_pi_case": "Not connected to PI result by this offline metadata"
+      },
+      "firmware_direction": "UNVERIFIED; protocol role inferred from datasheet, not running firmware",
+      "stm32_slew": "NOT_SELECTED; no OSPEEDR mapping guessed",
+      "stimulus_selected": false,
+      "actual_data_result": false,
+      "solver_run": false
+    }
+  ],
+  "prerequisite_order": [
+    "Finish full motherboard-input DCIR and retain separate result/model provenance.",
+    "Save a new isolated SI project; do not repurpose a PI project containing artificial cross-net bridge resistances as an SI channel.",
+    "Review/reconcile per-net native connectivity; do not bypass the four known MDI copper-channel flags to claim a connected Ethernet link.",
+    "Download official LAN8742i IBIS privately on the simulation machine and verify SHA256 from models/lan8742/model-readiness.json.",
+    "Prepare private writable buffer-library root containing buflib/IBIS and add that root in File > Options > Library Directories > IBIS Buffer Library. Do not install into Program Files or publish licensed model data.",
+    "Import tab > Component IBIS Matching: assign the actual STM32 part to stm32h723_730_733_lqfp144 and the actual LAN8742 part to lan8742i. Inspect pin/package match before pin-level assignment."
+  ],
+  "documented_gui_workflow": [
+    {
+      "step": "SIwizard 1",
+      "action": "Simulation > SIwizard; Single-Ended tab; add exactly the intended RMII/management nets for the first case."
+    },
+    {
+      "step": "SIwizard 2",
+      "action": "Assign each actual U1 pin Driver(active) and each actual U9 input pin Receiver; select IBIS component, selector, actual model and corner explicitly; include PKG RLCs. Use Manage Sources for logic excitation."
+    },
+    {
+      "step": "SIwizard 3",
+      "action": "Retain only fitted additional receiver termination; do not add an invented 50-ohm load or 100-ohm differential load to these single-ended RMII inputs."
+    },
+    {
+      "step": "SIwizard 4",
+      "action": "Verify component VDDIO/VDD reference on LOGIC_3V3 and correct GND return. Audit generated power/ground pin groups."
+    },
+    {
+      "step": "SIwizard 5",
+      "action": "Inspect S-parameter sweep, transient step/stop and output mode. Netlist mode passes extracted channel to Nexxim; schematic mode can use a static N-port or dynamic link."
+    },
+    {
+      "step": "Generated Circuit",
+      "action": "Verify LAN receiver buffer_mode Internal/Input Buffer and STM32 driver Output Buffer. Use logic_in/Internal Source for bit stimulus. Verify package parasitics exactly once."
+    }
+  ],
+  "stimulus_options_not_selected": {
+    "rmii_lane_rate_basis": {
+      "datasheet_rmii_clock_period_ns": 20,
+      "independent_lane_ui_ns": 20,
+      "source": "LAN8742A datasheet table5-12/table5-13; this is protocol characterization, not confirmed firmware traffic"
+    },
+    "deterministic_toggle": "For TXD0/TXD1 diagnostic data: enter bit list 01 at UI20ns (25MHz repeating toggle, one data bit per50MHz RMII cycle). This is not an Ethernet packet or MDI MLT-3 encoding.",
+    "prbs": "Circuit IBIS logic_in/Internal Source -> Bits -> Data Pattern -> Enter PRBS Data; record PRBS length, nonzero seed, bit count and repeat policy. No PRBS order/seed/count selected here.",
+    "packet_replay": "Circuit Data Pattern can choose a bit file or explicit list. A real RMII transmit test requires coherent TXD0/TXD1/TX_EN plus REF_CLK timing, generated from an actual frame/capture; arbitrary independent PRBS does not establish packet validity.",
+    "clock_warning": "A50MHz REF_CLK needs a20ns full period. Bit list01 at UI20ns produces25MHz, not50MHz; use the correct clock source/pulse period. MDC rate is separately configured and is not assumed50MHz.",
+    "internal_logic_levels_v": {
+      "low": 0,
+      "high": 1,
+      "scope": "Nexxim IBIS internal logic_in source only; output pad voltage is generated by IBIS model/supply, not a1V physical RMII rail."
+    },
+    "source_edge_and_jitter": "Use explicit, documented source settings. No jitter or ideal edge is silently treated as measured firmware behaviour.",
+    "missing_actual_configuration": [
+      "STM32 per-pin GPIO/AF and OSPEEDR",
+      "PHY clock/strap mode",
+      "coherent RMII traffic/timing",
+      "common-supply handling for vendor model corners",
+      "operating temperature and chosen acceptance limits"
+    ]
+  },
+  "corner_plan_not_selected": {
+    "initial_debug": "Both endpoint typical columns use3.3V reference; appropriate for first importer/waveform smoke test only.",
+    "followup": "Characterize all applicable ST3.3V speed models and vendor corners after import/voltage handling is verified; do not identify an unknown OSPEEDR model as actual firmware.",
+    "voltage_warning": "ST3.3V model references are3.3/2.7/3.6V; LAN model references are3.3/2.97/3.63V. Both devices share LOGIC_3V3, so naively pairing min/min or max/max does not by itself create one coherent board-supply corner.",
+    "receiver_threshold_warning": "LAN literal Vinl0V/Vinh3.3V are not an approved eye mask. Use current datasheet input/timing criteria and label missing limits."
+  },
+  "mdi_route_plan": {
+    "differential_pairs": [
+      {
+        "positive": "ETH_TX_P",
+        "negative": "ETH_TX_N",
+        "ends": [
+          "U9.21/U9.20",
+          "U10.1/U10.3"
+        ],
+        "native_disjoint_flags": [
+          "none observed for these two conductors"
+        ],
+        "saved_easyeda_pair_name": "DP4",
+        "translated_siwave_pair_status": "Must inspect in native Nets workspace; EasyEDA membership does not establish translator preserved pair definition."
+      },
+      {
+        "positive": "ETH_RX_P",
+        "negative": "ETH_RX_N",
+        "ends": [
+          "U9.23/U9.22",
+          "U10.6/U10.8"
+        ],
+        "native_disjoint_flags": [
+          "ETH_RX_N"
+        ],
+        "saved_easyeda_pair_name": "DP1",
+        "translated_siwave_pair_status": "Must inspect in native Nets workspace; EasyEDA membership does not establish translator preserved pair definition."
+      },
+      {
+        "positive": "KETH_TX_P",
+        "negative": "KETH_TX_N",
+        "ends": [
+          "U10.16/U10.14",
+          "RJ1.1/RJ1.2"
+        ],
+        "native_disjoint_flags": [
+          "KETH_TX_N"
+        ],
+        "saved_easyeda_pair_name": "DP2",
+        "translated_siwave_pair_status": "Must inspect in native Nets workspace; EasyEDA membership does not establish translator preserved pair definition."
+      },
+      {
+        "positive": "KETH_RX_P",
+        "negative": "KETH_RX_N",
+        "ends": [
+          "U10.11/U10.9",
+          "RJ1.3/RJ1.6"
+        ],
+        "native_disjoint_flags": [
+          "KETH_RX_P",
+          "KETH_RX_N"
+        ],
+        "saved_easyeda_pair_name": "DP3",
+        "translated_siwave_pair_status": "Must inspect in native Nets workspace; EasyEDA membership does not establish translator preserved pair definition."
+      }
+    ],
+    "native_impedance_scan": "Nets workspace: inspect existing differential definitions; create only missing P/N pairs. Saved EasyEDA definitions are DP1 PHY RX, DP2 KETH TX, DP3 KETH RX and DP4 PHY TX. Simulation > Impedance Scan > Differential tab; include real reference planes and additional neighbour nets. Record actual frequency and minimum segment length; nominal100ohms is only comparison target. Results > Impedance Scan > scan > Display Trace Impedance; export report/CSV. This is a2D cross-section result and cannot certify all3D launch/via transitions or native fragmented connectivity.",
+    "tdr": "Simulation > TDRWizard: select Differential pair, choose probe and termination locations, verify GND references, configure finite rise time and terminations, inspect transient options and channel bandwidth. Results are impedance vs time with explicit measurement bandwidth, not simply port-normalized100ohms.",
+    "existing_bandwidth_warning": "The existing1-200MHz PHY-TX solve is too bandwidth-limited to resolve short PCB launch/trace discontinuities. Do not plot an unrealistically fast TDR edge or treat a smoothed curve as a detailed route profile.",
+    "actual_mdi_model_warning": "Downloaded LAN IBIS maps MDI pins to an Input/clamp-only model; no actual Ethernet analog transmitter/receiver provided. Full MDI data/eye/BER needs appropriate PHY analog waveform/model, U10 transformer, protection, cable, link partner and actual termination models.",
+    "verdict": "NO_COMPLETE_ETHERNET_PASS_ESTABLISHED; report per-section copper impedance/reflection evidence and unresolved continuity/model/material limits separately."
+  },
+  "privacy": "LAN model and generated projects/netlists containing its data stay in ignored simulation runs. Public metadata/results must not redistribute the licensed model.",
+  "primary_references": [
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ComponentIBISMatching.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/SIwaveOptions.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/DefineIBISModelsforPins.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/CosimulationusingSIwizard.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Circuit/Content/3DLayout/PinPropertiesForInputOutputBuffers.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Circuit/Content/3DLayout/PinPropertiesForOutputBuffers.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/Circuit/Content/Circuit/AddaQuickEyeSourcetoaSchematic.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ImpedanceScan.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingImpedanceScanResults.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/CosimulationusingTDRWizard.htm"
+  ],
+  "provenance": {
+    "native_inventory": "hardware/motherboard/simulation/native-layout-inventory.json",
+    "native_inventory_sha256": "39c360de15bf79112c2171c6bf304aff96a215fad43b2359bdbf9408a3474584",
+    "stm32_pin_map": "hardware/motherboard/simulation/models/stm32h723-lqfp144/u1-ibis-pin-map.csv",
+    "stm32_pin_map_sha256": "b89a6bda9478cb61e464aa358f47d0c7762219253ce61fedc6d9c4530b8016dd",
+    "lan_metadata": "hardware/motherboard/simulation/models/lan8742/model-readiness.json"
+  },
+  "audit": {
+    "offline_only": true,
+    "endpoint_cases_checked": 4,
+    "models_selected": false,
+    "solver_run": false,
+    "passed": false
+  }
+}

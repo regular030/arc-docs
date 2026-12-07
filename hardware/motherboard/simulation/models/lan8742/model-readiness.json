@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-07",
+  "status": "OFFICIAL_INDUSTRIAL_MODEL_FOUND_PRIVATE_CACHE_ONLY_NOT_SOLVER_VALIDATED",
+  "target": {
+    "component": "U9",
+    "part": "LAN8742AI-CZ-TR",
+    "package": "24-terminal QFN plus exposed GND pad 25",
+    "native_inventory": "hardware/motherboard/simulation/native-layout-inventory.json",
+    "native_pin_count": 25
+  },
+  "source": {
+    "product_page": "https://www.microchip.com/en-us/product/LAN8742A",
+    "product_resource_labels": [
+      "LAN8742 IBIS Model",
+      "LAN8742i IBIS Model"
+    ],
+    "direct_download": "https://ww1.microchip.com/downloads/en/DeviceDoc/lan8742i.ibs",
+    "transport_observed": {
+      "http_status": 200,
+      "bytes": 218280,
+      "authentication_required_for_this_direct_request": false,
+      "clickthrough_present_for_this_direct_request": false
+    },
+    "sha256": "364ad0d4bf782733350b9a7e6edbcf3d1d0ea48abc94e37629412f3926faffdc",
+    "ibis_version": "4.0",
+    "file_revision": "1.0",
+    "file_date": "21-APR-2009",
+    "vendor": "SMSC (Microchip official download)",
+    "component": "lan8742i",
+    "local_ignored_cache": "hardware/motherboard/simulation/runs/lan8742-model-cache/lan8742i.ibs",
+    "native_inventory_sha256": "39c360de15bf79112c2171c6bf304aff96a215fad43b2359bdbf9408a3474584"
+  },
+  "license_handling": {
+    "embedded_license_present": true,
+    "license_name": "SMSC embedded IBIS license; no SPDX identifier assigned here",
+    "summary": "The embedded terms grant use to the user under a non-transferable license and do not grant distribution of the model to other users. The file is therefore not added to the public model directory or repository.",
+    "public_redistribution": "NOT_GRANTED_BY_REVIEWED_EMBEDDED_TERMS",
+    "cache_git_status": "IGNORED_BY_EXISTING_SIMULATION_RUNS_RULE",
+    "repo_contains_model": false,
+    "public_artifact_contents": "Derived factual readiness, package/pin mapping and parameter summaries only; no VI/waveform tables or complete license body.",
+    "further_use": "Read and comply with the embedded terms before model use. No interactive acceptance was executed by this audit."
+  },
+  "model_inventory": {
+    "models": [
+      "diosh8_pupd_3vo_1p8i",
+      "diosh8_pupd_3vo_2p5i",
+      "diosh8_pupd_3vo_3p3i",
+      "diosh12_pupd_5i",
+      "apada_5i"
+    ],
+    "selectors": {
+      "diosh8_pupd_3vo": [
+        "diosh8_pupd_3vo_1p8i",
+        "diosh8_pupd_3vo_2p5i",
+        "diosh8_pupd_3vo_3p3i"
+      ]
+    }
+  },
+  "digital_rmii_3v3": {
+    "selector": "diosh8_pupd_3vo",
+    "candidate": "diosh8_pupd_3vo_3p3i",
+    "selected_model": "NOT_SELECTED",
+    "model_type": "I/O",
+    "polarity": "Non-Inverting",
+    "enable": "Active-Low",
+    "input_mode": "TXD0, TXD1, TXEN, MDC and nRST require receiver operation with output driver inactive in the simulator; do not excite the PHY output buffer on these inputs.",
+    "c_comp_pf": {
+      "typ": 1.571,
+      "min_column": 1.4139,
+      "max_column": 1.7281
+    },
+    "voltage_range_v": {
+      "typ": 3.3,
+      "min_column": 2.97,
+      "max_column": 3.63
+    },
+    "temperature_range_c": {
+      "typ": 42,
+      "min_column": 85,
+      "max_column": -40
+    },
+    "threshold_keywords_v": {
+      "Vinl": 0,
+      "Vinh": 3.3,
+      "Vmeas": 1.65
+    },
+    "threshold_warning": "These literal IBIS threshold keywords are not accepted board timing/noise limits. Compare against current LAN8742A datasheet VIS characteristics and protocol timing; do not silently use rail-to-rail thresholds as an eye mask.",
+    "slew_choices": "No separate slew-rate or drive-strength alternatives in this 3.3 V selector. Typ/min/max data columns and waveform fixtures are characterization data, not firmware-selectable output-speed settings.",
+    "ramp_fixture_ohm": 50,
+    "ramp_rise_literal": {
+      "typ": "1.1293/1.2621n",
+      "min_column": "0.9252/1.7332n",
+      "max_column": "1.3585/0.8560n"
+    },
+    "ramp_fall_literal": {
+      "typ": "1.0279/0.7777n",
+      "min_column": "0.7951/1.0165n",
+      "max_column": "1.3010/0.5489n"
+    },
+    "waveform_tables": {
+      "rising": 2,
+      "falling": 2
+    },
+    "corner_warning": "Keep voltage/process/temperature columns associated as supplied; do not relabel the min column universally fast or combine unrelated corner columns.",
+    "package_handling": "File supplies both global package defaults and individual pin R/L/C. Use a validated IBIS importer rather than double-adding global and per-pin parasitics."
+  },
+  "pin_map": [
+    {
+      "pin": 1,
+      "vendor_signal": "VDD2A",
+      "model_or_selector": "POWER",
+      "r_pin_literal": "146.25m",
+      "l_pin_literal": "1.14n",
+      "c_pin_literal": "0.24p",
+      "native_net": "ETH_3V3A",
+      "protocol_role_not_simulator_configuration": "POWER"
+    },
+    {
+      "pin": 2,
+      "vendor_signal": "LED2/nINTSEL",
+      "model_or_selector": "diosh12_pupd_5i",
+      "r_pin_literal": "124.97m",
+      "l_pin_literal": "1.04n",
+      "c_pin_literal": "0.22p",
+      "native_net": "$9N2229",
+      "protocol_role_not_simulator_configuration": "NOT_AN_RMII_DATA_MODEL"
+    },
+    {
+      "pin": 3,
+      "vendor_signal": "LED1/REGOFF",
+      "model_or_selector": "diosh12_pupd_5i",
+      "r_pin_literal": "116.89m",
+      "l_pin_literal": "0.96n",
+      "c_pin_literal": "0.21p",
+      "native_net": "$9N2307",
+      "protocol_role_not_simulator_configuration": "NOT_AN_RMII_DATA_MODEL"
+    },
+    {
+      "pin": 4,
+      "vendor_signal": "XTAL2",
+      "model_or_selector": "apada_5i",
+      "r_pin_literal": "120.11m",
+      "l_pin_literal": "1.01n",
+      "c_pin_literal": "0.21p",
+      "native_net": "$9N1875",
+      "protocol_role_not_simulator_configuration": "NOT_AN_RMII_DATA_MODEL"
+    },
+    {
+      "pin": 5,
+      "vendor_signal": "XTAL1/CLKIN",
+      "model_or_selector": "apada_5i",
+      "r_pin_literal": "138.30m",
+      "l_pin_literal": "1.18n",
+      "c_pin_literal": "0.22p",
+      "native_net": "XTAL1",
+      "protocol_role_not_simulator_configuration": "NOT_AN_RMII_DATA_MODEL"
+    },
+    {
+      "pin": 6,
+      "vendor_signal": "VDDCR",
+      "model_or_selector": "POWER",
+      "r_pin_literal": "189.80m",
+      "l_pin_literal": "1.30n",
+      "c_pin_literal": "0.30p",
+      "native_net": "$9N1726",
+      "protocol_role_not_simulator_configuration": "POWER"
+    },
+    {
+      "pin": 7,
+      "vendor_signal": "RXD1/MODE1",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "139.92m",
+      "l_pin_literal": "1.21n",
+      "c_pin_literal": "0.22p",
+      "native_net": "$9N2975",
+      "current_datasheet_signal": "RXD1/MODE1",
+      "protocol_role_not_simulator_configuration": "PHY_OUTPUT_AFTER_RESET_STRAP_INPUT",
+      "channel_endpoint": "ETH_RXD1 via R30; U1.45",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 8,
+      "vendor_signal": "RXD0/MODE0",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "123.21m",
+      "l_pin_literal": "1.02n",
+      "c_pin_literal": "0.22p",
+      "native_net": "$9N3022",
+      "current_datasheet_signal": "RXD0/MODE0",
+      "protocol_role_not_simulator_configuration": "PHY_OUTPUT_AFTER_RESET_STRAP_INPUT",
+      "channel_endpoint": "ETH_RXD0 via R31; U1.44",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 9,
+      "vendor_signal": "VDDIO",
+      "model_or_selector": "POWER",
+      "r_pin_literal": "128.11m",
+      "l_pin_literal": "0.94n",
+      "c_pin_literal": "0.22p",
+      "native_net": "LOGIC_3V3",
+      "protocol_role_not_simulator_configuration": "POWER"
+    },
+    {
+      "pin": 10,
+      "vendor_signal": "RXER/RXD4/PHYAD0",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "114.84m",
+      "l_pin_literal": "0.95n",
+      "c_pin_literal": "0.20p",
+      "native_net": "$9N3067",
+      "current_datasheet_signal": "RXER/PHYAD0",
+      "protocol_role_not_simulator_configuration": "PHY_OUTPUT_AFTER_RESET_STRAP_INPUT",
+      "channel_endpoint": "No STM32 endpoint on this physical net",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 11,
+      "vendor_signal": "COL/CRS_DV/MODE2",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "120.22m",
+      "l_pin_literal": "1.00n",
+      "c_pin_literal": "0.21p",
+      "native_net": "$9N3119",
+      "current_datasheet_signal": "CRS_DV/MODE2",
+      "protocol_role_not_simulator_configuration": "PHY_OUTPUT_AFTER_RESET_STRAP_INPUT",
+      "channel_endpoint": "ETH_CRS_DV via R32; U1.43",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 12,
+      "vendor_signal": "MDIO",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "138.28m",
+      "l_pin_literal": "1.18n",
+      "c_pin_literal": "0.23p",
+      "native_net": "ETH_MDIO",
+      "current_datasheet_signal": "MDIO",
+      "protocol_role_not_simulator_configuration": "BIDIRECTIONAL_MANAGEMENT",
+      "channel_endpoint": "U1.36 on ETH_MDIO",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 13,
+      "vendor_signal": "MDC",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "138.01m",
+      "l_pin_literal": "1.18n",
+      "c_pin_literal": "0.22p",
+      "native_net": "ETH_MDC",
+      "current_datasheet_signal": "MDC",
+      "protocol_role_not_simulator_configuration": "PHY_RECEIVER_INPUT",
+      "channel_endpoint": "U1.27 on ETH_MDC",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 14,
+      "vendor_signal": "nINT/TXER/TXD4",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "121.15m",
+      "l_pin_literal": "1.01n",
+      "c_pin_literal": "0.21p",
+      "native_net": "$9N2035",
+      "current_datasheet_signal": "nINT/REFCLKO",
+      "protocol_role_not_simulator_configuration": "MODE_DEPENDENT_CLOCK_OUTPUT_OR_INTERRUPT",
+      "channel_endpoint": "ETH_REF_CLK via R21; U1.35",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated",
+      "compatibility_note": "2009 model pin name nINT/TXER/TXD4 differs from current nINT/REFCLKO; vendor confirmation required before claiming REFCLKO electrical/timing fidelity."
+    },
+    {
+      "pin": 15,
+      "vendor_signal": "nRST",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "115.94m",
+      "l_pin_literal": "0.96n",
+      "c_pin_literal": "0.20p",
+      "native_net": "PHY_NRST",
+      "current_datasheet_signal": "nRST",
+      "protocol_role_not_simulator_configuration": "PHY_RECEIVER_INPUT",
+      "channel_endpoint": "U1.1 on PHY_NRST",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 16,
+      "vendor_signal": "TXEN",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "115.99m",
+      "l_pin_literal": "0.96n",
+      "c_pin_literal": "0.20p",
+      "native_net": "ETH_TX_EN",
+      "current_datasheet_signal": "TXEN",
+      "protocol_role_not_simulator_configuration": "PHY_RECEIVER_INPUT",
+      "channel_endpoint": "U1.126 on ETH_TX_EN",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 17,
+      "vendor_signal": "TXD0",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "127.09m",
+      "l_pin_literal": "1.05n",
+      "c_pin_literal": "0.22p",
+      "native_net": "ETH_TXD0",
+      "current_datasheet_signal": "TXD0",
+      "protocol_role_not_simulator_configuration": "PHY_RECEIVER_INPUT",
+      "channel_endpoint": "U1.128 on ETH_TXD0",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 18,
+      "vendor_signal": "TXD1",
+      "model_or_selector": "diosh8_pupd_3vo",
+      "r_pin_literal": "145.42m",
+      "l_pin_literal": "1.26n",
+      "c_pin_literal": "0.23p",
+      "native_net": "ETH_TXD1",
+      "current_datasheet_signal": "TXD1",
+      "protocol_role_not_simulator_configuration": "PHY_RECEIVER_INPUT",
+      "channel_endpoint": "U1.74 on ETH_TXD1",
+      "rmii_3v3_candidate": "diosh8_pupd_3vo_3p3i",
+      "selected_model": "NOT_SELECTED",
+      "role_status": "OFFLINE_PIN_MAP_ONLY; no parser/import, direction, output-enable or simulator configuration validated"
+    },
+    {
+      "pin": 19,
+      "vendor_signal": "VDD1A",
+      "model_or_selector": "POWER",
+      "r_pin_literal": "198.95m",
+      "l_pin_literal": "1.25n",
+      "c_pin_literal": "0.29p",
+      "native_net": "ETH_3V3A",
+      "protocol_role_not_simulator_configuration": "POWER"
+    },
+    {
+      "pin": 20,
+      "vendor_signal": "TXN",
+      "model_or_selector": "apada_5i",
+      "r_pin_literal": "134.31m",
+      "l_pin_literal": "1.10n",
+      "c_pin_literal": "0.22p",
+      "native_net": "ETH_TX_N",
+      "protocol_role_not_simulator_configuration": "NOT_AN_RMII_DATA_MODEL",
+      "scope_warning": "MDI pins map to apada_5i Input with zero C_comp and clamps; this is not an Ethernet analog transmitter/receiver/link model."
+    },
+    {
+      "pin": 21,
+      "vendor_signal": "TXP",
+      "model_or_selector": "apada_5i",
+      "r_pin_literal": "118.66m",
+      "l_pin_literal": "0.97n",
+      "c_pin_literal": "0.21p",
+      "native_net": "ETH_TX_P",
+      "protocol_role_not_simulator_configuration": "NOT_AN_RMII_DATA_MODEL",
+      "scope_warning": "MDI pins map to apada_5i Input with zero C_comp and clamps; this is not an Ethernet analog transmitter/receiver/link model."
+    },
+    {
+      "pin": 22,
+      "vendor_signal": "RXN",
+      "model_or_selector": "apada_5i",
+      "r_pin_literal": "115.62m",
+      "l_pin_literal": "0.94n",
+      "c_pin_literal": "0.20p",
+      "native_net": "ETH_RX_N",
+      "protocol_role_not_simulator_configuration": "NOT_AN_RMII_DATA_MODEL",
+      "scope_warning": "MDI pins map to apada_5i Input with zero C_comp and clamps; this is not an Ethernet analog transmitter/receiver/link model."
+    },
+    {
+      "pin": 23,
+      "vendor_signal": "RXP",
+      "model_or_selector": "apada_5i",
+      "r_pin_literal": "126.52m",
+      "l_pin_literal": "1.04n",
+      "c_pin_literal": "0.22p",
+      "native_net": "ETH_RX_P",
+      "protocol_role_not_simulator_configuration": "NOT_AN_RMII_DATA_MODEL",
+      "scope_warning": "MDI pins map to apada_5i Input with zero C_comp and clamps; this is not an Ethernet analog transmitter/receiver/link model."
+    },
+    {
+      "pin": 24,
+      "vendor_signal": "RBIAS",
+      "model_or_selector": "NC",
+      "r_pin_literal": "134.69m",
+      "l_pin_literal": "1.16n",
+      "c_pin_literal": "0.21p",
+      "native_net": "$9N1504",
+      "protocol_role_not_simulator_configuration": "NC"
+    },
+    {
+      "pin": 25,
+      "vendor_signal": "GND",
+      "model_or_selector": "GND",
+      "r_pin_literal": "76.82m",
+      "l_pin_literal": "0.67n",
+      "c_pin_literal": "3.40p",
+      "native_net": "GND",
+      "protocol_role_not_simulator_configuration": "GND"
+    }
+  ],
+  "compatibility_open_items": [
+    "The official current product page offers an old LAN8742i model. Current target is LAN8742Ai; vendor confirmation/model applicability to silicon revision is not established.",
+    "Old pin14 signal name differs from nINT/REFCLKO; no REFCLKO waveform/timing validation claimed.",
+    "Pins 7/8/10/11 are strap inputs during reset and outputs during normal operation; actual reset and strap loading must be configured.",
+    "MDIO requires actual bidirectional/turnaround configuration; a generic I/O model does not by itself establish correct open-drain behaviour.",
+    "MDI pins use an Input/clamp model and do not provide actual 100BASE-TX analog transmitter/receiver operation."
+  ],
+  "first_batch_candidates": [
+    {
+      "net": "ETH_TXD0",
+      "stm32": "U1.128",
+      "phy": "U9.17",
+      "phy_receiver_candidate": "diosh8_pupd_3vo_3p3i"
+    },
+    {
+      "net": "ETH_TXD1",
+      "stm32": "U1.74",
+      "phy": "U9.18",
+      "phy_receiver_candidate": "diosh8_pupd_3vo_3p3i"
+    },
+    {
+      "net": "ETH_TX_EN",
+      "stm32": "U1.126",
+      "phy": "U9.16",
+      "phy_receiver_candidate": "diosh8_pupd_3vo_3p3i"
+    },
+    {
+      "net": "ETH_MDC",
+      "stm32": "U1.27",
+      "phy": "U9.13",
+      "phy_receiver_candidate": "diosh8_pupd_3vo_3p3i"
+    }
+  ],
+  "remaining_before_any_run": [
+    "Review model generation/current part compatibility and license handling.",
+    "Download privately on the licensed simulation machine; retain original file and hash.",
+    "Validate with current IBIS parser and Ansys import; neither has run in this audit.",
+    "Verify native copper connectivity per physical net and preserve actual reference/neighbor geometry.",
+    "Select STM32 driver model from actual GPIO supply and speed configuration; no OSPEEDR mapping guessed.",
+    "Configure PHY receiver or driver operation per signal; review package and fitted R/pull networks.",
+    "Choose documented characterization corners, traffic and sufficient channel bandwidth separately from actual firmware acceptance.",
+    "Record actual firmware pin direction, slew, frequency, pattern, simultaneous switching and timing criteria before claiming system verification."
+  ],
+  "primary_references": [
+    {
+      "url": "https://www.microchip.com/en-us/product/LAN8742A",
+      "scope": "Official product IBIS resource listing"
+    },
+    {
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/lan8742i.ibs",
+      "scope": "Unmodified industrial IBIS header, model and pin facts; kept private"
+    },
+    {
+      "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/DS_LAN8742_00001989A.pdf",
+      "scope": "Current A-family RMII roles, pinout, variable-I/O characteristics and timing"
+    }
+  ],
+  "audit": {
+    "method": "Offline text parsing and native inventory comparison only",
+    "pin_rows": 25,
+    "source_file_unchanged": true,
+    "ibis_parser_run": false,
+    "ansys_import_run": false,
+    "siwave_solve_run": false,
+    "board_pass": false
+  }
+}

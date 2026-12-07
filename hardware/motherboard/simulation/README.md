@@ -8,8 +8,14 @@ copy, not proof that the latest automatic script has run end to end. The other
 three Ethernet cases and STM32 IBIS remain unrun. A separate **12 V, 5 A
 output-copper DCIR characterization completed** at configured uniform 100°C:
 the native load-terminal reading is **11.9258 V**, a **74.200 mV** loop drop.
-Current-density/via hotspot review and local raw-data retrieval are pending. Whole-board
-input DCIR, other rail cases and AC power analyses remain unrun. A separate
+Current-density/via hotspot review and local raw-data retrieval are pending.
+A **3.3 V, distributed 3 A copper stress** also completed at 100°C, giving
+3.18862–3.28057 V across the 14 sensor connectors. Its strongest reported current
+density is at the proxy source's capacitor-ground trace/via junction; check
+source-location sensitivity before treating it as an operating hotspot.
+A **5 V captured-branch case** also completed at 100°C: its two load readings
+are 4.99991849 V and 4.99984913 V. Whole-board input DCIR and AC power analyses
+remain unrun. A separate
 normalized E/H diagnostic completed at 25/100/200 MHz, with verified finite
 field exports and actual 100 MHz overlays below.
 **This is not a board-level electrical pass or an actual KETH impedance result.**
@@ -25,10 +31,12 @@ field exports and actual 100 MHz overlays below.
 | Material scope | Owner confirmed JLC06161H-3313 and approved preliminary use of JLC's reference Dk with dielectric loss omitted. This does not establish the actual laminate or signal attenuation. |
 | Full net coverage | Native summary read inside SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`. The native list contains `DUMMY`, not literal `$NONE$`; its unassigned pad membership is reconciled below. These are not counts of physical PCB opens. The planning [coverage CSV](net-labels/all-net-simulation-coverage.csv) retains its unrun baseline; the remote solved summary updates only ETH_TX_P/N to preliminary copper-network status. |
 | STM32 | The official ST model for `stm32h723_730_733_lqfp144` and its 144-pin U1 mapping are saved under [models](models/stm32h723-lqfp144/). No IBIS drivers have been configured or simulated. |
-| Offline tests | 170 Python unit tests passed through the Nx target, including the guarded DCIR and rail-case setup fixtures. These do not exercise the licensed solver. |
+| Offline tests | 197 Python unit tests passed through the Nx target, including the guarded DCIR, source-location and simultaneous-output setup fixtures. These do not exercise the licensed solver. |
 | Native execution | `txa` on the isolated `runs/t0740a/p.siw` returned 0; native Touchstone export returned 0. Ordered port inventory and parser checks passed. The source project hash remained unchanged. The latest automatic script has not been verified end to end. |
 | Numerical results | Remote `runs/t0740a/txa.s2p`: two ports, 200 finite MA records, 1–200 MHz in 1 MHz steps, 100 Ω normalization. Raw data/report remain remote pending retrieval; actual native S11/S21 plot screenshots are saved locally below. Native-console DCIR readings give 11.92579977842 V at the 5 A load and 0.371 W total loss. The DC HTML export was empty/failed; raw tables remain remote, with no independent local raw-data parse. No whole-board DCIR, eye, timing or AC rail pass is claimed. The separate 72.15 Ω value is hypothetical; actual KETH impedance remains unknown. |
 | 12 V DCIR characterization | Native GUI completed simulation `d` in `runs/d35570014298b/p.siw`, 08:40:25–08:41:17. Ideal 12 V at C27.2/C27.1, 5 A sink at DC1.1/DC1.2, uniform configured 100°C. Native readings imply 74.200 mV drop (0.618335%), 14.840 mΩ loop resistance; eight iterations reached 0.031674% power-loss delta against a 0.5% target. The solver reported copper conductivity 4.39394 × 10⁷ S/m at 100°C using its default thermal modifier. This is not voltage/current-capacity approval. |
+| 3.3 V DCIR characterization | Native GUI completed simulation `r` in `runs/m611a4ad5bc6d/p.siw`, 09:14:24–09:15:40. Ideal 3.3 V at C53.2/C53.1, 3 A divided equally among 14 sensor connector loads, uniform 100°C. Native-console load readings span 3.188624230878–3.280568817591 V; the largest loop drop is 111.376 mV (3.375023%). Six passes reached 0.489550% against a 0.5% target. This artificial allocation excludes MCU/PHY demand, cable/contact losses and converter behavior. |
+| 5 V DCIR characterization | Native GUI completed simulation `r` in `runs/m09b032473d69/p.siw`, 09:30:06–09:30:35, at uniform 100°C. The captured-branch equivalents total 2.6997245 mA. Native load readings are 4.999918485614 V and 4.99984912658 V; six passes reached 0.293599% against a 0.5% target. Source-current balance differs by approximately 0.028% when the ideal sinks and parallel resistors are included; no microwatt-resolution loss claim is made. |
 | E/H diagnostic | Separate `runs/n54b2b14c014e/p.siw` completed at 03:51:07 by native GUI/log evidence. Three finite NFD datasets match 25/100/200 MHz; actual 100 MHz top/bottom E/H screenshots are below. No final adaptive error/pass history or solver call return code was captured, so the configured 3% tolerance is not a verified convergence result. |
 
 The committed ODB++ input has SHA-256
@@ -40,8 +48,10 @@ under ignored simulation folders.
 
 The completed 12 V, 5 A case gives **11.9258 V at the load**, a **74.200 mV
 loop drop (0.618335%)**, and **0.371 W** total loss in this copper model.
-Retrieve the raw tables and inspect return rise and current-density/via hotspots;
-then characterize the remaining rails
+The distributed 3.3 V, 3 A case gives a lowest terminal voltage of **3.18862 V**
+at ToF 1 in its artificial allocation. Retrieve the raw tables, inspect return
+rise and current-density/via hotspots, and test sensitivity to placing the 3.3 V
+source at the real regulator terminals; then characterize the remaining rails
 and the upstream power path. The full setup, native convergence screenshot,
 current calculations and component model limits are in
 [the verification report](verification-report.md#power-integrity-priority-and-current-assumptions).
@@ -49,6 +59,14 @@ current calculations and component model limits are in
 uses an ideal converter-output source and excludes the input connector, fuses,
 ideal-diode stages and converter regulation/thermal behavior.
 Uniform imposed 100°C is not a solved temperature rise or a thermal-capacity pass.
+
+The 3.3 V current-density table reports 5.28442304 × 10⁸ A/m² near
+(32.622, −115.32) mm on TOP. Local ODB++ inspection places that point at the
+0.254 mm GND trace/via junction feeding C53.1. The ideal source forces its whole
+return current through that capacitor-ground path; the real regulator's DC
+return is U29.4/PGND. This is a physical neck in the saved geometry under the
+chosen excitation, but its peak magnitude and relevance require native mesh and
+source-location checks. **No reroute or thermal failure is concluded from it.**
 
 The 5 A load is a selected copper stress, not a measured worst case. The
 [working scope](../motherboard-scope.json) records 58 W of planned Jetson/carrier/
@@ -93,6 +111,15 @@ its excitation was a 1 V PHY-TX differential phasor. A 5 A DCIR sink does not
 mean 5 A ripple at the field-solve frequencies. Powered-rail E/H requires a
 reviewed frequency spectrum and has not run. Remaining PI work and active-data
 SI across all nets are still incomplete.
+
+The [208-net SI readiness inventory](net-labels/all-net-si-readiness-2026-12-07.csv)
+preserves the earlier coverage baseline and records endpoints, analysis families,
+model gaps and known connectivity holds for every physical net. It excludes the
+unassigned `DUMMY/$NONE$` pad group. The [official PHY model record](models/lan8742/model-readiness.json)
+and [SIwizard case plan](models/lan8742/rmii-siwizard-readiness-2026-12-07.json)
+identify receiver models and required pin-level configuration. The proprietary
+PHY model itself remains in an ignored private cache; model discovery is not a
+completed waveform simulation or confirmation of current-part compatibility.
 
 ## Run directly inside SIwave
 

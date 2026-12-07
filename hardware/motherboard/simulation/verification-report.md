@@ -7,7 +7,12 @@ This was a native-console continuation on an isolated prepared copy, not a fresh
 end-to-end run of the latest automatic script. A separate **12 V, 5 A output-copper
 DCIR characterization completed** at a uniform configured 100°C. Native-console
 readings give **11.9258 V at the load**, **74.200 mV** loop drop and **0.371 W**
-total loss. Current-density/via review and local raw-data retrieval remain pending. Whole-board input DCIR,
+total loss. A **3.3 V, distributed 3 A copper stress** also completed at 100°C:
+14 native load readings span **3.18862–3.28057 V**. Its peak-current-density
+location needs source-return and mesh sensitivity checks before any hardware
+change. The **5 V captured-branch case** completed at 100°C with native terminal
+readings of **4.99991849 V and 4.99984913 V**. Local raw-data retrieval and
+whole-board input DCIR remain incomplete;
 other Ethernet channels, IBIS, AC rail and eye/timing analyses remain unrun. A separate normalized
 near-field diagnostic also completed, with finite exports verified at
 25/100/200 MHz and actual 100 MHz E/H overlays below. No board-level
@@ -93,15 +98,16 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 | STM32 signal integrity | Official model and all pin mappings prepared; waveform cases remain `NOT_RUN` pending the I/O configuration and endpoint models. |
 | 12 V output-copper DCIR | Native GUI solve completed for an ideal 12 V source and a 5 A load at configured uniform 100°C. Native-console readings give 11.92579977842 V load voltage, 74.200 mV drop (0.618335%), 14.840 mΩ loop resistance and 0.371 W total loss. Eight iterations reached 0.031674% power-loss delta against a 0.5% target. Raw tables remain remote; current-density/via review is pending. No electrical pass is claimed. |
 | Whole-board DCIR, including Jetson | `NOT_RUN`; the completed output-copper case excludes the battery/wall inputs, connector, fuses, ideal-diode switches and converter behavior. Actual load envelopes and reviewed component paths are still required. |
-| 3.3 V and 5 V output-copper DCIR | `NOT_RUN`; explicit characterization configurations and a captured 5 V branch-current bound are prepared below. They do not establish a whole-board worst case. |
+| 3.3 V output-copper DCIR | Native GUI distributed 3 A case completed at uniform 100°C. Fourteen native-console terminal readings span 3.188624230878–3.280568817591 V; six passes reached 0.489550% power-loss delta against a 0.5% target. Source-return location and local current-density interpretation remain under review; no actual-load or thermal pass. |
+| 5 V output-copper DCIR | Native GUI captured-branch case completed at uniform 100°C. Two native terminal readings are 4.999918485614 V and 4.99984912658 V; six passes reached 0.293599% against a 0.5% target. The approximately 0.028% source-current consistency residual prevents a precise tiny-loss claim. This does not establish a whole-board worst case. |
 | AC rail impedance | `NOT_RUN`; source impedance, fitted decoupling models, excitations and a reviewed sweep are required. |
 | Top/bottom E and H | Normalized diagnostic `n54b2b14c014e` completed by native GUI/log evidence, with three finite frequency datasets and four actual 100 MHz overlays. No numeric final adaptive error/pass history or solver-call return code was captured; no 3% convergence pass, actual-emissions or board-pass claim follows. |
 | Power switching and functional safety | `NOT_RUN`; circuit/firmware models and separate verification are required. Routing extraction cannot validate these functions. |
 
 ## Power integrity priority and current assumptions
 
-The current priority is to retrieve the 12 V raw tables and inspect its current
-density/return paths, characterize
+The current priority is to retrieve the raw DCIR tables, inspect current
+density/return paths and 3.3 V source-location sensitivity, characterize
 the remaining output rails, then build the upstream input and converter models.
 **All operating voltages are not yet qualified.** The owner-confirmed working scope keeps motor,
 motor-controller and steering-actuator power in the external harness; this
@@ -166,7 +172,131 @@ operating voltage against a released load requirement. The ideal source at C27 e
 and all upstream battery/wall delivery. SIwave's DC result maps must be read for
 both supply and return paths. [Ansys DCIR results](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingDCSolutionResultsinSIwave.htm)
 
-### Loads for the next cases
+### Completed distributed 3.3 V, 3 A copper stress
+
+Native GUI simulation `r` in `runs/m611a4ad5bc6d/p.siw` ran from desktop clock
+**09:14:24 to 09:15:40** on 7 December 2026. The selected case is
+`3v3_external_equal_3a`: ideal **3.3 V at C53.2 relative to C53.1**, with
+**3/14 A = 0.214285714 A** at each of eight angle, four ToF and two IMU
+connector pairs. Only `LOGIC_3V3` and physical `GND` copper participate. This
+is an artificial stress allocation; it includes neither MCU/PHY demand nor
+external cable/contact resistance, and does not represent actual sensor draw.
+
+Uniform imposed temperature was 100°C. The native log explicitly reported
+copper conductivity **4.39394 × 10⁷ S/m** with its default thermal modifier.
+Six adaptive passes reported power-loss changes of **100%, 2.300762%,
+1.734331%, 0.942112%, 0.663750% and 0.489550%**, crossing the configured 0.5%
+target on the sixth pass. This criterion does not establish local peak-current
+accuracy or thermal capacity.
+
+The native Current Source and Voltage Source exports returned 0. Fourteen
+finite load voltages were parsed in the native console; the following table is
+transcribed from those readings, with allocation order checked against the
+[case configuration](rail-characterization-cases.json). The raw export files
+are still remote and have not been independently parsed locally.
+
+| Load | Board terminal pair, positive / negative | Load voltage, V | Loop drop from 3.3 V, mV |
+| --- | --- | --- | --- |
+| L01, angle 1 | U17.6 / U17.1 | 3.189544166 | 110.455834 |
+| L02, angle 2 | U18.6 / U18.1 | 3.191079802 | 108.920198 |
+| L03, angle 3 | U19.6 / U19.1 | 3.195818895 | 104.181105 |
+| L04, angle 4 | U20.6 / U20.1 | 3.203988368 | 96.011632 |
+| L05, angle 5 | U21.6 / U21.1 | 3.226543062 | 73.456938 |
+| L06, angle 6 | U22.6 / U22.1 | 3.250747544 | 49.252456 |
+| L07, angle 7 | U23.6 / U23.1 | 3.276958093 | 23.041907 |
+| L08, angle 8 | U24.6 / U24.1 | 3.280568818 | 19.431182 |
+| L09, ToF 1 | U25.2 / U25.1 | 3.188624231 | 111.375769 |
+| L10, ToF 2 | U26.2 / U26.1 | 3.188936297 | 111.063703 |
+| L11, ToF 3 | U27.2 / U27.1 | 3.189068502 | 110.931498 |
+| L12, ToF 4 | U28.2 / U28.1 | 3.189434453 | 110.565547 |
+| L13, IMU CG | CN1.2 / CN1.1 | 3.190337375 | 109.662625 |
+| L14, IMU front | CN2.2 / CN2.1 | 3.189882269 | 110.117731 |
+
+The source export reported **3.000000468911 A** and **9.900001548307 W**.
+The largest terminal loop drop is **111.375769 mV, or 3.375023%**, at ToF 1.
+From the supplied terminal readings, the ideal-load-weighted drop estimate
+`sum((3/14 A) × (3.3 V − Vload))` is **0.267529 W**. This is a calculated
+estimate, not an independently verified native metallization-loss total; it
+omits the 50 MΩ parallel branches and solver current-balance residuals. The
+source's extra fractional-microampere current must not be confused with the
+ideal 3 A sink allocation. These voltages apply at the motherboard connectors,
+before any harness drop or regulator tolerance.
+
+### 3.3 V current-density location and source-return caution
+
+The native current-density search used **10⁷ A/m² as a query threshold**, not
+an acceptance limit. The selected highest displayed entry is **5.28442304 × 10⁸ A/m²**
+on `top_layer` near **(32.622, −115.32) mm**. The screenshot preserves the native
+units and coordinate precision:
+
+![Native distributed 3.3 V, 3 A DCIR current-density search table; its query threshold is not a design acceptance limit](plots/3v3-3a-dcir-current-density-table-2026-12-07.jpg)
+
+The native GUI export `metal-j-above1e7.dc` contains only the **selected
+Metallization row**, not all regions found by the threshold query. Its 784 lines
+also include other element sections, including 675 vias. A complete spatial
+current-density distribution has not been retrieved; the selected-row export
+must not be reported as a full hotspot inventory or board-wide peak validation.
+
+Read-only inspection of the committed ODB++ geometry finds:
+
+| Source geometry | Position or dimensions |
+| --- | --- |
+| C53.2, positive source-pad center | (27.6950043, −115.19079324) mm |
+| C53.1, negative source-pad center | (30.7297963, −115.19079324) mm |
+| TOP GND trace, feature 1913 | C53.1 center to (32.893, −115.19079324) mm; width 0.254 mm |
+| Ground via at the trace end, TOP feature 1142 | Center (32.893, −115.19079324) mm; 0.61000132 mm copper pad, 0.30499812 mm plated drill, matching pad stack on all six copper layers |
+
+The displayed peak coordinate is approximately 0.300 mm from the via center,
+near its outer pad/trace junction; it is approximately 4.929 mm from the positive
+source-pad center and 1.897 mm from the negative source-pad center. Thus the
+saved source contains a genuine narrow return trace and a current-crowding
+junction near this location. It is not established as a point-contact singularity
+at the positive source pad. The screenshot's rounded coordinates and unreviewed
+native local mesh still limit that identification.
+
+The excitation forces the entire ideal source return through **C53.1**, an
+output capacitor's ground path. The real converter's steady DC return is
+**U29.4/PGND**, and its output is **U29.3/VOUT**. A separate case using those
+physical regulator terminals, with otherwise identical loads and numerical
+settings, is needed to assess source-location sensitivity. Local mesh refinement
+and source-area treatment are also needed before treating the maximum as stable.
+The current case remains valid as C53-terminal copper characterization; it does
+not show that the real regulator drives 3 A through that capacitor-ground trace.
+**No trace-width change, reroute or thermal-failure conclusion is justified by
+this peak alone.** Remaining PI qualification and active-data SI remain incomplete.
+
+### Completed 5 V captured-branch characterization
+
+Native GUI simulation `r` in `runs/m09b032473d69/p.siw` ran from desktop clock
+**09:30:06 to 09:30:35** on 7 December 2026. The ideal 5 V source is at
+**C21.2 relative to C21.1**. Two current sinks replace the saved LED and divider
+branches; all imported RLC elements remain inactive to avoid double-counting.
+This case includes only `LOGIC_5V` and physical `GND` copper, with imposed uniform
+100°C and the verified default copper conductivity **4.39394 × 10⁷ S/m**.
+
+| Load equivalent | Terminal pair | Ideal current, mA | Native load voltage, V | Loop drop, mV |
+| --- | --- | --- | --- | --- |
+| L01, captured LED branch bound | R74.2 / 5V0.2 | 2.2956841 | 4.99991849 | 0.0815 |
+| L02, captured feedback branch bound | R46.1 / R47.1 | 0.4040404 | 4.99984913 | 0.1509 |
+
+The native readings before rounding are 4.999918485614 V and 4.99984912658 V.
+Six adaptive passes reported power-loss changes of **100%, 3.238883%,
+1.724499%, 1.508029%, 0.600182% and 0.293599%**, meeting the configured 0.5%
+criterion on the sixth pass. The source export reported **0.002699174217469 A**
+and **0.01349587108735 W**. Its current differs by approximately **0.028%**
+from the sum of ideal sink currents plus their two 50 MΩ parallel branches.
+Accordingly no microwatt-resolution copper-loss estimate is claimed from a
+source-minus-load power subtraction. The raw native exports remain remote;
+these numbers are native-console transcriptions, not independently parsed local
+result files.
+
+This is a low-current characterization of the captured 5 V branch feeds and
+return copper. It omits intermediate resistor/LED dissipation, bias/leakage,
+capacitor charging, converter behavior, any future external loads and interactions
+with the other powered rails. The capacitor-terminal source placement remains
+a proxy for the physical power stage; the case is not a full-board power pass.
+
+### Loads for combined and subsequent cases
 
 | Rail or input | Traceable assumption and limit of the claim |
 | --- | --- |
