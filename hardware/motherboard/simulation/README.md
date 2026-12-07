@@ -2,7 +2,7 @@
 
 This workflow runs on the **university Windows desktop with full SIwave 2026 R1
 or R2**. The local Electronics Student installation does not include the SIwave
-solver. The scripts and offline tests are implemented; **no electromagnetic
+solver. The branch contains the launcher and offline tests. **No electromagnetic
 simulation has been run or passed yet**.
 
 ## University desktop status, 6 December 2026
@@ -155,7 +155,7 @@ including the duplicate `3V3` reference, routed geometry and plane
 connectivity. Confirm the installed release from the executable's version
 properties and verify license checkout with an Ansys operation. Copy
 `motherboard.example.json` to `motherboard.local.json` and complete the
-configuration as described below. Keep the file as UTF-8 without a BOM.
+configuration as described below. Save the file as UTF-8.
 For DCIR, also enter `load_current_reference` on the enabled case. Cite the
 measurement or approved budget and the operating state. After reviewing the
 configured materials, ports and passive models, rerun the launcher without
@@ -171,13 +171,94 @@ native HTML report and source/via exports. Inspect the maps in SIwave when the
 report does not contain them. Confirm the source/load voltage columns before
 reporting drop or reading layer-specific current-density hotspots.
 
-AC impedance and near-field remain desktop cases with separate required inputs.
-The launcher records them as skipped. After configuring those analyses with
-the inputs in the deliverables table, keep the native project, exported
-impedance and field values, and plot or capture files under the same
-ignored run directory. For near-field, use the results menu to plot top and
-bottom E and H and export face values as CSV where the installed build supports it.
-[Ansys near-field results menu](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/NearFieldResultsMenu.htm).
+## Enable additional analyses
+
+### DCIR maps
+
+If the installed desktop exports DC plot filters, save a filter XML in the
+ignored input folder. Select both voltage and current density for the reviewed
+power and return nets and conductor layers. Add "dc_report_filter" to the
+enabled DCIR case in the local JSON, with a path such as
+"input/dcir-report-filters.xml" relative to that JSON file. The launcher passes
+a copy to SIwave's DC report exporter. Open dcir.htm alongside its image
+assets to verify both quantities and read the layer maps. When the build omits
+maps from the report, use the saved native project and the DC IR results menu
+to capture them. Verify the source/load voltage columns before calculating
+the drop. [Ansys report filter options](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ScrExportDcSimReportOptions.htm).
+
+### AC impedance and near-field
+
+In the licensed desktop, create two separate, unsolved .siw files from the
+same inspected layout and reviewed stackup. Save and reopen each project to
+check its setup. Use standalone project copies with the required models
+included and disable desktop-configured automatic exports to other paths.
+Keep the projects in input/ or another local directory. The launcher copies
+each enabled project into its own job folder and checks its SHA-256 before
+starting a solve. Leave an entry absent or disabled until its inputs are ready.
+
+- For AC impedance, create one active measurement port between DC1.1 and
+  DC1.2. Include the documented regulator source impedance and fitted
+  decoupling. Save the SIwave SYZ configuration and record the simulation name,
+  port reference impedance, and expected exported frequencies. The runner
+  requests the named solve and checks that SIwave reports fresh results and
+  exports one-port Touchstone. It converts S11 to complex Z and writes
+  impedance.csv and impedance.svg.
+- For near-field, save one Near Field setup with the reviewed driven sources,
+  amplitudes, terminations, frequencies, and six cuboid offsets. Record the
+  absolute top and bottom Z coordinates in meters, measured in the export's
+  Cartesian frame. For example, the top coordinate is the board bounding box
+  maximum Z plus the confirmed top offset. The batch runner requests an export
+  next to the copied project. It requires Cartesian .nfd samples containing
+  both complex E and H, with the reviewed frequencies and both Z planes.
+  The run retains raw data and writes two face CSVs and four SVG sample maps
+  per frequency. A build with a different export format will be reported as
+  failed with the available files retained for desktop review.
+
+Add a top-level native_setups object to motherboard.local.json. This
+example shows the structure with both jobs disabled. Fill each empty field
+with a confirmed value before enabling that job. The project paths are
+relative to the local configuration, or can be absolute. Use Get-FileHash
+for project_sha256 and copy the launcher summary's **Board fingerprint**
+for layout_sha256. The board fingerprint includes the export filename.
+
+~~~json
+{
+  "native_setups": {
+    "ac_rail_impedance": {
+      "enabled": false,
+      "project": "input/dc1-ac.siw",
+      "project_sha256": "",
+      "layout_sha256": "",
+      "simulation_name": "",
+      "source_model_reference": "",
+      "decoupling_reference": "",
+      "frequencies_hz": [],
+      "reference_ohm": null
+    },
+    "near_field": {
+      "enabled": false,
+      "project": "input/near-field.siw",
+      "project_sha256": "",
+      "layout_sha256": "",
+      "excitation_reference": "",
+      "termination_reference": "",
+      "observation_reference": "",
+      "frequencies_hz": [],
+      "top_z_m": null,
+      "bottom_z_m": null
+    }
+  }
+}
+~~~
+
+The native projects contain the physical models and settings. The references
+record what was reviewed. The launcher checks file identity and supported output
+formats, including observed frequencies and near-field plane locations.
+The native automation API and export behavior still need a licensed smoke
+test on the installed build.
+[Ansys scripting](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/RunningaScript.htm)
+· [Ansys batch solver](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/RunningSIwaveinNonGraphicalBatchmode.htm)
+· [Ansys near-field data](https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/hfss/Content/HFSS/ANSYSNearFieldDataFile.htm).
 
 ## Install and check the remote machine manually
 
@@ -375,10 +456,10 @@ should identify the solver version, case, model and source assumptions, plot
 filenames and numerical findings. Keep any electrical acceptance decision tied to
 an explicit requirement and test scope.
 
-The existing Python runner automates the Ethernet routing and DCIR cases. Set
-up the AC power and near-field cases in the licensed SIwave desktop using copies
-of the imported layout. The status table above applies to these additional cases
-as well. [Ansys SYZ results](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingSYZParameterResultsinSIwave.htm)
+The launcher runs Ethernet and DCIR from the imported board and can run AC
+impedance and near-field from the reviewed native setups described above.
+Use the result menus for any desktop images the installed build does not
+export automatically. [Ansys SYZ results](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingSYZParameterResultsinSIwave.htm)
 · [Ansys DCIR maps](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingDCSolutionResultsinSIwave.htm)
 · [Ansys near-field results](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ViewingNearFieldResultsinSIwave.htm)
 

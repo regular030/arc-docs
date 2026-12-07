@@ -1,5 +1,6 @@
 """Offline checks for layout reconciliation and Ethernet postprocessing."""
 
+import csv
 import tempfile
 import unittest
 from pathlib import Path
@@ -79,3 +80,44 @@ class TwoPortTests(unittest.TestCase):
                 )
                 with self.assertRaisesRegex(launcher.runner.WorkflowError, error):
                     launcher.read_two_port(self.channel, self.case)
+
+
+class NativeExportTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name)
+
+    def test_one_port_impedance_uses_complex_reflection_and_verified_grid(self):
+        path = self.directory / "channel.s1p"
+        path.write_text("# MHz S RI R 50\n1 0 0\n2 0 0.5\n", encoding="ascii")
+        setup = {"reference_ohm": 50, "frequencies_hz": [1e6, 2e6]}
+        launcher.export_impedance(path, setup)
+        with (self.directory / "impedance.csv").open(newline="", encoding="utf-8") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertAlmostEqual(float(rows[1]["magnitude_ohm"]), 50)
+        self.assertAlmostEqual(float(rows[1]["real_ohm"]), 30)
+        self.assertAlmostEqual(float(rows[1]["imaginary_ohm"]), 40)
+        self.assertTrue((self.directory / "impedance.svg").is_file())
+        with self.assertRaisesRegex(launcher.runner.WorkflowError, "frequency"):
+            launcher.export_impedance(path, {**setup, "frequencies_hz": [1e6, 3e6]})
+
+    def test_cartesian_near_field_requires_both_reviewed_faces(self):
+        path = self.directory / "field.nfd"
+        path.write_text(
+            launcher.native.NFD_HEADER + "\nFrequencies 1\nFrequency 1e6\n"
+            + "".join(
+                f"{index},{x},{y},{z}mm,3,4,0,0,0,0,5,12,0,0,0,0\n"
+                for index, (x, y, z) in enumerate(
+                    (x, y, z) for z in (-2, 3) for x, y in ((0, 0), (0, 1), (1, 0))
+                )
+            ),
+            encoding="ascii",
+        )
+        setup = {"top_z_m": 0.003, "bottom_z_m": -0.002, "frequencies_hz": [1e6]}
+        with self.assertRaisesRegex(launcher.runner.WorkflowError, "Z limits"):
+            launcher.native.export_near_field(self.directory, {**setup, "top_z_m": 0.004})
+        launcher.native.export_near_field(self.directory, setup)
+        self.assertEqual(len(list(self.directory.glob("*.svg"))), 4)
+        top = (self.directory / "field-01-top.csv").read_text(encoding="utf-8")
+        self.assertIn("0.003,5.0,13.0", top)

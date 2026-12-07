@@ -5,6 +5,8 @@ Inspect and solve the ARC motherboard with the repository's SIwave runner.
 .DESCRIPTION
 Run from an open PowerShell window. Use -InspectOnly to get the imported
 inventory and validation logs before completing motherboard.local.json.
+A solve run reads any enabled native AC impedance and near-field setups from
+that same configuration and reports their status in the new run directory.
 #>
 [CmdletBinding()]
 param(
@@ -74,7 +76,7 @@ try {
     if ($Config) { $arguments += @('--config', $Config) }
     if ($InspectOnly) { $arguments += '--inspect-only' }
 
-    & $python -E -s -u $helper @arguments
+    & $python -E -s -B -u $helper @arguments
     $code = $LASTEXITCODE
     $summary = Join-Path $runDirectory 'summary.md'
     if (-not (Test-Path -LiteralPath $summary -PathType Leaf)) {

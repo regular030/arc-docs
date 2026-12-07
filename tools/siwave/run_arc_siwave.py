@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import cmath
 import csv
 import math
 import os
@@ -14,6 +15,7 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
+import run_arc_siwave_native as native
 import run_siwave as runner
 
 TOOLS = Path(__file__).resolve().parent
@@ -167,7 +169,7 @@ def reconcile_layout(imported, destination):
     )
 
 
-def read_two_port(path, case):
+def read_s_parameters(path, port_count):
     units = {"hz": 1, "khz": 1e3, "mhz": 1e6, "ghz": 1e9}
     scale = reference = encoding = None
     numbers = []
@@ -185,18 +187,33 @@ def read_two_port(path, case):
             scale, encoding, reference = units[fields[0]], fields[2], float(fields[4])
         else:
             numbers.extend(float(field) for field in line.split())
-    if scale is None or not numbers or len(numbers) % 9 or not all(map(math.isfinite, numbers)):
-        raise runner.WorkflowError("Missing or invalid two-port Touchstone data.")
+    width = 1 + 2 * port_count**2
+    if (
+        scale is None or not runner.positive_number(reference) or not numbers
+        or len(numbers) % width or not all(map(math.isfinite, numbers))
+    ):
+        raise runner.WorkflowError("Missing or invalid Touchstone data.")
+    records = []
+    for offset in range(0, len(numbers), width):
+        frequency = numbers[offset] * scale
+        pairs = list(zip(numbers[offset + 1:offset + width:2], numbers[offset + 2:offset + width:2]))
+        if not runner.positive_number(frequency):
+            raise runner.WorkflowError("Touchstone contains an invalid frequency.")
+        records.append((frequency, pairs))
+    return reference, encoding, records
+
+
+def read_two_port(path, case):
+    reference, encoding, records = read_s_parameters(path, 2)
     if any(
         not math.isclose(reference, port["impedance_ohm"], rel_tol=1e-6)
         for port in case["ports"]
     ):
         raise runner.WorkflowError("Touchstone reference does not match both configured ports.")
     rows = []
-    for offset in range(0, len(numbers), 9):
-        frequency = numbers[offset] * scale
+    for frequency, pairs in records:
         db_values = []
-        for a, b in zip(numbers[offset + 1:offset + 9:2], numbers[offset + 2:offset + 9:2]):
+        for a, b in pairs:
             if encoding == "db":
                 db_values.append(a)
             else:
@@ -219,22 +236,23 @@ def read_two_port(path, case):
     return reference, rows
 
 
-def plot_s_parameters(path, title, rows, traces, reference):
+def plot_series(path, title, rows, traces, subtitle, unit):
     left, top, width, height = 82, 84, 720, 315
     domain = (rows[0][0], rows[-1][0])
     values = [r[index] for r in rows for index, _, _ in traces if math.isfinite(r[index])]
     low, high = (min(values), max(values)) if values else (-300, 0)
     if any(r[i] == -math.inf for r in rows for i, _, _ in traces):
         low -= 10
-    low -= 1
-    high += 1
+    padding = max((high - low) * 0.05, abs(high) * 0.01, 1e-12) if unit == "ohms" else 1
+    low = max(0, low - padding) if unit == "ohms" else low - padding
+    high += padding
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="850" height="470" viewBox="0 0 850 470">',
         '<rect width="850" height="470" fill="white"/>',
         '<g font-family="Arial,sans-serif" font-size="14" fill="#17212b">',
         f'<text x="{left}" y="26" font-size="20">{escape(title)}</text>',
-        f'<text x="{left}" y="49">Differential reference {reference:g} ohm</text>',
-        '<text x="18" y="73">dB</text>',
+        f'<text x="{left}" y="49">{escape(subtitle)}</text>',
+        f'<text x="18" y="73">{escape(unit)}</text>',
         '<text x="706" y="451">Frequency (MHz)</text>',
     ]
     for n in range(6):
@@ -265,13 +283,15 @@ def export_ethernet(directory, case):
         writer = csv.writer(output)
         writer.writerow(["frequency_hz", "s11_db", "s21_db", "s12_db", "s22_db"])
         writer.writerows(rows)
-    plot_s_parameters(
+    plot_series(
         directory / "reflection.svg", f"{case['name']} reflection", rows,
-        [(1, "S11", "#006fa6"), (4, "S22", "#b13a2c")], reference,
+        [(1, "S11", "#006fa6"), (4, "S22", "#b13a2c")],
+        f"Differential reference {reference:g} ohm", "dB",
     )
-    plot_s_parameters(
+    plot_series(
         directory / "transmission.svg", f"{case['name']} transmission", rows,
-        [(2, "S21", "#006fa6"), (3, "S12", "#b13a2c")], reference,
+        [(2, "S21", "#006fa6"), (3, "S12", "#b13a2c")],
+        f"Differential reference {reference:g} ohm", "dB",
     )
     extrema = []
     for i, label in enumerate(("S11", "S21", "S12", "S22"), 1):
@@ -283,6 +303,43 @@ def export_ethernet(directory, case):
     return (
         f"{len(rows)} points, {rows[0][0]:.8g} to {rows[-1][0]:.8g} Hz, "
         f"{reference:g} ohm. " + "; ".join(extrema)
+    )
+
+
+def export_impedance(path, setup):
+    reference, encoding, records = read_s_parameters(path, 1)
+    if not math.isclose(reference, setup["reference_ohm"], rel_tol=1e-6):
+        raise runner.WorkflowError("One-port Touchstone reference differs from reference_ohm.")
+    native.check_frequencies([frequency for frequency, _ in records], setup["frequencies_hz"])
+    rows = []
+    for frequency, ((a, b),) in records:
+        if encoding == "ma" and a < 0:
+            raise runner.WorkflowError("Touchstone contains a negative magnitude.")
+        try:
+            reflection = complex(a, b) if encoding == "ri" else cmath.rect(
+                10 ** (a / 20) if encoding == "db" else a, math.radians(b)
+            )
+            impedance = reference * ((1 + reflection) / (1 - reflection))
+            magnitude = abs(impedance)
+        except (OverflowError, ZeroDivisionError) as exc:
+            raise runner.WorkflowError("The one-port impedance cannot be resolved from S11.") from exc
+        if not all(map(math.isfinite, (magnitude, impedance.real, impedance.imag))):
+            raise runner.WorkflowError("The one-port impedance contains nonfinite values.")
+        rows.append((frequency, magnitude, impedance.real, impedance.imag))
+    if any(b[0] <= a[0] for a, b in zip(rows, rows[1:])):
+        raise runner.WorkflowError("One-port frequencies must be strictly increasing.")
+    with path.with_name("impedance.csv").open("x", newline="", encoding="utf-8") as output:
+        writer = csv.writer(output)
+        writer.writerow(("frequency_hz", "magnitude_ohm", "real_ohm", "imaginary_ohm"))
+        writer.writerows(rows)
+    plot_series(
+        path.with_name("impedance.svg"), "DC1 driving-point impedance", rows,
+        [(1, "|Z|", "#006fa6")], f"Touchstone reference {reference:g} ohm", "ohms",
+    )
+    peak = max(rows, key=lambda row: row[1])
+    return (
+        f"{len(rows)} points from {rows[0][0]:g} to {rows[-1][0]:g} Hz. "
+        f"Largest sampled |Z| was {peak[1]:.6g} ohm at {peak[0]:g} Hz."
     )
 
 
@@ -338,7 +395,8 @@ def report(out, report_data):
         "", "The Ethernet results cover the passive routing segments with separately modeled "
         "ports. No link-level compliance, fabricated stackup or end-to-end model is inferred.",
         "", "Per-case native solver/export logs and status are under 'cases/'. The launcher "
-        "also checks the Ethernet reference impedance and frequency grid before reporting results.",
+        "also checks Touchstone references and frequency points and verifies both near-field faces "
+        "before reporting those analyses as solved.",
     ])
     (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -418,6 +476,42 @@ def execute(args, data):
     else:
         steps["Board selection"] = done("selected", str(layout))
 
+    reviewed_setups = {}
+    dc_report_filter = None
+    if config is not None:
+        shared_errors = runner.validate_stackup(config)
+        steps["Stackup validation"] = done(
+            "blocked" if shared_errors else "passed",
+            " ".join(shared_errors) or "Configuration fields are complete.",
+        )
+        for analysis in native.SETUP_KEYS:
+            try:
+                reviewed = native.read_setup(config, analysis, requested_config.resolve().parent)
+                if reviewed is None:
+                    continue
+                if shared_errors:
+                    raise runner.WorkflowError("Resolve the stackup validation errors before solving.")
+                reviewed_setups[analysis] = reviewed
+                analyses[analysis] = done("skipped", "Reviewed project found. Solve prerequisites are pending.")
+            except (OSError, ValueError, TypeError, runner.WorkflowError) as exc:
+                analyses[analysis] = done("blocked", str(exc))
+
+        if DCIR in cases and "dc_report_filter" in cases[DCIR]:
+            try:
+                relative_filter = cases[DCIR]["dc_report_filter"]
+                if not isinstance(relative_filter, str) or not relative_filter.strip():
+                    raise runner.WorkflowError("dc_report_filter must be a path to a SIwave filter XML.")
+                filter_file = requested_config.resolve().parent / relative_filter
+                if filter_file.suffix.lower() != ".xml":
+                    raise runner.WorkflowError("dc_report_filter must point to a SIwave filter XML.")
+                dc_report_filter = out / "dcir-report-filters.xml"
+                shutil.copyfile(filter_file, dc_report_filter)
+                if not dc_report_filter.stat().st_size:
+                    raise runner.WorkflowError("The SIwave DC report filter XML is empty.")
+            except (OSError, runner.WorkflowError) as exc:
+                del cases[DCIR]
+                analyses[DCIR] = done("blocked", str(exc))
+
     installed = None
     try:
         installed = find_full_siwave(
@@ -466,8 +560,9 @@ def execute(args, data):
         steps["Import and reconciliation"] = done("failed", str(exc))
         return 1
     steps["Import and reconciliation"] = done("completed", detail)
+    data["run"]["Board fingerprint"] = imported["source_sha256"]
     if args.inspect_only:
-        for name in cases:
+        for name in (*cases, *reviewed_setups):
             analyses[name] = done("skipped", "Inspection-only run.")
         return int(not tests_ready)
 
@@ -476,7 +571,7 @@ def execute(args, data):
             steps["Configuration"] = done(
                 "blocked", f"Set ansys_version to the detected {version} release and review the inputs."
             )
-        for name in cases:
+        for name in (*cases, *reviewed_setups):
             analyses[name] = done(
                 "skipped", "Offline tests and a version-matched configuration are required."
             )
@@ -490,10 +585,15 @@ def execute(args, data):
             case_output = case_root / name
             if runner.input_digest(layout) != imported["source_sha256"]:
                 raise runner.WorkflowError("Board export changed after inspection. Start a new run.")
+            report_options = (
+                ("--dc-report-filter", dc_report_filter)
+                if name == DCIR and dc_report_filter is not None else ()
+            )
             require_command(
                 out, f"run-{name}", python, *cli, "run", "--layout", layout, "--config",
                 snapshot, "--case", name, "--output", case_root, "--ansys-root",
                 ansys_root, "--cpus", args.cpus, "--timeout-seconds", args.timeout_seconds,
+                *report_options,
             )
             state = runner.read_config(case_output / "status.json")
             if state.get("status") != "solved" or state.get("simulation_performed") is not True:
@@ -513,15 +613,32 @@ def execute(args, data):
                     "solved",
                     f"{relative}/ contains dcir.htm and native source/via data. "
                     f"Load provenance: {case['load_current_reference']}. "
-                    "Voltage and current-density plots were requested. Check the HTML report "
-                    "and SIwave results for layer maps and hotspot values. Use the exported "
-                    "terminal voltages to calculate the rail drop.",
+                    "Voltage and current-density maps were requested. Review the report images "
+                    "or open the native results to verify both quantities and layer coverage. "
+                    "Use the exported terminal voltages to calculate the rail drop.",
                 )
         except (OSError, ValueError, KeyError, TypeError, runner.WorkflowError) as exc:
             analyses[name] = done("failed", str(exc))
+    for analysis, reviewed in reviewed_setups.items():
+        job = out / "cases" / native.SETUP_KEYS[analysis]
+        setup, _ = reviewed
+        if setup["layout_sha256"].lower() != imported["source_sha256"]:
+            analyses[analysis] = done("blocked", "The setup references a different board export hash.")
+            continue
+        analyses[analysis] = done("pending", "Native solver started. Completion requires verified exports.")
+        report(out, data)
+        try:
+            detail = native.execute_native(
+                analysis, reviewed, job, ansys_root, args.cpus, args.timeout_seconds,
+                layout, imported["source_sha256"], export_impedance,
+            )
+            analyses[analysis] = done("solved", f"{detail} See {job.relative_to(out).as_posix()}/.")
+        except (OSError, ValueError, KeyError, TypeError, runner.WorkflowError) as exc:
+            analyses[analysis] = done("failed", str(exc))
+
     return int(
         any(analyses[name]["status"] != "solved" for name in ETHERNET)
-        or analyses[DCIR]["status"] in {"blocked", "failed"}
+        or any(result["status"] in {"blocked", "failed"} for result in analyses.values())
     )
 
 
@@ -544,17 +661,11 @@ def main():
         "preflight": {},
         "analyses": {
             **{name: done("skipped", "Prerequisites unavailable.") for name in CASES},
-            "AC rail impedance": done(
-                "skipped",
-                "No ARC AC setup in the runner. A configured DC1 measurement port, documented "
-                "source impedance, fitted decoupling and a selected frequency sweep are required. "
-                "See the motherboard workflow for the SIwave desktop procedure.",
+            native.AC: done(
+                "skipped", "No enabled reviewed one-port SIwave project. See native_setups in the workflow."
             ),
-            "Top/bottom E- and H-fields": done(
-                "skipped",
-                "No configured ARC near-field study. Confirm the excitation, terminations, "
-                "frequencies and top/bottom observation offsets before using the SIwave desktop "
-                "export procedure.",
+            native.NEAR_FIELD: done(
+                "skipped", "No enabled reviewed near-field SIwave project. See native_setups in the workflow."
             ),
         },
     }

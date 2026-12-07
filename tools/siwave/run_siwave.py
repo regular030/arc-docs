@@ -49,7 +49,7 @@ def positive_number(value):
 
 def read_config(path):
     try:
-        config = json.loads(Path(path).read_text(encoding="utf-8"))
+        config = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as exc:
         raise WorkflowError(f"Cannot read configuration: {exc}") from exc
     if not isinstance(config, dict):
@@ -87,8 +87,8 @@ def validate_endpoint(endpoint, label, errors):
         errors.append(f"{label}.pins: duplicate pin numbers.")
 
 
-def validate_config(config, names=None):
-    """Check all physical inputs before importing or modifying a copied design."""
+def validate_stackup(config):
+    """Check the shared fabrication inputs independently of individual cases."""
     errors = []
     if config.get("schema_version") != 1:
         errors.append("schema_version must be 1.")
@@ -147,6 +147,12 @@ def validate_config(config, names=None):
                 errors.append(f"{label}.type must be signal or dielectric, as reported by PyEDB.")
         if len(set(str(n) for n in layer_names)) != len(layer_names):
             errors.append("stackup.layers contains duplicate layer names.")
+    return errors
+
+
+def validate_config(config, names=None):
+    """Check all physical inputs before importing or modifying a copied design."""
+    errors = validate_stackup(config)
     cases = selected_cases(config, names)
     if not cases:
         errors.append("Select at least one case, or enable a case in the configuration.")
@@ -648,7 +654,7 @@ def configure_case(edb, case):
             raise WorkflowError("Failed to enable DC voltage and current-density plots.")
 
 
-def reporting_script(case, siw_path, output):
+def reporting_script(case, output, *, solve_syz=False, dc_filter=None):
     """Generate an IronPython script for a separate SIwave reporting process."""
 
     def literal(path):
@@ -656,12 +662,29 @@ def reporting_script(case, siw_path, output):
 
     lines = [
         "import json",
-        "import os",
-        f"oApp.OpenProject({literal(siw_path)})",
         "oDoc = oApp.GetActiveProject()",
+        "if oDoc is None: raise RuntimeError('No active SIwave project')",
+        f"name = {literal(case['name'])}",
     ]
+    if solve_syz:
+        lines.extend(
+            [
+                "if oDoc.IsSolutionDataAvailable(name): raise RuntimeError('Setup already has results')",
+                "rc = oDoc.ScrRunSimulation('syz', name)",
+                "if rc != 0: raise RuntimeError('SIwave SYZ solve failed: %s' % rc)",
+                "if not oDoc.IsSolutionDataAvailable(name): raise RuntimeError('Missing SYZ result')",
+                "oDoc.Save()",
+            ]
+        )
     if case["analysis"] == "dcir":
         report = output / "dcir.htm"
+        if dc_filter is not None:
+            lines.extend(
+                [
+                    f"rc = oDoc.ScrExportDcSimReportOptions(True, {literal(dc_filter)})",
+                    "if rc != 0: raise RuntimeError('SIwave DC report options failed: %s' % rc)",
+                ]
+            )
         lines.extend(
             [
                 f"rc = oDoc.ScrExportDcSimReport({case['name']!r}, 'white', {literal(report)})",
@@ -681,7 +704,7 @@ def reporting_script(case, siw_path, output):
     else:
         lines.extend(
             [
-                f"rc = oDoc.ScrExportNamedSimToTouchstone('syz', {case['name']!r}, "
+                "rc = oDoc.ScrExportNamedSimToTouchstone('syz', name, "
                 f"{literal(output / 'channel')})",
                 "if rc != 0: raise RuntimeError('SIwave Touchstone export failed: %s' % rc)",
             ]
@@ -690,7 +713,6 @@ def reporting_script(case, siw_path, output):
         [
             f"with open({literal(output / 'export-ok.json')}, 'w') as f:",
             "    json.dump({'exported': True}, f)",
-            "oApp.Quit()",
             "",
         ]
     )
@@ -784,7 +806,8 @@ def verify_results(case, output):
     return expected
 
 
-def prepare_case(layout, config, case, output, root, solve=False, cpus=2, timeout=3600):
+def prepare_case(layout, config, case, output, root, solve=False, cpus=2, timeout=3600,
+                 dc_filter=None):
     source = check_layout(layout)
     before = input_digest(source)
     copied = copy_input(source, output)
@@ -815,7 +838,7 @@ def prepare_case(layout, config, case, output, root, solve=False, cpus=2, timeou
         exec_file.write_text(f"SetNumCpus {cpus}\n{operation}\nSaveSiw\n", encoding="utf-8")
         siw = aedb.with_suffix(".siw")
         report_script = output / "export_results.py"
-        report_script.write_text(reporting_script(case, siw, output), encoding="ascii")
+        report_script.write_text(reporting_script(case, output, dc_filter=dc_filter), encoding="ascii")
         status.update(
             {
                 "status": "prepared",
@@ -843,7 +866,7 @@ def prepare_case(layout, config, case, output, root, solve=False, cpus=2, timeou
             if not siw.is_file() or siw.stat().st_size == 0:
                 raise WorkflowError("Solver returned without the expected saved SIwave project.")
             run_process(
-                [str(root / "siwave.exe"), "-embedding", "-RunScriptAndExit", str(report_script)],
+                [str(root / "siwave.exe"), str(siw), "-RunScriptAndExit", str(report_script)],
                 output,
                 "export.log",
                 timeout,
@@ -904,6 +927,7 @@ def main(argv=None):
         action.add_argument("--ansys-root", type=Path)
         action.add_argument("--cpus", type=int, default=2)
         action.add_argument("--timeout-seconds", type=int, default=3600)
+        action.add_argument("--dc-report-filter", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "doctor":
@@ -963,6 +987,7 @@ def main(argv=None):
                     solve=args.command == "run",
                     cpus=args.cpus,
                     timeout=args.timeout_seconds,
+                    dc_filter=args.dc_report_filter.resolve(strict=True) if args.dc_report_filter else None,
                 )
             )
         write_json(args.output / "summary.json", results)
