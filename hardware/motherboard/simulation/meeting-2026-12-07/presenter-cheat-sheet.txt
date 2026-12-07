@@ -3,8 +3,8 @@ ARC MOTHERBOARD — PLAIN-ENGLISH PRESENTER CHEAT SHEET
 
 Google Slides: https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8
 
-Each script is intended for roughly 30–45 seconds at a measured pace. Detailed engineering scope and sources remain in native slide notes.
-D1 transient and the requested 10 mm field result are pending at this edition. No whole-board or braking signoff.
+Each script is intended for roughly 30–45 seconds at a measured pace. Engineering scope and sources remain in native slide notes.
+The closing action is Ethernet only. E/H remain a preliminary review; no universal field threshold or whole-board acceptance is claimed.
 
 SLIDE 1: Checking the motherboard before we build it
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p1
@@ -71,9 +71,9 @@ https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-
 
 We have an inventory of two hundred and nine net labels. A net is a named electrical connection. That inventory helps us avoid forgetting a signal, but it does not mean we ran two hundred and nine completed tests. Power connections need realistic current loads. Digital connections need models of the chips that drive and receive them. Shared sensor buses also need their pull-up resistors and cable loading. Some reserved pins should not be stimulated at all. The point is to use the appropriate test for each connection instead of assigning made-up currents or waveforms.
 
-SLIDE 14: What we need to finish before ordering
+SLIDE 14: Before ordering: finalize Ethernet
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p10
 
-There are four remaining priorities. First, resolve the battery cable limit: the exact header is listed as either two or three amps, while a forty-watt module alone needs about three-point-seven amps in the illustrative twelve-volt, ninety-percent-efficiency example. The existing fifteen-amp fuse is not coordinated to that small connector. Second, finish the real power budget and converter checks. Third, test the other digital signals and clock timing before choosing resistors. Fourth, include the missing Ethernet components and verify the actual link. We have useful evidence, but no whole-board signoff yet.
+The next step highlighted here is to finalize Ethernet. The D0 experiments show how a small series resistor changes the signal shape, but that comparison is only one part of the job. We still need to review both data lines, the timing against the clock, and the behavior of the complete connection through the Ethernet chip, transformers and cable. The resistor choice should come from those combined results. This closing slide focuses on Ethernet; the detailed simulation assumptions and remaining engineering limits stay in the source notes.
 
 

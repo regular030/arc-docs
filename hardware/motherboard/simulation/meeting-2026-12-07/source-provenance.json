@@ -87,7 +87,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/arc-motherboard-meeting-2026-12-07.pdf",
-      "sha256": "0fdd497adf724fe84a0ef218a1ff78a42be54b465370010196bc9a51d9175442"
+      "sha256": "c6057ba5436a9fbe61f2e28042873cc5c74dd8671f5acb72813f72b417b3bd75"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/build_bundle.py",
@@ -103,7 +103,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/completed-output-dcir-load-voltages.svg",
-      "sha256": "65e2596ef384f08001a924c7d93f936c0b120b55fbde7f81750454b28417eae9"
+      "sha256": "b5bbbb0e2bc97bd19466a0f5585313e2ac127ee3917fd93a23b1e982f1fa6d13"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/current-12v-input-component-inventory.json",
@@ -171,7 +171,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/google-slides-delivery.json",
-      "sha256": "36f8b832e14816ac92f5d17639df6b20f6dd14f3aa7db1a2b60ac0b5ed151599"
+      "sha256": "4151956095bd5d09d7eb4760b2b40c053c53bf9182388f8a40cb22bf62bad15a"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/historical-3v3-3a-dcir-load-voltages-2026-12-07.png",
@@ -187,7 +187,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/presenter-cheat-sheet.txt",
-      "sha256": "644dab0a7f6bf39aebecc6ebc52cc7c9e493fbfd53ffbda18f8e9dde12ebaeee"
+      "sha256": "765637a905e6a79e85b959c67d9dd4c310305b2506fbe5deb32f6e9a6fbec2b8"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/READ-ME.txt",
