@@ -3,8 +3,8 @@
 Status recorded on **7 December 2026**. The native SIwave script inspected the
 imported board, then stopped at its Ethernet connectivity guard before solver
 launch. No SIwave electromagnetic solve or whole-board electrical pass has been
-verified. A separate local cross-section estimate is reported below with its
-scope and assumptions.
+verified. A separate hypothetical continuous-plane cross-section reference is
+reported below; it does not estimate actual KETH impedance.
 
 ## Routed import and stackup correction
 
@@ -41,9 +41,20 @@ impedance or real signal attenuation.
 The ODB++ coverage contains 208 physical named nets and the `$NONE$` unconnected
 sentinel. The [coverage CSV](net-labels/all-net-simulation-coverage.csv) keeps all
 209 entries visible with their pin identities, analysis classes and missing
-inputs. Native inspection ran over all 209 entries. The raw summary has not been
-retrieved, so no full disjoint/connected/unknown count is claimed here. Electrical
-analysis rows remain `NOT_RUN`.
+inputs. The raw summary was read inside SIwave: 209 entries, 111 `NOT_DISJOINT`,
+98 `DISJOINT` and 0 `UNKNOWN`. The native list contains `DUMMY`, not literal
+`$NONE$`. These counts must not be interpreted as 98 physical PCB opens. A local
+full-report copy has not yet been retrieved. Electrical analysis rows remain `NOT_RUN`.
+
+The source `$NONE$` group has 80 unique component-pin names. Native `DUMMY` has
+81 labels because the source's two `DC1` pads numbered 0 become `DC1.0` and
+`DC1.0_1`. Normalizing **only** `DC1.0_1` to `DC1.0` yields the same 80 unique
+members. Sorted unique `ref.pin` strings joined with LF and encoded as UTF-8 have
+SHA-256 `34810c0ec90eb37cf3e02349e6ef9d004ba86cfc738708f8f6af126db44b18b6`.
+The raw native 81-label hash is
+`582f74743246c1233eac7228092408cd44e0e041a19912c9ee832b511cc60484`.
+This verifies unassigned pad membership, not physical conductor equivalence.
+Neither group must be joined or excited as an electrical net.
 
 All 16 Ethernet endpoint pin/net bindings match the ODB++ export. The saved
 optional DCIR source and DC1 load terminal assignments match the native pin
@@ -69,7 +80,7 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 
 | Analysis | Current status and remaining inputs |
 | --- | --- |
-| All-net native connectivity | Native inspection ran for all 209 entries. Raw summary awaits retrieval; no aggregate connectivity counts claimed. Disjointness is not full DRC, clearance, shorts or timing sign-off. |
+| All-net native connectivity | Raw summary read in SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`; native `DUMMY` is the unassigned pad group. These are imported-model flags, not confirmed physical opens or full DRC. |
 | Ethernet routing | Native execution stopped at the connectivity guard before Save As, materials, ports or solver launch. The intended shared eight-port extraction remains unrun; no Touchstone was produced. |
 | STM32 signal integrity | Official model and all pin mappings prepared; waveform cases remain `NOT_RUN` pending the I/O configuration and endpoint models. |
 | Whole-board DCIR, including Jetson | `NOT_RUN`; actual source/load currents and reviewed passive paths are required. No invented Jetson load is used. |
@@ -91,9 +102,12 @@ A 28 KB `reference-summary.json` was observed in the remote GUI at:
 C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-prelim-reference-20261207T0611473411353Z\reference-summary.json
 ```
 
-The raw JSON has not been retrieved. A separate
-[GUI transcription](native-inspection-2026-12-07.json) records the observed native
-error and direct API reads below; it is not the raw report.
+The raw JSON was read inside SIwave's console but has not been retrieved as a
+local file. Its native net count is 209, with 111 `NOT_DISJOINT`, 98 `DISJOINT`
+and 0 `UNKNOWN`. Its unassigned group is named `DUMMY`; no native entry is
+literally named `$NONE$`. A separate
+[GUI transcription](native-inspection-2026-12-07.json) is not the raw report.
+Direct native API reads confirmed the following flags:
 
 | Net | `ScrNetIsDisjoint` flag |
 | --- | --- |
@@ -106,43 +120,113 @@ error and direct API reads below; it is not the raw report.
 | `KETH_RX_P` | 1 |
 | `KETH_RX_N` | 1 |
 
-Flag 1 means disjoint in SIwave. A separate ODB++ endpoint and drill graph did not
-reproduce these splits. This discrepancy requires native import reconciliation;
-it is not proof that the source PCB contains physical opens. Do not suppress the
-guard, bridge nets or claim a routed solve while the discrepancy is unresolved.
-The user stopped browser work; no further remote GUI work was performed.
+Flag 1 means disjoint in SIwave. Diagnostic mutation was confined to a separate
+saved copy, leaving the original corrected inspection project unchanged:
 
-## Separate local cross-section estimate
+```text
+C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-disjoint-diagnostic-20261207-0630-a1d3.siw
+C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-disjoint-diagnostic-20261207-0630-a1d3.anf
+```
+
+| Net | Observed native diagnostic fragments |
+| --- | --- |
+| `ETH_RX_N` | Main fragment connects D4.3, U9.22 and U10.8. R33.2 is on an additional fragment; the net still reports disjoint. |
+| `KETH_RX_P` | RJ1.3, U10.11 and a trace fragment without pins are separate. |
+| `KETH_TX_N` | RJ1.2 and U10.14 are separate; the transformer-side fragment still reports disjoint. |
+| `KETH_RX_N` | RJ1.6 and U10.9 are separate; the transformer-side fragment still reports disjoint. |
+
+No copper was bridged. A separate ODB++ endpoint and drill graph did not reproduce
+the splits, so the cause remains unresolved. Native validation and a fresh import
+are investigation paths, not established explanations. Do not suppress the guard
+or treat these imported-model splits as proven source-PCB opens.
+
+The native endpoint API output binding was corrected to plain Python lists;
+`ScrGetPinsOnNet` reads using those lists were observed to work. CLR `StrongBox`
+references were incompatible with those output arguments in this installation.
+This API correction does not resolve the geometry/connectivity discrepancy.
+
+## Fresh importer compatibility comparison
+
+The metric `.copper_weight` source encoding is standards-correct. A separate
+[Ansys-only adapter](../../../tools/siwave/normalize_odb_for_ansys.py) created
+`input/odb++_pcb_2026-12-06.ansys-copper-mm-compat.tgz`, SHA-256
+`be96605a6cadb97734bcad5cbf90363eadaf98a95a79b21f5798053cb0d18fdd`.
+It is a **nonstandard importer-only experiment**, not a repaired or publishable
+manufacturing export. Only the six reviewed copper-attribute numeric tokens are
+scaled; every other archive-member content is byte-identical. The source archive
+is preserved. The reviewed derivative and
+[creation manifest](input/odb++_pcb_2026-12-06.ansys-copper-mm-compat.manifest.json)
+are committed with narrow ignore exceptions. The manifest records member hashes
+and the explicit fabrication prohibition. Its `NOT_IMPORTED_NOT_SIMULATED`
+status is the historical creation-time state, not the outcome of the later
+native comparison. The
+[native inspection record](native-inspection-2026-12-07.json) records this
+provenance and the subsequent GUI outcome separately.
+
+The fresh native import was saved as:
+
+```text
+C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-compat-import-20261207-0659-c3f5.siw
+```
+
+Before any GUI thickness changes, its outer copper was 0.0350012 mm and inner
+copper 0.0151892 mm. Dielectric dimensions were unchanged, and the observed GUI
+top elevation was 1.53835 mm. Dk/Df remained zero. All eight Ethernet flags were
+identical to the original corrected import: the same four conductors were
+disjoint. The fresh native inventory again contained 209 entries, 98 disjoint
+and 111 not disjoint, including one `DUMMY` unassigned group. Avoiding GUI thickness resizing did not resolve that condition. This
+comparison does not identify the translator cause or prove physical PCB opens.
+No electrical solve was run. The optional strict PHY-TX-only two-port experiment
+is still being prepared and has no result.
+
+The native validation diagnostic uses another isolated copy at
+`runs/arc-validation-diagnostic-20261207-0640-b2e4.siw`, with a `.iew` transcript.
+Its No Associated Simulation/strict-disjoint results are scope-limited: the
+transcript contains no Ethernet lines and warns that some nets may not be
+included. It is not complete Ethernet validation or a replacement for resolving
+the directly observed flags.
+
+## Hypothetical continuous-plane cross-section reference
 
 [`estimate_keth_cross_section.py`](../../../tools/siwave/estimate_keth_cross_section.py)
 produced [preliminary-keth-cross-section.json](preliminary-keth-cross-section.json)
-with status **`PRELIM_ESTIMATE_NOT_SIWAVE`**. The uniform top-layer odd-mode model
-estimates **72.15 Ω differential** from the exported geometry:
+with status **`PRELIM_ESTIMATE_NOT_SIWAVE`**. Its 72.15 Ω differential value is
+only a hypothetical reference with a continuous ideal L2 ground plane, **not an
+estimate of the actual KETH route impedance**.
 
-| Input | Value |
+The exported GND surfaces on `inner_layer1` and `inner_layer3` contain an explicit
+hole spanning x = 12.46886–43.79214 mm and y = −192.63614–−184.0763619 mm. Sampled
+KETH routing crosses that hole. The hypothetical model's continuous-reference
+assumption is therefore not representative of those routed sections. **Actual
+KETH impedance and its difference from 100 Ω are unknown** until a model includes
+the real voids and return paths. The reference value is not proof of a 28% PCB
+impedance error.
+
+| Hypothetical model input | Value |
 | --- | --- |
 | Trace width | 0.254 mm |
 | Edge-to-edge gap | 0.1524 mm |
 | Substrate height | 0.0993902 mm |
 | Copper thickness | 0.0350012 mm |
 | Reference dielectric constant | 4.1 |
-| Return plane | Assumed continuous ideal L2 ground |
+| Return plane | Continuous ideal L2 ground, contrary to the sampled exported voids |
 | Solder mask and losses | Omitted |
 
-The expanded-domain result is 72.14923055466147 Ω. The last mesh refinement changed
-impedance by 0.07308%; domain expansion changed it by 0.005232%. These quantify
-numerical sensitivity, not model or manufacturing accuracy. Analytic parallel-
-plate checks passed. The actual routed return plane has not been proven
-continuous by this model. It omits solder mask, etch shape/tolerance, nearby
-copper, meanders, pads, vias, ESD, magnetics, connectors, cable and frequency
-dispersion. It does not apply to the inner-layer ETH routing. Fabrication
-acceptance is `NOT_ASSESSED`; this calculation cannot determine link operation,
-eye margin or board acceptance.
+The expanded-domain reference is 72.14923055466147 Ω. Last mesh refinement changed
+it by 0.07308%; domain expansion changed it by 0.005232%. These quantify numerical
+sensitivity for the hypothetical case, not routed-board or manufacturing
+accuracy. Analytic parallel-plate checks passed. The model also omits etch
+shape/tolerance, nearby copper, meanders, pads, vias, ESD, magnetics, connectors,
+cable and frequency dispersion, and does not apply to inner-layer ETH routing.
+Fabrication acceptance remains `NOT_ASSESSED`; no link-operation, eye-margin or
+board-acceptance conclusion follows.
 
 ## Offline validation and next evidence
 
-All **90 offline Python unit tests passed** locally, including 35 tests of the
-native script's guards and export validation. Fixtures do not validate the
+All **108 offline Python unit tests passed** locally: 38 native-script tests,
+15 importer-adapter tests and 55 existing tests. This count precedes the optional
+PHY-TX-only case changes. Tests cover guards, API binding, archive isolation and
+result validation. Fixtures do not validate the
 Ansys runtime or replace a licensed solve.
 
 The independent cross-section tool also passed its uniform and layered analytic
@@ -151,8 +235,9 @@ repository's Ruff checks. The firmware board description remains a peripheral
 configuration skeleton, so it cannot yet supply the pin directions, slew rates
 and external loads needed for representative STM32 waveform cases.
 
-Retrieve and review the raw native summary, then reconcile the four flagged nets
-against SIwave's imported pads, copper, vias and geometry. Keep the source and
+Retrieve a local copy of the raw native summary and reconcile the four flagged
+nets against SIwave's imported pads, copper, vias and geometry. Include the actual
+GND-plane voids in any subsequent impedance model. Keep the source and
 corrected inspection project unchanged. Only rerun the extraction after the
 connectivity discrepancy is resolved; the current guard must remain enabled.
 Keep raw projects, logs, numerical exports and plots under ignored `runs/` paths.

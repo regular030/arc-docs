@@ -5,7 +5,7 @@ No process launching, terminal commands, installation, or external Python SDK.
 
 Official native API reference (2026 R1), with method-name .htm pages:
 https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/
-ScrGetPinsOnNet, ScrGetPinsOnPart, ScrNetIsDisjoint, ScrPlaceCircuitElement,
+ScrGetPinsOnNet, ScrGetCktElemTerminalNetNames, ScrNetIsDisjoint, ScrPlaceCircuitElement,
 ScrAddMaterial, ScrEditMaterial, ScrSetLayerMaterial, ScrSetMetalLayerFillerMaterial,
 ScrActivateCktElem, ScrAppendSteppedSweep, ScrRunSyzParameterSimulation,
 ScrSetTouchstonePortOrder, ScrUseTouchstonePortRemapping, ScrExportNamedSimToTouchstone.
@@ -21,6 +21,16 @@ import re
 SOURCE_DIR = "C:/Users/kunshpreetbaweja/arc/arc-docs/hardware/motherboard/simulation/runs"
 SOURCE_STEM = "arc-gui-import-2026-12-07-0029"
 SOURCE_FILE = SOURCE_DIR + "/" + SOURCE_STEM + ".siw"
+# Explicit native entry-point selection. Full mode continues to require all eight
+# reviewed nets to be non-disjoint. TX-only is a separate two-port experiment.
+RUN_MODE = "phy_tx_only"
+REVIEWED_SOURCES = {
+    SOURCE_STEM: "Original ODB import with reviewed copper-thickness correction",
+    "arc-compat-import-20261207-0659-c3f5": (
+        "Fresh compatibility ODB import; correct raw stackup; same four disjoint flags"
+    ),
+}
+DUMMY_NORMALIZED_SHA256 = "34810c0ec90eb37cf3e02349e6ef9d004ba86cfc738708f8f6af126db44b18b6"
 STACKUP = [
     ("top_solder_mask_layer", 0.0, None),
     ("top_layer", 0.0350012, "AIR"),
@@ -104,9 +114,15 @@ def normalized_path(value):
     return str(value).replace("\\", "/").rstrip("/").lower()
 
 
-def output_values(reference):
-    require(reference.Value is not None, "Native output array was not populated")
-    return [str(value) for value in reference.Value]
+def native_path(value):
+    return str(value).replace("/", chr(92))
+
+
+def output_values(values):
+    # The SIwave 2026 R1 native Structured Array binding populates Python lists
+    # in place. CLR StrongBox[Object[]] fails native VARIANT packing here.
+    require(isinstance(values, list), "Native output array must be a plain Python list")
+    return [str(value) for value in values]
 
 
 def endpoint(doc, make_ref, net, refdes, pin):
@@ -122,15 +138,52 @@ def endpoint(doc, make_ref, net, refdes, pin):
     require(len(matches) == 1, "Missing or ambiguous endpoint: " + refdes + "." + pin)
     part, ref, number = matches[0]
     require(part and ref and number, "Native endpoint identifier is empty")
-    vp, vn = make_ref(), make_ref()
-    ok_bool(doc.ScrGetPinsOnPart(part, ref, vp, vn))
-    p, n = output_values(vp), output_values(vn)
-    require(len(p) == len(n), "Misaligned native component-pin arrays")
+    vp, vc, vr = make_ref(), make_ref(), make_ref()
+    ok_bool(doc.ScrGetPinsOnNet(net, part, ref, vp, vc, vr))
+    p, c, r = output_values(vp), output_values(vc), output_values(vr)
+    require(len(p) == len(c) == len(r), "Misaligned filtered native endpoint arrays")
     require(
-        [value for key, value in zip(p, n) if key == number] == [net],
-        "Endpoint pin/net mismatch: " + refdes + "." + pin,
+        [(a, b, d) for a, b, d in zip(c, r, p) if b == ref and d == number]
+        == [(part, ref, number)],
+        "Filtered endpoint identity mismatch: " + refdes + "." + pin,
     )
-    return {"part": part, "component": ref, "pin": number, "net": net}
+    return {
+        "part": part,
+        "component": ref,
+        "pin": number,
+        "net": net,
+        "verification": "Unique wildcard and exact-part queries through the same native API",
+        "independent_part_query": "NOT_AVAILABLE: ScrGetPinsOnPart returned 0 in native 2026 R1",
+    }
+
+
+def verify_dummy(doc, make_ref, fs, names):
+    require(
+        "DUMMY" in names and "$NONE$" not in names,
+        "Native unassigned-net naming differs from reviewed inventory",
+    )
+    pins, parts, refs = make_ref(), make_ref(), make_ref()
+    ok_bool(doc.ScrGetPinsOnNet("DUMMY", "ANY", "ANY", pins, parts, refs))
+    p, c, r = output_values(pins), output_values(parts), output_values(refs)
+    require(len(p) == len(c) == len(r) == 81, "Native DUMMY pin count differs")
+    labels = [
+        ref + "." + ("0" if ref == "DC1" and pin == "0_1" else pin) for pin, ref in zip(p, r)
+    ]
+    normalized = sorted(set(labels))
+    digest = fs.digest_text("\n".join(normalized))
+    require(
+        len(normalized) == 80 and digest == DUMMY_NORMALIZED_SHA256,
+        "Native DUMMY pins do not match the reviewed ODB unconnected sentinel",
+    )
+    return {
+        "native_name": "DUMMY",
+        "odb_name": "$NONE$",
+        "raw_pin_count": 81,
+        "normalized_unique_pin_count": 80,
+        "normalized_sha256": digest,
+        "normalization": "Only DC1.0_1 maps to DC1.0",
+        "electrical_tie": False,
+    }
 
 
 def geometry(doc):
@@ -180,8 +233,9 @@ def inspect_nets(doc):
     return records
 
 
-def parse_touchstone(text):
-    """Accept complete finite 8-port Touchstone v1 records, exactly 1..200 MHz."""
+def parse_touchstone(text, port_count=8):
+    """Accept complete finite two/eight-port v1 records, exactly 1..200 MHz."""
+    require(port_count in (2, 8), "Unsupported reference network port count")
     tokens, options = [], None
     for raw in text.splitlines():
         line = raw.split("!", 1)[0].strip()
@@ -207,19 +261,20 @@ def parse_touchstone(text):
         options[0] in scales and float(options[4]) == 100.0,
         "Unexpected Touchstone frequency unit or reference impedance",
     )
-    require(len(tokens) == 200 * 129, "Missing or incomplete 8-port numerical records")
+    record_width = 1 + 2 * port_count * port_count
+    require(len(tokens) == 200 * record_width, "Missing or incomplete numerical records")
     values = [float(value.replace("D", "e").replace("d", "e")) for value in tokens]
     require(
         all(not math.isnan(x) and not math.isinf(x) for x in values),
         "Non-finite Touchstone numerical data",
     )
-    frequencies = [values[index * 129] * scales[options[0]] for index in range(200)]
+    frequencies = [values[index * record_width] * scales[options[0]] for index in range(200)]
     require(
         all(abs(value - (index + 1) * 1e6) <= 1.0 for index, value in enumerate(frequencies)),
         "Unexpected exported frequency grid",
     )
     return {
-        "ports": 8,
+        "ports": port_count,
         "frequency_points": 200,
         "start_hz": frequencies[0],
         "stop_hz": frequencies[-1],
@@ -252,7 +307,7 @@ def remove_passive_behavior(doc):
     return removed
 
 
-def configure_reference_solver(doc, net_names):
+def configure_reference_solver(doc, net_names, selected_signal_nets=None):
     """Set documented native options in the derivative; setters return None."""
     require(
         set(POWER_GROUND_NETS).issubset(set(net_names)), "A reviewed power/ground net is absent"
@@ -264,14 +319,23 @@ def configure_reference_solver(doc, net_names):
         "Power/ground identification readback differs from reviewed inventory",
     )
     # Both auto-selection and current-selection modes must include the actual
-    # physical copper. $NONE$ is an unconnected export sentinel, never a net tie.
-    physical_nets = sorted(name for name in net_names if name != "$NONE$")
-    for name in physical_nets:
+    # physical copper. The DUMMY exclusion is permitted only after verify_dummy.
+    physical_nets = sorted(name for name in net_names if name != "DUMMY")
+    selected = (
+        set(physical_nets)
+        if selected_signal_nets is None
+        else (set(selected_signal_nets) | set(POWER_GROUND_NETS))
+    )
+    for name in sorted(net_names):
+        enabled = name in selected and name != "DUMMY"
         require(
-            doc.ScrNetSetSelected(name, True) is None,
+            doc.ScrNetSetSelected(name, enabled) is None,
             "Unexpected native net-selection return value",
         )
-        require(boolean_code(doc.ScrNetIsSelected(name)), "Net selection readback failed: " + name)
+        require(
+            boolean_code(doc.ScrNetIsSelected(name)) == enabled,
+            "Net selection readback failed: " + name,
+        )
     settings = (
         ("ScrEnableTraceCoupling", True),
         ("ScrEnableCoPlaneCoupling", True),
@@ -290,29 +354,38 @@ def configure_reference_solver(doc, net_names):
         )
     return {
         "power_ground_nets_readback": sorted(actual),
-        "selected_physical_nets_readback": physical_nets,
+        "selected_physical_nets_readback": sorted(selected),
         "requested_options": dict(settings),
         "option_evidence": (
             "Documented void setters completed; inspect solved simulation properties for readback"
         ),
         "selection_scope": (
-            "All physical named copper selected; eight ports only, "
-            "not all-net functional simulation"
+            "All named copper selected in full mode; selected signals plus reviewed "
+            "power/ground in TX-only mode. Not all-net functional simulation; "
+            "unselected signal coupling is not qualified"
         ),
     }
 
 
-def run(app, fs, make_ref, stamp):
+def run(app, fs, make_ref, stamp, mode="all_ethernet"):
     require(re.match(r"^\d{8}T\d{13}Z$", stamp) is not None, "Invalid unique run timestamp")
+    require(mode in ("all_ethernet", "phy_tx_only"), "Unknown explicit extraction mode")
+    cases = CASES if mode == "all_ethernet" else CASES[:1]
+    selected_nets = set(prefix + suffix for _, _, prefix in cases for suffix in ("_P", "_N"))
+    port_count = 2 * len(cases)
     doc = app.GetActiveProject()
     require(doc is not None, "No active native SIwave project")
+    source_stem = str(doc.GetName())
+    if source_stem.endswith(".siw"):
+        source_stem = source_stem[:-4]
     require(
-        str(doc.GetName()) in (SOURCE_STEM, SOURCE_STEM + ".siw")
+        source_stem in REVIEWED_SOURCES
         and normalized_path(doc.GetFileDir()) == normalized_path(SOURCE_DIR),
         "Active project differs from the reviewed corrected source",
     )
-    require(fs.exists(SOURCE_FILE), "Reviewed saved source file is absent")
-    source_hash = fs.digest(SOURCE_FILE)
+    source_file = SOURCE_DIR + "/" + source_stem + ".siw"
+    require(fs.exists(source_file), "Reviewed saved source file is absent")
+    source_hash = fs.digest(source_file)
     folder = SOURCE_DIR + "/arc-prelim-reference-" + stamp
     require(not fs.exists(folder), "Run folder already exists; refusing overwrite")
     fs.mkdir(folder)
@@ -320,11 +393,17 @@ def run(app, fs, make_ref, stamp):
     summary = {
         "schema_version": 1,
         "status": "NOT_RUN",
-        "source": SOURCE_FILE,
+        "source": source_file,
+        "source_provenance": REVIEWED_SOURCES[source_stem],
+        "extraction_mode": mode,
         "source_sha256": source_hash,
         "run_utc": stamp,
         "board_pass": False,
-        "scope": "One shared eight-balanced-port copper network, not four independent solves",
+        "scope": (
+            "One shared eight-balanced-port copper network, not four independent solves"
+            if port_count == 8
+            else "One two-balanced-port PHY TX copper network only"
+        ),
         "inspection_scope": (
             "All-net native disjointness inspection only; "
             "not DRC, shorts, clearance or timing sign-off"
@@ -364,18 +443,35 @@ def run(app, fs, make_ref, stamp):
         )
         summary["stackup"] = geometry(doc)
         coverage = dict((x["net"], x) for x in summary["net_coverage"])
+        summary["unassigned_sentinel"] = verify_dummy(doc, make_ref, fs, coverage)
+        summary["case_mapping"] = [
+            {
+                "case": case,
+                "status": "NOT_RUN",
+                "selected": case in [x[0] for x in cases],
+                "native_connectivity": dict(
+                    (
+                        prefix + suffix,
+                        coverage.get(prefix + suffix, {}).get("native_connectivity", "MISSING"),
+                    )
+                    for suffix in ("_P", "_N")
+                ),
+            }
+            for case, _, prefix in CASES
+        ]
+        fs.write(summary_path, json.dumps(summary, indent=2, sort_keys=True))
         require(
             set(POWER_GROUND_NETS).issubset(set(coverage)), "A reviewed power/ground net is absent"
         )
         require(
             all(
                 name in coverage and coverage[name]["native_connectivity"] == "NOT_DISJOINT"
-                for name in CRITICAL_NETS
+                for name in selected_nets
             ),
             "Critical Ethernet net is missing, disjoint or unknown",
         )
         ports = []
-        for case, ends, prefix in CASES:
+        for case, ends, prefix in cases:
             for end_index, (ref, positive, negative) in enumerate(ends):
                 ports.append(
                     {
@@ -394,14 +490,16 @@ def run(app, fs, make_ref, stamp):
         fs.write(summary_path, json.dumps(summary, indent=2, sort_keys=True))
         derivative = folder + "/PRELIM_REFERENCE"
         require(not fs.exists(derivative + ".siw"), "Derivative already exists")
-        ok_bool(doc.ScrSaveProjectAs(derivative))
+        ok_bool(doc.ScrSaveProjectAs(native_path(derivative)))
         require(
             str(doc.GetName()) in ("PRELIM_REFERENCE", "PRELIM_REFERENCE.siw")
             and normalized_path(doc.GetFileDir()) == normalized_path(folder),
             "Save As did not switch to the isolated derivative",
         )
         summary["project"] = derivative + ".siw"
-        summary["solver_configuration"] = configure_reference_solver(doc, list(coverage))
+        summary["solver_configuration"] = configure_reference_solver(
+            doc, list(coverage), None if mode == "all_ethernet" else selected_nets
+        )
         summary["deactivated_imported_rlc"] = remove_passive_behavior(doc)
         materials = dict((key, "ARC_PRELIM_REF_" + key + "_DF0") for key in DK)
         for key in sorted(DK):
@@ -452,7 +550,14 @@ def run(app, fs, make_ref, stamp):
                     0.0,
                 )
             )
-        simulation = "PRELIM_REFERENCE_LOSS_OMITTED_8PORT"
+            positive, negative = make_ref(), make_ref()
+            ok_zero(doc.ScrGetCktElemTerminalNetNames(port["name"], "port", positive, negative))
+            require(
+                output_values(positive) == [p["net"]] and output_values(negative) == [n["net"]],
+                "Native port terminal net readback differs: " + port["name"],
+            )
+            port["terminal_net_readback"] = {"positive": p["net"], "negative": n["net"]}
+        simulation = "PRELIM_REFERENCE_LOSS_OMITTED_%dPORT" % port_count
         ok_bool(doc.ScrClearAllSweeps("syz"))
         ok_bool(doc.ScrAppendSteppedSweep("syz", 1e6, 200e6, 1e6))
         ok_bool(doc.ScrSetSimulationName("syz", simulation))
@@ -465,37 +570,43 @@ def run(app, fs, make_ref, stamp):
         ok_zero(doc.ScrRunSyzParameterSimulation())
         actual = [str(x) for x in doc.GetNetworkDataSolutionDefinition(simulation)]
         require(
-            len(actual) == 8 and set(actual) == set(x["name"] for x in ports),
-            "Solved port inventory differs from the prepared eight-port network",
+            len(actual) == port_count and set(actual) == set(x["name"] for x in ports),
+            "Solved port inventory differs from the prepared network",
         )
-        export = folder + "/reference_copper.s8p"
+        export = folder + "/reference_copper.s%dp" % port_count
         require(not fs.exists(export), "Touchstone destination already exists")
-        ok_zero(doc.ScrExportNamedSimToTouchstone("syz", simulation, folder + "/reference_copper"))
+        ok_zero(
+            doc.ScrExportNamedSimToTouchstone(
+                "syz", simulation, native_path(folder + "/reference_copper")
+            )
+        )
         require(fs.exists(export), "No actual Touchstone export was created")
-        summary["numerical_export"] = parse_touchstone(fs.read(export))
+        summary["numerical_export"] = parse_touchstone(fs.read(export), port_count)
         summary.update(
             status="SOLVED_PRELIMINARY_REFERENCE_NETWORK",
             touchstone=export,
             touchstone_sha256=fs.digest(export),
             solved_port_names=actual,
         )
-        summary["case_mapping"] = [
-            {
-                "case": case,
-                "status": "PART_OF_SHARED_8PORT_NETWORK",
-                "touchstone_ports": [i + 1 for i, p in enumerate(ports) if p["case"] == case],
-            }
-            for case, _, _ in CASES
-        ]
+        for item in summary["case_mapping"]:
+            if item["selected"]:
+                item["status"] = (
+                    "PART_OF_SHARED_8PORT_NETWORK"
+                    if port_count == 8
+                    else "PRELIM_REFERENCE_2PORT_NETWORK_ONLY"
+                )
+                item["touchstone_ports"] = [
+                    i + 1 for i, p in enumerate(ports) if p["case"] == item["case"]
+                ]
         for record in summary["net_coverage"]:
-            if record["net"] in CRITICAL_NETS:
+            if record["net"] in selected_nets:
                 record["analysis_status"] = "PRELIM_REFERENCE_COPPER_NETWORK_ONLY"
         doc.Save()
     except Exception as error:
         summary.update(status="FAILED", error=str(error))
         raise
     finally:
-        if fs.digest(SOURCE_FILE) != source_hash:
+        if fs.digest(source_file) != source_hash:
             summary.update(status="FAILED", error="Original source file changed")
         fs.write(summary_path, json.dumps(summary, indent=2, sort_keys=True))
         print("Reference run status: " + summary["status"] + "; summary: " + summary_path)
@@ -504,11 +615,11 @@ def run(app, fs, make_ref, stamp):
 
 
 def native_main(app):
-    # Native .NET runtime helpers only: reference arrays, ordinary files, SHA-256.
-    import clr
-    from System import Array, BitConverter, DateTime, Object
+    # Native .NET runtime helpers only: ordinary files and SHA-256.
+    from System import BitConverter, DateTime
     from System.IO import Directory, File
     from System.Security.Cryptography import SHA256
+    from System.Text import Encoding
 
     class NativeFiles(object):
         def exists(self, path):
@@ -536,11 +647,23 @@ def native_main(app):
                 stream.Dispose()
                 algorithm.Dispose()
 
+        def digest_text(self, text):
+            algorithm = SHA256.Create()
+            try:
+                return (
+                    str(BitConverter.ToString(algorithm.ComputeHash(Encoding.UTF8.GetBytes(text))))
+                    .replace("-", "")
+                    .lower()
+                )
+            finally:
+                algorithm.Dispose()
+
     run(
         app,
         NativeFiles(),
-        lambda: clr.Reference[Array[Object]](),
+        list,
         str(DateTime.UtcNow.ToString("yyyyMMddTHHmmssfffffffZ")),
+        RUN_MODE,
     )
 
 

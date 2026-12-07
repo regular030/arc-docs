@@ -2,7 +2,7 @@
   "status": "PRELIM_ESTIMATE_NOT_SIWAVE",
   "native_siwave_solver_ran": false,
   "source_script_sha256": "4bee829ca58576c8b68a67635a946e7c8eb8da0d738c51dd9b99bf1e9158d1bd",
-  "scope": "Local uniform top-layer KETH cross-section only; not a routed-board signoff",
+  "scope": "HYPOTHETICAL continuous-ground reference case using KETH dimensions; exported KETH plane voids prevent an actual-route impedance estimate",
   "method": "2D nonuniform conservative finite volume; odd-mode symmetry; matrix-free preconditioned CG; air-reference quasi-TEM capacitance relation",
   "formula": "Zdiff=1/(c0*sqrt(Cdiff_dielectric*Cdiff_air)); Ldiff=1/(c0^2*Cdiff_air)",
   "method_sources": [
@@ -5118,6 +5118,266 @@
         }
       ]
     },
+    "reference_plane_geometry_audit": {
+      "status": "SOURCE_KETH_PLANE_VOID_CONFIRMED_AT_SAMPLES",
+      "scope": "Fixed saved-board KETH corridor samples, not an arbitrary-board plane-continuity proof",
+      "method": "Point membership in positive GND surface islands/holes; curved contours polygonized at128segments per revolution; samples away from boundary",
+      "samples": [
+        {
+          "layer": "inner_layer1",
+          "sample_point_mm": [
+            20,
+            -185.32233446
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer1",
+          "sample_point_mm": [
+            25,
+            -185.32233446
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer1",
+          "sample_point_mm": [
+            30,
+            -185.32233446
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer1",
+          "sample_point_mm": [
+            35,
+            -185.32233446
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer1",
+          "sample_point_mm": [
+            30,
+            -186.6392
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer1",
+          "sample_point_mm": [
+            34,
+            -188
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer3",
+          "sample_point_mm": [
+            20,
+            -185.32233446
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer3",
+          "sample_point_mm": [
+            25,
+            -185.32233446
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer3",
+          "sample_point_mm": [
+            30,
+            -185.32233446
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer3",
+          "sample_point_mm": [
+            35,
+            -185.32233446
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer3",
+          "sample_point_mm": [
+            30,
+            -186.6392
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        },
+        {
+          "layer": "inner_layer3",
+          "sample_point_mm": [
+            34,
+            -188
+          ],
+          "positive_gnd_surface_feature_ids": [],
+          "containing_gnd_hole_contours": [
+            {
+              "surface_feature_id": 0,
+              "contour_index": 1,
+              "contour_type": "H",
+              "bounds_mm": [
+                12.46886,
+                -192.76415599990534,
+                43.79214,
+                -184.04586000027263
+              ]
+            }
+          ]
+        }
+      ],
+      "finding": "The exported GND planes have explicit hole contours under the sampled KETH corridor; a continuous L2 ground microstrip model does not represent these routed sections."
+    },
     "substrate_height_mm": 0.0993902,
     "copper_thickness_mm": 0.035001199999999996,
     "notes": [
@@ -5306,16 +5566,50 @@
   "last_mesh_relative_impedance_change": 0.0007308374894878789,
   "expanded_domain_relative_impedance_change": 5.232492850537618e-05,
   "estimated_z_diff_ohm": 72.14923055466147,
-  "difference_from_100_ohm_percent": -27.85076944533853,
   "fabrication_acceptance": "NOT_ASSESSED",
   "limitations": [
+    "The ODB GND surface has explicit voids under sampled KETH runs. The continuous-ground calculation is hypothetical and cannot assess actual KETH impedance or its deviation from100ohms.",
     "No soldermask thickness or Dk, copper trapezoid, roughness or etch tolerance.",
-    "The actual reference plane beneath the routed run has not been proven continuous by this model.",
     "Nearby same-layer copper is omitted; this is not a coplanar model.",
     "All dielectric/conductor losses and frequency dispersion are omitted.",
     "The actual meanders/fanouts change spacing; pads/vias/ESD/magnetics/RJ45/cable/peer PHY are omitted.",
     "Inner-layer ETH routing requires its own stackup and field model.",
     "Grid/domain refinement measures numerical sensitivity, not laminate/fabrication/model uncertainty.",
     "A local estimate cannot determine Ethernet link operation, eye margin or manufacturing acceptance."
-  ]
+  ],
+  "model_applicability_to_actual_keth": "NOT_ESTABLISHED_NO_CONTINUOUS_REFERENCE_PLANE",
+  "actual_keth_z_diff_ohm": null,
+  "actual_board_difference_from_100_ohm_percent": null,
+  "estimated_z_diff_value_scope": "HYPOTHETICAL_CONTINUOUS_GROUND_REFERENCE_CASE_ONLY",
+  "hypothetical_continuous_plane_z_diff_ohm": 72.14923055466147,
+  "source_script_sha256_scope": "Original numerical execution recorded in commit 725aeeca08fb977c3b0a6e11830284d8d20b9e27",
+  "numerical_execution_provenance": {
+    "source_commit": "725aeeca08fb977c3b0a6e11830284d8d20b9e27",
+    "execution_script_sha256": "4bee829ca58576c8b68a67635a946e7c8eb8da0d738c51dd9b99bf1e9158d1bd",
+    "committed_execution_report_sha256": "668f93b3a0809f585a729de09181649a637190156a55f0a3f856c3cfe433d344",
+    "numerical_fields_verified_unchanged": [
+      "mesh_refinement",
+      "expanded_domain_check",
+      "estimated_z_diff_ohm",
+      "last_mesh_relative_impedance_change",
+      "expanded_domain_relative_impedance_change"
+    ],
+    "renamed_numerical_fields_verified_unchanged": {
+      "difference_from_100_ohm_percent": "hypothetical_continuous_plane_difference_from_100_ohm_percent"
+    }
+  },
+  "post_run_scope_audit_revision": {
+    "current_script_sha256": "4ec985de6f9d736337c97d9f023d4d598e694f5d0cf1eeeccc0d71ea5ecdfca6",
+    "previous_scope_revision_script_sha256": "1c0c8868997c78f0961922a3a065f745a8e30ad38bcb6e180b936a3918044d5a",
+    "revision_kind": "Scope, plane-void audit, provenance and formatting only; no numerical algorithm or stored numerical result changes",
+    "numerical_results_recomputed_for_this_revision": false,
+    "changes": [
+      "Added explicit source GND-plane-hole evidence and actual KETH impedance UNKNOWN.",
+      "Relabeled the72.15ohm result as a hypothetical continuous-ground reference case.",
+      "Restored original numerical execution fingerprint and separated current artifact revision.",
+      "Fixed import order and99-column lines; future runs capture source hash before solving.",
+      "Renamed the generic deviation key to an explicitly hypothetical continuous-plane field; numerical value unchanged."
+    ]
+  },
+  "hypothetical_continuous_plane_difference_from_100_ohm_percent": -27.85076944533853
 }

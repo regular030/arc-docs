@@ -9,9 +9,23 @@
   "remote_raw_report": "C:/Users/kunshpreetbaweja/arc/arc-docs/hardware/motherboard/simulation/runs/arc-prelim-reference-20261207T0611473411353Z/reference-summary.json",
   "raw_report_observed_in_explorer": true,
   "raw_report_retrieved_locally": false,
+  "raw_report_read_in_native_console": true,
   "error": "Critical Ethernet net is missing, disjoint or unknown",
-  "all_net_inspection": "Executed before the guard; full per-net records remain in the remote raw report",
-  "all_net_state_counts": null,
+  "all_net_inspection": "Executed before the guard; selected totals were read from the raw JSON in the native console; full per-net records remain remote",
+  "all_net_state_counts": {"NOT_DISJOINT": 111, "DISJOINT": 98, "UNKNOWN": 0},
+  "native_entry_count": 209,
+  "native_unassigned_name_reconciliation": {
+    "native_name": "DUMMY",
+    "source_odb_name": "$NONE$",
+    "native_unique_pin_labels": 81,
+    "source_unique_component_pins": 80,
+    "observed_duplicate_pad_rename": "Source DC1 pin 0 has two physical pad records; native labels are DC1.0 and DC1.0_1",
+    "normalization": "Only DC1.0_1 becomes DC1.0; sorted unique ref.pin strings joined by LF, UTF-8",
+    "normalized_pin_membership_sha256": "34810c0ec90eb37cf3e02349e6ef9d004ba86cfc738708f8f6af126db44b18b6",
+    "native_raw_pin_membership_sha256": "582f74743246c1233eac7228092408cd44e0e041a19912c9ee832b511cc60484",
+    "source_and_native_normalized_membership_match": true,
+    "scope": "Unassigned pad-group reconciliation only; these pads do not form one physical conductor and must not be joined or excited as a net"
+  },
   "native_method": "ScrNetIsDisjoint",
   "native_return_definition": {"0": "NOT_DISJOINT", "1": "DISJOINT"},
   "observed_ethernet_states": [
@@ -29,11 +43,51 @@
   "touchstone_produced": false,
   "ibis_simulated": false,
   "board_pass": false,
+  "fragment_diagnostic": {
+    "project": "runs/arc-disjoint-diagnostic-20261207-0630-a1d3.siw",
+    "native_geometry_export": "runs/arc-disjoint-diagnostic-20261207-0630-a1d3.anf",
+    "method": "ScrNetSeparate on isolated copy only; list-bound ScrGetPinsOnNet reads",
+    "observed_groups": {
+      "ETH_RX_N": [["D4.3", "U9.22", "U10.8"], ["R33.2"]],
+      "KETH_RX_P": [["RJ1.3"], ["U10.11"], []],
+      "KETH_RX_N": [["RJ1.6"], ["U10.9"]],
+      "KETH_TX_N": [["RJ1.2"], ["U10.14"]]
+    },
+    "scope": "Groups observed so far; some separated fragments still report disjoint; this is not a complete fragment decomposition",
+    "original_project_unchanged": true,
+    "copper_bridging_performed": false
+  },
+  "validation_diagnostic": {
+    "project": "runs/arc-validation-diagnostic-20261207-0640-b2e4.siw",
+    "transcript": "runs/arc-validation-diagnostic-20261207-0640-b2e4.iew",
+    "transcript_characters": 22861,
+    "simulation_mode": "No Associated Simulation",
+    "strict_disjoint_checking": true,
+    "scope_warning": "Some nets might not be included; transcript contains no ETH lines, so this is not full Ethernet validation",
+    "observed_counts": {"disjoint_nets": 1, "floating_nodes": 9, "misalignments": 120, "self_intersecting_polygons": 0, "dc_short_errors": 0, "identical_overlapping_vias": 0, "traces_inside_traces": 0},
+    "optional_auto_fix_boxes_unchecked_before_accepting_results": true
+  },
+  "native_api_binding": {
+    "ScrGetPinsOnNet": "Plain Python list outputs verified populated in place; CLR StrongBox outputs rejected by native wrapper",
+    "ScrGetPinsOnPart": "Plain list call returned failure and empty outputs with both actual returned part/ref and ANY/ref; unresolved"
+  },
+  "fresh_import_comparison": {
+    "input": "input/odb++_pcb_2026-12-06.ansys-copper-mm-compat.tgz",
+    "input_sha256": "be96605a6cadb97734bcad5cbf90363eadaf98a95a79b21f5798053cb0d18fdd",
+    "purpose": "Isolated Ansys importer compatibility experiment; nonstandard derivative, never fabrication input",
+    "project": "runs/arc-compat-import-20261207-0659-c3f5.siw",
+    "saved_project_observed": true,
+    "gui_thickness_edits_performed": false,
+    "raw_import_stackup": "Outer copper 0.0350012 mm; inner copper 0.0151892 mm; dielectric sequence unchanged; GUI top elevation 1.53835 mm",
+    "dielectric_dk_df": "Still zero; no material assignment or electrical solve performed in this comparison",
+    "all_eight_ethernet_flags_identical_to_original_import": true,
+    "interpretation": "Avoiding GUI thickness correction did not resolve the four native Ethernet disjoint flags. This does not establish a physical source PCB open or identify the translator cause."
+  },
   "next_action": "Reconcile the native disjoint flags with source ODB geometry and native pad/via/trace representation before requesting the extraction",
   "limitations": [
     "Independent ODB geometry checks did not reproduce physical opens; these native flags are not a confirmed PCB defect diagnosis.",
     "No automatic geometry healing, net bridging or routing modification was performed.",
-    "The 72.15 ohm result in the separate report is a local idealized cross-section estimate, not a native SIwave result.",
-    "The remote interaction ended after Computer Use reported a physical Escape stop."
+    "The 72.15 ohm result is a hypothetical continuous-plane reference, not actual KETH impedance. Exported KETH routes cross ground-plane voids.",
+    "Work resumed at the user's request after the earlier Escape stop; the remote desktop reconnected and the fresh import comparison was completed."
   ]
 }

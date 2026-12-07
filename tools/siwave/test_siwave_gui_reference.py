@@ -10,16 +10,24 @@ import unittest
 import siwave_gui_reference as gui
 
 STAMP = "20261207T1200001234567Z"
+# Reviewed ODB $NONE$ component-pin labels, before native DC1 pin aliasing.
+DUMMY_LABELS = (
+    "CN3.2 CN3.3 DC1.0 SCREW1.1 SCREW2.1 SCREW3.1 "
+    "U1.2 U1.3 U1.4 U1.5 U1.7 U1.8 U1.9 U1.13 U1.14 U1.15 U1.18 U1.19 U1.20 "
+    "U1.21 U1.22 U1.23 U1.24 U1.26 U1.28 U1.29 U1.34 U1.37 U1.40 U1.46 U1.47 "
+    "U1.48 U1.49 U1.50 U1.53 U1.73 U1.77 U1.78 U1.81 U1.82 U1.85 U1.86 U1.91 "
+    "U1.93 U1.96 U1.110 U1.116 U1.125 U1.127 U1.132 U1.133 U1.134 U1.136 "
+    "U10.4 U10.5 U10.12 U10.13 U11.7 U12.7 U13.7 U14.4 U15.2 U16.5 U16.7 "
+    "U29.2 U29.5 U3.7 U32.6 U32.8 U32.9 U33.8 U33.12 U38.3 U4.13 U8.7 U8.9 "
+    "U8.10 U8.16 USBC1.A8 USBC1.B8 DC1.0_1"
+).split()
 
 
-def touchstone():
+def touchstone(port_count=8):
     return "# MHz S RI R 100\n" + "\n".join(
-        str(frequency) + " " + " ".join(["0"] * 128) for frequency in range(1, 201)
+        str(frequency) + " " + " ".join(["0"] * (2 * port_count * port_count))
+        for frequency in range(1, 201)
     )
-
-
-class Ref:
-    Value = None
 
 
 class Files:
@@ -42,6 +50,9 @@ class Files:
     def digest(self, path):
         return hashlib.sha256(self.files[path].encode()).hexdigest()
 
+    def digest_text(self, text):
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
     def summary(self):
         paths = [path for path in self.files if path.endswith("reference-summary.json")]
         return json.loads(self.files[paths[-1]])
@@ -60,14 +71,18 @@ class NativeDoc:
             for component, positive, negative in ends:
                 self.pins[(component, positive)] = prefix + "_P"
                 self.pins[(component, negative)] = prefix + "_N"
+        for label in DUMMY_LABELS:
+            ref, pin = label.rsplit(".", 1)
+            self.pins[(ref, pin)] = "DUMMY"
         self.net_states = {
-            net: False for net in gui.CRITICAL_NETS | set(gui.POWER_GROUND_NETS) | {"$NONE$"}
+            net: False for net in gui.CRITICAL_NETS | set(gui.POWER_GROUND_NETS) | {"DUMMY"}
         }
         self.power_ground_nets = []
         self.selected_nets = set()
         self.solver_options = {}
         self.mutations = []
         self.port_names = []
+        self.port_terminals = {}
         self.active_rlc = []
         self.active_excitations = {}
         self.native_results = {}
@@ -115,18 +130,21 @@ class NativeDoc:
         return value
 
     def ScrGetPinsOnNet(self, net, part, ref, pins, parts, refs):
-        matches = [(r, p) for (r, p), value in self.pins.items() if r == ref and value == net]
-        if self.duplicate_endpoint:
+        assert all(isinstance(value, list) for value in (pins, parts, refs))
+        matches = [
+            (r, p)
+            for (r, p), value in self.pins.items()
+            if (ref == "ANY" or r == ref)
+            and value == net
+            and (part == "ANY" or part == "actual-part-" + r)
+        ]
+        if self.duplicate_endpoint and net != "DUMMY":
             matches *= 2
-        pins.Value = [p for _, p in matches]
-        parts.Value = ["actual-part-" + r for r, _ in matches]
-        refs.Value = [r for r, _ in matches]
-        return True
-
-    def ScrGetPinsOnPart(self, part, ref, pins, nets):
-        matches = [(p, net) for (r, p), net in self.pins.items() if r == ref]
-        pins.Value = [p for p, _ in matches]
-        nets.Value = ["WRONG_NET" if self.bad_pin_net else net for _, net in matches]
+        if self.bad_pin_net and part != "ANY":
+            matches = []
+        pins[:] = [p for _, p in matches]
+        parts[:] = ["actual-part-" + r for r, _ in matches]
+        refs[:] = [r for r, _ in matches]
         return True
 
     def ScrGetActiveComponentList(self, category):
@@ -145,8 +163,11 @@ class NativeDoc:
         return self.power_ground_nets
 
     def ScrNetSetSelected(self, name, enabled):
-        assert name != "$NONE$" and enabled is True
-        self.selected_nets.add(name)
+        if enabled:
+            assert name != "DUMMY"
+            self.selected_nets.add(name)
+        else:
+            self.selected_nets.discard(name)
         return self.mutation("net_selection", None)
 
     def ScrNetIsSelected(self, name):
@@ -184,6 +205,8 @@ class NativeDoc:
         return self.set_option("ScrSIwaveSyzEnforcePassivity", enabled)
 
     def ScrSaveProjectAs(self, destination):
+        assert "/" not in destination and chr(92) in destination
+        destination = destination.replace(chr(92), "/")
         result = self.mutation("save_as")
         if result is True:
             self.name = destination.rsplit("/", 1)[1]
@@ -237,7 +260,15 @@ class NativeDoc:
         assert self.pins[(pref, ppin)].endswith("_P")
         assert self.pins[(nref, npin)].endswith("_N")
         self.port_names.append(name)
+        self.port_terminals[name] = (self.pins[(pref, ppin)], self.pins[(nref, npin)])
         return self.mutation("create_port")
+
+    def ScrGetCktElemTerminalNetNames(self, name, kind, positive, negative):
+        assert kind == "port"
+        p, n = self.port_terminals[name]
+        positive[:] = [p]
+        negative[:] = [n]
+        return self.native_results.get("terminal_readback", 0)
 
     def ScrClearAllSweeps(self, kind):
         assert kind == "syz"
@@ -269,9 +300,11 @@ class NativeDoc:
         return list(self.port_names)
 
     def ScrExportNamedSimToTouchstone(self, kind, simulation, prefix):
+        assert "/" not in prefix and chr(92) in prefix
+        prefix = prefix.replace(chr(92), "/")
         result = self.mutation("export", 0)
         if self.emit_export:
-            self.fs.write(prefix + ".s8p", self.export_text)
+            self.fs.write(prefix + ".s%dp" % len(self.port_names), self.export_text)
         return result
 
 
@@ -280,9 +313,9 @@ class ReferenceWorkflowTests(unittest.TestCase):
         self.fs = Files()
         self.doc = NativeDoc(self.fs)
 
-    def execute(self):
+    def execute(self, mode="all_ethernet"):
         with contextlib.redirect_stdout(io.StringIO()):
-            return gui.run(self.doc, self.fs, Ref, STAMP)
+            return gui.run(self.doc, self.fs, list, STAMP, mode)
 
     def rejected_before_mutation(self):
         with self.assertRaises(RuntimeError):
@@ -366,6 +399,39 @@ class ReferenceWorkflowTests(unittest.TestCase):
 
     def test_ambiguous_endpoint_blocks(self):
         self.doc.duplicate_endpoint = True
+        self.rejected_before_mutation()
+
+    def test_native_endpoint_arrays_are_plain_lists_populated_in_place(self):
+        arrays = []
+
+        def make_array():
+            value = []
+            arrays.append(value)
+            return value
+
+        result = gui.endpoint(self.doc, make_array, "ETH_TX_P", "U9", "21")
+        self.assertEqual(len(arrays), 6)
+        self.assertTrue(all(isinstance(value, list) and value for value in arrays))
+        self.assertEqual(arrays[:3], [["21"], ["actual-part-U9"], ["U9"]])
+        self.assertEqual(result["net"], "ETH_TX_P")
+        self.assertEqual(result["pin"], "21")
+
+    def test_output_array_rejects_old_reference_wrapper(self):
+        class ReferenceWrapper:
+            Value = ["21"]
+
+        with self.assertRaisesRegex(RuntimeError, "plain Python list"):
+            gui.output_values(ReferenceWrapper())
+
+    def test_misaligned_mutated_endpoint_arrays_block(self):
+        original = self.doc.ScrGetPinsOnNet
+
+        def inconsistent(net, part, ref, pins, parts, refs):
+            result = original(net, part, ref, pins, parts, refs)
+            parts[:] = []
+            return result
+
+        self.doc.ScrGetPinsOnNet = inconsistent
         self.rejected_before_mutation()
 
     def test_pin_net_mismatch_blocks(self):
@@ -469,7 +535,7 @@ class ReferenceWorkflowTests(unittest.TestCase):
         self.assertEqual(
             set(configuration["power_ground_nets_readback"]), set(gui.POWER_GROUND_NETS)
         )
-        self.assertEqual(self.doc.selected_nets, set(self.doc.net_states) - {"$NONE$"})
+        self.assertEqual(self.doc.selected_nets, set(self.doc.net_states) - {"DUMMY"})
         self.assertEqual(
             self.doc.solver_options,
             {
@@ -518,6 +584,83 @@ class ReferenceWorkflowTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.execute()
         self.assertNotIn("solve", self.doc.mutations)
+
+    def test_tx_only_solves_two_ports_and_keeps_three_cases_not_run(self):
+        for name in ("KETH_RX_P", "KETH_RX_N", "KETH_TX_N", "ETH_RX_N"):
+            self.doc.net_states[name] = True
+        self.doc.export_text = touchstone(2)
+        summary = self.execute("phy_tx_only")
+        self.assertEqual(summary["numerical_export"]["ports"], 2)
+        self.assertEqual(summary["extraction_mode"], "phy_tx_only")
+        self.assertEqual(
+            summary["case_mapping"][0]["status"], "PRELIM_REFERENCE_2PORT_NETWORK_ONLY"
+        )
+        self.assertEqual([x["status"] for x in summary["case_mapping"][1:]], ["NOT_RUN"] * 3)
+        self.assertEqual(
+            self.doc.selected_nets, {"ETH_TX_P", "ETH_TX_N"} | set(gui.POWER_GROUND_NETS)
+        )
+        self.assertTrue(summary["touchstone"].endswith(".s2p"))
+        self.assertFalse(summary["board_pass"])
+
+    def test_tx_only_cannot_bypass_selected_tx_disjoint_guard(self):
+        self.doc.net_states["ETH_TX_N"] = True
+        with self.assertRaises(RuntimeError):
+            self.execute("phy_tx_only")
+        self.assertEqual(self.doc.mutations, [])
+        self.assertEqual(self.fs.summary()["case_mapping"][0]["status"], "NOT_RUN")
+
+    def test_full_mode_still_rejects_other_disjoint_channel(self):
+        self.doc.net_states["KETH_RX_N"] = True
+        self.rejected_before_mutation()
+        self.assertEqual(len(self.fs.summary()["case_mapping"]), 4)
+
+    def test_reviewed_compatibility_source_allowed_with_its_own_hash(self):
+        self.doc.name = "arc-compat-import-20261207-0659-c3f5"
+        source = gui.SOURCE_DIR + "/" + self.doc.name + ".siw"
+        self.fs.files[source] = "synthetic compatibility source"
+        summary = self.execute()
+        self.assertEqual(summary["source"], source)
+        self.assertEqual(summary["source_sha256"], self.fs.digest(source))
+        self.assertIn("Fresh compatibility ODB import", summary["source_provenance"])
+
+    def test_dummy_reconciles_actual_reviewed_pin_identity_hash(self):
+        summary = self.execute()
+        self.assertEqual(
+            summary["unassigned_sentinel"]["normalized_sha256"], gui.DUMMY_NORMALIZED_SHA256
+        )
+        self.assertFalse(summary["unassigned_sentinel"]["electrical_tie"])
+        self.assertNotIn("DUMMY", self.doc.selected_nets)
+
+    def test_changed_dummy_membership_cannot_be_excluded_silently(self):
+        del self.doc.pins[("CN3", "2")]
+        self.doc.pins[("CN3", "99")] = "DUMMY"
+        self.rejected_before_mutation()
+
+    def test_port_terminal_readback_failure_blocks_solver(self):
+        self.doc.native_results["terminal_readback"] = 4
+        with self.assertRaises(RuntimeError):
+            self.execute()
+        self.assertNotIn("solve", self.doc.mutations)
+
+    def test_port_terminal_net_swap_blocks_solver(self):
+        original = self.doc.ScrGetCktElemTerminalNetNames
+
+        def swapped(name, kind, positive, negative):
+            result = original(name, kind, positive, negative)
+            positive[:], negative[:] = negative[:], positive[:]
+            return result
+
+        self.doc.ScrGetCktElemTerminalNetNames = swapped
+        with self.assertRaises(RuntimeError):
+            self.execute()
+        self.assertNotIn("solve", self.doc.mutations)
+
+    def test_dynamic_touchstone_parser_rejects_wrong_network_size(self):
+        self.assertEqual(gui.parse_touchstone(touchstone(2), 2)["ports"], 2)
+        with self.assertRaises(RuntimeError):
+            gui.parse_touchstone(touchstone(8), 2)
+        with self.assertRaises(RuntimeError):
+            gui.parse_touchstone(touchstone(2), 8)
 
 
 if __name__ == "__main__":

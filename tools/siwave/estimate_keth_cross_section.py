@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preliminary lossless odd-mode cross-section estimate, NOT an Ansys solve.
+"""Hypothetical ideal microstrip reference estimate, NOT an Ansys solve.
 
 Uses the actual ODB++ line symbols/coordinates, NumPy and an independently
 implemented finite-volume electrostatic calculation. No vendor model executes.
@@ -10,6 +10,9 @@ plane, air above the substrate, epsilon_r supplied explicitly. The domain is
 truncated and refinement/domain changes are reported. Soldermask, nearby copper,
 reference-plane voids, return transitions, pads, bends, vias, magnetics, devices,
 dispersion and losses are omitted. This cannot certify the routed board.
+The saved ODB++ has a plane void under the KETH runs: this model therefore does
+NOT estimate actual routed KETH impedance. It only shows a continuous-plane
+reference case using the exported trace width, gap and stackup dimensions.
 
 The quasi-TEM relation Z = 1/(c*sqrt(C_dielectric*C_air)) is described in
 NRAO Electronics Division Internal Report 168, section 2.2:
@@ -54,7 +57,7 @@ def read_odb_geometry(path: Path) -> dict:
 
         eda = read("steps/pcb/eda/data").splitlines()
         layers = next(line for line in eda if line.startswith("LYR ")).split()[1:]
-        features, symbols = {}, {}
+        features, symbols, surfaces = {}, {}, {}
         for layer in layers:
             lines = read(f"steps/pcb/layers/{layer}/features").splitlines()
             # A surface counts as one feature; OB/OS/OC/OE/SE are its body.
@@ -65,9 +68,45 @@ def read_odb_geometry(path: Path) -> dict:
                 for line in lines
                 if (match := re.match(r"^\$(\d+)\s+(\S+)", line))
             }
+            surfaces[layer] = []
+            feature_id, surface, contour = -1, None, None
+            for line in lines:
+                fields = line.split()
+                if not fields:
+                    continue
+                if fields[0] in ("P", "L", "A", "S", "T", "B"):
+                    feature_id += 1
+                if fields[0] == "S":
+                    surface = {"feature_id": feature_id, "polarity": fields[1],
+                               "contours": []}
+                    surfaces[layer].append(surface)
+                elif fields[0] == "OB":
+                    contour = {"type": fields[-1],
+                               "points": [(float(fields[1]), float(fields[2]))]}
+                    surface["contours"].append(contour)
+                elif fields[0] == "OS":
+                    contour["points"].append((float(fields[1]), float(fields[2])))
+                elif fields[0] == "OC":
+                    end = (float(fields[1]), float(fields[2]))
+                    centre = (float(fields[3]), float(fields[4]))
+                    start = contour["points"][-1]
+                    radius = math.dist(start, centre)
+                    theta = math.atan2(start[1] - centre[1], start[0] - centre[0])
+                    span = math.atan2(end[1] - centre[1], end[0] - centre[0]) - theta
+                    if fields[5] == "Y":
+                        while span >= 0:
+                            span -= 2 * math.pi
+                    else:
+                        while span <= 0:
+                            span += 2 * math.pi
+                    count = max(2, math.ceil(abs(span) / (math.pi / 64)))
+                    contour["points"].extend(
+                        (centre[0] + radius * math.cos(theta + span * n / count),
+                         centre[1] + radius * math.sin(theta + span * n / count))
+                        for n in range(1, count + 1))
         traces = {name: [] for name in NET_NAMES}
         via_counts = collections.Counter()
-        net, subnet = "", ""
+        net, subnet, owners = "", "", {}
         for line in eda:
             if line.startswith("NET "):
                 net = line[4:]
@@ -75,10 +114,13 @@ def read_odb_geometry(path: Path) -> dict:
                 subnet = line[4:]
                 if net in traces and subnet == "VIA":
                     via_counts[net] += 1
-            elif net in traces and subnet == "TRC" and line.startswith("FID C "):
+            elif line.startswith("FID C "):
                 _, _, layer_number, feature_number = line.split()
                 layer = layers[int(layer_number)]
                 feature_number = int(feature_number)
+                owners[(layer, feature_number)] = net
+                if net not in traces or subnet != "TRC":
+                    continue
                 fields = features[layer][feature_number].split()
                 if fields[0] != "L" or fields[6] != "P":
                     raise ValueError("This audit only supports positive straight trace features")
@@ -132,6 +174,41 @@ def read_odb_geometry(path: Path) -> dict:
             hits.sort(key=lambda row: row["overlap_mm"], reverse=True)
             pair_evidence[prefix] = hits
 
+        def inside(point, polygon):
+            x, y = point
+            result = False
+            for a, b in zip(polygon, polygon[1:] + polygon[:1]):
+                if ((a[1] > y) != (b[1] > y) and
+                        x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]):
+                    result = not result
+            return result
+
+        plane_checks = []
+        for layer in ("inner_layer1", "inner_layer3"):
+            for point in ((20, -185.32233446), (25, -185.32233446),
+                          (30, -185.32233446), (35, -185.32233446),
+                          (30, -186.6392), (34, -188)):
+                positive, holes = [], []
+                for surface in surfaces[layer]:
+                    if (surface["polarity"] != "P" or
+                            owners.get((layer, surface["feature_id"])) != "GND"):
+                        continue
+                    in_island = any(c["type"] == "I" and inside(point, c["points"])
+                                    for c in surface["contours"])
+                    containing_holes = [
+                        (i, c) for i, c in enumerate(surface["contours"])
+                        if c["type"] == "H" and inside(point, c["points"])]
+                    if in_island and not containing_holes:
+                        positive.append(surface["feature_id"])
+                    for i, c in containing_holes:
+                        xx, yy = zip(*c["points"])
+                        holes.append({"surface_feature_id": surface["feature_id"],
+                                      "contour_index": i, "contour_type": "H",
+                                      "bounds_mm": [min(xx), min(yy), max(xx), max(yy)]})
+                plane_checks.append({"layer": layer, "sample_point_mm": list(point),
+                                     "positive_gnd_surface_feature_ids": positive,
+                                     "containing_gnd_hole_contours": holes})
+
         def attribute(layer: str, name: str) -> float:
             text = read(f"steps/pcb/layers/{layer}/attrlist")
             return float(re.search(re.escape(name) + r"\s*=\s*([\d.]+)", text).group(1))
@@ -150,12 +227,32 @@ def read_odb_geometry(path: Path) -> dict:
                                    for (layer, width), stats in widths.items()],
                 "segments": segments,
             }
+        void_confirmed = bool(plane_checks) and all(
+            row["containing_gnd_hole_contours"] and not row["positive_gnd_surface_feature_ids"]
+            for row in plane_checks)
         source_name = (path.relative_to(ROOT).as_posix()
                        if path.is_relative_to(ROOT) else path.name)
         return {
             "source": source_name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "coordinate_units": "mm", "nets": nets,
             "parallel_segment_evidence": pair_evidence,
+            "reference_plane_geometry_audit": {
+                "status": ("SOURCE_KETH_PLANE_VOID_CONFIRMED_AT_SAMPLES" if void_confirmed
+                           else "PLANE_CONTINUITY_NOT_ESTABLISHED"),
+                "scope": "Fixed saved-board KETH corridor samples, "
+                         "not an arbitrary-board plane-continuity proof",
+                "method": "Point membership in positive GND surface islands/holes; "
+                          "curved contours polygonized at128segments per revolution; "
+                          "samples away from boundary",
+                "samples": plane_checks,
+                "finding": ("The exported GND planes have explicit hole contours under "
+                            "the sampled KETH corridor; a continuous L2 ground microstrip "
+                            "model does not represent these routed sections."
+                            if void_confirmed else
+                            "The sampled geometry does not establish continuous ground beneath "
+                            "the entire routed pair; no actual-route impedance claim "
+                            "is permitted."),
+            },
             "substrate_height_mm": attribute("dielectric_1", ".layer_dielectric"),
             "copper_thickness_mm": attribute("top_layer", ".copper_weight") / 1000,
             "notes": [
@@ -349,6 +446,7 @@ def self_test():
 
 
 def main():
+    execution_script_sha256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--odb", type=Path, default=ROOT /
                         "hardware/motherboard/simulation/input/odb++_pcb_2026-12-06.tgz")
@@ -394,8 +492,12 @@ def main():
     domain_change = abs(domain["z_diff_ohm"] / refinement[-1]["z_diff_ohm"] - 1)
     report = {
         "status": "PRELIM_ESTIMATE_NOT_SIWAVE", "native_siwave_solver_ran": False,
-        "source_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "scope": "Local uniform top-layer KETH cross-section only; not a routed-board signoff",
+        "source_script_sha256": execution_script_sha256,
+        "scope": "HYPOTHETICAL continuous-ground reference case using KETH dimensions; "
+                 "exported KETH plane voids prevent an actual-route impedance estimate",
+        "model_applicability_to_actual_keth": "NOT_ESTABLISHED_NO_CONTINUOUS_REFERENCE_PLANE",
+        "actual_keth_z_diff_ohm": None,
+        "actual_board_difference_from_100_ohm_percent": None,
         "method": "2D nonuniform conservative finite volume; odd-mode symmetry; "
                   "matrix-free preconditioned CG; air-reference quasi-TEM capacitance relation",
         "formula": "Zdiff=1/(c0*sqrt(Cdiff_dielectric*Cdiff_air)); Ldiff=1/(c0^2*Cdiff_air)",
@@ -412,12 +514,16 @@ def main():
         "last_mesh_relative_impedance_change": mesh_change,
         "expanded_domain_relative_impedance_change": domain_change,
         "estimated_z_diff_ohm": domain["z_diff_ohm"],
-        "difference_from_100_ohm_percent": (domain["z_diff_ohm"] / 100 - 1) * 100,
+        "estimated_z_diff_value_scope": "HYPOTHETICAL_CONTINUOUS_GROUND_REFERENCE_CASE_ONLY",
+        "hypothetical_continuous_plane_z_diff_ohm": domain["z_diff_ohm"],
+        "hypothetical_continuous_plane_difference_from_100_ohm_percent":
+            (domain["z_diff_ohm"] / 100 - 1) * 100,
         "fabrication_acceptance": "NOT_ASSESSED",
         "limitations": [
             "No soldermask thickness or Dk, copper trapezoid, roughness or etch tolerance.",
-            "The actual reference plane beneath the routed run "
-            "has not been proven continuous by this model.",
+            "The ODB GND surface has explicit voids under sampled KETH runs. "
+            "The continuous-ground calculation is hypothetical and cannot assess "
+            "actual KETH impedance or its deviation from100ohms.",
             "Nearby same-layer copper is omitted; this is not a coplanar model.",
             "All dielectric/conductor losses and frequency dispersion are omitted.",
             "The actual meanders/fanouts change spacing; "
@@ -434,6 +540,8 @@ def main():
         args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": report["status"], "inputs": inputs,
                       "estimated_z_diff_ohm": report["estimated_z_diff_ohm"],
+                      "value_scope": report["estimated_z_diff_value_scope"],
+                      "actual_keth_z_diff_ohm": None,
                       "mesh_change": mesh_change, "domain_change": domain_change,
                       "output": str(args.output) if args.output else None}), flush=True)
 
