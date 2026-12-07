@@ -215,23 +215,30 @@ def find_installation(explicit=None, version=None):
     keys = [f"ANSYSEM_ROOT{suffix}" for suffix in suffixes] + ["SIWAVE_INSTALL_DIR"]
     for key in keys:
         if os.environ.get(key):
-            candidates.append(Path(os.environ[key]))
+            directory = Path(os.environ[key])
+            candidates.extend((directory, directory / "Win64"))
     for name in ("siwave_ng.exe", "siwave.exe"):
         if path := shutil.which(name):
             candidates.append(Path(path).parent)
-    for base in (Path("C:/Program Files/AnsysEM"), Path("C:/Program Files/ANSYS Inc")):
+    program_files = Path(os.environ.get("ProgramFiles", "C:/Program Files"))
+    for base in (program_files / "AnsysEM", program_files / "ANSYS Inc"):
         if base.is_dir():
             for suffix in suffixes:
                 candidates.extend(base.glob(f"v{suffix}/Win64"))
                 candidates.extend(base.glob(f"v{suffix}/AnsysEM"))
+                candidates.extend(base.glob(f"v{suffix}/AnsysEM/Win64"))
                 candidates.extend(base.glob(f"AnsysEM/v{suffix}/Win64"))
+    partial = None
     for candidate in dict.fromkeys(candidates):
-        detected = next((p[1:] for p in candidate.parts if re.fullmatch(r"v\d{3}", p)), None)
+        detected = next((p[1:] for p in candidate.parts if re.fullmatch(r"[vV]\d{3}", p)), None)
         if detected and detected not in suffixes:
             continue
         if (candidate / "siwave_ng.exe").is_file():
-            return candidate.resolve()
-    return None
+            if (candidate / "siwave.exe").is_file():
+                return candidate.resolve()
+            if partial is None:
+                partial = candidate.resolve()
+    return partial
 
 
 def doctor(explicit=None, version=None):
@@ -356,6 +363,41 @@ def input_digest(path):
     return digest.hexdigest()
 
 
+def stage_odb_zip(source, target):
+    """Match the staged ZIP wrapper to the stem expected by the PyEDB translator."""
+    with zipfile.ZipFile(source) as archive:
+        entries = [
+            (item, PurePosixPath(item.filename.replace("\\", "/")))
+            for item in archive.infolist()
+        ]
+        roots = [
+            path.parent.parent
+            for item, path in entries
+            if not item.is_dir() and path.parts[-2:] == ("matrix", "matrix")
+        ]
+        if len(roots) != 1:
+            raise WorkflowError("ODB++ ZIP must contain one job with a matrix/matrix file.")
+        root = roots[0]
+        members = []
+        for item, path in entries:
+            if item.is_dir() and (path == root or path in root.parents):
+                continue
+            if not path.is_relative_to(root) or path == root:
+                raise WorkflowError("ODB++ ZIP contains entries outside its job directory.")
+            members.append((item, path.relative_to(root)))
+        if not any(path.parts[0] == "steps" and not item.is_dir() for item, path in members):
+            raise WorkflowError("ODB++ ZIP has no step files in its job directory.")
+
+        with zipfile.ZipFile(target, "x", compression=zipfile.ZIP_DEFLATED) as staged:
+            for item, path in members:
+                name = f"{target.stem}/{path.as_posix()}"
+                if item.is_dir():
+                    staged.writestr(name + "/", b"")
+                else:
+                    with archive.open(item) as stream, staged.open(name, "w") as destination:
+                        shutil.copyfileobj(stream, destination)
+
+
 def copy_input(source, output):
     output = Path(output).resolve()
     source = check_layout(source)
@@ -364,10 +406,17 @@ def copy_input(source, output):
     if output.exists():
         raise WorkflowError(f"Output already exists; choose a fresh directory: {output}")
     output.mkdir(parents=True)
-    target = output / ("layout.aedb" if source.is_dir() else "layout" + "".join(source.suffixes))
     if source.is_dir():
+        target = output / "layout.aedb"
         shutil.copytree(source, target)
+    elif source.suffix.lower() in {".xml", ".cvg"}:
+        target = output / "layout.xml"
+        shutil.copy2(source, target)
+    elif zipfile.is_zipfile(source):
+        target = output / "layout.zip"
+        stage_odb_zip(source, target)
     else:
+        target = output / "layout.tgz"
         shutil.copy2(source, target)
     return target
 

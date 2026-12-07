@@ -5,6 +5,16 @@ or R2**. The local Electronics Student installation does not include the SIwave
 solver. The scripts and offline tests are implemented; **no electromagnetic
 simulation has been run or passed yet**.
 
+## University desktop status, 6 December 2026
+
+| Item | Status |
+| --- | --- |
+| Windows checkout and Python environment | Windows process startup was blocked by the managed session. Git, Python, the checkout, installed SIwave version and license were unverified. |
+| Layout input and imported inventory | The branch contains only the input folder placeholder. Downloads and local input could not be checked. No ODB++ or EDB import was attempted. |
+| Saved case pin checks | All 16 Ethernet terminal pin-to-net assignments and all four optional DCIR terminal assignments match the saved pin inventory. |
+| Ethernet and DCIR | No cases were prepared or solved. There are no numerical exports or electrical pass/fail conclusions. |
+| Automation tests | Regression tests cover staging and installation discovery. The Python suite could not run in this session. The [earlier offline validation record](validation-status.json) describes the previous script revision. |
+
 ## Saved design and net labels
 
 The publishing snapshot contains **208 named nets, 257 components and 1,015 pad
@@ -43,8 +53,10 @@ stackup. A six-layer, 1.6 mm overall specification alone is insufficient.
 1. Clone or pull the personal fork's `codex/feat/easyeda-motherboard` branch.
 2. Supply the **complete `.aedb` directory**, including `edb.def` and its associated
    files, or an **ODB++ ZIP/TGZ export** of the routed motherboard. Put it under
-   `hardware/motherboard/simulation/input/`. Do not supply only Gerbers, a PDF,
-   a schematic netlist, or the standalone `edb.def` file.
+   `hardware/motherboard/simulation/input/`. For a checkout in your Windows
+   profile, the destination is
+   `%USERPROFILE%\arc-docs\hardware\motherboard\simulation\input\`.
+   The export needs routed geometry and the complete job structure.
 3. Supply the selected fabrication stackup: each physical layer's thickness,
    dielectric permittivity/loss, conductor conductivity and copper-void fill
    material. Include the document/code/revision used for the confirmation.
@@ -80,9 +92,12 @@ It does not rely on version-dependent automatic backend selection.
 
 If discovery cannot find the full installation, pass `--ansys-root` to each
 Ansys command. For example, use the directory containing **both** `siwave_ng.exe`
-and `siwave.exe`, such as `C:\Program Files\AnsysEM\v261\Win64` for an R1 install.
-The doctor command checks installed files and dependencies; the license is checked
-out only by actual Ansys operations. A successful doctor check is not a license test.
+and `siwave.exe`, such as `C:\Program Files\ANSYS Inc\v261\AnsysEM\Win64` or
+`C:\Program Files\AnsysEM\v261\Win64` for R1. Check the actual executable build
+using `(Get-Item -LiteralPath (Join-Path $ansysRoot 'siwave.exe')).VersionInfo`,
+where `$ansysRoot` is the directory reported by `doctor`. The doctor command
+checks installed files and dependencies. An actual Ansys operation checks out a
+license. [Ansys installation path example](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIXplorer/Content/LoadingFileIntoSIXplorer.htm)
 
 ## Inspect the imported board first
 
@@ -94,11 +109,17 @@ python tools/siwave/run_siwave.py inspect --ansys-version 2026.1 --layout "hardw
 
 For ODB++, replace `ARC.aedb` with the complete `.zip` or `.tgz` export. IPC-2581
 `.xml`/`.cvg` imports are also accepted. Imports always happen on a new copy.
+For ZIP, keep one ODB++ job with its `matrix` and `steps` directories together.
+The runner stages that job under the folder name expected by PyEDB.
 
-Review `imported-layout.json`: it lists the actual Ansys net names, every component
-pin's net, and the physical layers ordered by elevation. Compare it with the
-saved [native inventory](native-layout-inventory.json). Conversion renames or pin
-mismatches are errors to resolve, not names the script silently substitutes.
+Review `imported-layout.json` against the saved [native inventory](native-layout-inventory.json).
+Compare the exact net-name sets and component/pin/net triples. Resolve or record any
+translator-generated mechanical nets, unconnected pads or missing references. The
+saved inventory has two records with reference `3V3`, so reconcile them by pad and
+placement in the CAD tools. Compare the physical copper and dielectric order and
+thickness. Use the positive-thickness saved physical stackup for this comparison.
+The EasyEDA layer list also includes disabled and drawing layers. Resolve case
+endpoint mismatches in the export or conversion and preserve the source PCB and net names.
 
 ## Complete the configuration
 
@@ -119,8 +140,13 @@ Edit `motherboard.local.json`:
 - Enter positive `sweep_hz.start`, `stop` and `step` for each enabled SYZ case.
   These are analysis settings to choose for the question being tested; no sweep
   has been silently selected as a compliance criterion.
-- For the optional DCIR case, enable it, enter the load's `current_a`, and review
-  passive connections before setting `passive_models_reviewed` to `true`.
+- For the optional DCIR case, enable it after obtaining measured current at DC1
+  or an approved 12 V input-load budget for the actual carrier and peripherals.
+  Record the source, operating state and whether the value is steady or peak in
+  the run record. Use separate runs for distinct load cases. Review passive
+  connections before setting `passive_models_reviewed` to `true`. The
+  [system power budget](../../../systems/budgets/power.csv) leaves the v1.0
+  developer kit's barrel-jack current open pending measurement.
 
 ```powershell
 python tools/siwave/run_siwave.py validate --config hardware/motherboard/simulation/motherboard.local.json
@@ -129,6 +155,12 @@ python tools/siwave/run_siwave.py validate --config hardware/motherboard/simulat
 The unedited example intentionally fails validation. Do not set confirmation
 flags just to get past the input checks. Stackup changes are applied to simulation
 copies only, using distinct per-layer materials, then read back and checked.
+
+The saved nominal thickness sequence matches the published JLC06161H-3313
+option to the precision recorded in EasyEDA. Use this as a candidate when
+checking the fabrication order. The selected stackup code and revision, material
+Dk/Df with their frequency basis, copper conductivity and copper-void fill still
+need supporting fabrication data. [JLCPCB stackup table](https://jlcpcb.com/impedance)
 
 ## Included cases
 
@@ -159,6 +191,18 @@ it does not simulate regulator switching/stability, source handover, the battery
 connector, external cable or the carrier. It cannot resolve the existing input
 connector/fuse rating issue or qualify a full Jetson power budget.
 
+## Exploratory Ethernet sweeps
+
+Use a common linear `sweep_hz` of 1 MHz to 200 MHz in 1 MHz steps for the four
+routing cases once the materials are verified. The starting range includes the
+edge bandwidth suggested by the LAN8742A's specified 3–5 ns 100BASE-TX rise and
+fall times. Compare S11/S22 and S21/S12 over the same frequency grid. Refine around
+features with smaller frequency steps and check whether their positions and depths
+are stable. If the stackup and any applied models have data through 500 MHz, use
+a separate 1–500 MHz sweep to investigate higher-frequency features. Record the
+grid, reference impedance and model assumptions with any reported extremes. These
+sweeps are exploratory and carry no Ethernet acceptance limits. [LAN8742A data sheet, table 5-8](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/DS_LAN8742_00001989A.pdf#page=107)
+
 ## Prepare, inspect, then solve
 
 Prepare one case without running a solve:
@@ -184,7 +228,10 @@ than accepting stale results. `--cpus` defaults to 2 and `--timeout-seconds` to
 
 The runner checks process return status and exports fresh numerical results:
 
-- SYZ: `channel.s2p` for each supplied two-port case.
+- SYZ: `channel.s2p` for each supplied two-port case. For the report, check the
+  Touchstone option line, frequency units and reference impedance, numerical row
+  count, and coverage of the intended sweep grid. Record the observed frequency
+  range and any anomalies alongside the case status.
 - DCIR: `dcir.htm`, voltage/current source data and via data.
 - Both: logs, exact source hash, configured stackup, job settings and run status.
 

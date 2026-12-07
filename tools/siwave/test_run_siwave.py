@@ -149,6 +149,30 @@ class ConfigTests(unittest.TestCase):
             workflow.validate_config(config(), ["not-a-case"])
 
 
+class InstallationTests(unittest.TestCase):
+    def test_nested_full_installation_takes_priority_over_partial_candidate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            partial = root / "partial"
+            partial.mkdir()
+            (partial / "siwave_ng.exe").touch()
+            full = root / "ANSYS Inc" / "v261" / "AnsysEM" / "Win64"
+            full.mkdir(parents=True)
+            for executable in ("siwave_ng.exe", "siwave.exe"):
+                (full / executable).touch()
+
+            with (
+                mock.patch.dict(workflow.os.environ, {"ProgramFiles": directory}, clear=True),
+                mock.patch.object(workflow.shutil, "which", return_value=None),
+            ):
+                self.assertEqual(workflow.find_installation(partial, "2026.1"), full.resolve())
+                self.assertIsNone(workflow.find_installation(version="2026.2"))
+                self.assertEqual(workflow.find_installation(partial, "2026.2"), partial.resolve())
+
+                (partial / "siwave.exe").touch()
+                self.assertEqual(workflow.find_installation(partial, "2026.1"), partial.resolve())
+
+
 class LayoutInputTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -173,6 +197,47 @@ class LayoutInputTests(unittest.TestCase):
     def test_preflight_accepts_odb_structure_without_claiming_it_is_simulated(self):
         source = self.odb_zip()
         self.assertEqual(workflow.check_layout(source), source.resolve())
+
+    def test_zip_is_staged_with_the_wrapper_expected_by_pyedb(self):
+        for wrapper in ("", "job/"):
+            with self.subTest(wrapper=wrapper):
+                source = self.root / "board.ZIP"
+                with zipfile.ZipFile(source, "w") as archive:
+                    if wrapper:
+                        archive.writestr(wrapper, b"")
+                    archive.writestr(wrapper + "matrix/matrix", b"matrix")
+                    archive.writestr(wrapper + "steps/pcb/profile", b"profile")
+                before = source.read_bytes()
+                output = self.root / ("wrapped" if wrapper else "flat")
+                target = workflow.copy_input(source, output)
+                self.assertEqual(target.name, "layout.zip")
+                with zipfile.ZipFile(target) as archive:
+                    self.assertEqual(archive.read("layout/matrix/matrix"), b"matrix")
+                    self.assertEqual(archive.read("layout/steps/pcb/profile"), b"profile")
+                    roots = {name.split("/")[0] for name in archive.namelist()}
+                    self.assertEqual(roots, {"layout"})
+                self.assertEqual(source.read_bytes(), before)
+
+    def test_translator_filenames_match_pinned_pyedb_extensions(self):
+        for extension in (".TGZ", ".tar.gz"):
+            with self.subTest(extension=extension):
+                source = self.root / f"board{extension}"
+                payload = self.root / "payload"
+                payload.write_bytes(b"fixture")
+                with tarfile.open(source, "w:gz") as archive:
+                    archive.add(payload, arcname="job/matrix/matrix")
+                    archive.add(payload, arcname="job/steps/pcb/profile")
+                target = workflow.copy_input(source, self.root / f"run{extension}")
+                self.assertEqual(target.name, "layout.tgz")
+                self.assertEqual(target.read_bytes(), source.read_bytes())
+
+        for extension in (".XML", ".CVG"):
+            with self.subTest(extension=extension):
+                source = self.root / f"board{extension}"
+                source.write_bytes(b"<IPC-2581/>")
+                target = workflow.copy_input(source, self.root / f"run{extension}")
+                self.assertEqual(target.name, "layout.xml")
+                self.assertEqual(target.read_bytes(), source.read_bytes())
 
     def test_gerber_zip_is_not_a_simulation_layout(self):
         source = self.root / "gerbers.zip"
