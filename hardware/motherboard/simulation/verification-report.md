@@ -1,13 +1,12 @@
 # ARC motherboard SIwave verification
 
-Status recorded on **7 December 2026**. The initial full-mode native script
-stopped at its Ethernet connectivity guard. A later isolated PHY-TX setup passed
-its guards. Earlier calls returned 64 for path length and 61 for imported
-Dk=0 mask placeholders. The current material-corrected `txa` retry reached
-geometry preprocessing at 54%. No completed SIwave
-electrical solve, Touchstone export or whole-board electrical pass has been
-verified. A separate hypothetical continuous-plane cross-section reference is
-reported below; it does not estimate actual KETH impedance.
+Status recorded on **7 December 2026**. **One preliminary PHY-TX copper-reference
+solve completed** in native SIwave 2026 R1. Simulation `txa` and its Touchstone
+export both returned 0; two ports and 200 finite frequency records were verified.
+This was a native-console continuation on an isolated prepared copy, not a fresh
+end-to-end run of the latest automatic script. Other Ethernet channels and all
+IBIS, DCIR, AC rail, eye/timing and field analyses remain unrun. No board-level
+pass or actual KETH impedance is claimed.
 
 ## Routed import and stackup correction
 
@@ -15,8 +14,8 @@ The committed
 [ODB++ archive](input/odb++_pcb_2026-12-06.tgz), SHA-256
 `bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd`,
 was imported through the native SIwave translator on the university desktop.
-The observed application is SIwave 2026 R1. An actual solver licence checkout
-has not yet been demonstrated by a completed solve.
+The observed application is university SIwave 2026 R1. The isolated native
+PHY-TX reference solve and export completed as detailed below.
 
 The translator interpreted the export's copper numbers in micrometres as
 millimetres. The initial physical total was 132.1667918 mm. Correcting the outer
@@ -84,7 +83,7 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 | Analysis | Current status and remaining inputs |
 | --- | --- |
 | All-net native connectivity | Raw summary read in SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`; native `DUMMY` is the unassigned pad group. These are imported-model flags, not confirmed physical opens or full DRC. |
-| Ethernet routing | Full eight-port extraction remains guarded and unrun. PHY-TX setup passed. After return codes 64 and 61, the short-path, placeholder-corrected `txa` retry reached geometry preprocessing at 54%. No completed solve or Touchstone is verified. |
+| Ethernet routing | One isolated PHY-TX reference solve/export completed: native returns 0, exact two-port order and finite 200-point Touchstone validated. Other three channels remain `NOT_RUN`; full eight-port extraction remains guarded and unrun. |
 | STM32 signal integrity | Official model and all pin mappings prepared; waveform cases remain `NOT_RUN` pending the I/O configuration and endpoint models. |
 | Whole-board DCIR, including Jetson | `NOT_RUN`; actual source/load currents and reviewed passive paths are required. No invented Jetson load is used. |
 | AC rail impedance | `NOT_RUN`; source impedance, fitted decoupling models, excitations and a reviewed sweep are required. |
@@ -96,8 +95,9 @@ internal function, ADC operation, consumption or stop/watchdog correctness.
 Script revision `7347776` ran inside SIwave 2026 R1 through **Tools → Scripting →
 Run Script**. Its guard reported: `Critical Ethernet net is missing, disjoint or
 unknown`. The failure occurred before Save As, material assignment, port creation
-or solver launch. A solver licence checkout and native SYZ results remain
-unverified. The original corrected inspection project was preserved.
+or solver launch. That initial run produced no SYZ result. The later isolated
+PHY-TX continuation completed as recorded below; the original corrected
+inspection project was preserved.
 
 A 28 KB `reference-summary.json` was observed in the remote GUI at:
 
@@ -195,8 +195,8 @@ and 111 not disjoint, including one `DUMMY` unassigned group. Avoiding GUI thick
 comparison does not identify the translator cause or prove physical PCB opens.
 No electrical solve was run during this import comparison. The current script
 defaults to strict PHY-TX-only mode. The later manual derivative described below
-has a `txa` retry in geometry preprocessing after return codes 64 and 61 were
-addressed. No completed solve or export is verified.
+has one completed `txa` preliminary PHY-TX reference solve/export after return
+codes 64 and 61 were addressed. The full eight-port extraction remains unrun.
 
 The native validation diagnostic uses another isolated copy at
 `runs/arc-validation-diagnostic-20261207-0640-b2e4.siw`, with a `.iew` transcript.
@@ -222,9 +222,10 @@ selected-net guard or claims to repair connectivity. Both use the preliminary
 reference materials and 1–200 MHz sweep, with no active device/IBIS behavior.
 Success requires the mode-appropriate fresh 200-point `.s2p` or `.s8p` export,
 finite numerical values, expected port inventory and frequency grid. The current
-material-corrected `txa` retry has no observed return or completed export yet.
+material-corrected `txa` continuation completed with validated two-port output;
+the latest automatic script has not been verified in a fresh end-to-end run.
 
-## Current PHY-TX setup and material-corrected retry
+## Completed preliminary PHY-TX reference and attempt history
 
 Revision `4f3915d` ran automatically in
 `runs/arc-prelim-reference-20261207T0725223289746Z/`. It passed all source,
@@ -267,11 +268,29 @@ assigned existing `ARC_PRELIM_REF_AIR_DF0` (Dk=1, Df=0). Their material names an
 unchanged zero thickness were verified. This is a placeholder-only material
 correction, not a physical solder-mask model.
 
-The next call uses simulation `txa` on the same `runs/t0740a/p.siw` with new report
-`runs/t0740a/air-summary.json`. The native geometry-preprocessing monitor
-progressed 41%→54%, processing traces. **No return code, completed solve, licence
-checkout or Touchstone export has yet been verified for this call.** The other
-three Ethernet cases remain `NOT_RUN`; no electrical pass is claimed.
+The next call used simulation `txa` on the same `runs/t0740a/p.siw`, with report
+`runs/t0740a/air-summary.json`. `ScrRunSyzParameterSimulation` returned **0**.
+`GetNetworkDataSolutionDefinition` returned the exact ordered names:
+
+1. `ARC_P01_ethernet_phy_tx_1`
+2. `ARC_P02_ethernet_phy_tx_2`
+
+`ScrExportNamedSimToTouchstone` returned **0** and the exported
+`runs/t0740a/txa.s2p` was confirmed present. The current parser validated two
+ports, 200 finite MA-format records, 1 MHz to 200 MHz inclusive in 1 MHz steps,
+and 100 Ω reference impedance. The original source `.siw` hash was rechecked
+unchanged after solving. The saved remote `air-summary.json` records
+`SOLVED_PRELIMINARY_REFERENCE_NETWORK`; only its ETH_TX_P/N signal rows were
+updated to preliminary copper-network status. The other three Ethernet cases
+remain `NOT_RUN`.
+
+This was a **native-console continuation on the isolated copy of the `4f3915d`
+preparation**. It does not establish a fresh end-to-end pass for the latest
+`575f998` script. The raw report and Touchstone remain remote pending retrieval;
+local plots and detailed numerical findings have not yet been verified. The
+reference-Dk, Df=0 model omits physical solder mask, PHY, transformer, ESD, cable
+and IBIS behavior. It provides one preliminary routing result, not a board pass,
+Ethernet compliance decision or actual KETH impedance.
 
 The current automatic script includes separate `StringBuilder` terminal outputs
 and the zero-thickness AIR placeholder assignment; it is committed in
@@ -282,8 +301,9 @@ reports remain preserved.
 The updated automatic script uses a unique `r<12hex>` run directory, `p.siw`
 project and `tx`/`eth` simulation names. It checks the native result prefix plus
 a conservative 128-character generated-suffix budget against 259 usable legacy-
-path characters before mutation, and rejects existing output folders. This is a
-launch-path guard, not evidence that the retry solved. Historical long-path
+path characters before mutation, and rejects existing output folders. This
+launch-path guard is separately tested; the completed result above came from the
+observed native-console continuation. Historical long-path
 projects and reports remain intact.
 
 ## Hypothetical continuous-plane cross-section reference
@@ -335,8 +355,8 @@ repository's Ruff checks. The firmware board description remains a peripheral
 configuration skeleton, so it cannot yet supply the pin directions, slew rates
 and external loads needed for representative STM32 waveform cases.
 
-Retrieve a local copy of the raw native summary and reconcile the four flagged
-nets against SIwave's imported pads, copper, vias and geometry. Include the actual
+Retrieve local copies of `txa.s2p` and the solved remote summary for plotting
+and detailed numerical review. Reconcile the four flagged nets against SIwave's imported pads, copper, vias and geometry. Include the actual
 GND-plane voids in any subsequent impedance model. Keep the source and
 corrected inspection project unchanged. Full eight-port extraction must wait for
 connectivity reconciliation. The separate PHY-TX-only case may be exercised with

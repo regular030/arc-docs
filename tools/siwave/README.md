@@ -91,10 +91,19 @@ placeholders still had imported Dk=0. Both placeholders were assigned existing
 AIR Dk=1/Df=0 and verified at unchanged zero thickness. Native warnings say those
 layers are ignored; physical solder mask is still omitted.
 
-The current `txa` call on the same short-path project uses
-`runs/t0740a/air-summary.json`. Geometry preprocessing advanced 41%→54%,
-processing traces; no returned code, completed solve, licence checkout or
-Touchstone export is verified. The other three Ethernet cases remain `NOT_RUN`.
+The `txa` continuation on that isolated short-path project completed with native
+return 0 and export return 0. Its ordered ports matched the two intended PHY-TX
+ports. `runs/t0740a/txa.s2p` was validated as two ports, 200 finite MA records,
+1–200 MHz at 1 MHz spacing and 100 Ω normalization. The original source project
+hash remained unchanged. Remote `air-summary.json` records
+`SOLVED_PRELIMINARY_REFERENCE_NETWORK`; the other three Ethernet cases remain
+`NOT_RUN`.
+
+This was a native-console continuation of an isolated `4f3915d` preparation,
+not a fresh end-to-end run of the latest script. The raw report and data remain
+remote pending retrieval. It is a copper-only reference Dk/Df=0 result, with
+physical mask, active devices, transformer, ESD, cable and IBIS behavior omitted;
+it is not board acceptance or an actual KETH impedance result.
 The script's placeholder-only AIR correction is committed in
 [575f998](https://github.com/regular030/arc-docs/commit/575f998de6a160580f63d8197fa1e36836096cf6).
 

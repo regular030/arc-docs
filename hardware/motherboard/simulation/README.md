@@ -1,29 +1,27 @@
 # Motherboard SIwave workflow
 
-Use the **university Windows desktop with full SIwave 2026 R1** for the current
-GUI workflow. The local Electronics Student installation does not include the
-SIwave solver. The routed ODB++ board has been imported and its copper thicknesses
-corrected in a saved SIwave inspection copy. The initial full-mode run stopped
-at its connectivity guard. A later isolated PHY-TX setup passed its guards, and
-its first calls returned codes 64 (path length) and 61 (invalid zero-thickness
-mask-placeholder material). The current `txa` retry reached geometry preprocessing
-at 54%, with no completed result yet. **No completed SIwave electrical
-solve, Touchstone export or board-level electrical pass has been verified.**
+One **preliminary PHY-TX copper-reference solve** completed in university
+SIwave 2026 R1. Simulation `txa` returned 0, exported a two-port Touchstone file,
+and passed numerical validation for 200 finite points from 1 to 200 MHz at a
+100 Ω reference. This was a native-console continuation on an isolated prepared
+copy, not proof that the latest automatic script has run end to end. The other
+three Ethernet cases, STM32 IBIS and power/field analyses remain unrun. **This is
+not a board-level electrical pass or an actual KETH impedance result.**
 
 ## Current desktop status, 7 December 2026
 
 | Item | Verified state |
 | --- | --- |
-| Application | SIwave 2026 R1 is open on the university desktop through the Chrome-hosted Remote Desktop Web Client. A solver license checkout has not yet been demonstrated by a completed solve. |
+| Application | University SIwave 2026 R1 completed the isolated preliminary PHY-TX reference solve and native export. |
 | Routed input | [odb++_pcb_2026-12-06.tgz](input/odb++_pcb_2026-12-06.tgz) was imported through SIwave's ODB++ translator. |
 | Saved inspection project | `C:\Users\kunshpreetbaweja\arc\arc-docs\hardware\motherboard\simulation\runs\arc-gui-import-2026-12-07-0029.siw` was saved after the copper correction. |
 | Stackup correction | The translator treated copper numbers in micrometres as millimetres. All six copper thicknesses were corrected; the physical total changed from 132.1667918 mm to 1.538351 mm, matching the saved source. |
 | Material scope | Owner confirmed JLC06161H-3313 and approved preliminary use of JLC's reference Dk with dielectric loss omitted. This does not establish the actual laminate or signal attenuation. |
-| Full net coverage | Native summary read inside SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`. The native list contains `DUMMY`, not literal `$NONE$`; its unassigned pad membership is reconciled below. These are not counts of physical PCB opens. The [coverage CSV](net-labels/all-net-simulation-coverage.csv) still marks electrical analyses `NOT_RUN`. |
+| Full net coverage | Native summary read inside SIwave: 209 entries, 111 `NOT_DISJOINT`, 98 `DISJOINT`, 0 `UNKNOWN`. The native list contains `DUMMY`, not literal `$NONE$`; its unassigned pad membership is reconciled below. These are not counts of physical PCB opens. The planning [coverage CSV](net-labels/all-net-simulation-coverage.csv) retains its unrun baseline; the remote solved summary updates only ETH_TX_P/N to preliminary copper-network status. |
 | STM32 | The official ST model for `stm32h723_730_733_lqfp144` and its 144-pin U1 mapping are saved under [models](models/stm32h723-lqfp144/). No IBIS drivers have been configured or simulated. |
 | Offline tests | 128 Python unit tests passed through the Nx target: 58 native-script tests, 15 importer-adapter tests and 55 existing tests. Ruff passed. These do not exercise the licensed solver. |
-| Native execution | PHY-TX setup and both ports were verified. Calls returned 64 for path length and 61 for imported Dk=0 mask placeholders. The placeholders now have AIR Dk=1/Df=0 at unchanged zero thickness. Simulation `txa` on `runs/t0740a/p.siw` reached geometry preprocessing at 54%; no completed result or export is verified. |
-| Numerical results | No SIwave Touchstone, DCIR, eye, timing, AC rail or field result is claimed. The separate [72.15 Ω calculation](preliminary-keth-cross-section.json) is a hypothetical continuous-plane reference only. Actual KETH impedance is unknown because sampled routing crosses a GND-plane void. |
+| Native execution | `txa` on the isolated `runs/t0740a/p.siw` returned 0; native Touchstone export returned 0. Ordered port inventory and parser checks passed. The source project hash remained unchanged. The latest automatic script has not been verified end to end. |
+| Numerical results | Remote `runs/t0740a/txa.s2p`: two ports, 200 finite MA records, 1–200 MHz in 1 MHz steps, 100 Ω normalization. Raw data/report remain remote pending retrieval. No DCIR, eye, timing, AC rail or field result is claimed. The separate 72.15 Ω value is hypothetical; actual KETH impedance remains unknown. |
 
 The committed ODB++ input has SHA-256
 `bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd`.
@@ -73,9 +71,9 @@ creation, the script also reads back each port's positive and negative net names
 and rejects mismatches. Pin-array outputs use lists, but terminal-net name
 outputs require `System.Text.StringBuilder`; the script now uses a separate
 factory for those outputs. The running manual PHY-TX derivative has both port
-terminal pairs verified as ETH_TX_P/N. The current short-path `txa` retry has
-reached geometry preprocessing after the path and placeholder-material fixes; no
-completed solve or export is verified.
+terminal pairs verified as ETH_TX_P/N. The short-path `txa` continuation then
+completed and exported validated two-port data. This confirms the observed
+manual continuation, not a fresh end-to-end run of the latest script.
 
 The reference dielectric values are 4.10 for 3313, 4.16 for 2116 and 4.41 for the
 0.55 mm core. All assigned dielectric loss tangents are zero. Outer copper voids
@@ -138,7 +136,7 @@ plain Python lists rather than CLR `StrongBox` references in this installation.
 Direct native `ScrGetPinsOnNet` reads with lists were observed to work. This fixes
 API inspection, not the imported copper connectivity discrepancy.
 
-## Current PHY-TX material-corrected retry
+## Completed preliminary PHY-TX reference
 
 The later automatic run of revision `4f3915d` used
 `runs/arc-prelim-reference-20261207T0725223289746Z/`. It passed source, stackup,
@@ -179,11 +177,27 @@ assigned the existing `ARC_PRELIM_REF_AIR_DF0` material, then their material nam
 and thicknesses of 0 were verified. This validates placeholder material data;
 it does not add a physical solder-mask model.
 
-Simulation `txa` was then launched on the same short-path `p.siw`, with report
-`runs/t0740a/air-summary.json`. Geometry preprocessing progressed from 41% to
-54%, processing traces. **No returned code, completed solve or Touchstone export
-has yet been observed.** No licence checkout or electrical pass is claimed.
-The other three Ethernet cases remain `NOT_RUN`.
+Simulation `txa` then completed on the same short-path `p.siw`, returning native
+code **0**. `GetNetworkDataSolutionDefinition` returned the exact ordered ports:
+
+1. `ARC_P01_ethernet_phy_tx_1`
+2. `ARC_P02_ethernet_phy_tx_2`
+
+`ScrExportNamedSimToTouchstone` returned 0, and `runs/t0740a/txa.s2p` was confirmed
+to exist. The current parser validated two ports and 200 finite MA-format records
+from 1 MHz through 200 MHz in 1 MHz steps, normalized to 100 Ω. The original
+source `.siw` hash was rechecked unchanged after the solve. The remote
+`air-summary.json` was saved as `SOLVED_PRELIMINARY_REFERENCE_NETWORK`, with
+only ETH_TX_P/N updated to preliminary copper-network status. The other three
+Ethernet cases remain `NOT_RUN`.
+
+This result came from a native-console continuation on the isolated copy of the
+`4f3915d` preparation. It does not prove that a fresh run of the latest script
+completes end to end. Raw data and the report remain on the remote desktop
+pending retrieval; plots and detailed numerical interpretation have not yet
+been verified locally. The result uses reference Dk, Df=0 and no physical mask,
+PHY, transformer, ESD, cable or IBIS behavior. It is one preliminary copper
+routing result, not board acceptance or actual KETH impedance.
 
 The automatic script now includes the same zero-thickness AIR assignment and
 separate `StringBuilder` terminal-output handling. The correction is committed
@@ -242,8 +256,8 @@ paths. For another comparison, pass fresh `--output` and `--manifest` paths unde
 `hardware/motherboard/simulation/input/`. Import only into a new SIwave project
 and compare geometry and connectivity before assigning models. An optional
 strict PHY-TX-only two-port case is now the script default. A manual derivative
-has a `txa` retry in geometry preprocessing after return codes 64 and 61 were
-addressed; no completed result is verified.
+has one completed `txa` preliminary PHY-TX reference result after return codes
+64 and 61 were addressed. The full eight-port case remains unrun.
 
 ## Hypothetical continuous-plane cross-section reference
 
@@ -678,10 +692,10 @@ The runner checks process return status and exports fresh numerical results:
 validation of numerical result files. `prepared` is not `solved`, and neither
 means the board passed an electrical requirement. Investigate failures in
 `solver.log`, `export.log` and `status.json`. The local machine has not exercised
-the CPython solver/reporting path. The current native PHY-TX `txa` retry reached
-geometry preprocessing after the path and zero-thickness material fixes; a
-completed licensed solve/export still needs to verify the installed build's
-behavior.
+the CPython solver/reporting path. A native-console PHY-TX continuation completed
+and exported validated data; the latest automatic script still needs a fresh
+end-to-end native run. This preliminary result does not qualify the other
+channels or the whole board.
 
 Source exports are not modified. Inputs, local configuration, imported projects,
 results and logs are ignored by Git until a deliberate reviewed release. No
