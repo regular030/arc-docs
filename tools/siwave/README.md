@@ -5,6 +5,8 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 
 | File | Purpose |
 | --- | --- |
+| `run_arc_siwave.ps1` | Windows entry point for preflight, inspection, validation, solves and reports |
+| `run_arc_siwave.py` | Launcher orchestration, inventory comparison and Ethernet plots |
 | `run_siwave.py` | Check the installation, inspect imported nets/pins/layers, prepare isolated jobs, run SIwave and verify exported results |
 | `easyeda_inventory.py` | Read the active saved EasyEDA history and list actual nets, component pins and physical layers without modifying the project |
 | `snapshot_project.py` | Make a verified publishing copy with the cached account-password field cleared; preserve the local working project |

@@ -74,7 +74,60 @@ routed PCB active. Export the complete job, not selected fabrication layers.
 [Official EasyEDA export instructions](https://prodocs.easyeda.com/en/pcb/export-odb-plus-plus/).
 Ansys supports [ODB++, IPC-2581 and EDB imports](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ImportingProjects.htm).
 
-## Install and check the remote machine
+## Launch from Windows PowerShell
+
+From an open Windows PowerShell 5.1 window at the checkout root, run:
+
+```powershell
+& .\tools\siwave\run_arc_siwave.ps1 -InspectOnly
+```
+
+Use x64 CPython 3.10–3.14 (3.12 recommended), full SIwave 2026 R1 or R2 with
+its EDB runtime and translating tools, access to the university license, and
+access to the Python dependency index or cache. The launcher creates a new
+virtual environment inside each run and uses its Python directly. It installs
+the repository's requirements files, then uses the existing SIwave runner for
+discovery checks, validation, import and solves. Run from an existing window
+so even errors before Python starts remain visible.
+
+Put one routed ODB++ archive under `input/` or pass an exact path with
+`-BoardInput`. If installation discovery needs help, use
+`-AnsysRoot` with the directory holding `siwave_ng.exe` and `siwave.exe`.
+For a custom directory without a release marker, check the executable release
+in File Explorer and supply `-AnsysVersion 2026.1` or `-AnsysVersion 2026.2`.
+When both releases are available the launcher prefers the one in the local
+configuration, or R2 without a configured version. Use `-PythonExe` with a
+full path if Python discovery needs an override.
+
+Review `layout-reconciliation.json` and `inspect/stackup-to-confirm.json`
+in the new run directory. Resolve meaningful differences against the saved
+layout in CAD, including the duplicate `3V3` reference. Copy
+`motherboard.example.json` to `motherboard.local.json` and complete the
+configuration as described below. Keep the file as UTF-8 without a BOM.
+For DCIR, also enter `load_current_reference` on the enabled case. Cite the
+measurement or approved budget and the operating state. After reviewing the
+configured materials, ports and passive models, rerun the launcher without
+`-InspectOnly` to solve. `-Config` optionally selects a separate reviewed
+configuration. `-Cpus` and `-TimeoutSeconds` apply per case.
+
+Each invocation creates `runs/<UTC timestamp>-<unique suffix>/` with
+`summary.md`, `launcher-status.json`, per-step logs, and isolated case output.
+Ethernet exports include the original Touchstone, CSV magnitudes in dB and
+reflection/transmission SVGs when the frequency coverage and reference check
+pass. DCIR requests voltage and current-density plots in the setup and retains the
+native HTML report and source/via exports. Inspect the maps in SIwave when the
+report does not contain them. Confirm the source/load voltage columns before
+reporting drop or reading layer-specific current-density hotspots.
+
+AC impedance and near-field remain desktop cases with separate required inputs.
+The launcher records them as skipped. After configuring those analyses with
+the inputs in the deliverables table, keep the native project, exported
+impedance and field values, and plot or capture files under the same
+ignored run directory. For near-field, use the results menu to plot top and
+bottom E and H and export face values as CSV where the installed build supports it.
+[Ansys near-field results menu](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/NearFieldResultsMenu.htm).
+
+## Install and check the remote machine manually
 
 Open a normal PowerShell terminal at the repository root. Use a CPython version
 supported by the pinned PyEDB package (Python 3.10 or newer; 3.12 is recommended).

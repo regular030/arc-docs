@@ -10,6 +10,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import run_siwave as workflow
@@ -401,6 +402,7 @@ class FakeSiwave:
 class FakeDcSetup:
     def __init__(self):
         self.dc_ir = type("DcIr", (), {"source_terms_to_ground": {}})()
+        self.settings = SimpleNamespace(dc=SimpleNamespace(plot_jv=False))
 
     def add_source_terminal_to_ground(self, name, terminal):
         self.dc_ir.source_terms_to_ground[name] = terminal
@@ -486,6 +488,7 @@ class ExecutionTests(unittest.TestCase):
         self.assertIs(result["simulation_performed"], False)
         siwave = self.opened[0].siwave
         self.assertEqual(siwave.setups[0].dc_ir.source_terms_to_ground, {"arc_vrm": 1})
+        self.assertIs(siwave.setups[0].settings.dc.plot_jv, True)
         self.assertNotEqual(siwave.voltages[0][0], siwave.voltages[0][1])
         self.assertEqual(siwave.voltages[0][2], 12)
         self.assertEqual(siwave.currents[0][2], 0.25)

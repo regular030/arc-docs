@@ -207,6 +207,7 @@
       "analysis": "dcir",
       "scope": "single_rail_copper",
       "passive_models_reviewed": false,
+      "load_current_reference": "",
       "description": "Copper voltage drop from the converter output capacitor to the Jetson jack. Does not simulate the converter, input connector, cable, carrier, or entire supply path.",
       "source": {
         "positive": {

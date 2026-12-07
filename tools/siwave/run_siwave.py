@@ -207,7 +207,7 @@ def validate_config(config, names=None):
     return errors
 
 
-def find_installation(explicit=None, version=None):
+def installation_candidates(explicit=None, version=None):
     candidates = []
     if explicit:
         candidates.append(Path(explicit))
@@ -228,8 +228,13 @@ def find_installation(explicit=None, version=None):
                 candidates.extend(base.glob(f"v{suffix}/AnsysEM"))
                 candidates.extend(base.glob(f"v{suffix}/AnsysEM/Win64"))
                 candidates.extend(base.glob(f"AnsysEM/v{suffix}/Win64"))
+    return list(dict.fromkeys(candidates))
+
+
+def find_installation(explicit=None, version=None):
+    suffixes = [version.replace(".", "")[2:]] if version else ["262", "261"]
     partial = None
-    for candidate in dict.fromkeys(candidates):
+    for candidate in installation_candidates(explicit, version):
         detected = next((p[1:] for p in candidate.parts if re.fullmatch(r"[vV]\d{3}", p)), None)
         if detected and detected not in suffixes:
             continue
@@ -638,6 +643,9 @@ def configure_case(edb, case):
         setup.add_source_terminal_to_ground("arc_vrm", terminal=1)
         if setup.dc_ir.source_terms_to_ground.get("arc_vrm") != 1:
             raise WorkflowError("Failed to ground the negative VRM terminal.")
+        setup.settings.dc.plot_jv = True
+        if not setup.settings.dc.plot_jv:
+            raise WorkflowError("Failed to enable DC voltage and current-density plots.")
 
 
 def reporting_script(case, siw_path, output):
