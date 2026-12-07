@@ -5,6 +5,15 @@ or R2**. The local Electronics Student installation does not include the SIwave
 solver. The branch contains the launcher and offline tests. **No electromagnetic
 simulation has been run or passed yet**.
 
+## Committed ODB++ input, 7 December 2026
+
+The routed-board export is available as
+[odb++_pcb_2026-12-06.tgz](input/odb++_pcb_2026-12-06.tgz). It can be used directly
+as the launcher's layout input after cloning or pulling this branch. Its SHA-256
+is `bd2c39a058211d593118552b62e7ee7adea7e3c22aa106b147def4b591d585dd`.
+Publishing the export does not verify its Ansys import, materials or solver results.
+Other working inputs and solver outputs remain ignored.
+
 ## University desktop status, 6 December 2026
 
 | Item | Status |

@@ -1,6 +1,7 @@
-# Working exports and solver output stay local until a reviewed release.
+# Working exports and solver output stay local except the published input below.
 input/*
 !input/.gitkeep
+!input/odb++_pcb_2026-12-06.tgz
 runs/
 *.local.json
 *.aedb/
