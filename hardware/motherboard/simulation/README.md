@@ -15,6 +15,54 @@ simulation has been run or passed yet**.
 | Ethernet and DCIR | No cases were prepared or solved. There are no numerical exports or electrical pass/fail conclusions. |
 | Automation tests | Regression tests cover staging and installation discovery. The Python suite could not run in this session. The [earlier offline validation record](validation-status.json) describes the previous script revision. |
 
+## C: checkout and next-session handoff
+
+The Windows launcher is committed in [f043c85](https://github.com/regular030/arc-docs/commit/f043c8536804cc3b6be3ff9a71bd81ac987abde2).
+At handoff, the added tests and the launcher had not been run on Windows.
+There were no licensed solver results. The first report should record what
+actually ran on the university machine.
+
+Use a user-writable checkout on C:, for example
+`%LOCALAPPDATA%\arc-docs` if Local AppData is on C:. Copy the routed export
+from W: into the checkout's `hardware/motherboard/simulation/input/`, and
+keep the original on W:. A reviewed local configuration can also be copied
+to `hardware/motherboard/simulation/motherboard.local.json`. Confirm that
+its Ansys release and stackup still match the installation and the import.
+Start with the [PowerShell inspection command](#launch-from-windows-powershell).
+
+For a troubleshooting handoff, share the local checkout path, the latest
+run folder, and the first failing step in `summary.md`. If a run failed
+before the summary was created, share the terminal error. Keep credentials,
+license details, and raw solver artifacts out of committed reports.
+
+### Prompt for the next chat
+
+```text
+Continue the ARC motherboard SIwave work in my local C: checkout of
+https://github.com/regular030/arc-docs, branch codex/feat/easyeda-motherboard.
+I am trying the university machine from C:; the original data may still be
+on W:. Read AGENTS.md and hardware/motherboard/simulation/README.md first.
+Run Get-Date to confirm PowerShell can launch. If blocked before launch,
+give me the exact error and use the GitHub handoff and any logs I provide.
+Do not change execution policy or ask me to set up administrator access.
+
+Use tools/siwave/run_arc_siwave.ps1. Review the latest existing run if I
+already tried the launcher. Otherwise start with -InspectOnly, find the
+actual routed export, and reconcile the import against the saved design.
+Confirm the full SIwave version, license, stackup and sweep inputs before
+solving the four Ethernet cases. Run DCIR only with a traceable DC1 load
+and reviewed passive models. For AC rail impedance and top/bottom E/H,
+use only confirmed models, excitations, frequencies and observation
+offsets with a supported SIwave setup. Ask me only for missing essentials
+after finishing independent work.
+
+Verify actual exports and distinguish solved, failed, and skipped cases.
+Keep raw inputs, local configuration, and results in the ignored
+simulation folders. Commit appropriate fixes and a concise verified
+report only to my personal branch. Do not create a PR or push to the club
+repository. Give me the run directory, remaining blockers, and commit link.
+```
+
 ## Saved design and net labels
 
 The publishing snapshot contains **208 named nets, 257 components and 1,015 pad
