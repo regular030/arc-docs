@@ -17,8 +17,12 @@ if not exist "%~dp0..\..\hardware\motherboard\simulation\motherboard.local.json"
 "%SystemRoot%\System32\choice.exe" /C ISQ /N /M "[I] Inspect  [S] Solve with reviewed inputs  [Q] Quit: "
 if errorlevel 4 goto menu_error
 if errorlevel 3 exit /b 0
-if errorlevel 2 set "ARC_SIWAVE_MODE="
-if not errorlevel 1 exit /b 0
+if errorlevel 2 goto solve
+if errorlevel 1 goto run
+exit /b 0
+
+:solve
+set "ARC_SIWAVE_MODE="
 
 :run
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command "$ErrorActionPreference = 'Stop'; $global:LASTEXITCODE = 0; & $env:ARC_SIWAVE_SCRIPT %ARC_SIWAVE_MODE%; exit $LASTEXITCODE"
