@@ -2,6 +2,7 @@
 input/*
 !input/.gitkeep
 !input/odb++_pcb_2026-12-06.tgz
+!input/odb++_pcb_2026-12-07.tgz
 !input/odb++_pcb_2026-12-06.ansys-copper-mm-compat.tgz
 !input/odb++_pcb_2026-12-06.ansys-copper-mm-compat.manifest.json
 !input/ANSYS_IMPORT_COMPATIBILITY.txt
