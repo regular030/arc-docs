@@ -1,0 +1,50 @@
+17:34 source coordinate anchors for later native flag mapping
+Raw source: fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5
+SOURCE ONLY: no current impedance result is computed or assigned.
+
+ETH_TX_P/ETH_TX_N - Top horizontal toward fixed PHY pins
+  P ['14.55844688', '-171.7081656'] -> ['16.4667946', '-171.7081656']
+  N ['14.4900396', '-171.2080396'] -> ['16.4667946', '-171.2080396']
+  Widths 0.127/0.127mm; edge gap 0.373126000mm; projected parallel overlap 1.908348mm.
+ETH_TX_P/ETH_TX_N - Spread Top approach toward bias resistor
+  P ['12.24113376', '-169.82803728'] -> ['14.43780704', '-167.631364']
+  N ['12.833096', '-170.37304'] -> ['14.89253308', '-168.31360292']
+  Widths 0.127/0.127mm; edge gap 0.676955633mm; projected parallel overlap 2.912484mm.
+ETH_RX_P/ETH_RX_N - Tightened Top horizontal
+  P ['14.605', '-172.847'] -> ['15.86945264', '-172.847']
+  N ['14.409713298', '-172.593'] -> ['15.54871414', '-172.593']
+  Widths 0.127/0.127mm; edge gap 0.127000000mm; projected parallel overlap 0.943714mm.
+ETH_RX_P/ETH_RX_N - Top diagonal with larger spacing
+  P ['13.208', '-174.244'] -> ['14.605', '-172.847']
+  N ['13.23460288', '-173.768110418'] -> ['14.409713298', '-172.593']
+  Widths 0.127/0.127mm; edge gap 0.190693674mm; projected parallel overlap 1.620341mm.
+ETH_RX_P/ETH_RX_N - Tightened Top horizontal near ESD
+  P ['10.34726404', '-174.244'] -> ['13.208', '-174.244']
+  N ['10.668', '-173.99'] -> ['11.26667546', '-173.99']
+  Widths 0.127/0.127mm; edge gap 0.127000000mm; projected parallel overlap 0.598675mm.
+KETH_TX_P/KETH_TX_N - Long horizontal cable-side section
+  P ['22.987', '-186.464549688'] -> ['32.667549688', '-186.464549688']
+  N ['21.407450112', '-186.237549888'] -> ['32.853620104', '-186.237549888']
+  Widths 0.127/0.127mm; edge gap 0.099999800mm; projected parallel overlap 9.680550mm.
+KETH_TX_P/KETH_TX_N - Cable-side diagonal toward RJ1
+  P ['32.667549688', '-186.464549688'] -> ['36.068', '-189.865']
+  N ['32.853620104', '-186.237549888'] -> ['35.720086216', '-189.104016']
+  Widths 0.127/0.127mm; edge gap 0.165084751mm; projected parallel overlap 4.024854mm.
+KETH_RX_P/KETH_RX_N - Long horizontal cable-side section
+  P ['17.018', '-185.42'] -> ['37.211', '-185.42']
+  N ['16.849828788', '-185.166'] -> ['37.322379483', '-185.166']
+  Widths 0.127/0.127mm; edge gap 0.127000000mm; projected parallel overlap 20.193000mm.
+KETH_RX_P/KETH_RX_N - Joined approach diagonal
+  P ['37.211', '-185.42'] -> ['38.862', '-187.071']
+  N ['37.322379483', '-185.166'] -> ['39.989379483', '-187.833']
+  Widths 0.127/0.127mm; edge gap 0.131362310mm; projected parallel overlap 2.334867mm.
+KETH_RX_P/KETH_RX_N - Short transformer-side diagonal
+  P ['15.337013098', '-186.025013098'] -> ['15.646444584', '-185.715581612']
+  N ['13.97', '-187.071'] -> ['15.577862771', '-185.463137229']
+  Widths 0.127/0.127mm; edge gap 0.099999800mm; projected parallel overlap 0.437602mm.
+KETH_RX_P/KETH_RX_N - Transformer-side horizontal
+  P ['15.646444584', '-185.715581612'] -> ['16.722418388', '-185.715581612']
+  N ['15.577862771', '-185.463137229'] -> ['16.55269156', '-185.463137229']
+  Widths 0.127/0.127mm; edge gap 0.125444383mm; projected parallel overlap 0.906247mm.
+
+No exact KETH replacement dimensions selected. Native chunk endpoints can split these full source segments.

@@ -1,0 +1,23 @@
+17:34 vs16:54 all-copper/source-reference record comparison
+New raw: fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5
+All P/L/A/S copper records supported: True
+Main GND reference polygons identical: {'inner_layer1': False, 'inner_layer3': False}
+Canonical copper unchanged by layer: {'top_layer': False, 'inner_layer1': False, 'inner_layer2': False, 'inner_layer3': False, 'inner_layer4': False, 'bottom_layer': False}
+
+Changed layer/net groups:
+bottom_layer ETH_3V3A: removed 1 /added 1; count 9 -> 9
+inner_layer1 ETH_3V3A: removed 1 /added 1; count 9 -> 9
+inner_layer1 GND: removed 3 /added 3; count 1578 -> 1578
+inner_layer2 ETH_3V3A: removed 1 /added 1; count 9 -> 9
+inner_layer3 ETH_3V3A: removed 1 /added 1; count 9 -> 9
+inner_layer3 GND: removed 3 /added 3; count 1578 -> 1578
+inner_layer4 ETH_3V3A: removed 1 /added 1; count 54 -> 54
+top_layer ETH_3V3A: removed 2 /added 3; count 61 -> 62
+top_layer ETH_RX_N: removed 12 /added 10; count 37 -> 35
+top_layer ETH_RX_P: removed 7 /added 5; count 21 -> 19
+top_layer ETH_TX_N: removed 4 /added 3; count 16 -> 15
+top_layer ETH_TX_P: removed 7 /added 6; count 18 -> 17
+top_layer KETH_RX_P: removed 10 /added 6; count 16 -> 12
+top_layer KETH_TX_P: removed 53 /added 14; count 55 -> 16
+
+No solver, CAD modification or electrical/DRC acceptance. Full contour records and net ownership compared; not a Boolean union audit.

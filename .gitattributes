@@ -15,6 +15,12 @@ tools/siwave/*20261208*.py -text whitespace=cr-at-eol
 tools/siwave/*0620*.py -text whitespace=cr-at-eol
 tools/siwave/*1454*.py -text whitespace=cr-at-eol
 tools/siwave/*1654*.py -text whitespace=cr-at-eol
+tools/siwave/*1734*.py -text whitespace=cr-at-eol
+
+# Preserve the recorded hashes of this versioned simulation evidence.
+hardware/motherboard/simulation/*1734* -text whitespace=cr-at-eol
+hardware/motherboard/simulation/input/*1734* -text whitespace=cr-at-eol
+hardware/motherboard/simulation/plots/*1734* -text whitespace=cr-at-eol
 
 # Generated from systems/icd/ by tools/gen-interfaces.sh: collapsed in diffs
 firmware/sync-mcu/app/generated/** linguist-generated=true

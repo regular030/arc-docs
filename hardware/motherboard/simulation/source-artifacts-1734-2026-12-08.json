@@ -1,0 +1,57 @@
+{
+  "status": "FROZEN_1734_SOURCE_AND_SIMULATION_ADAPTER_ARTIFACT_INVENTORY",
+  "source_revision": "2026-12-08 17:34 export",
+  "files": [
+    {
+      "file": "input/odb++_pcb_2026-12-08-1734.tgz",
+      "role": "original_owner_export",
+      "simulation_only": false,
+      "bytes": 528685,
+      "sha256": "fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5"
+    },
+    {
+      "file": "input/odb++_pcb_2026-12-08-1734.fill-net-qualified.tgz",
+      "role": "simulation_only_EDA_fill_ownership_copy",
+      "simulation_only": true,
+      "bytes": 523157,
+      "sha256": "1e87f9756917e09c237426afabf9d7f15cd6b1224d74f6e98838c985f9014a40"
+    },
+    {
+      "file": "input/odb++_pcb_2026-12-08-1734.fill-net-qualified.manifest.json",
+      "role": "fill_membership_custody_manifest",
+      "simulation_only": true,
+      "bytes": 1874,
+      "sha256": "53747a57e81b47124075fe98f8df7e8bbefbb38dbd9ed02ce23e908e1cb6521a"
+    },
+    {
+      "file": "input/odb++_pcb_2026-12-08-1734.fill-net-qualified.ansys-compat.tgz",
+      "role": "simulation_only_unit_compatible_copy",
+      "simulation_only": true,
+      "bytes": 523156,
+      "sha256": "8d90ed29cc8020d3a5521e374787fd1d44a6a12ce53a6f313f39ffdc46b0cce8"
+    },
+    {
+      "file": "input/odb++_pcb_2026-12-08-1734.fill-net-qualified.ansys-compat.manifest.json",
+      "role": "unit_compatibility_custody_manifest",
+      "simulation_only": true,
+      "bytes": 31734,
+      "sha256": "73524e5a480b2b9afefcacec70cb6fa19b578369bb2dbb9af3b109990e6d436b"
+    },
+    {
+      "file": "odb-1734-qualification-2026-12-08.json",
+      "role": "archive_preparation_checkpoint_before_native_import",
+      "simulation_only": true,
+      "bytes": 2002,
+      "sha256": "7320b390a0b097d2193c3e2b98840053322e95684920b6a18d309c419da270cc"
+    }
+  ],
+  "saved_cad_snapshot": {
+    "bytes": 16191488,
+    "sha256": "5a61c0d8e7b2bfbbfffa7f5cd130355fdc670900336e58f0431b568e1ce8e2f4",
+    "published": false
+  },
+  "scope": "Inventory of the original owner export and separate simulation-only derivatives/custody records. No native solver result or acceptance is contained in this manifest. The archive qualification record is its historical pre-import checkpoint.",
+  "source_cad_modified": false,
+  "native_solver_result_included": false,
+  "board_pass": false
+}

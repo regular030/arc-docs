@@ -1,0 +1,240 @@
+{
+  "status": "QUALIFIED_SOURCE_CANONICAL_COPPER_RECORD_COMPARISON_NOT_ELECTRICAL_ACCEPTANCE",
+  "revision": "d8j-1734-fe22f72aa5",
+  "raw_sha256": "fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5",
+  "qualified_new_sha256": "1e87f9756917e09c237426afabf9d7f15cd6b1224d74f6e98838c985f9014a40",
+  "qualified_old_sha256": "3620ffb8a003e9691861c181b9df89deaaea99935a4fb25b8d36366ff69d10d3",
+  "old_revision": "d8i-1654-2ec221e113",
+  "comparison_method": "P/L/A symbol references resolved; numeric geometry tokens normalized with Decimal; complete S contour records preserved. Legacy photoplotter D-codes, feature indices/order and non-geometric attribute IDs omitted; EDA net ownership retained. Duplicate counts retained.",
+  "all_copper_record_types_supported": true,
+  "unsupported_new": [],
+  "unsupported_old": [],
+  "new_record_type_census": {
+    "top_layer S": 3,
+    "top_layer P": 1511,
+    "top_layer L": 1671,
+    "inner_layer1 S": 1,
+    "inner_layer1 A": 1075,
+    "inner_layer1 L": 293,
+    "inner_layer1 P": 661,
+    "inner_layer2 P": 661,
+    "inner_layer2 L": 1059,
+    "inner_layer2 A": 1,
+    "inner_layer3 S": 1,
+    "inner_layer3 A": 1075,
+    "inner_layer3 L": 293,
+    "inner_layer3 P": 661,
+    "inner_layer4 S": 6,
+    "inner_layer4 A": 1273,
+    "inner_layer4 L": 425,
+    "inner_layer4 P": 661,
+    "bottom_layer P": 666,
+    "bottom_layer L": 455
+  },
+  "old_record_type_census": {
+    "top_layer S": 3,
+    "top_layer P": 1511,
+    "top_layer L": 1719,
+    "inner_layer1 S": 1,
+    "inner_layer1 A": 1075,
+    "inner_layer1 L": 293,
+    "inner_layer1 P": 661,
+    "inner_layer2 P": 661,
+    "inner_layer2 L": 1059,
+    "inner_layer2 A": 1,
+    "inner_layer3 S": 1,
+    "inner_layer3 A": 1075,
+    "inner_layer3 L": 293,
+    "inner_layer3 P": 661,
+    "inner_layer4 S": 6,
+    "inner_layer4 A": 1273,
+    "inner_layer4 L": 425,
+    "inner_layer4 P": 661,
+    "bottom_layer P": 666,
+    "bottom_layer L": 455
+  },
+  "changed_layer_net_groups": [
+    {
+      "layer": "bottom_layer",
+      "net": "ETH_3V3A",
+      "old_feature_count": 9,
+      "new_feature_count": 9,
+      "removed_geometry_records": 1,
+      "added_geometry_records": 1,
+      "old_canonical_sha256": "e29de7231897ba047aca3ea2ad0a82dc6f1357a61b88dc1e5ba8e0ae1a8d5eb9",
+      "new_canonical_sha256": "f015140c863ec8020aa9c04a24f4bc5363ccdab882b7f46115d79998aa25b071"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "ETH_3V3A",
+      "old_feature_count": 9,
+      "new_feature_count": 9,
+      "removed_geometry_records": 1,
+      "added_geometry_records": 1,
+      "old_canonical_sha256": "e29de7231897ba047aca3ea2ad0a82dc6f1357a61b88dc1e5ba8e0ae1a8d5eb9",
+      "new_canonical_sha256": "f015140c863ec8020aa9c04a24f4bc5363ccdab882b7f46115d79998aa25b071"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "old_feature_count": 1578,
+      "new_feature_count": 1578,
+      "removed_geometry_records": 3,
+      "added_geometry_records": 3,
+      "old_canonical_sha256": "bdb251ef4b4c54263e740464431d4196f34999b02d0f07b9967de27c8e142f25",
+      "new_canonical_sha256": "2eebc33d0379de2a2598417781c41fc6cccec120d66e58178e9f019c46793ba1"
+    },
+    {
+      "layer": "inner_layer2",
+      "net": "ETH_3V3A",
+      "old_feature_count": 9,
+      "new_feature_count": 9,
+      "removed_geometry_records": 1,
+      "added_geometry_records": 1,
+      "old_canonical_sha256": "e29de7231897ba047aca3ea2ad0a82dc6f1357a61b88dc1e5ba8e0ae1a8d5eb9",
+      "new_canonical_sha256": "f015140c863ec8020aa9c04a24f4bc5363ccdab882b7f46115d79998aa25b071"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "ETH_3V3A",
+      "old_feature_count": 9,
+      "new_feature_count": 9,
+      "removed_geometry_records": 1,
+      "added_geometry_records": 1,
+      "old_canonical_sha256": "e29de7231897ba047aca3ea2ad0a82dc6f1357a61b88dc1e5ba8e0ae1a8d5eb9",
+      "new_canonical_sha256": "f015140c863ec8020aa9c04a24f4bc5363ccdab882b7f46115d79998aa25b071"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "old_feature_count": 1578,
+      "new_feature_count": 1578,
+      "removed_geometry_records": 3,
+      "added_geometry_records": 3,
+      "old_canonical_sha256": "bdb251ef4b4c54263e740464431d4196f34999b02d0f07b9967de27c8e142f25",
+      "new_canonical_sha256": "2eebc33d0379de2a2598417781c41fc6cccec120d66e58178e9f019c46793ba1"
+    },
+    {
+      "layer": "inner_layer4",
+      "net": "ETH_3V3A",
+      "old_feature_count": 54,
+      "new_feature_count": 54,
+      "removed_geometry_records": 1,
+      "added_geometry_records": 1,
+      "old_canonical_sha256": "2615149b8b5291ac39c320de951c9dbbc75793d31f16194f4661a350be17f0de",
+      "new_canonical_sha256": "ca9f49186f810af06d7e85e48aba1caf9e841af5dba7d8406a00308c308648ee"
+    },
+    {
+      "layer": "top_layer",
+      "net": "ETH_3V3A",
+      "old_feature_count": 61,
+      "new_feature_count": 62,
+      "removed_geometry_records": 2,
+      "added_geometry_records": 3,
+      "old_canonical_sha256": "e0a8b459abdbee31e5184d1512fb6fcb0500984ab717c78225d129a210646fe1",
+      "new_canonical_sha256": "e1ff19ec3efcacd6f82be91c394e3ef23571930b325a1999de090990c4c76bf7"
+    },
+    {
+      "layer": "top_layer",
+      "net": "ETH_RX_N",
+      "old_feature_count": 37,
+      "new_feature_count": 35,
+      "removed_geometry_records": 12,
+      "added_geometry_records": 10,
+      "old_canonical_sha256": "9fe1b20393e1dcfb067e8d3bd918e4c25aa078681bb5a53474b64433b45ef41b",
+      "new_canonical_sha256": "8c1756ea25c58ee17893c6790792992d55eec073025d13972194e03c8cac8612"
+    },
+    {
+      "layer": "top_layer",
+      "net": "ETH_RX_P",
+      "old_feature_count": 21,
+      "new_feature_count": 19,
+      "removed_geometry_records": 7,
+      "added_geometry_records": 5,
+      "old_canonical_sha256": "962c65368c05cdf3aed88569e4d0b67f3a8e3fd7757e260add45e475f0754e97",
+      "new_canonical_sha256": "c8ea5df7c917b6b215d062f2575e4c506f8e40f30443ea5bdb9e71bde525df0b"
+    },
+    {
+      "layer": "top_layer",
+      "net": "ETH_TX_N",
+      "old_feature_count": 16,
+      "new_feature_count": 15,
+      "removed_geometry_records": 4,
+      "added_geometry_records": 3,
+      "old_canonical_sha256": "e7f864fd580ed33958af4b3fd45aef3acb28f4695047a6440885906ee4a345a6",
+      "new_canonical_sha256": "c58962715863266d64a04a4cd7876f25212b8126efbcd120d445f12a3a8ae75b"
+    },
+    {
+      "layer": "top_layer",
+      "net": "ETH_TX_P",
+      "old_feature_count": 18,
+      "new_feature_count": 17,
+      "removed_geometry_records": 7,
+      "added_geometry_records": 6,
+      "old_canonical_sha256": "445d5afd81f38fb1890173ce0fb5b230ba9ab41fa304a91be0d398a1fa991470",
+      "new_canonical_sha256": "c9b71595bd9e9b1b97b1698d63a0f5fcaab4d91cc724335cf345ea5e2425fc47"
+    },
+    {
+      "layer": "top_layer",
+      "net": "KETH_RX_P",
+      "old_feature_count": 16,
+      "new_feature_count": 12,
+      "removed_geometry_records": 10,
+      "added_geometry_records": 6,
+      "old_canonical_sha256": "deba5ac1197e72f7e7d269ada852576d498d161daa83c45c36ea053b4ff25531",
+      "new_canonical_sha256": "de4d17bfa4a251f84a3717b9d8197c537dc66335e9c87e3a4ea7864571651a18"
+    },
+    {
+      "layer": "top_layer",
+      "net": "KETH_TX_P",
+      "old_feature_count": 55,
+      "new_feature_count": 16,
+      "removed_geometry_records": 53,
+      "added_geometry_records": 14,
+      "old_canonical_sha256": "ccbd4cada979520a4d3d0a055162d317404914213289b38922532688e2e81ee4",
+      "new_canonical_sha256": "351ba5fc9fdf67c9ea350df8520de8a0e46f20b4006d58c8dd841e1eee3eee44"
+    }
+  ],
+  "all_six_layers_canonical_copper_identical": {
+    "top_layer": false,
+    "inner_layer1": false,
+    "inner_layer2": false,
+    "inner_layer3": false,
+    "inner_layer4": false,
+    "bottom_layer": false
+  },
+  "ground_net_changed_layer_groups": [
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "old_feature_count": 1578,
+      "new_feature_count": 1578,
+      "removed_geometry_records": 3,
+      "added_geometry_records": 3,
+      "old_canonical_sha256": "bdb251ef4b4c54263e740464431d4196f34999b02d0f07b9967de27c8e142f25",
+      "new_canonical_sha256": "2eebc33d0379de2a2598417781c41fc6cccec120d66e58178e9f019c46793ba1"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "old_feature_count": 1578,
+      "new_feature_count": 1578,
+      "removed_geometry_records": 3,
+      "added_geometry_records": 3,
+      "old_canonical_sha256": "bdb251ef4b4c54263e740464431d4196f34999b02d0f07b9967de27c8e142f25",
+      "new_canonical_sha256": "2eebc33d0379de2a2598417781c41fc6cccec120d66e58178e9f019c46793ba1"
+    }
+  ],
+  "inner_reference_main_ground_surface_contours_identical": {
+    "inner_layer1": false,
+    "inner_layer3": false
+  },
+  "limits": [
+    "This is a source-record inventory, not full Boolean copper union, short/cross-net audit or DRC.",
+    "Main reference surface comparison omits same-net pads/trace/via additions; their changes are separately listed.",
+    "New native extraction is required for changed Ethernet geometry; no old numerical results are relabeled."
+  ],
+  "solver_ran": false,
+  "cad_modified": false,
+  "board_pass": false
+}

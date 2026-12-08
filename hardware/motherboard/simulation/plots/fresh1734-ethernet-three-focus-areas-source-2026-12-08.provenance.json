@@ -1,0 +1,144 @@
+{
+  "schema": "arc.ethernet-source-illustration-provenance.v1",
+  "date": "2026-12-08",
+  "revision": "d8j-1734",
+  "status": "SOURCE_COPPER_ILLUSTRATION_WITH_SELECTED_OBSERVED_NATIVE_VALUES_NOT_A_NATIVE_OVERLAY",
+  "native_run": "d8j1734z",
+  "native_project": "runs/z8118f89eb6858/p.siw",
+  "source_raw_sha256": "fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5",
+  "source_cad_snapshot_sha256": "5a61c0d8e7b2bfbbfffa7f5cd130355fdc670900336e58f0431b568e1ce8e2f4",
+  "source_audit_file": "fresh-source-change-audit-2026-12-08-d8j-1734-fe22f72aa5.json",
+  "source_all26_cad_odb_geometry_match": true,
+  "source_map_file": "fresh1734-native-flags-source-map-2026-12-08.json",
+  "source_map_sha256": "553de91044a83b4124e39324d70959e533796b4fc1af212af567cef8c1978e7f",
+  "native_screenshot_manifest": "fresh1734-native-screenshots-manifest-2026-12-08.json",
+  "native_evidence": [
+    {
+      "capture_name": "12-new-raw-impedance-review.jpg",
+      "public_file": "plots/d8j1734-raw-impedance-review-native-2026-12-08.jpg",
+      "sha256": "363c3330fced107fec0f05a23ba2e7018e610b0ba2f8d5713806216b49ee79fc",
+      "bytes": 174862,
+      "used_for": "104 actual flagged rows and selected long KETH intervals",
+      "capture_independently_opened_locally": true,
+      "native_image_embedded_in_figure": false,
+      "crop_used": false,
+      "crop_rectangle_px": null
+    },
+    {
+      "capture_name": "13-new-top-eth-flag-coordinates.jpg",
+      "public_file": "plots/d8j1734-top-eth-flag-coordinates-native-2026-12-08.jpg",
+      "sha256": "1c71440fe8bccf21863724e5aa614ed904b65d726bbb7a8f8b4520e05e7f5f0f",
+      "bytes": 256683,
+      "used_for": "Actual116.88ohm TopTX interval and otherTop flags",
+      "capture_independently_opened_locally": true,
+      "native_image_embedded_in_figure": false,
+      "crop_used": false,
+      "crop_rectangle_px": null
+    },
+    {
+      "capture_name": "15-new-exact-source-map-coordinates.jpg",
+      "public_file": "plots/d8j1734-exact-source-map-coordinates-native-2026-12-08.jpg",
+      "sha256": "f4a6560c10e56c735024cb63a21053d918d3d7fbffefa0d58efd904c8dfe355d",
+      "bytes": 33161,
+      "used_for": "Exact corrected row19 diagonal coordinates and length",
+      "capture_independently_opened_locally": true,
+      "native_image_embedded_in_figure": false,
+      "crop_used": false,
+      "crop_rectangle_px": null
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "plots/fresh1734-ethernet-three-focus-areas-source-2026-12-08.png",
+      "bytes": 102652,
+      "sha256": "632e5fe821b68ac6d4476d75071c9ebb3a3487e0628ea086f855e1a6466459ff",
+      "width_px": 1800,
+      "height_px": 1050
+    },
+    {
+      "file": "plots/fresh1734-ethernet-three-focus-areas-source-2026-12-08.svg",
+      "bytes": 111193,
+      "sha256": "1dc080ecc371e63fb14d8af25ef81f9b27e644c25e8208a0a1f11a32f9b1bc02",
+      "width_px": 1800,
+      "height_px": 1050
+    }
+  ],
+  "geometry_method": "Original pinned rawODB same-net line coordinates, trace widths, signal-component pads and via/drill dimensions. Per-panel uniform scale; Inner2 uses dashed display strokes. Other signal nets are dim context. No copper geometry modified.",
+  "native_annotation_method": "Gold brackets identify selected intervals observed in native captures12/13/15; they are annotations on a separately drawn source illustration. No native field image or impedance color overlay is synthesized.",
+  "native_measurements": [
+    {
+      "focus": 1,
+      "net": "KETH_TX_P",
+      "impedance_ohm": 121.422,
+      "start_mm": [
+        23.72614,
+        -186.464549688
+      ],
+      "end_mm": [
+        32.5958638,
+        -186.464549688
+      ],
+      "length_mm": 8.8697238
+    },
+    {
+      "focus": 1,
+      "net": "KETH_TX_P",
+      "impedance_ohm": 143.481,
+      "start_mm": [
+        33.1140019,
+        -186.9110019
+      ],
+      "end_mm": [
+        35.4659981,
+        -189.2629981
+      ],
+      "length_mm": 3.3262249246899858
+    },
+    {
+      "focus": 2,
+      "net": "KETH_RX_P",
+      "impedance_ohm": 131.357,
+      "start_mm": [
+        23.72614,
+        -185.42
+      ],
+      "end_mm": [
+        32.5958638,
+        -185.42
+      ],
+      "length_mm": 8.8697238,
+      "observed_other_main_straight_chunks_ohm": [
+        131.655,
+        131.966
+      ]
+    },
+    {
+      "focus": 3,
+      "net": "ETH_TX_P",
+      "impedance_ohm": 116.88,
+      "start_mm": [
+        14.55844688,
+        -171.7081656
+      ],
+      "end_mm": [
+        15.933676599999997,
+        -171.7081656
+      ],
+      "length_mm": 1.3752296999997002
+    }
+  ],
+  "reference_statement_scope": "Sampled main GND surfaces on inner1/inner3: both TopTX legs under the highlighted straight covered; KTXmain/diagonal and KRXmain uncovered. Surface/centerline sampling only, not full conductor Boolean union or current-return acceptance.",
+  "visual_inspection": "GeneratedPNG independently opened locally; all three panels and notes fit without truncation. PublicPNG/SVG are byte-identical copies of inspected private outputs.",
+  "crop_fields": {
+    "figure_is_crop": false,
+    "crop_rectangle_px": null,
+    "native_capture_crop_used": false
+  },
+  "cad_modified": false,
+  "solver_ran_by_this_illustrator": false,
+  "native_overlay": false,
+  "field_plot": false,
+  "exact_replacement_width_gap_validated": false,
+  "whole_link_pass": false,
+  "board_order_approval": false
+}

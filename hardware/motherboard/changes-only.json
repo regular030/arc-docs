@@ -363,22 +363,26 @@
   },
   "simulationUpdate": {
     "date": "2026-12-08",
-    "title": "New 17:34 export received — fresh check pending",
-    "status": "The completed 16:54 comparison found KETH_RX 131.6 ohms /20.193 mm and unchanged KETH_TX 169.0 ohms /3.886 mm. Those values belong to 16:54, not the new 17:34 export. No new 17:34 result is established yet.",
-    "nextChange": "Check the new 17:34 source and native result before repeating earlier fixes. The 16:54 findings were Top PHY spacing/pair approaches, a remaining 0.254 mm ETH_TX_N trace outside D4.6, and dedicated no-ground-plane sizing for KETH. Preserve footprint pads, internal routing and the repaired RX approach.",
-    "scope": "The 16:54 native reader reported 196 DP/DN-matched flagged Top records, not a complete normal profile. Original native raw files remain remote. The 16 old schematic cards and sheet 08 are unchanged; no complete-link or board-order acceptance.",
+    "title": "Current 17:34 scan completed — long cable sections still NOT READY",
+    "status": "KETH_TX improved to 121.4 ohms /9.681 mm in the native longest-flag summary; KETH_RX remains 131.6 ohms /20.193 mm against 100 ohms. All four Top differential-pair rows are flagged. These are actual 17:34 results, not reused 16:54 values.",
+    "nextChange": "Three areas: KETH_TX main run plus diagonal, KETH_RX main run, and the plain Top ETH_TX 116.88 ohm /1.375230 mm approach. Keep the cable isolation, repaired RX connector approach, all footprint pads and internal ETH routing. Smaller Top remnants and mixed bias-resistor approaches need local review only. Top 0.127 mm width /0.127 mm edge gap is a prior same-ground TEST candidate, not applied/fabrication-qualified or a KETH recipe. No exact groundless replacement dimensions are selected.",
+    "scope": "The strict reader matched 104 DP/DN-tagged flagged Top rows, not complete profiles. Tiny launch/pad flags are separate from long-route issues. Original native raw CSV/HTML/JSON remain remote. The 16 schematic cards and sheet 08 remain unchanged; no full-link or PCB-order acceptance.",
     "links": [
       {
-        "href": "simulation/ethernet-1654-native-2026-12-08.html",
-        "label": "Completed 16:54 comparison and screenshots"
+        "label": "Three routing areas to change",
+        "href": "simulation/plots/fresh1734-ethernet-three-focus-areas-source-2026-12-08.png"
       },
       {
-        "href": "simulation/fresh1654-native-flags-source-map-2026-12-08.txt",
-        "label": "16:54 source-correlated fix locations"
+        "href": "simulation/ethernet-1734-native-2026-12-08.html",
+        "label": "Actual 17:34 results and screenshots"
+      },
+      {
+        "href": "simulation/fresh1734-native-flags-source-map-2026-12-08.txt",
+        "label": "Current source-correlated fix locations"
       },
       {
         "href": "simulation/ethernet-changes-only-2026-12-08.html",
-        "label": "Fresh-check status and historical changes"
+        "label": "Remaining changes and historical reference"
       }
     ]
   }

@@ -1,0 +1,411 @@
+{
+  "schema": "arc.native-local-impedance-ui-observations.v1",
+  "date": "2026-12-08",
+  "revision": "d8j-1734",
+  "planned_run": "d8j1734z",
+  "run": "d8j1734z",
+  "source": {
+    "raw_odb_sha256": "fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5",
+    "raw_odb_bytes": 528685,
+    "saved_cad_snapshot_sha256": "5a61c0d8e7b2bfbbfffa7f5cd130355fdc670900336e58f0431b568e1ce8e2f4",
+    "saved_cad_snapshot_bytes": 16191488,
+    "source_scope": "New 17:34 snapshot, distinct from the completed16:54 comparison."
+  },
+  "status": "COMPLETED_CURRENT1734_ALL_FOUR_TOP_PAIRS_FLAGGED_NOT_READY",
+  "basis": "Actual native summary, individual-coordinate and strict-reader screenshots independently opened locally. Original native CSV/HTML/review JSON remain remote.",
+  "native_import": {
+    "project": "n8e913783a210f/p.siw",
+    "completed_observed": true,
+    "proper_close_and_reopen_observed": true,
+    "source_project_sha256": "e3e0e0f7645142154fb2cbdbc92e4526f06668ece3517b09210015be88733eea",
+    "readiness_sha256": "ed418b256d9a28dcb4035dd5fd240a30cd0678b292df9360667cd96dc6bb457d",
+    "hash_provenance": "Actual native source/readiness hashes reported by root. Native raw project/readiness files are not claimed retrieved locally.",
+    "components_observed": 263,
+    "nets_including_NONE_observed": 214,
+    "RLC_models_preserved_observed": 199,
+    "all_eight_mdi_physical_endpoint_maps_observed": true
+  },
+  "native_derivative_project": "z8118f89eb6858/p.siw",
+  "native_mdi_preparation_completed": true,
+  "all_eight_native_non_disjoint_after_reopen": true,
+  "solver_started": true,
+  "solver_completed": true,
+  "summary_rows": [
+    {
+      "pair": "DIFF_ETH_RX",
+      "layer": "top_layer",
+      "violation": "Yes",
+      "z_at_max_deviation_ohm": 50.3,
+      "length_at_max_deviation_mm": 0.46,
+      "z_at_longest_flagged_summary_ohm": 120.1,
+      "longest_flagged_summary_length_mm": 1.73,
+      "pairing_ratio_percent": 49.9
+    },
+    {
+      "pair": "DIFF_ETH_TX",
+      "layer": "top_layer",
+      "violation": "Yes",
+      "z_at_max_deviation_ohm": 69.1,
+      "length_at_max_deviation_mm": 0.7,
+      "z_at_longest_flagged_summary_ohm": 69.1,
+      "longest_flagged_summary_length_mm": 0.7,
+      "pairing_ratio_percent": 56.9
+    },
+    {
+      "pair": "DIFF_KETH_RX",
+      "layer": "top_layer",
+      "violation": "Yes",
+      "z_at_max_deviation_ohm": 145.4,
+      "length_at_max_deviation_mm": 0.36,
+      "z_at_longest_flagged_summary_ohm": 131.6,
+      "longest_flagged_summary_length_mm": 20.193,
+      "pairing_ratio_percent": 75.6
+    },
+    {
+      "pair": "DIFF_KETH_TX",
+      "layer": "top_layer",
+      "violation": "Yes",
+      "z_at_max_deviation_ohm": 143.5,
+      "length_at_max_deviation_mm": 4.025,
+      "z_at_longest_flagged_summary_ohm": 121.4,
+      "longest_flagged_summary_length_mm": 9.681,
+      "pairing_ratio_percent": 69.5
+    }
+  ],
+  "source_geometry": {
+    "all_26_CAD_ODB_copper_matches": true,
+    "all_26_net_terminal_sets_connected": true,
+    "all_26_net_contacts_supported_with_supplemental_witnesses": true,
+    "original_positive_contact_predicate_kept_false": true,
+    "changed_ethernet_nets": [
+      "ETH_TX_P",
+      "ETH_TX_N",
+      "ETH_RX_P",
+      "ETH_RX_N",
+      "KETH_TX_P",
+      "KETH_RX_P"
+    ],
+    "pair_records": [
+      {
+        "pair": "ETH_TX",
+        "absolute_line_sum_mismatch_mm": 0.028374583640097484,
+        "Top_parallel_windows_geometry_only": [
+          {
+            "edge_gap_mm": 0.6769556331875006,
+            "overlap_mm": 2.912483849390051,
+            "layer": "top_layer",
+            "positive_segment": 3,
+            "negative_segment": 2
+          },
+          {
+            "edge_gap_mm": 0.3731259999999945,
+            "overlap_mm": 1.90834772,
+            "layer": "top_layer",
+            "positive_segment": 21,
+            "negative_segment": 27
+          }
+        ]
+      },
+      {
+        "pair": "ETH_RX",
+        "absolute_line_sum_mismatch_mm": 0.008992777378633576,
+        "Top_parallel_windows_geometry_only": [
+          {
+            "edge_gap_mm": 0.3728719999999821,
+            "overlap_mm": 0.4582515600000008,
+            "layer": "top_layer",
+            "positive_segment": 1,
+            "negative_segment": 37
+          },
+          {
+            "edge_gap_mm": 0.688004720000001,
+            "overlap_mm": 0.883584720000016,
+            "layer": "top_layer",
+            "positive_segment": 4,
+            "negative_segment": 3
+          },
+          {
+            "edge_gap_mm": 0.7710256121069103,
+            "overlap_mm": 1.7297122761962678,
+            "layer": "top_layer",
+            "positive_segment": 5,
+            "negative_segment": 2
+          },
+          {
+            "edge_gap_mm": 0.1270000000000191,
+            "overlap_mm": 0.9437141399999991,
+            "layer": "top_layer",
+            "positive_segment": 20,
+            "negative_segment": 35
+          },
+          {
+            "edge_gap_mm": 0.19069367368114587,
+            "overlap_mm": 1.6203405192598797,
+            "layer": "top_layer",
+            "positive_segment": 21,
+            "negative_segment": 34
+          },
+          {
+            "edge_gap_mm": 0.12699999999999068,
+            "overlap_mm": 0.5986754600000008,
+            "layer": "top_layer",
+            "positive_segment": 22,
+            "negative_segment": 17
+          }
+        ]
+      },
+      {
+        "pair": "KETH_TX",
+        "absolute_line_sum_mismatch_mm": 0.09339785816791135,
+        "Top_parallel_windows_geometry_only": [
+          {
+            "edge_gap_mm": 0.9748702419999897,
+            "overlap_mm": 0.7093948780000048,
+            "layer": "top_layer",
+            "positive_segment": 6,
+            "negative_segment": 0
+          },
+          {
+            "edge_gap_mm": 0.16508475083980279,
+            "overlap_mm": 4.024853806697083,
+            "layer": "top_layer",
+            "positive_segment": 8,
+            "negative_segment": 1
+          },
+          {
+            "edge_gap_mm": 0.09999980000001574,
+            "overlap_mm": 9.680549688000003,
+            "layer": "top_layer",
+            "positive_segment": 9,
+            "negative_segment": 2
+          }
+        ]
+      },
+      {
+        "pair": "KETH_RX",
+        "absolute_line_sum_mismatch_mm": 0.19871811843575315,
+        "Top_parallel_windows_geometry_only": [
+          {
+            "edge_gap_mm": 0.1313623101357283,
+            "overlap_mm": 2.3348665914779896,
+            "layer": "top_layer",
+            "positive_segment": 3,
+            "negative_segment": 4
+          },
+          {
+            "edge_gap_mm": 0.12699999999999068,
+            "overlap_mm": 20.192999999999998,
+            "layer": "top_layer",
+            "positive_segment": 4,
+            "negative_segment": 1
+          },
+          {
+            "edge_gap_mm": 0.1254443829999825,
+            "overlap_mm": 0.9062469760000003,
+            "layer": "top_layer",
+            "positive_segment": 5,
+            "negative_segment": 7
+          },
+          {
+            "edge_gap_mm": 0.09999980013009946,
+            "overlap_mm": 0.43760220412645584,
+            "layer": "top_layer",
+            "positive_segment": 8,
+            "negative_segment": 6
+          }
+        ]
+      }
+    ],
+    "remaining_ETH_TX_N_wide_trace": {
+      "width_mm": 0.254,
+      "length_mm": 1.166215600000001,
+      "scope": "Source-only remnant, starting in D4.6 as previously mapped; not a new native impedance value. Preserve the footprint pad."
+    },
+    "reference_change_scope": "The all-copper reference-delta audit reports changed inner1/inner3 main-GND contours and changes on all six copper layers. Earlier impedance and digital waveforms are not measurements of this new source."
+  },
+  "remaining_review_format": [
+    {
+      "area": "KETH_TX straight and diagonal",
+      "measured": "Long straight121.422ohms over8.869724mm; separate diagonal143.481ohms over3.326225mm",
+      "source": "0.127mm-wide cable-side routing; long straight gap0.100000mm; diagonal is a separate spacing issue",
+      "action": "Calculate a dedicated groundless cross-section and review its diagonal. Preserve cable isolation; no exact replacement dimensions selected."
+    },
+    {
+      "area": "KETH_RX main run",
+      "measured": "Long straight131.357ohms over8.869724mm; summary131.6ohms/20.193mm",
+      "source": "0.127mm width/0.127mm edge gap; repaired late connector split retained",
+      "action": "Size the groundless pair; retain its repaired approach and necessary late pin split."
+    },
+    {
+      "area": "Plain Top ETH_TX approach",
+      "measured": "116.88ohms over1.375230mm",
+      "source": "Actual0.127mm trace, partner edge gap0.373126mm; not a pad",
+      "action": "Keep partners adjacent longer and split only as required near PHY pads. The prior0.127mm width/0.127mm edge-gap calculator result≈102.912ohms is a TEST candidate only for same continuous-GND PHY context, not cable-side or fabrication release."
+    },
+    {
+      "area": "Secondary short/mixed Top pieces",
+      "measured": "Short114.435ohm RX remnants;119.713ohm TX and120.064ohm RX bias-resistor approaches",
+      "source": "The mixed approaches extend into R36.2/R34.2 pads; source-only0.254mm ETH_TX_N trace remnant starts in D4.6",
+      "action": "Review only the actual mapped trace portions; preserve U9/D4/resistor pads and the improved Top RX routing."
+    }
+  ],
+  "native_raw_parser_complete_observed": true,
+  "native_raw_csv_or_html_retrieved_locally": false,
+  "board_pass": false,
+  "whole_link_or_timing_pass": false,
+  "source_audit": "fresh-source-change-audit-2026-12-08-d8j-1734-fe22f72aa5.json",
+  "all_copper_reference_delta": "fresh1734-all-copper-reference-delta-2026-12-08.json",
+  "exact_KETH_replacement_recipe_selected": false,
+  "native_mdi_preparation_checkpoint": "Final strict preparation STOP confirmed at17:49, with inventory/topology/model guards passed. No source or guard repair was applied.",
+  "launch_label": "17:52:13 America/Toronto, root native operator report",
+  "settings": {
+    "basis": "Actual current GUI captures independently opened locally.",
+    "differential_pairs": 4,
+    "nominal_ohm": 100,
+    "warning_deviation_percent": 10,
+    "violation_deviation_percent": 20,
+    "frequency_MHz": 100,
+    "minimum_trace_length_mm": 0.1,
+    "enabled_single_ended_targets": 0,
+    "single_ended_net_count_displayed": 186,
+    "solver_mode": "Balanced SI",
+    "cores_requested": 4,
+    "memory_percent_requested": 75,
+    "auto_select_nets": true,
+    "ignore_dummy_or_unused": true,
+    "additional_physical_nets_selection": "Root reports selecting the full additional physical-net range with Home/Shift-End. The capture independently shows only the selected visible tail, not a full membership readback.",
+    "physical_context_limit": "Reference contours changed in this export. No previous physical-context impedance result is substituted."
+  },
+  "launch_capture_progress": {
+    "message": "Running geometry preprocessor...",
+    "setup_percent": 35,
+    "simulation_percent": 0,
+    "basis": "Actual08 launch capture, independently opened locally."
+  },
+  "analysis_scope": "Local geometry Z0 scan only, with preliminary material/mask assumptions. Preserving199 imported RLC models does not establish termination/buffer/full-channel or timing behavior.",
+  "native_layer_warnings": {
+    "basis": "Actual09 warning capture independently opened locally.",
+    "ignored_layers": [
+      "top_solder_mask_layer",
+      "bottom_solder_mask_layer"
+    ],
+    "reported_thickness_mm": 0,
+    "scope": "Matches the authorized preliminary mask=0 model. It does not confirm fabricated solder-mask thickness or final impedance tolerance."
+  },
+  "completion_label": "18:03:03 America/Toronto, root native operator report",
+  "inner_layer2_rows_in_flagged_export": 0,
+  "inner_layer2_interpretation_limit": "No Inner2 rows occur in the104-row flagged export. This does not establish a complete normal100ohm profile or timing pass.",
+  "progress_checkpoint_before_completion": {
+    "time_label": "17:54 America/Toronto",
+    "message": "Processing traces",
+    "setup_percent": 54,
+    "simulation_percent": 0,
+    "basis": "Root native operator report; separate from35% launch capture."
+  },
+  "native_raw_parse": {
+    "native_review_sha256_displayed": "a434b613d6ceea34a26e561b69a7d58ccb3c28fa0fb0caabaa4e6cb8ff1423a5",
+    "flagged_record_count": 104,
+    "DP_DN_matched_flagged_rows": true,
+    "all_flagged_rows_layer": "top_layer",
+    "per_leg_flagged_ranges": [
+      {
+        "net": "ETH_TX_P",
+        "layer": "top_layer",
+        "flagged_rows": 7,
+        "min_ohm": 69.0933,
+        "max_ohm": 119.713
+      },
+      {
+        "net": "ETH_TX_N",
+        "layer": "top_layer",
+        "flagged_rows": 7,
+        "min_ohm": 69.0933,
+        "max_ohm": 119.713
+      },
+      {
+        "net": "ETH_RX_P",
+        "layer": "top_layer",
+        "flagged_rows": 23,
+        "min_ohm": 50.2667,
+        "max_ohm": 280.047
+      },
+      {
+        "net": "ETH_RX_N",
+        "layer": "top_layer",
+        "flagged_rows": 23,
+        "min_ohm": 50.2667,
+        "max_ohm": 280.047
+      },
+      {
+        "net": "KETH_TX_P",
+        "layer": "top_layer",
+        "flagged_rows": 6,
+        "min_ohm": 121.018,
+        "max_ohm": 143.545
+      },
+      {
+        "net": "KETH_TX_N",
+        "layer": "top_layer",
+        "flagged_rows": 6,
+        "min_ohm": 121.018,
+        "max_ohm": 143.545
+      },
+      {
+        "net": "KETH_RX_P",
+        "layer": "top_layer",
+        "flagged_rows": 16,
+        "min_ohm": 121.368,
+        "max_ohm": 145.361
+      },
+      {
+        "net": "KETH_RX_N",
+        "layer": "top_layer",
+        "flagged_rows": 16,
+        "min_ohm": 121.368,
+        "max_ohm": 145.361
+      }
+    ],
+    "complete_normal_profile_reviewed": false,
+    "native_review_bytes_verified_locally": false,
+    "native_capture": "plots/d8j1734-raw-impedance-review-native-2026-12-08.jpg"
+  },
+  "native_export_filenames": [
+    "d8j1734z-flags.csv",
+    "d8j1734z-report.html"
+  ],
+  "comparison_to1654": {
+    "basis": "Separate native longest-flag summaries with changed geometry/reference context, not an identical-coordinate controlled sweep.",
+    "KETH_TX_old_ohm": 169.0,
+    "KETH_TX_old_length_mm": 3.886,
+    "KETH_TX_current_ohm": 121.4,
+    "KETH_TX_current_length_mm": 9.681,
+    "KETH_RX_old_ohm": 131.6,
+    "KETH_RX_old_length_mm": 20.193,
+    "KETH_RX_current_ohm": 131.6,
+    "KETH_RX_current_length_mm": 20.193
+  },
+  "historical_digital_waveforms_not_current_qualification": {
+    "source_digital_control_trace_geometry_unchanged_count": 18,
+    "reference_copper_context_changed": true,
+    "current_digital_channel_reextracted_and_qualified": false,
+    "scope": "Earlier digital waveforms are historical, not qualification of the17:34 reference context."
+  },
+  "private_capture_excluded": "One capture containing a private hostname was excluded; no private capture bytes are published.",
+  "native_raw_csv_identity": {
+    "filename": "d8j1734z-flags.csv",
+    "bytes_operator_observed": 11683,
+    "sha256_operator_observed": "90f9f2a79084a769e8b4f43bccce3724ca74e7b534a34e8cac92c102870820f9",
+    "basis": "Actual clean16 native console screenshot independently opened locally; bytes/hash readback only.",
+    "native_raw_file_retrieved_locally": false
+  },
+  "source_correlated_flag_map": "fresh1734-native-flags-source-map-2026-12-08.json",
+  "source_correlated_flag_map_sha256": "553de91044a83b4124e39324d70959e533796b4fc1af212af567cef8c1978e7f",
+  "source_correlated_selected_observed_intervals": 21,
+  "source_correlated_scope": "All21 selected observed intervals source-mapped; subset of104 flagged rows, not all104 or a complete normal profile.",
+  "source_action_illustration": {
+    "file": "plots/fresh1734-ethernet-three-focus-areas-source-2026-12-08.png",
+    "provenance": "plots/fresh1734-ethernet-three-focus-areas-source-2026-12-08.provenance.json",
+    "native_overlay": false,
+    "field_plot": false
+  }
+}

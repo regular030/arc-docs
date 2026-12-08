@@ -1,0 +1,52 @@
+d8j-1734-fe22f72aa5 source and route audit
+Raw ODB SHA256: fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5
+Saved CAD SHA256: 5a61c0d8e7b2bfbbfffa7f5cd130355fdc670900336e58f0431b568e1ce8e2f4
+Named CAD nets: 213; ODB nets including NONE: 214; components: 263 (+0)
+Added components: none
+Changed Ethernet primitive sets: ETH_TX_P, ETH_TX_N, ETH_RX_P, ETH_RX_N, KETH_TX_P, KETH_RX_P
+CAD/ODB26net geometry matches: True
+All26net terminal sets connected: True
+All26net positive pad contacts: False
+Raw NONE unique pads: 81; fresh native DUMMY/model inventory not measured here.
+
+PAIR CENSUS (routed line sums only; not impedance)
+ETH_TX: P 26.797352mm, N 26.768977mm, difference 0.028375mm; nearby parallel edge gap range 0.27900122000000027..0.6769556331875006mm
+ETH_RX: P 28.801115mm, N 28.810108mm, difference 0.008993mm; nearby parallel edge gap range 0.12699999999999068..0.9687707430000028mm
+KETH_TX: P 19.777102mm, N 19.683704mm, difference 0.093398mm; nearby parallel edge gap range 0.09999980000001574..0.9748702419999897mm
+KETH_RX: P 31.951476mm, N 32.150194mm, difference 0.198718mm; nearby parallel edge gap range 0.09999980013009946..0.1313623101357283mm
+
+NET CENSUS
+ETH_TX_P: widths[0.127]mm; layer lengths{'top_layer': 12.564523712771297, 'inner_layer2': 14.232828231960362}mm; vias2; contact graph groups1; changedTrue
+ETH_TX_N: widths[0.127, 0.254]mm; layer lengths{'top_layer': 9.930023252043386, 'inner_layer2': 16.838954109048167}mm; vias2; contact graph groups1; changedTrue
+ETH_RX_P: widths[0.127]mm; layer lengths{'top_layer': 16.965495842909238, 'inner_layer2': 11.835619526507365}mm; vias2; contact graph groups1; changedTrue
+ETH_RX_N: widths[0.127]mm; layer lengths{'top_layer': 19.059529823761647, 'inner_layer2': 9.750578323033608}mm; vias2; contact graph groups1; changedTrue
+KETH_TX_P: widths[0.127]mm; layer lengths{'top_layer': 19.777101582635744}mm; vias0; contact graph groups1; changedTrue
+KETH_TX_N: widths[0.127]mm; layer lengths{'top_layer': 19.683703724467833}mm; vias0; contact graph groups1; changedFalse
+KETH_RX_P: widths[0.127]mm; layer lengths{'top_layer': 31.95147635422013}mm; vias0; contact graph groups1; changedTrue
+KETH_RX_N: widths[0.127]mm; layer lengths{'top_layer': 32.15019447265588}mm; vias0; contact graph groups1; changedFalse
+$9N2035: widths[0.254]mm; layer lengths{'top_layer': 4.507508334269162, 'bottom_layer': 1.7406529696886714}mm; vias2; contact graph groups1; changedFalse
+$9N2975: widths[0.254]mm; layer lengths{'top_layer': 15.342826629710594, 'bottom_layer': 20.475002984246707}mm; vias2; contact graph groups1; changedFalse
+$9N3022: widths[0.254]mm; layer lengths{'top_layer': 15.432269000385592, 'bottom_layer': 18.404930232366333}mm; vias2; contact graph groups1; changedFalse
+$9N3119: widths[0.254]mm; layer lengths{'top_layer': 19.905540763235123, 'bottom_layer': 20.099654088521213}mm; vias2; contact graph groups1; changedFalse
+$9N3124: widths[0.254]mm; layer lengths{'top_layer': 4.8098109824437, 'bottom_layer': 4.2218153672641705}mm; vias2; contact graph groups1; changedFalse
+$9N3127: widths[0.254]mm; layer lengths{'top_layer': 3.843971724359633, 'bottom_layer': 4.1853782496855185}mm; vias2; contact graph groups1; changedFalse
+$9N3129: widths[0.254]mm; layer lengths{'top_layer': 44.70993976822141, 'bottom_layer': 17.38872561415366}mm; vias4; contact graph groups1; changedFalse
+$9N3132: widths[0.254]mm; layer lengths{'top_layer': 6.223506738899428, 'bottom_layer': 34.97963887962554}mm; vias2; contact graph groups1; changedFalse
+$9N685: widths[0.254]mm; layer lengths{'inner_layer2': 53.79541689334642, 'top_layer': 16.863160453883868, 'bottom_layer': 19.59302562118984}mm; vias5; contact graph groups1; changedFalse
+ETH_CRS_DV: widths[0.254]mm; layer lengths{'top_layer': 6.685483088004141}mm; vias0; contact graph groups1; changedFalse
+ETH_MDC: widths[0.254]mm; layer lengths{'top_layer': 1.8059647768035125}mm; vias0; contact graph groups1; changedFalse
+ETH_MDIO: widths[0.254]mm; layer lengths{'top_layer': 5.402352386581139}mm; vias0; contact graph groups1; changedFalse
+ETH_REF_CLK: widths[0.254]mm; layer lengths{'top_layer': 24.451945718538777, 'inner_layer2': 49.77613653874173, 'bottom_layer': 21.708860614469927}mm; vias5; contact graph groups2; changedFalse
+ETH_RXD0: widths[0.254]mm; layer lengths{'top_layer': 7.558144271181062}mm; vias0; contact graph groups1; changedFalse
+ETH_RXD1: widths[0.254]mm; layer lengths{'top_layer': 5.879695631751881}mm; vias0; contact graph groups1; changedFalse
+ETH_TXD0: widths[0.254]mm; layer lengths{'top_layer': 3.6387071553343007, 'bottom_layer': 5.015600182872404}mm; vias2; contact graph groups1; changedFalse
+ETH_TXD1: widths[0.254]mm; layer lengths{'top_layer': 2.337310947051974, 'bottom_layer': 3.918672439371078}mm; vias2; contact graph groups1; changedFalse
+ETH_TX_EN: widths[0.254]mm; layer lengths{'top_layer': 1.9628444863388503}mm; vias0; contact graph groups1; changedFalse
+
+SUPPLEMENTAL RJ1.3 ANNULUS WITNESS
+The original single-incident-segment predicate remains false: the short first dogleg lies inside the drill.
+The next connected 0.127mm trace crosses the annulus. At (38.862,-191.044016), its full half-width disk lies within the actual plated annulus.
+Positive inner and outer clearances: 0.1308489237194702019961459045mm / 0.0469510762805297980038540955mm.
+All26 terminal pad contacts have positive source-copper support including this separate witness; native topology must still be checked.
+
+No solver or source/CAD modification. Source connectivity and sampled plane coverage are not100ohm, timing or board-order acceptance.

@@ -1,0 +1,1083 @@
+{
+  "source_raw_sha256": "fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5",
+  "source_cad_sha256": "5a61c0d8e7b2bfbbfffa7f5cd130355fdc670900336e58f0431b568e1ce8e2f4",
+  "native_review_sha256_parent_observed": "a434b613d6ceea34a26e561b69a7d58ccb3c28fa0fb0caabaa4e6cb8ff1423a5",
+  "flags": [
+    {
+      "net": "KETH_RX_P",
+      "impedance_ohm": 131.357,
+      "length_mm": 8.8697238,
+      "start_mm": [
+        23.72614,
+        -185.42
+      ],
+      "end_mm": [
+        32.5958638,
+        -185.42
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 4,
+      "source_start_mm": [
+        17.018,
+        -185.42
+      ],
+      "source_end_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 8.881784197001252e-16,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.12699999999999068,
+          "overlap_mm": 8.869723799999996,
+          "layer": "top_layer",
+          "opposite_segment_index": 1,
+          "opposite_start_mm": [
+            16.849828788,
+            -185.166
+          ],
+          "opposite_end_mm": [
+            37.322379483,
+            -185.166
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_P",
+      "impedance_ohm": 131.966,
+      "length_mm": 4.357379896,
+      "start_mm": [
+        32.853620104,
+        -185.42
+      ],
+      "end_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 4,
+      "source_start_mm": [
+        17.018,
+        -185.42
+      ],
+      "source_end_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.12699999999999068,
+          "overlap_mm": 4.357379895999998,
+          "layer": "top_layer",
+          "opposite_segment_index": 1,
+          "opposite_start_mm": [
+            16.849828788,
+            -185.166
+          ],
+          "opposite_end_mm": [
+            37.322379483,
+            -185.166
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_P",
+      "impedance_ohm": 131.655,
+      "length_mm": 2.40870178,
+      "start_mm": [
+        17.25286872,
+        -185.42
+      ],
+      "end_mm": [
+        19.6615705,
+        -185.42
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 4,
+      "source_start_mm": [
+        17.018,
+        -185.42
+      ],
+      "source_end_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 5.551115123125783e-17,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.12699999999999068,
+          "overlap_mm": 2.4087017800000012,
+          "layer": "top_layer",
+          "opposite_segment_index": 1,
+          "opposite_start_mm": [
+            16.849828788,
+            -185.166
+          ],
+          "opposite_end_mm": [
+            37.322379483,
+            -185.166
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_P",
+      "impedance_ohm": 133.061,
+      "length_mm": 2.3348665914779896,
+      "start_mm": [
+        37.211,
+        -185.42
+      ],
+      "end_mm": [
+        38.862,
+        -187.071
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 3,
+      "source_start_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_end_mm": [
+        38.862,
+        -187.071
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.1313623101357283,
+          "overlap_mm": 2.3348665914779896,
+          "layer": "top_layer",
+          "opposite_segment_index": 4,
+          "opposite_start_mm": [
+            37.322379483,
+            -185.166
+          ],
+          "opposite_end_mm": [
+            39.989379483,
+            -187.833
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_P",
+      "impedance_ohm": 131.966,
+      "length_mm": 1.087450112,
+      "start_mm": [
+        20.32,
+        -185.42
+      ],
+      "end_mm": [
+        21.407450112,
+        -185.42
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 4,
+      "source_start_mm": [
+        17.018,
+        -185.42
+      ],
+      "source_end_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.12699999999999068,
+          "overlap_mm": 1.087450111999999,
+          "layer": "top_layer",
+          "opposite_segment_index": 1,
+          "opposite_start_mm": [
+            16.849828788,
+            -185.166
+          ],
+          "opposite_end_mm": [
+            37.322379483,
+            -185.166
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "KETH_TX_P",
+      "impedance_ohm": 121.422,
+      "length_mm": 8.8697238,
+      "start_mm": [
+        23.72614,
+        -186.464549688
+      ],
+      "end_mm": [
+        32.5958638,
+        -186.464549688
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 9,
+      "source_start_mm": [
+        22.987,
+        -186.464549688
+      ],
+      "source_end_mm": [
+        32.667549688,
+        -186.464549688
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 1.7763568394002505e-15,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.09999980000001574,
+          "overlap_mm": 8.869723799999996,
+          "layer": "top_layer",
+          "opposite_segment_index": 2,
+          "opposite_start_mm": [
+            21.407450112,
+            -186.237549888
+          ],
+          "opposite_end_mm": [
+            32.853620104,
+            -186.237549888
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "KETH_TX_P",
+      "impedance_ohm": 143.481,
+      "length_mm": 3.3262249246899858,
+      "start_mm": [
+        33.1140019,
+        -186.9110019
+      ],
+      "end_mm": [
+        35.4659981,
+        -189.2629981
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 8,
+      "source_start_mm": [
+        32.667549688,
+        -186.464549688
+      ],
+      "source_end_mm": [
+        36.068,
+        -189.865
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 4.0943002132167226e-15,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.16508475083980279,
+          "overlap_mm": 3.3262249246899858,
+          "layer": "top_layer",
+          "opposite_segment_index": 1,
+          "opposite_start_mm": [
+            32.853620104,
+            -186.237549888
+          ],
+          "opposite_end_mm": [
+            35.720086216,
+            -189.104016
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 121.055,
+      "length_mm": 0.18763995999998428,
+      "start_mm": [
+        8.89,
+        -172.78673596
+      ],
+      "end_mm": [
+        8.89,
+        -172.599096
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 6,
+      "source_start_mm": [
+        8.89,
+        -172.78673596
+      ],
+      "source_end_mm": [
+        8.89,
+        -171.64433286
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 2.7755575615628914e-17,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 1.5179039999999986,
+          "overlap_mm": 0.18763995999998428,
+          "layer": "top_layer",
+          "opposite_segment_index": 1,
+          "opposite_start_mm": [
+            10.534904,
+            -173.10605714
+          ],
+          "opposite_end_mm": [
+            10.534904,
+            -172.27296
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 120.769,
+      "length_mm": 0.11907265999997978,
+      "start_mm": [
+        11.62588734,
+        -174.244
+      ],
+      "end_mm": [
+        11.74496,
+        -174.244
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 22,
+      "source_start_mm": [
+        10.34726404,
+        -174.244
+      ],
+      "source_end_mm": [
+        13.208,
+        -174.244
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 2.220446049250313e-16,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 1.1430000000000102,
+          "overlap_mm": 0.1190726600000005,
+          "layer": "top_layer",
+          "opposite_segment_index": 21,
+          "opposite_start_mm": [
+            11.62588734,
+            -172.974
+          ],
+          "opposite_end_mm": [
+            11.77467546,
+            -172.974
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 120.064,
+      "length_mm": 0.43655539476231386,
+      "start_mm": [
+        10.7149072,
+        -168.85445528
+      ],
+      "end_mm": [
+        11.0236,
+        -168.545764
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 5,
+      "source_start_mm": [
+        10.534904,
+        -169.03446
+      ],
+      "source_end_mm": [
+        11.938,
+        -167.631364
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 1.07480230558175e-06,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": []
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 120.064,
+      "length_mm": 1.293156881433959,
+      "start_mm": [
+        11.0236,
+        -168.545764
+      ],
+      "end_mm": [
+        11.938,
+        -167.631364
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 5,
+      "source_start_mm": [
+        10.534904,
+        -169.03446
+      ],
+      "source_end_mm": [
+        11.938,
+        -167.631364
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 1.648597081617964e-15,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [
+        "R34.2"
+      ],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.7710256121069126,
+          "overlap_mm": 1.293156881433959,
+          "layer": "top_layer",
+          "opposite_segment_index": 2,
+          "opposite_start_mm": [
+            11.34990872,
+            -169.48945528
+          ],
+          "opposite_end_mm": [
+            13.208,
+            -167.631364
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        },
+        {
+          "edge_gap_mm": 5.934566914699448,
+          "overlap_mm": 0.5444190470836818,
+          "layer": "top_layer",
+          "opposite_segment_index": 36,
+          "opposite_start_mm": [
+            15.54871414,
+            -172.593
+          ],
+          "opposite_end_mm": [
+            15.93367654,
+            -172.2080376
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": false
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 119.761,
+      "length_mm": 0.26600150000001577,
+      "start_mm": [
+        10.534904,
+        -170.37304
+      ],
+      "end_mm": [
+        10.534904,
+        -170.1070385
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [
+        [
+          "D4.1",
+          "top_layer",
+          "RECT",
+          "10.534904",
+          "-170.37304",
+          "1.072007",
+          "0.532003"
+        ]
+      ],
+      "source_segment_index": 4,
+      "source_start_mm": [
+        10.534904,
+        -170.37304
+      ],
+      "source_end_mm": [
+        10.534904,
+        -169.03446
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "footprint_pad",
+      "sampled_any_pad_overlap": [
+        "D4.1"
+      ],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.688004720000001,
+          "overlap_mm": 0.26600150000001577,
+          "layer": "top_layer",
+          "opposite_segment_index": 3,
+          "opposite_start_mm": [
+            11.34990872,
+            -171.70456642
+          ],
+          "opposite_end_mm": [
+            11.34990872,
+            -169.48945528
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ],
+      "pad_boundary_maximum_float_excess_mm": 1.5765166949677223e-14,
+      "pad_boundary_numerical_comparison_tolerance_mm": 1e-12
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 119.761,
+      "length_mm": 0.6175832000000021,
+      "start_mm": [
+        10.534904,
+        -170.1070385
+      ],
+      "end_mm": [
+        10.534904,
+        -169.48945528
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 4,
+      "source_start_mm": [
+        10.534904,
+        -170.37304
+      ],
+      "source_end_mm": [
+        10.534904,
+        -169.03446
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.688004720000001,
+          "overlap_mm": 0.6175832200000002,
+          "layer": "top_layer",
+          "opposite_segment_index": 3,
+          "opposite_start_mm": [
+            11.34990872,
+            -171.70456642
+          ],
+          "opposite_end_mm": [
+            11.34990872,
+            -169.48945528
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_TX_P",
+      "impedance_ohm": 119.713,
+      "length_mm": 0.1002519872333977,
+      "start_mm": [
+        12.45972616,
+        -169.60944488
+      ],
+      "end_mm": [
+        12.53061502,
+        -169.53855602
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 3,
+      "source_start_mm": [
+        12.24113376,
+        -169.82803728
+      ],
+      "source_end_mm": [
+        14.43780704,
+        -167.631364
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 1.632900874850208e-14,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.676955633187436,
+          "overlap_mm": 0.10025198723318542,
+          "layer": "top_layer",
+          "opposite_segment_index": 2,
+          "opposite_start_mm": [
+            12.833096,
+            -170.37304
+          ],
+          "opposite_end_mm": [
+            14.89253308,
+            -168.31360292
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_TX_P",
+      "impedance_ohm": 119.713,
+      "length_mm": 2.536300920478312,
+      "start_mm": [
+        12.53061502,
+        -169.53855602
+      ],
+      "end_mm": [
+        14.3240506,
+        -167.745120441
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 3,
+      "source_start_mm": [
+        12.24113376,
+        -169.82803728
+      ],
+      "source_end_mm": [
+        14.43780704,
+        -167.631364
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 7.071219125804283e-10,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [
+        "R36.2"
+      ],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.6769556332923822,
+          "overlap_mm": 2.536300919771333,
+          "layer": "top_layer",
+          "opposite_segment_index": 2,
+          "opposite_start_mm": [
+            12.833096,
+            -170.37304
+          ],
+          "opposite_end_mm": [
+            14.89253308,
+            -168.31360292
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_TX_P",
+      "impedance_ohm": 116.88,
+      "length_mm": 1.3752296599997003,
+      "start_mm": [
+        14.55844688,
+        -171.7081656
+      ],
+      "end_mm": [
+        15.93367654,
+        -171.7081656
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 21,
+      "source_start_mm": [
+        14.55844688,
+        -171.7081656
+      ],
+      "source_end_mm": [
+        16.4667946,
+        -171.7081656
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.3731259999999945,
+          "overlap_mm": 1.3752296600000005,
+          "layer": "top_layer",
+          "opposite_segment_index": 27,
+          "opposite_start_mm": [
+            14.4900396,
+            -171.2080396
+          ],
+          "opposite_end_mm": [
+            16.4667946,
+            -171.2080396
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        },
+        {
+          "edge_gap_mm": 3.2675626800000073,
+          "overlap_mm": 0.26003504,
+          "layer": "top_layer",
+          "opposite_segment_index": 3,
+          "opposite_start_mm": [
+            14.89253308,
+            -168.31360292
+          ],
+          "opposite_end_mm": [
+            15.15256812,
+            -168.31360292
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": false
+        },
+        {
+          "edge_gap_mm": 3.822801600000001,
+          "overlap_mm": 0.22586949999999995,
+          "layer": "top_layer",
+          "opposite_segment_index": 5,
+          "opposite_start_mm": [
+            15.70780704,
+            -167.758364
+          ],
+          "opposite_end_mm": [
+            16.002,
+            -167.758364
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": false
+        }
+      ]
+    },
+    {
+      "net": "ETH_TX_P",
+      "impedance_ohm": 116.88,
+      "length_mm": 0.10825226000002432,
+      "start_mm": [
+        16.00854034,
+        -171.7081656
+      ],
+      "end_mm": [
+        16.1167953,
+        -171.7081656
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 21,
+      "source_start_mm": [
+        14.55844688,
+        -171.7081656
+      ],
+      "source_end_mm": [
+        16.4667946,
+        -171.7081656
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.3731259999999945,
+          "overlap_mm": 0.10825496000000001,
+          "layer": "top_layer",
+          "opposite_segment_index": 27,
+          "opposite_start_mm": [
+            14.4900396,
+            -171.2080396
+          ],
+          "opposite_end_mm": [
+            16.4667946,
+            -171.2080396
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 116.875,
+      "length_mm": 0.10825225999998014,
+      "start_mm": [
+        16.00854304,
+        -172.7079096
+      ],
+      "end_mm": [
+        16.11679529999998,
+        -172.7079096
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 1,
+      "source_start_mm": [
+        16.00854304,
+        -172.7079096
+      ],
+      "source_end_mm": [
+        16.4667946,
+        -172.7079096
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.3728719999999821,
+          "overlap_mm": 0.10825225999997912,
+          "layer": "top_layer",
+          "opposite_segment_index": 37,
+          "opposite_start_mm": [
+            15.93367654,
+            -172.2080376
+          ],
+          "opposite_end_mm": [
+            16.4667946,
+            -172.2080376
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 116.388,
+      "length_mm": 0.15300224199999635,
+      "start_mm": [
+        13.054997758,
+        -174.244
+      ],
+      "end_mm": [
+        13.208,
+        -174.244
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 22,
+      "source_start_mm": [
+        10.34726404,
+        -174.244
+      ],
+      "source_end_mm": [
+        13.208,
+        -174.244
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.34888958200000775,
+          "overlap_mm": 0.15300224199999946,
+          "layer": "top_layer",
+          "opposite_segment_index": 33,
+          "opposite_start_mm": [
+            13.054997758,
+            -173.768110418
+          ],
+          "opposite_end_mm": [
+            13.23460288,
+            -173.768110418
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 114.435,
+      "length_mm": 0.19670035000709482,
+      "start_mm": [
+        15.86945264,
+        -172.847
+      ],
+      "end_mm": [
+        16.00854034,
+        -172.7079096
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 19,
+      "source_start_mm": [
+        15.86945264,
+        -172.847
+      ],
+      "source_end_mm": [
+        16.00854304,
+        -172.7079096
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 1.9091883089053078e-06,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": []
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 114.435,
+      "length_mm": 0.10008675052053576,
+      "start_mm": [
+        10.27649202,
+        -174.17322798
+      ],
+      "end_mm": [
+        10.34726404,
+        -174.244
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Actual1734 strict DP/DN-matched record observed by parent and independently read in captures12/13; raw native bytes remain remote.",
+      "containing_footprint_pads": [],
+      "source_segment_index": 23,
+      "source_start_mm": [
+        8.89,
+        -172.78673596
+      ],
+      "source_end_mm": [
+        10.34726404,
+        -174.244
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 6.75322301446426e-15,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.2793996947077779,
+          "overlap_mm": 0.10008675052053576,
+          "layer": "top_layer",
+          "opposite_segment_index": 16,
+          "opposite_start_mm": [
+            10.534904,
+            -173.856904
+          ],
+          "opposite_end_mm": [
+            10.668,
+            -173.99
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    }
+  ],
+  "status": "CURRENT1734_SOURCE_CORRELATION_OF_SELECTED_OBSERVED_DP_DN_FLAGS",
+  "source_revision": "2026-12-08 17:34 export",
+  "native_project": "runs/z8118f89eb6858/p.siw",
+  "native_simulation": "d8j1734z",
+  "actual_native_flagged_record_count": 104,
+  "selected_source_correlated_record_count": 21,
+  "original_native_raw_files_retrieved_locally": false,
+  "all104_flagged_rows_source_correlated": false,
+  "pending_native_transcription_recheck_csv_rows": [],
+  "source_only_remaining_wide_trace": {
+    "net": "ETH_TX_N",
+    "source_segment_index": 1,
+    "layer": "top_layer",
+    "width_mm": 0.254,
+    "start_mm": [
+      12.833096,
+      -170.37304
+    ],
+    "end_mm": [
+      13.9993116,
+      -170.37304
+    ],
+    "length_mm": 1.166215600000001,
+    "scope": "Source-only remainingwide trace; no exact native impedance attributed; D4.6 footprint remains unchanged."
+  },
+  "native_data_provenance": "Parent actual strict1734 reader passed104 DP/DN-matched flagged rows. Selected values/coordinates independently read from clean native captures12/13; original CSV/HTML/JSON bytes remain remote.",
+  "mapping_method": "Same-net straight source-centerline containment of both observed endpoints within1e-5mm, or whole sampled section in source pad. Opposite-leg parallel projected overlap/gap uses actual source geometry; no impedance calculation here.",
+  "no_groundless_replacement_dimensions_selected": true,
+  "solver_called": false,
+  "cad_modified": false,
+  "board_pass": false,
+  "whole_link_or_timing_pass": false,
+  "limits": [
+    "Only selected observed flagged intervals are mapped, not a complete normal profile or entire link.",
+    "Native differential DP/DN/report values are distinct from single-ended trace-overlay hover values.",
+    "Ground reference source audit is bounded by its surface/centerline method; not physical return-current or Boolean copper validation.",
+    "A1e-12mm floating-point comparison tolerance only classifies an exact pad-boundary endpoint; it is not a manufacturing, routing or source-coordinate tolerance."
+  ],
+  "all_selected_observed_flags_source_mapped": true,
+  "resolved_transcription_recheck": {
+    "basis": "Exact native tuples independently read from clean screenshot15; all four now map with the original1e-5mm centerline containment bound and original length consistency check. No source guard relaxed.",
+    "csv_rows": [
+      19,
+      84,
+      97,
+      105
+    ],
+    "row97_actual_net": "ETH_RX_P",
+    "row97_actual_y_mm": -172.7079096,
+    "row105_actual_start_x_mm": 10.27649202
+  },
+  "native_csv_identity_parent_observed": {
+    "file": "d8j1734z-flags.csv",
+    "bytes": 11683,
+    "sha256": "90f9f2a79084a769e8b4f43bccce3724ca74e7b534a34e8cac92c102870820f9",
+    "basis": "Actual direct-file identity verified in clean native screenshot16, not the earlier private-metadata transcription. Original file not retrieved here."
+  }
+}

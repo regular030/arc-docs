@@ -1,0 +1,33 @@
+NEW 17:34 ETHERNET: SOURCE-CORRELATED REMAINING ROUTING
+
+Source ODB SHA256: fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5
+Source CAD SHA256: 5a61c0d8e7b2bfbbfffa7f5cd130355fdc670900336e58f0431b568e1ce8e2f4
+Native review SHA256, parent observed: a434b613d6ceea34a26e561b69a7d58ccb3c28fa0fb0caabaa4e6cb8ff1423a5
+Native run d8j1734z, project runs/z8118f89eb6858/p.siw.
+The actual native reader matched 104 flagged DP/DN rows. This independent source map covers selected observed coordinates, not all 104 rows or a complete normal impedance profile. Original native raw files remain remote.
+
+1. KETH_TX LONG STRAIGHT
+The actual 121.422-ohm / 8.869724 mm interval is ordinary 0.127 mm-wide Top routing with 0.100000 mm partner edge gap, at X23.72614..32.5958638 / Y-186.464549688.
+This is improved from the earlier 5mil/11mil cable-side geometry, but remains above 100 ohms. The actual 143.481-ohm / 3.326225 mm diagonal is ordinary 0.127 mm routing with 0.165085 mm partner gap. Both source regions still need a cable-side cross-section solution; the native summary must not be substituted for an exact full-route impedance.
+
+2. KETH_RX LONG STRAIGHT
+The actual 131.357-ohm / 8.869724 mm interval is ordinary 0.127 mm-wide routing with 0.127 mm edge gap, at X23.72614..32.5958638 / Y-185.42.
+The next straight is 131.966 ohms / 4.357380 mm with the same width/gap. Its improved connector-approach diagonal is 133.061 ohms / 2.334867 mm at 0.131362 mm gap. Keep the late connector split. No exact groundless replacement dimensions are selected here.
+
+3. PHY TOP TX APPROACH
+The 116.88-ohm / 1.375230 mm interval from (14.55844688,-171.7081656) to (15.93367654,-171.7081656) is a plain 0.127 mm trace, not a footprint pad. Its same-layer partner is 0.373126 mm away edge-to-edge.
+Keep the pair adjacent farther along the approach, and separate only as needed at the PHY pads. A separate short 0.108252 mm same-Y interval is also ordinary routing immediately before the pad boundary. Preserve the U9 pads.
+
+OTHER LOCATIONS
+- The 119.713-ohm Top TX diagonal approach has 0.676956 mm partner gap and extends into R36.2. The 120.064-ohm Top RX diagonal approach has 0.771026 mm partner gap and extends into R34.2. These are spread track/pad approaches, not uniform cross-section recipe checks.
+- The 17:34 Top RX reroute removed the earlier long 5mil/11mil diagonals. The displayed 114.435-ohm leftovers are short transition pieces; review their actual local geometry rather than restoring old routes or resizing pads.
+- The 119.761-ohm / 0.266002 mm piece is inside the D4.1 footprint pad, including its boundary endpoint. Preserve that pad. The adjacent 0.617583 mm piece is ordinary routing outside the pad; they are distinct source intervals.
+- The source still contains the 1.166216 mm-long 0.254 mm ETH_TX_N trace starting in D4.6, at (12.833096,-170.37304)..(13.9993116,-170.37304). Correct this route segment to the intended PHY Top rule while preserving the D4.6 footprint pad. No exact native impedance is assigned to this source-only remnant.
+- All four routed P/N line-sum differences remain below the 0.25 mm working goal. No additional length-only meanders are needed.
+
+PRESERVE THE REFERENCES AND PADS
+Preserve the cable-side plane clearance; do not fill it with board GND to force a calculator value. Top PHY examples above have main-GND reference coverage according to the independent source audit; they are not cable-side rules. Keep U9, D4 and resistor footprint pads intact. Keep the current internal routing until a specific current-source issue is demonstrated.
+
+All 21 selected observed intervals now have source-copper correlation after checking four exact native tuples in screenshot15. They are a subset of 104 native flagged rows, not an independent local reparse of the original raw file. The original CSV identity in clean screenshot16 is 11683 bytes / SHA256 90f9f2a79084a769e8b4f43bccce3724ca74e7b534a34e8cac92c102870820f9.
+
+This source illustration/map is not a native overlay, field image, full-link/PVT result, DRC, fabrication qualification or board-order approval. Differential report/DP-DN values are not interchangeable with single-ended overlay hover values. See the JSON companion for exact selected records and source segments.

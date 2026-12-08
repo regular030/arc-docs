@@ -1,0 +1,362 @@
+{
+  "status": "SOURCE_ONLY_COORDINATE_ANCHORS_AWAIT_FRESH_NATIVE_VALUE_CORRELATION",
+  "revision": "d8j-1734-fe22f72aa5",
+  "raw_odb_sha256": "fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5",
+  "saved_cad_sha256": "5a61c0d8e7b2bfbbfffa7f5cd130355fdc670900336e58f0431b568e1ce8e2f4",
+  "geometry_detail_file": "fresh1734-ethernet-width-gap-detail-2026-12-08.json",
+  "geometry_detail_sha256": "994ae05f1a9ca9ee38835b5873f8013f22c2c0793087c8a7f1ee24a414f558ac",
+  "anchors": [
+    {
+      "label": "Top horizontal toward fixed PHY pins",
+      "positive_net": "ETH_TX_P",
+      "negative_net": "ETH_TX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 21,
+      "negative_source_segment_index": 27,
+      "positive_full_source_start_mm": [
+        "14.55844688",
+        "-171.7081656"
+      ],
+      "positive_full_source_end_mm": [
+        "16.4667946",
+        "-171.7081656"
+      ],
+      "negative_full_source_start_mm": [
+        "14.4900396",
+        "-171.2080396"
+      ],
+      "negative_full_source_end_mm": [
+        "16.4667946",
+        "-171.2080396"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.3731259999999945,
+      "parallel_projected_overlap_mm": 1.90834772,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Spread Top approach toward bias resistor",
+      "positive_net": "ETH_TX_P",
+      "negative_net": "ETH_TX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 3,
+      "negative_source_segment_index": 2,
+      "positive_full_source_start_mm": [
+        "12.24113376",
+        "-169.82803728"
+      ],
+      "positive_full_source_end_mm": [
+        "14.43780704",
+        "-167.631364"
+      ],
+      "negative_full_source_start_mm": [
+        "12.833096",
+        "-170.37304"
+      ],
+      "negative_full_source_end_mm": [
+        "14.89253308",
+        "-168.31360292"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.6769556331875006,
+      "parallel_projected_overlap_mm": 2.912483849390051,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Tightened Top horizontal",
+      "positive_net": "ETH_RX_P",
+      "negative_net": "ETH_RX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 20,
+      "negative_source_segment_index": 35,
+      "positive_full_source_start_mm": [
+        "14.605",
+        "-172.847"
+      ],
+      "positive_full_source_end_mm": [
+        "15.86945264",
+        "-172.847"
+      ],
+      "negative_full_source_start_mm": [
+        "14.409713298",
+        "-172.593"
+      ],
+      "negative_full_source_end_mm": [
+        "15.54871414",
+        "-172.593"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.1270000000000191,
+      "parallel_projected_overlap_mm": 0.9437141399999991,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Top diagonal with larger spacing",
+      "positive_net": "ETH_RX_P",
+      "negative_net": "ETH_RX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 21,
+      "negative_source_segment_index": 34,
+      "positive_full_source_start_mm": [
+        "13.208",
+        "-174.244"
+      ],
+      "positive_full_source_end_mm": [
+        "14.605",
+        "-172.847"
+      ],
+      "negative_full_source_start_mm": [
+        "13.23460288",
+        "-173.768110418"
+      ],
+      "negative_full_source_end_mm": [
+        "14.409713298",
+        "-172.593"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.19069367368114587,
+      "parallel_projected_overlap_mm": 1.6203405192598797,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Tightened Top horizontal near ESD",
+      "positive_net": "ETH_RX_P",
+      "negative_net": "ETH_RX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 22,
+      "negative_source_segment_index": 17,
+      "positive_full_source_start_mm": [
+        "10.34726404",
+        "-174.244"
+      ],
+      "positive_full_source_end_mm": [
+        "13.208",
+        "-174.244"
+      ],
+      "negative_full_source_start_mm": [
+        "10.668",
+        "-173.99"
+      ],
+      "negative_full_source_end_mm": [
+        "11.26667546",
+        "-173.99"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.12699999999999068,
+      "parallel_projected_overlap_mm": 0.5986754600000008,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Long horizontal cable-side section",
+      "positive_net": "KETH_TX_P",
+      "negative_net": "KETH_TX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 9,
+      "negative_source_segment_index": 2,
+      "positive_full_source_start_mm": [
+        "22.987",
+        "-186.464549688"
+      ],
+      "positive_full_source_end_mm": [
+        "32.667549688",
+        "-186.464549688"
+      ],
+      "negative_full_source_start_mm": [
+        "21.407450112",
+        "-186.237549888"
+      ],
+      "negative_full_source_end_mm": [
+        "32.853620104",
+        "-186.237549888"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.09999980000001574,
+      "parallel_projected_overlap_mm": 9.680549688000003,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Cable-side diagonal toward RJ1",
+      "positive_net": "KETH_TX_P",
+      "negative_net": "KETH_TX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 8,
+      "negative_source_segment_index": 1,
+      "positive_full_source_start_mm": [
+        "32.667549688",
+        "-186.464549688"
+      ],
+      "positive_full_source_end_mm": [
+        "36.068",
+        "-189.865"
+      ],
+      "negative_full_source_start_mm": [
+        "32.853620104",
+        "-186.237549888"
+      ],
+      "negative_full_source_end_mm": [
+        "35.720086216",
+        "-189.104016"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.16508475083980279,
+      "parallel_projected_overlap_mm": 4.024853806697083,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Long horizontal cable-side section",
+      "positive_net": "KETH_RX_P",
+      "negative_net": "KETH_RX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 4,
+      "negative_source_segment_index": 1,
+      "positive_full_source_start_mm": [
+        "17.018",
+        "-185.42"
+      ],
+      "positive_full_source_end_mm": [
+        "37.211",
+        "-185.42"
+      ],
+      "negative_full_source_start_mm": [
+        "16.849828788",
+        "-185.166"
+      ],
+      "negative_full_source_end_mm": [
+        "37.322379483",
+        "-185.166"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.12699999999999068,
+      "parallel_projected_overlap_mm": 20.192999999999998,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Joined approach diagonal",
+      "positive_net": "KETH_RX_P",
+      "negative_net": "KETH_RX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 3,
+      "negative_source_segment_index": 4,
+      "positive_full_source_start_mm": [
+        "37.211",
+        "-185.42"
+      ],
+      "positive_full_source_end_mm": [
+        "38.862",
+        "-187.071"
+      ],
+      "negative_full_source_start_mm": [
+        "37.322379483",
+        "-185.166"
+      ],
+      "negative_full_source_end_mm": [
+        "39.989379483",
+        "-187.833"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.1313623101357283,
+      "parallel_projected_overlap_mm": 2.3348665914779896,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Short transformer-side diagonal",
+      "positive_net": "KETH_RX_P",
+      "negative_net": "KETH_RX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 8,
+      "negative_source_segment_index": 6,
+      "positive_full_source_start_mm": [
+        "15.337013098",
+        "-186.025013098"
+      ],
+      "positive_full_source_end_mm": [
+        "15.646444584",
+        "-185.715581612"
+      ],
+      "negative_full_source_start_mm": [
+        "13.97",
+        "-187.071"
+      ],
+      "negative_full_source_end_mm": [
+        "15.577862771",
+        "-185.463137229"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.09999980013009946,
+      "parallel_projected_overlap_mm": 0.43760220412645584,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    },
+    {
+      "label": "Transformer-side horizontal",
+      "positive_net": "KETH_RX_P",
+      "negative_net": "KETH_RX_N",
+      "layer": "top_layer",
+      "positive_source_segment_index": 5,
+      "negative_source_segment_index": 7,
+      "positive_full_source_start_mm": [
+        "15.646444584",
+        "-185.715581612"
+      ],
+      "positive_full_source_end_mm": [
+        "16.722418388",
+        "-185.715581612"
+      ],
+      "negative_full_source_start_mm": [
+        "15.577862771",
+        "-185.463137229"
+      ],
+      "negative_full_source_end_mm": [
+        "16.55269156",
+        "-185.463137229"
+      ],
+      "positive_width_mm": "0.127",
+      "negative_width_mm": "0.127",
+      "parallel_edge_gap_mm": 0.1254443829999825,
+      "parallel_projected_overlap_mm": 0.9062469760000003,
+      "source_bounds_are_full_segments_not_native_solver_chunks": true,
+      "current_native_impedance_ohm": null,
+      "native_value_not_inferred_from_width_gap": true
+    }
+  ],
+  "scope": "Full source line endpoints, not a native Z0 profile or channel model. Parallel overlap excludes non-overlapping ends. No solve or CAD/Git change performed by this script.",
+  "comparison_cautions": [
+    "Fresh1734 native values must use the actual DIFF pair definition and matching DP/DN rows.",
+    "KETH_RX long geometry is unchanged from16:54, but new reference/copper context means no automatic numerical reuse.",
+    "The 16:54 mainKETH_RX result near131.6ohms and mainKETH_TX near169ohms are historical measured references, not current values or a new width recipe.",
+    "SIwave stackup wizardNone/None invents a reference plane; it does not release groundless KETH dimensions.",
+    "Absence from a flagged CSV is not a complete normal-profile result; pad/launch flags are not requests to resize footprints."
+  ],
+  "native_solver_called_by_this_script": false,
+  "new_width_gap_recommendation_selected": false,
+  "board_pass": false
+}

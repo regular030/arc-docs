@@ -1,9 +1,32 @@
 # Motherboard SIwave workflow
 
-<!-- PENDING1734_START -->
-> **New 17:34 export received; fresh check pending.** The completed 16:54 values
-> below are comparison evidence only, not measurements of the new export.
-<!-- PENDING1734_END -->
+<!-- CURRENT1734_START -->
+> **Current 17:34 scan completed — NOT READY.** Long cable sections remain above 100 Ω:
+> KETH_TX 121.4 Ω /9.681 mm and KETH_RX 131.6 Ω /20.193 mm in the native longest-flag summaries.
+> [Actual current result and screenshots](ethernet-1734-native-2026-12-08.html) ·
+> [Exact source-correlated fix locations](fresh1734-native-flags-source-map-2026-12-08.txt).
+
+[Three-area source-copper action diagram](plots/fresh1734-ethernet-three-focus-areas-source-2026-12-08.png) ([SVG](plots/fresh1734-ethernet-three-focus-areas-source-2026-12-08.svg), [provenance](plots/fresh1734-ethernet-three-focus-areas-source-2026-12-08.provenance.json)). This is an illustration, not a native overlay or field plot.
+
+Three areas remain: KETH_TX main run plus diagonal, KETH_RX main run, and the
+plain Top TX 116.88 Ω /1.375230 mm approach. Keep cable isolation, the repaired RX
+connector approach, all footprint pads and current internal routing. Review
+small Top remnants and mixed resistor approaches locally. No exact groundless
+recipe is selected. The prior Top 0.127 mm width /0.127 mm edge-gap result≈102.912 Ω
+is only a same-ground TEST candidate, unapplied to the actual straight and not
+fabrication-qualified; it is not a KETH rule.
+
+The 104 DP/DN-matched flagged rows are not a complete normal profile. Native raw
+files remain remote. Eighteen digital/control traces are unchanged but GND/copper
+context changed; historical digital waveforms do not qualify this 17:34 export.
+No timing/PVT, full-link or PCB-order acceptance is claimed.
+<!-- CURRENT1734_END -->
+
+<details>
+<summary>Historical 16:54 comparison — proposals for that revision only</summary>
+
+These earlier proposals were unapplied in that 16:54 export. They are not the latest
+17:34 instructions; use the current source-correlated list above.
 
 ## Completed 16:54 comparison
 
@@ -22,6 +45,9 @@ no-ground-plane cross-section; no exact replacement recipe is selected.
 The 196 DP/DN-matched flagged rows are not a complete normal profile. Native raw
 CSV/HTML/JSON remain remote; no timing/PVT, full-link or board-order acceptance.
 <!-- CURRENT1654_END -->
+
+
+</details>
 
 ## Historical 14:54 checkpoint
 
