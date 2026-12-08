@@ -1,0 +1,31 @@
+{
+  "checkedOn": "2026-12-08",
+  "status": "Owner-requested compact SMD output; wiring instruction, not yet applied to CAD",
+  "reference": "J_5V_OUT",
+  "manufacturer": "JST",
+  "mpn": "SM02B-SRSS-TB(LF)(SN)",
+  "code": "C160402",
+  "quantity": 1,
+  "mounting": "SMD, right angle",
+  "pitchMm": 1,
+  "catalogBodyMm": [4, 4.32, 2.9],
+  "bodyDimensionsAreCompleteFootprintOrCableClearance": false,
+  "connectorCurrentRatingA": 1,
+  "ratingCondition": "JST SH series: AWG 28 mating wiring",
+  "source": "https://jlcpcb.com/partdetail/171782-SM02B_SRSS_TB_LF_SN/C160402",
+  "manufacturerSource": "https://www.jst-mfg.com/product/index.php?lang=en&series=231",
+  "stockObservedInLiveChromePage": {
+    "inStock": 29298,
+    "availableOrderQty": 26584,
+    "reserved": false
+  },
+  "pins": [{"pin": 1, "net": "GND"}, {"pin": 2, "net": "LOGIC_5V"}],
+  "footprintSelection": "EasyEDA JLC/LCSC library search C160402; matching SM02B-SRSS-TB SMD device and footprint, including hold-down pads",
+  "matingCable": "JST-SH 1.0 mm, two positions; compatible SHR-02V-S housing and specified SH contacts",
+  "supplyConnection": "Regulated LOGIC_5V after L2, shared with C21/C38/C39/C40",
+  "limitations": [
+    "Catalog connector rating does not establish a tested regulator or routed-board output rating.",
+    "Current-limited lighting drivers remain separate from this power connector.",
+    "Use the actual library footprint and allow mating-plug/cable clearance."
+  ]
+}

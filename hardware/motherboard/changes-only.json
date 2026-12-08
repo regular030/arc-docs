@@ -86,7 +86,7 @@
         {
           "id": "02-5v-output",
           "kind": "wire",
-          "text": "8 December addition: add a two-pin 5 V output header J_5V_OUT. Pin 1 goes to GND; pin 2 goes to LOGIC_5V, on the regulated output side of L2 shared with C21/C38/C39/C40. Keep the existing net names. Place it near the board edge and label the PCB 5V OUT / GND / +5V.",
+          "text": "8 December addition: add a compact two-pin SMD JST-SH 5 V output header J_5V_OUT (C160402). Pin 1 goes to GND; pin 2 goes to LOGIC_5V, on the regulated output side of L2 shared with C21/C38/C39/C40. Keep the existing net names. Place it near the board edge and label the PCB 5V OUT / GND / +5V.",
           "diagram": "logic-5v-output"
         },
         {
