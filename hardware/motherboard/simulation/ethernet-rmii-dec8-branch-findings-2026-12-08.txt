@@ -1,0 +1,38 @@
+Fresh Dec8 Ethernet: actual DC branch evidence
+
+The extracted channel contains coupling values consistent with the nine intended
+series-resistor models. These include copper and other channel paths; they are
+not measurements of isolated physical resistors.
+
+Signal    Part   Nominal ohm   Channel coupling ohm
+TXD0      R91         68           68.0488966199
+TXD1      R82         68           68.0406186980
+TX_EN     R94         47           47.1207696392
+MDC       R92         68           68.1752240300
+MDIO      R93         68           68.3241706318
+REF_CLK   R21         33           33.3646354012
+RXD0      R31         10           10.1111082981
+RXD1      R30         10           10.1115315298
+CRS_DV    R32         10           10.1328734903
+
+The read-only conversion Y=(I-S)(I+S)^-1/50 was full rank (18), with an infinity
+condition number of 10.929 and both inverse residuals 1.20e-15. No ground, gauge
+constraint or matrix averaging was added. The largest other-to-paired branch
+admittance ratio was MDIO's 1.366%; its pull-up/coupling context still matters.
+
+The separate open-other-ports effective-resistance audit remains failed and was
+not waived. Its floating-mode calculation is different from this branch-Y test.
+Do not present its earlier gauge-dependent candidates as accepted resistances.
+
+The d8f forward diagnostic has now completed: 800 ns, maximum step 50 ps,
+typical FS/3.3 V models and package RLCs, with NO additional AEDT resistor.
+Its waveform analysis remains pending; see actual-dec8-simulation-observations-2026-12-08.txt.
+Inspect actual waveforms before drawing a signal-quality conclusion. Internal
+MAC/PHY timing, coherent protocol behavior, MDIO turnaround and PVT remain open.
+This is not a PCB-order or setup/hold approval.
+
+Provenance: actual remote native-console readback at its displayed precision.
+Raw report/channel files have
+not been downloaded and independently hashed in this checkout. Full reported
+hashes, per-path values and limitations are in
+rmii-dec8-branch-admittance-observed-2026-12-08.json.

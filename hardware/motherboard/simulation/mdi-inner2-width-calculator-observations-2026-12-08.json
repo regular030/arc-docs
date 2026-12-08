@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-08",
+  "status": "ACTUAL_NATIVE_CALCULATOR_OBSERVATIONS_NOT_APPLIED_TO_BOARD",
+  "application": "Ansys SIwave2026R1",
+  "provenance": {
+    "method": "Root operator observed actual native GUI readouts; no raw calculator export or screenshot independently retrieved for this record",
+    "native_observation_clock": "05:07 America/Toronto",
+    "calculator_copy": "runs/z8565661de7642/calc-width-dec8.siw",
+    "separate_save_as_observed": true,
+    "apply_clicked": false,
+    "wizard_closed_without_apply": true,
+    "local_native_source_hash_preservation_independently_verified": false
+  },
+  "source": {
+    "raw_odb": "input/odb++_pcb_2026-12-08.tgz",
+    "raw_odb_sha256": "7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d",
+    "pristine_native_sha256": "263d32840610dd203f5e58adf4721f54d8bb9844bc1dae8b66a1e48d2973ec0b",
+    "uniform_section_source_map": "independent-mdi-flag-source-map-2026-12-08.json"
+  },
+  "controls": {
+    "signal_layer": "inner_layer2",
+    "physical_signal_layer": "L3",
+    "top_reference_layer": "inner_layer1",
+    "bottom_reference_layer": "inner_layer3",
+    "trace_cross_section": "rectangle",
+    "trace_thickness_mm": 0.0151892,
+    "frequency_hz": 100000000,
+    "coplanar_reference_planes_enabled": false,
+    "original_stack_selected": true,
+    "dielectric_gap_above_mm": 0.5500116,
+    "dielectric_gap_below_mm": 0.1087882,
+    "preliminary_reference_Dk": {
+      "CORE": 4.41,
+      "2116": 4.16
+    },
+    "dielectric_loss_tangent": 0.0,
+    "material_scope": "Previously authorized preliminary reference material model; actual laminate not independently confirmed"
+  },
+  "native_calculations": [
+    {
+      "mode": "Analysis",
+      "trace_width_mm": 0.254,
+      "trace_pitch_center_to_center_mm": 0.4064,
+      "derived_trace_edge_gap_mm": 0.1524,
+      "native_differential_impedance_ohm": 66.383,
+      "current_board_uniform_scan_ohm": 66.3829,
+      "comparison_scope": "Same-model uniform internal TX section sanity check, not a full route or physical measurement"
+    },
+    {
+      "mode": "Synthesis",
+      "required_differential_impedance_ohm": 100.0,
+      "fixed_quantity": "trace pitch, center-to-center",
+      "fixed_trace_pitch_mm": 0.4064,
+      "native_approximate_width_mm": 0.1286,
+      "derived_edge_gap_mm": 0.2778,
+      "native_UI_width_exploration_limits_mm": {
+        "minus10percent": 0.1158,
+        "plus10percent": 0.1415
+      },
+      "exploration_limits_are_fabrication_tolerances": false
+    },
+    {
+      "mode": "Analysis",
+      "trace_width_mm": 0.127,
+      "trace_pitch_center_to_center_mm": 0.4064,
+      "derived_trace_edge_gap_mm": 0.2794,
+      "native_differential_impedance_ohm": 100.626,
+      "native_Zcomm_readout_ohm": 28.431,
+      "routing_choice_status": "TBC_BY_OWNER_NOT_APPLIED",
+      "width_mil": 5.0,
+      "derived_edge_gap_mil": 11.0,
+      "center_pitch_mil": 16.0
+    }
+  ],
+  "interpretation": [
+    "Trace pitch is center-to-center spacing. Edge gap equals pitch minus width for equal-width traces.",
+    "The practical candidate changes both width and edge gap while keeping the original0.4064mm center pitch; it does not preserve the original0.1524mm edge gap.",
+    "The matched baseline supports this calculator setup for the independently mapped uniform inner TX section with continuous main ground on both reference layers.",
+    "The width-slider endpoints are calculator exploration controls, not a released manufacturing or impedance tolerance.",
+    "A new actual board export and native rerun are required after any owner-approved layout change."
+  ],
+  "scope_limits": [
+    "No computed width was applied to CAD or the original native board model.",
+    "A uniform2D transmission-line cross-section does not qualify pads, via launches, return-plane voids, variable-spacing sections or the complete Ethernet link.",
+    "No result is claimed for top-layer PHY sections or the intentionally isolated cable-side KETH sections.",
+    "No manufacturing tolerance sweep, real laminate confirmation,3D launch validation, prototype measurement or hardware release is included."
+  ],
+  "official_references": [
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/CalculatingTraceWidth.htm",
+    "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/CalculatingDifferentialImpedance.htm"
+  ],
+  "cad_modified": false,
+  "owner_geometry_decision_made": false,
+  "board_pass": false,
+  "full_channel_qualified": false,
+  "hardware_order_approval": false
+}

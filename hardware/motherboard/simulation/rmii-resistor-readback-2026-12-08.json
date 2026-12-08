@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "status": "NINE_RESISTOR_VALUES_VERIFIED_CONNECTOR_IMPORT_MODELS_REQUIRE_CLEANUP",
+  "source_native_sha256": "263d32840610dd203f5e58adf4721f54d8bb9844bc1dae8b66a1e48d2973ec0b",
+  "declared_preparer_sha256": "304371d29595a385f46f2179745e90e022476154120c20c2c3f78d01e447bc90",
+  "source_raw_odb_sha256": "7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d",
+  "source_compat_odb_sha256": "ece2a537fafbdc7b8cdd515ddf934a8f99aeee2f85dec61de7c278a2861c743c",
+  "numeric_resistance_readback_verified": true,
+  "defined_rlc_count": 206,
+  "active_rlc_count": 197,
+  "other188_active_part_reference_states_preserved": true,
+  "original197_numeric_and_pad_baseline_checked": false,
+  "verified_replacements": [
+    {
+      "reference": "R21",
+      "resistance_ohm": 33.0,
+      "replacement": "ARC_DEC8_R21",
+      "positive": {
+        "reference": "R21",
+        "pin": "2",
+        "net": "ETH_REF_CLK"
+      },
+      "negative": {
+        "reference": "R21",
+        "pin": "1",
+        "net": "$9N2035"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "reference": "R30",
+      "resistance_ohm": 10.0,
+      "replacement": "ARC_DEC8_R30",
+      "positive": {
+        "reference": "R30",
+        "pin": "2",
+        "net": "$9N2975"
+      },
+      "negative": {
+        "reference": "R30",
+        "pin": "1",
+        "net": "ETH_RXD1"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "reference": "R31",
+      "resistance_ohm": 10.0,
+      "replacement": "ARC_DEC8_R31",
+      "positive": {
+        "reference": "R31",
+        "pin": "2",
+        "net": "$9N3022"
+      },
+      "negative": {
+        "reference": "R31",
+        "pin": "1",
+        "net": "ETH_RXD0"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "reference": "R32",
+      "resistance_ohm": 10.0,
+      "replacement": "ARC_DEC8_R32",
+      "positive": {
+        "reference": "R32",
+        "pin": "2",
+        "net": "$9N3119"
+      },
+      "negative": {
+        "reference": "R32",
+        "pin": "1",
+        "net": "ETH_CRS_DV"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "reference": "R82",
+      "resistance_ohm": 68.0,
+      "replacement": "ARC_DEC8_R82",
+      "positive": {
+        "reference": "R82",
+        "pin": "2",
+        "net": "ETH_TXD1"
+      },
+      "negative": {
+        "reference": "R82",
+        "pin": "1",
+        "net": "$9N3124"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "reference": "R91",
+      "resistance_ohm": 68.0,
+      "replacement": "ARC_DEC8_R91",
+      "positive": {
+        "reference": "R91",
+        "pin": "2",
+        "net": "ETH_TXD0"
+      },
+      "negative": {
+        "reference": "R91",
+        "pin": "1",
+        "net": "$9N3127"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "reference": "R92",
+      "resistance_ohm": 68.0,
+      "replacement": "ARC_DEC8_R92",
+      "positive": {
+        "reference": "R92",
+        "pin": "2",
+        "net": "ETH_MDC"
+      },
+      "negative": {
+        "reference": "R92",
+        "pin": "1",
+        "net": "$9N3129"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "reference": "R93",
+      "resistance_ohm": 68.0,
+      "replacement": "ARC_DEC8_R93",
+      "positive": {
+        "reference": "R93",
+        "pin": "2",
+        "net": "$9N685"
+      },
+      "negative": {
+        "reference": "R93",
+        "pin": "1",
+        "net": "ETH_MDIO"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "reference": "R94",
+      "resistance_ohm": 47.0,
+      "replacement": "ARC_DEC8_R94",
+      "positive": {
+        "reference": "R94",
+        "pin": "2",
+        "net": "ETH_TX_EN"
+      },
+      "negative": {
+        "reference": "R94",
+        "pin": "1",
+        "net": "$9N3132"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    }
+  ],
+  "gui_review_completed": false,
+  "solver_started": false,
+  "timing_pass": false,
+  "board_pass": false,
+  "physical_resistors_in_extracted_network": true,
+  "extra_aedt_damping_resistors_permitted": false,
+  "limitations": [
+    "Ideal nominal resistances; no resistor tolerance/parasitic package sweep",
+    "Other188 numeric preservation requires independently hashed fresh original CE",
+    "CE contains no project identity; native export provenance remains required",
+    "This gate is circuit-value proof, not waveform/timing or hardware acceptance",
+    "Four connector placeholders auto-resolved their missing terminals; only their model active states may be disabled in a new audited copy."
+  ],
+  "original197_numeric_part_and_kind_definitions_preserved": true,
+  "original193_physical_rlc_numeric_and_pad_values_preserved": true,
+  "other184_physical_rlc_active_numeric_and_pad_values_preserved": true,
+  "all_other188_original_bindings_preserved": false,
+  "connector_model_artifacts": [
+    {
+      "reference": "CN1",
+      "part": "B8B-XH-A(LF)(SN)",
+      "kind": "cap",
+      "value": 1e-09,
+      "original_positive_net": "GND",
+      "original_negative_net": "GND",
+      "original_positive_terminal": null,
+      "original_negative_terminal": null,
+      "auto_bound_positive": {
+        "reference": "CN1",
+        "pin": "1",
+        "net": "GND"
+      },
+      "auto_bound_negative": {
+        "reference": "CN1",
+        "pin": "2",
+        "net": "LOGIC_3V3"
+      },
+      "state_in_this_precursor": "ACTIVE_REQUIRES_NEW_DERIVATIVE_DEACTIVATION"
+    },
+    {
+      "reference": "CN2",
+      "part": "B8B-XH-A(LF)(SN)",
+      "kind": "cap",
+      "value": 1e-09,
+      "original_positive_net": "GND",
+      "original_negative_net": "GND",
+      "original_positive_terminal": null,
+      "original_negative_terminal": null,
+      "auto_bound_positive": {
+        "reference": "CN2",
+        "pin": "1",
+        "net": "GND"
+      },
+      "auto_bound_negative": {
+        "reference": "CN2",
+        "pin": "2",
+        "net": "LOGIC_3V3"
+      },
+      "state_in_this_precursor": "ACTIVE_REQUIRES_NEW_DERIVATIVE_DEACTIVATION"
+    },
+    {
+      "reference": "CN3",
+      "part": "ZX-XH2.54-4PZZ",
+      "kind": "cap",
+      "value": 1e-09,
+      "original_positive_net": "VBAT",
+      "original_negative_net": "GND",
+      "original_positive_terminal": null,
+      "original_negative_terminal": null,
+      "auto_bound_positive": {
+        "reference": "CN3",
+        "pin": "1",
+        "net": "GND"
+      },
+      "auto_bound_negative": {
+        "reference": "CN3",
+        "pin": "2",
+        "net": "DUMMY"
+      },
+      "state_in_this_precursor": "ACTIVE_REQUIRES_NEW_DERIVATIVE_DEACTIVATION"
+    },
+    {
+      "reference": "RJ1",
+      "part": "RC00234",
+      "kind": "res",
+      "value": 50.0,
+      "original_positive_net": "",
+      "original_negative_net": "",
+      "original_positive_terminal": null,
+      "original_negative_terminal": null,
+      "auto_bound_positive": {
+        "reference": "RJ1",
+        "pin": "1",
+        "net": "KETH_TX_P"
+      },
+      "auto_bound_negative": {
+        "reference": "RJ1",
+        "pin": "11",
+        "net": "ETH_SHIELD"
+      },
+      "state_in_this_precursor": "ACTIVE_REQUIRES_NEW_DERIVATIVE_DEACTIVATION"
+    }
+  ],
+  "model_ready_for_extraction": false,
+  "expected_clean_model_active_count": 193,
+  "expected_clean_model_defined_count": 206,
+  "evidence": {
+    "original_ce_sha256": "b7997cb8762247e39af17bc4906fad94c648c85c136c5829abcbed058a749512",
+    "corrected_ce_sha256": "4c146d535b51e56c77f3a8d045185f1d07ebf1b3a7c1dd1c3d2c7c267a0502a3",
+    "preparation_sha256": "1f8cce7316eb081c921bb3d32ecc4d869655785814e641eed1146e1359922891",
+    "source_native_sha256": "263d32840610dd203f5e58adf4721f54d8bb9844bc1dae8b66a1e48d2973ec0b"
+  }
+}

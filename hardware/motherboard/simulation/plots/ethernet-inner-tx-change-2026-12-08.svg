@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 540" role="img" aria-labelledby="title desc">
+<title id="title">Internal Ethernet TX pair: current geometry and native calculator candidate</title>
+<desc id="desc">Current traces are 0.254 mm wide with 0.1524 mm edge gap. The candidate is 0.127 mm wide with 0.2794 mm edge gap. Both have 0.4064 mm center pitch. Apply only to the internal layer TX pair after fabrication review and verify the rerouted export.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#334b60"/></marker></defs>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#18354b;font-size:18px}.h{font-size:23px;font-weight:700}.b{font-weight:700}.small{font-size:16px}.line{stroke:#334b60;stroke-width:1.4;fill:none}.dim{stroke:#334b60;stroke-width:1.4;marker-start:url(#arrow);marker-end:url(#arrow)}.center{stroke:#506e86;stroke-width:1;stroke-dasharray:6 5}.trace{fill:#2878b4}.candidate{fill:#0c8577}</style>
+<rect width="1180" height="540" rx="12" fill="#f4f8fb"/>
+<text x="25" y="36" class="h">ETH_TX_P + ETH_TX_N · inner_layer2 (L3)</text>
+<text x="25" y="66">Top view of a straight pair section. The centerlines stay in the same places.</text>
+<rect x="20" y="90" width="555" height="350" rx="10" fill="#fff" stroke="#b6c8d5"/>
+<rect x="605" y="90" width="555" height="350" rx="10" fill="#fff" stroke="#94c9bf"/>
+<text x="42" y="124" class="h">CURRENT · source geometry</text>
+<text x="627" y="124" class="h">CANDIDATE · next native iteration</text>
+<rect x="45" y="166.9" width="365" height="76.2" class="trace"/>
+<rect x="45" y="288.82" width="365" height="76.2" class="trace"/>
+<path d="M35 205H420 M35 326.92H420" class="center"/>
+<text x="58" y="198" fill="white" style="fill:white;font-size:17px">ETH_TX_P</text>
+<text x="58" y="320" fill="white" style="fill:white;font-size:17px">ETH_TX_N</text>
+<line x1="435" y1="166.9" x2="435" y2="243.1" class="dim"/>
+<text x="450" y="196" class="b">W 0.254</text><text x="450" y="220" class="small">10 mil</text>
+<line x1="435" y1="243.1" x2="435" y2="288.82" class="dim"/>
+<text x="450" y="272" class="small">G 0.1524</text>
+<text x="43" y="399" class="b">Native uniform section: 66.3829 Ω</text>
+<text x="43" y="425" class="small">Width 10 mil + edge gap 6 mil = pitch 16 mil</text>
+<rect x="630" y="185.95" width="365" height="38.1" class="candidate"/>
+<rect x="630" y="307.87" width="365" height="38.1" class="candidate"/>
+<path d="M620 205H1005 M620 326.92H1005" class="center"/>
+<text x="643" y="211" style="fill:white;font-size:17px">ETH_TX_P</text>
+<text x="643" y="333" style="fill:white;font-size:17px">ETH_TX_N</text>
+<line x1="1020" y1="185.95" x2="1020" y2="224.05" class="dim"/>
+<text x="1035" y="207" class="small">W 0.127</text>
+<line x1="1020" y1="224.05" x2="1020" y2="307.87" class="dim"/>
+<text x="1035" y="263" class="b">G 0.2794</text><text x="1035" y="288" class="small">11 mil</text>
+<text x="628" y="399" class="b">Native calculator: 100.626 Ω · preliminary</text>
+<text x="628" y="425" class="small">Width 5 mil + edge gap 11 mil = pitch 16 mil</text>
+<text x="25" y="476" class="b">W = copper width · G = edge-to-edge gap · P = center-to-center pitch = W + G</text>
+<text x="25" y="507">Use only on the internal TX pair. Confirm fabrication limits and recheck the actual rerouted board export.</text>
+<text x="25" y="533" class="small">Both GND reference planes remain continuous here. No plane-fill change is called for by this uniform-section result.</text>
+</svg>

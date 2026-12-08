@@ -1,13 +1,39 @@
 # Motherboard SIwave workflow
 
-## Ethernet finishing work
+## Current Ethernet changes — 8 December 2026
 
-The [current wiring guide](ethernet-next-wiring-2026-12-07.html) and
-[pin-by-pin diagram](plots/ethernet-next-wiring-2026-12-07.png) keep the current
-pin map and net labels. Proposed values are 68 ohms for TXD0/TXD1, 47 ohms for
-TX_EN, and 68-ohm provisions for MDC/MDIO, all TBC after owner review. Retain
-R21 at 33 ohms and R30/R31/R32 at 10 ohms; move the receive resistors toward
-their PHY drivers and shorten/simplify the clock route. No CAD was edited.
+Start with the [changes-only guide](ethernet-changes-only-2026-12-08.html) and
+[width/gap drawing](plots/ethernet-inner-tx-change-2026-12-08.svg). They use the
+actual 8 December saved routing and supersede the older routing instructions
+below. **Keep R30, R31 and R32 at 10 ohms in their present positions.**
+
+The confirmed uniform internal `ETH_TX_P/N` section is 0.254 mm wide with a
+0.1524 mm edge gap and continuous GND references on both sides; the native local
+scan reports 66.3829 ohms. The separate native calculator reproduces that
+baseline and gives a **preliminary candidate of 0.127 mm width / 0.2794 mm edge
+gap**, holding the **0.4064 mm center pitch**, at 100.626 ohms. This is specific
+to internal TX. Owner confirmation, the final fabrication stack and a fresh
+rerouted export/rerun remain required. Preserve cable-side isolation; do not
+apply this as a global rule or add blanket GND fill.
+[Native calculator observations](mdi-inner2-width-calculator-observations-2026-12-08.json)
+· [Exact source coordinates and reference coverage](independent-mdi-flag-source-map-2026-12-08.json).
+
+The new 800 ns RMII/management diagnostic has completed; waveform review and
+acceptance remain separate from the differential MDI scan and uniform-section
+calculator. [Actual native completion and scope](actual-dec8-simulation-observations-2026-12-08.txt)
+· [Current branch/value findings](ethernet-rmii-dec8-branch-findings-2026-12-08.txt)
+· [Operator-observed native setup](rmii-extraction-setup-observations-2026-12-08.json).
+No result here is a hardware, complete-link, timing or board-order pass.
+
+## Historical Ethernet finishing proposal — 7 December, routing superseded
+
+The [7 December wiring proposal](ethernet-next-wiring-2026-12-07.html) and
+[pin-by-pin diagram](plots/ethernet-next-wiring-2026-12-07.png) are retained as
+historical analysis. Their add-resistor and receive-resistor relocation steps
+predate the 8 December saved board and owner constraint; use the current guide
+above for remaining changes. The proposal evaluated 68 ohms for TXD0/TXD1,
+47 ohms for TX_EN and 68-ohm provisions for MDC/MDIO, retaining R21 at 33 ohms
+and R30/R31/R32 at 10 ohms. No CAD was edited by that proposal.
 [Owner checklist and native invocation](ethernet-fix-checklist-2026-12-07.txt)
 · [Connection/reset/strap audit](ethernet-connection-reset-strap-audit-2026-12-07.txt)
 · [Measured route geometry](ethernet-route-geometry-audit-2026-12-07.txt).

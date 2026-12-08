@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "status": "NATIVE_DC_BRANCH_ADMITTANCE_DIAGNOSTIC_COMPLETED_CONSOLE_OBSERVED",
+  "evidence_kind": "Actual remote native-console readback; raw result JSON and channel have not been downloaded and independently hashed in this checkout",
+  "numeric_precision": "Values transcribed at the displayed native-console precision; full raw JSON precision is not claimed",
+  "source_run": "r89bede8489ceb",
+  "source_raw_odb_sha256": "7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d",
+  "source_compat_sha256": "ece2a537fafbdc7b8cdd515ddf934a8f99aeee2f85dec61de7c278a2861c743c",
+  "pristine_native_sha256": "263d32840610dd203f5e58adf4721f54d8bb9844bc1dae8b66a1e48d2973ec0b",
+  "qualification_manifest_sha256_reported": "11c8c958be9511078a1b992938d695a98041ca397c8a3365c9cf69556fec425f",
+  "native_network_sha256_reported": "e4550e10d0a5652433a1cb046a20dcf726e8950e641956f9d2c057f824c26606",
+  "native_original_netlist_sha256_reported": "0b87a0d3996dff37356dd1e2c0661b213b5b21d7065dca8e653736b7ba7e349c",
+  "native_branch_audit_sha256_reported": "9ce1855ade568564328f1aa87a9a27272f40e70b0a96dcfec5b2226146df03a1",
+  "reviewed_branch_helper_sha256": "2cb0e35b04e6e6d0a02fb5687189ccb125023434537320836baa7bfb39178cea",
+  "independent_local_raw_download_verification_completed": false,
+  "method": {
+    "frequency_hz": 0,
+    "ports": 18,
+    "port_normalization_ohm": 50,
+    "normalization_is_measured_impedance": false,
+    "admittance_conversion": "Y=(I-S)(I+S)^-1/50",
+    "reported_coupling_resistance": "-1/Re(Y_MAC,PHY), for a negative real mutual admittance",
+    "matrix_symmetrized": false,
+    "added_ground_or_gauge_constraint": false,
+    "nominal_matching_tolerance_applied": false,
+    "rank_i_plus_s": 18,
+    "inverse_left_max_residual": 1.1965495956095459e-15,
+    "inverse_right_max_residual": 1.1965495956127771e-15,
+    "i_plus_s_infinity_condition_number": 10.928999140214787,
+    "source_and_original_effective_resistance_guard_modified": false
+  },
+  "paths": [
+    {"signal": "TXD0", "component": "R91", "nominal_component_ohm": 68, "coupling_resistance_ohm": 68.0488966199, "mac_other_to_paired_admittance_ratio": 0.000528324916548, "original_effective_r_max_current_residual_a": 1.396897785025655e-13},
+    {"signal": "TXD1", "component": "R82", "nominal_component_ohm": 68, "coupling_resistance_ohm": 68.0406186980, "mac_other_to_paired_admittance_ratio": 0.000642303701167, "original_effective_r_max_current_residual_a": 6.742050957800575e-14},
+    {"signal": "TX_EN", "component": "R94", "nominal_component_ohm": 47, "coupling_resistance_ohm": 47.1207696392, "mac_other_to_paired_admittance_ratio": 0.000337296678003, "original_effective_r_max_current_residual_a": 6.12489621195679e-11},
+    {"signal": "MDC", "component": "R92", "nominal_component_ohm": 68, "coupling_resistance_ohm": 68.1752240300, "mac_other_to_paired_admittance_ratio": 0.000760657776521, "original_effective_r_max_current_residual_a": 8.334165330051453e-12},
+    {"signal": "MDIO", "component": "R93", "nominal_component_ohm": 68, "coupling_resistance_ohm": 68.3241706318, "mac_other_to_paired_admittance_ratio": 0.01365668907992, "original_effective_r_max_current_residual_a": 7.500446051491723e-13},
+    {"signal": "REF_CLK", "component": "R21", "nominal_component_ohm": 33, "coupling_resistance_ohm": 33.3646354012, "mac_other_to_paired_admittance_ratio": 0.000708070765584, "original_effective_r_max_current_residual_a": 9.2042173882589395e-10},
+    {"signal": "RXD0", "component": "R31", "nominal_component_ohm": 10, "coupling_resistance_ohm": 10.1111082981, "mac_other_to_paired_admittance_ratio": 0.005840520636345, "original_effective_r_max_current_residual_a": 2.3468643343055681e-11},
+    {"signal": "RXD1", "component": "R30", "nominal_component_ohm": 10, "coupling_resistance_ohm": 10.1115315298, "mac_other_to_paired_admittance_ratio": 0.00566775322982, "original_effective_r_max_current_residual_a": 8.2151762769013858e-11},
+    {"signal": "CRS_DV", "component": "R32", "nominal_component_ohm": 10, "coupling_resistance_ohm": 10.1328734903, "mac_other_to_paired_admittance_ratio": 0.00209968323101, "original_effective_r_max_current_residual_a": 4.9787497239683738e-11}
+  ],
+  "separate_original_effective_resistance_audit": {
+    "status": "FAILURE_PRESERVED_NO_GLOBAL_EFFECTIVE_RESISTANCE_ACCEPTED",
+    "native_diagnostic_json_sha256_reported": "476b9601ef3b3ba68fa9d3102af6a11e734101dcd27553027228c74d42b84c16",
+    "failure": "Terminal voltage difference is not uniquely determined",
+    "rank_i_minus_s_all_nine": 17,
+    "nullity_all_nine": 1,
+    "null_basis_l2_norm_all_nine": 28913.654763755807,
+    "unit_null_current_residual_a_all_nine": 3.1605508210710691e-15,
+    "s0_reciprocity_asymmetry": 0,
+    "s0_real_row_sum_range": [0.99968338148805347, 1.000000011853834],
+    "note": "The raw-basis voltage-ambiguity criterion is sensitive to basis scaling. The branch-Y diagnostic avoids I-S inversion and does not waive or replace that failed open-other-ports effective-R result."
+  },
+  "interpretation": [
+    "Combined with the separate native CE value/state proof, these actual channel couplings are consistent with retention of the intended nine 68/47/33/10 ohm series models",
+    "The coupling values include the reduced channel's copper and other represented paths; they are not exact isolated component measurements",
+    "MDIO has the largest reported other-to-paired admittance ratio, 0.01365668907992; keep its pull-up and coupled-network context in the interpretation",
+    "The well-resolved I+S conversion presents no numerical blocker to running the already-prepared forward 800 ns typical-model diagnostic under its unchanged guards"
+  ],
+  "next_case": {"case": "d8f", "duration_s": 8e-7, "maximum_step_s": 5e-11, "extra_aedt_resistance_ohm": 0, "stm32_model": "io8_ft_fs_3v3", "phy_model": "diosh8_pupd_3vo_3p3i", "corner": "typ", "package_selector": 2, "waveform_results_included": false},
+  "limitations": [
+    "Native report hashes are console-observed provenance, not independent local raw-file verification",
+    "No original source geometry, component value, matrix entry or acceptance guard was changed by these audits",
+    "No coherent RMII protocol, internal MAC/PHY clock-to-output, MDIO turnaround, PVT or setup/hold pass is established",
+    "These are DC channel diagnostics, not broadband differential impedance or hardware measurements"
+  ],
+  "board_pass": false,
+  "timing_pass": false
+}

@@ -1,0 +1,64 @@
+{
+  "recorded_on": "2026-12-08",
+  "saved_cad_sha256": "078496bae71a983015f252ce203d78ac7e586e66020c46fb93c35c5aa8c5058d",
+  "source_preserved": true,
+  "read_only": true,
+  "native_drc_ran_by_this_audit": false,
+  "board_pass": false,
+  "document_types": {
+    "BLOB": 1,
+    "BOARD": 1,
+    "CONFIG": 1,
+    "DEVICE": 163,
+    "FOOTPRINT": 75,
+    "PCB": 1,
+    "SCH": 1,
+    "SCH_PAGE": 15,
+    "SYMBOL": 161
+  },
+  "active_pcb_record_type_counts": {
+    "ACTIVE_LAYER": 1,
+    "ARC": 1,
+    "ATTR": 784,
+    "CANVAS": 1,
+    "COMPONENT": 262,
+    "FILL": 4,
+    "IMAGE": 1,
+    "LAYER": 64,
+    "LAYER_PHYS": 17,
+    "LINE": 3238,
+    "META": 1,
+    "NET": 214,
+    "PAD_NET": 1025,
+    "PANELIZE": 1,
+    "POLY": 1,
+    "POUR": 8,
+    "POURED": 10,
+    "PREFERENCE": 1,
+    "PRIMITIVE": 37,
+    "REGION": 1,
+    "RULE": 16,
+    "RULE_SELECTOR": 9,
+    "RULE_TEMPLATE": 1,
+    "SILK_OPTS": 2,
+    "STRING": 45,
+    "VIA": 483
+  },
+  "drc_unrouted_named_record_types_all_documents": [],
+  "drc_unrouted_schema_matches": [],
+  "active_pcb_matching_property_paths": [
+    {
+      "record_type": "NET",
+      "path": "retLine",
+      "value_type": "bool",
+      "count": 214
+    }
+  ],
+  "other_design_document_matching_property_paths": [],
+  "active_NET_retLine_boolean_distribution": {
+    "True": 214
+  },
+  "persisted_authoritative_drc_or_unrouted_result_identified": false,
+  "conclusion": "No persisted authoritative native DRC pass, violation result set or unrouted count was identified. Matched rule/preferences and per-net retLine display settings are not check results. This does not prove that interactive DRC has never run; a current native result/export is still needed for board-wide release.",
+  "excluded": "Account/user metadata, history/document identifiers, arbitrary record values and project contents are not emitted."
+}

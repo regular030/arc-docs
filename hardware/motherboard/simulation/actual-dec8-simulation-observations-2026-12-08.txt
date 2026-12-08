@@ -1,0 +1,37 @@
+Actual December 8 simulation observations â€” no board release
+
+Evidence: actual native Ansys 2026R1 UI/console readouts and native file hashes. Raw simulation exports have not been downloaded and independently reparsed locally.
+
+RMII d8f: the 9-path, 18-port, 800 ns transient COMPLETED. Native maximum step 50 ps; 16,521 steps; passive fit reported; fit error 0.004951. This is not receiver or timing acceptance.
+The 21-pad and 9-control exports each have 16,523 lines including header and end at 800 ns. Time is ns; pads are V; controls are mV.
+All-pad CSV: 6,570,637 bytes; SHA256 1ba63c6d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355
+Control CSV: 1,665,207 bytes; SHA256 b92c6fb6d0ecc93d3bc6a1e4592deac41e249517c1c5dc23c3c06938bd2db52a
+Run-summary file: 3,304 bytes; its hash has not been read back. Preparation SHA256 b2f59967cb501fcbfe85cc2e0feb3eaa951cdf578d595df5202a88f772bef30a
+Original source, derived netlist and network preservation were reported true natively. Voltage extrema, recrossings, pad delays and clock metrics have NOT yet been analyzed.
+
+DC branch diagnostic (ohms; includes copper/reduced-network effects):
+Path       Component   Nominal    Paired-admittance equivalent
+TXD0       R91             68    68.0488966199
+TXD1       R82             68    68.0406186980
+TX_EN      R94             47    47.1207696392
+MDC        R92             68    68.1752240300
+MDIO       R93             68    68.3241706318
+REF_CLK    R21             33    33.3646354012
+RXD0       R31             10    10.1111082981
+RXD1       R30             10    10.1115315298
+CRS_DV     R32             10    10.1328734903
+I+S was rank 18, condition 10.929, two-sided inverse residual 1.20e-15. These values support resistor inclusion. The earlier global effective-resistance voltage-uniqueness guard remains FAILED; gauge-dependent candidate values are not treated as verified effective resistance.
+
+MDI local 2D scan: all 4 pairs have native 20% violations against the 100 ohm classifier. These selected worst-deviation sections are not complete route ranges.
+Pair          Layer          Worst-Z(ohm)   Segment(mm)   Pairing(%)
+DIFF_ETH_RX   inner_layer2         66.4       0.696       42.0
+DIFF_ETH_RX   top_layer            50.3       0.460       42.0
+DIFF_ETH_TX   inner_layer2         66.4       2.028       55.3
+DIFF_ETH_TX   top_layer           232.3       0.652       55.3
+DIFF_KETH_RX  top_layer           224.4       0.422       69.3
+DIFF_KETH_TX  top_layer           168.7       0.192       36.4
+The 346 flagged leg records match 173 DP and 173 DN records with no unmatched or ambiguous assignments. 391 untagged rows are not treated as differential values. This does not supply a complete normal+flagged profile.
+CSV 235.192 ohm at a 0.127 mm TX pad section and HTML 232.3 ohm summary differ; report aggregation/filter cause remains unresolved. Pair memberships were verified. Pad/fanout extrema do not determine global routing widths.
+The separate native inner2 calculator observation gives 100.626 ohm for W 0.127 mm / edge gap 0.2794 mm / center pitch 0.4064 mm under the preliminary model. It was NOT applied, is owner TBC, and makes no top-layer or KETH claim.
+
+Not ready to claim board approval: waveform analysis and clock-relative/PVT timing remain; MDI routing must be reviewed/rechecked after any change. The whole-board 2 A input connector and current DRC/unrouted review remain separate outstanding issues. No CAD was changed.

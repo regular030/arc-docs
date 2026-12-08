@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-08",
+  "status": "NATIVE_SOLVES_COMPLETED_UI_AND_CONSOLE_EVIDENCE_RAW_RESULT_TRANSFER_AND_WAVEFORM_ANALYSIS_PENDING",
+  "provenance": {
+    "source": "Root operator actual native Ansys2026R1 UI/console readouts and native file metadata",
+    "raw_simulation_exports_downloaded_and_independently_reparsed_locally": false,
+    "personal_account_paths_included": false,
+    "scope": "This record transcribes observed completion and readouts. It is not a substitute for the outstanding raw-export analysis."
+  },
+  "input": {
+    "raw_odb": "input/odb++_pcb_2026-12-08.tgz",
+    "raw_odb_sha256": "7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d",
+    "pristine_native_sha256": "263d32840610dd203f5e58adf4721f54d8bb9844bc1dae8b66a1e48d2973ec0b",
+    "qualified_digital_source_run": "r89bede8489ceb",
+    "qualification_manifest_sha256": "11c8c958be9511078a1b992938d695a98041ca397c8a3365c9cf69556fec425f"
+  },
+  "rmii_transient": {
+    "case": "d8f",
+    "logical_paths": 9,
+    "coupled_network_ports": 18,
+    "status": "ACTUAL_NATIVE_TRANSIENT_COMPLETED_WAVEFORM_METRICS_PENDING",
+    "duration_s": 8e-07,
+    "actual_native_maximum_step_s": 5e-11,
+    "native_steps": 16521,
+    "passive_fit_observed": true,
+    "native_fit_error_readout": 0.004951,
+    "fit_error_is_receiver_or_timing_acceptance": false,
+    "model_scope": {
+      "mcu_model": "io8_ft_fs_3v3",
+      "phy_model": "diosh8_pupd_3vo_3p3i",
+      "corner": "typ",
+      "all18_pkg_selector": 2,
+      "package_mapping_evidence": "Installed vendor encoder and current native SP readback support2=Pin; package RLCs enabled",
+      "active_RLC_models_after_extraction": 193,
+      "extra_AEDT_series_resistors": 0,
+      "physical_series_resistors_embedded_in_channel": 9,
+      "internal_mac_phy_TCO_modelled": false,
+      "coherent_protocol_traffic_modelled": false,
+      "firmware_slew_verified": false,
+      "PVT_coverage_complete": false
+    },
+    "preparation_sha256": "b2f59967cb501fcbfe85cc2e0feb3eaa951cdf578d595df5202a88f772bef30a",
+    "native_run_summary": {
+      "bytes": 3304,
+      "sha256": null,
+      "hash_readback_observed": false
+    },
+    "native_exports": [
+      {
+        "role": "all_pads",
+        "file": "d8f-all_pads.csv",
+        "bytes": 6570637,
+        "sha256": "1ba63c6d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355",
+        "lines_including_header": 16523,
+        "node_columns": 21,
+        "time_unit": "ns",
+        "voltage_unit": "V",
+        "last_time_ns": 800
+      },
+      {
+        "role": "logic_controls",
+        "file": "d8f-logic_controls.csv",
+        "bytes": 1665207,
+        "sha256": "b92c6fb6d0ecc93d3bc6a1e4592deac41e249517c1c5dc23c3c06938bd2db52a",
+        "lines_including_header": 16523,
+        "node_columns": 9,
+        "time_unit": "ns",
+        "voltage_unit": "mV",
+        "last_time_ns": 800
+      }
+    ],
+    "native_source_preservation_flags": {
+      "original_source_preserved": true,
+      "derived_netlist_preserved": true,
+      "network_preserved": true,
+      "independent_local_rehash_after_run_complete": false
+    },
+    "sampled_voltage_extrema": null,
+    "threshold_recrossing_results": null,
+    "external_pad_delay_results": null,
+    "clock_period_duty_results": null,
+    "waveform_analysis_completed": false,
+    "setup_hold_acceptance_computed": false,
+    "timing_pass": false,
+    "receiver_pass": false
+  },
+  "dc_component_inclusion_diagnostics": {
+    "global_open_other_ports_effective_resistance_audit": {
+      "status": "ORIGINAL_VOLTAGE_UNIQUENESS_GUARD_FAILED_AND_RETAINED",
+      "failed_paths": [
+        "TXD0",
+        "TXD1",
+        "MDC",
+        "MDIO",
+        "REF_CLK"
+      ],
+      "guard_relaxed_or_claimed_passed": false,
+      "all9_matrix_rank": 17,
+      "all9_nullity": 1,
+      "consistent_null_vector_l2_norm": 28913.654763755807,
+      "normalized_null_current_residual_a": 3.160550821071069e-15,
+      "failed_gauge_dependent_candidates_are_not_qualified_resistance_measurements": true
+    },
+    "independent_branch_admittance": {
+      "status": "ACTUAL_BRANCH_ADMITTANCES_COMPUTED_NO_HARDWARE_ACCEPTANCE",
+      "method": "Y=(I-S)(I+S)^-1/50; paired negative offdiagonal coupling equivalent=-1/Y_MAC,PHY",
+      "network_sha256": "e4550e10d0a5652433a1cb046a20dcf726e8950e641956f9d2c057f824c26606",
+      "rank_I_plus_S": 18,
+      "maximum_two_sided_inverse_residual": 1.19655e-15,
+      "infinity_condition_number": 10.92899914,
+      "maximum_reported_MAC_other_to_paired_admittance_ratio": 0.013656689,
+      "paths": [
+        {
+          "path": "TXD0",
+          "physical_component": "R91",
+          "nominal_component_ohm": 68,
+          "paired_offdiagonal_coupling_equivalent_ohm": 68.0488966199
+        },
+        {
+          "path": "TXD1",
+          "physical_component": "R82",
+          "nominal_component_ohm": 68,
+          "paired_offdiagonal_coupling_equivalent_ohm": 68.040618698
+        },
+        {
+          "path": "TX_EN",
+          "physical_component": "R94",
+          "nominal_component_ohm": 47,
+          "paired_offdiagonal_coupling_equivalent_ohm": 47.1207696392
+        },
+        {
+          "path": "MDC",
+          "physical_component": "R92",
+          "nominal_component_ohm": 68,
+          "paired_offdiagonal_coupling_equivalent_ohm": 68.17522403
+        },
+        {
+          "path": "MDIO",
+          "physical_component": "R93",
+          "nominal_component_ohm": 68,
+          "paired_offdiagonal_coupling_equivalent_ohm": 68.3241706318
+        },
+        {
+          "path": "REF_CLK",
+          "physical_component": "R21",
+          "nominal_component_ohm": 33,
+          "paired_offdiagonal_coupling_equivalent_ohm": 33.3646354012
+        },
+        {
+          "path": "RXD0",
+          "physical_component": "R31",
+          "nominal_component_ohm": 10,
+          "paired_offdiagonal_coupling_equivalent_ohm": 10.1111082981
+        },
+        {
+          "path": "RXD1",
+          "physical_component": "R30",
+          "nominal_component_ohm": 10,
+          "paired_offdiagonal_coupling_equivalent_ohm": 10.1115315298
+        },
+        {
+          "path": "CRS_DV",
+          "physical_component": "R32",
+          "nominal_component_ohm": 10,
+          "paired_offdiagonal_coupling_equivalent_ohm": 10.1328734903
+        }
+      ],
+      "interpretation": "Well-conditioned branch diagnostics support retention of the intended 9 resistors. Coupling equivalents include copper and the reduced network; they are not exact isolated component measurements or a replacement pass for the failed global audit."
+    }
+  },
+  "mdi_local_impedance_scan": {
+    "project": "runs/z8565661de7642/p.siw",
+    "simulation": "DEC8_MDI_100MHz",
+    "status": "ACTUAL_NATIVE_2D_SCAN_COMPLETED_ALL4_PAIRS_HAVE20_PERCENT_VIOLATIONS",
+    "frequency_hz": 100000000,
+    "minimum_trace_processing_length_mm": 0.1,
+    "nominal_classifier_ohm": 100,
+    "warning_percent": 10,
+    "violation_percent": 20,
+    "selected_physical_nets": 213,
+    "DUMMY_excluded": true,
+    "all4_P_N_memberships_verified_by_native_SEF": true,
+    "native_summary_rows": [
+      {
+        "pair": "DIFF_ETH_RX",
+        "layer": "inner_layer2",
+        "violation_observed": true,
+        "worst_absolute_deviation_signed_percent": -33.6,
+        "impedance_at_worst_deviation_ohm": 66.4,
+        "worst_segment_length_mm": 0.696,
+        "longest_reported_flagged_impedance_ohm": 74.4,
+        "longest_reported_flagged_length_mm": 1.784,
+        "native_displayed_pairing_percent": 42.0
+      },
+      {
+        "pair": "DIFF_ETH_RX",
+        "layer": "top_layer",
+        "violation_observed": true,
+        "worst_absolute_deviation_signed_percent": -49.7,
+        "impedance_at_worst_deviation_ohm": 50.3,
+        "worst_segment_length_mm": 0.46,
+        "longest_reported_flagged_impedance_ohm": 74.7,
+        "longest_reported_flagged_length_mm": 0.822,
+        "native_displayed_pairing_percent": 42.0
+      },
+      {
+        "pair": "DIFF_ETH_TX",
+        "layer": "inner_layer2",
+        "violation_observed": true,
+        "worst_absolute_deviation_signed_percent": -33.6,
+        "impedance_at_worst_deviation_ohm": 66.4,
+        "worst_segment_length_mm": 2.028,
+        "longest_reported_flagged_impedance_ohm": 68.1,
+        "longest_reported_flagged_length_mm": 3.589,
+        "native_displayed_pairing_percent": 55.3
+      },
+      {
+        "pair": "DIFF_ETH_TX",
+        "layer": "top_layer",
+        "violation_observed": true,
+        "worst_absolute_deviation_signed_percent": 132.3,
+        "impedance_at_worst_deviation_ohm": 232.3,
+        "worst_segment_length_mm": 0.652,
+        "longest_reported_flagged_impedance_ohm": 69.1,
+        "longest_reported_flagged_length_mm": 0.7,
+        "native_displayed_pairing_percent": 55.3
+      },
+      {
+        "pair": "DIFF_KETH_RX",
+        "layer": "top_layer",
+        "violation_observed": true,
+        "worst_absolute_deviation_signed_percent": 124.4,
+        "impedance_at_worst_deviation_ohm": 224.4,
+        "worst_segment_length_mm": 0.422,
+        "longest_reported_flagged_impedance_ohm": 224.4,
+        "longest_reported_flagged_length_mm": 0.422,
+        "native_displayed_pairing_percent": 69.3
+      },
+      {
+        "pair": "DIFF_KETH_TX",
+        "layer": "top_layer",
+        "violation_observed": true,
+        "worst_absolute_deviation_signed_percent": 68.7,
+        "impedance_at_worst_deviation_ohm": 168.7,
+        "worst_segment_length_mm": 0.192,
+        "longest_reported_flagged_impedance_ohm": 168.7,
+        "longest_reported_flagged_length_mm": 0.192,
+        "native_displayed_pairing_percent": 36.4
+      }
+    ],
+    "summary_rows_are_complete_impedance_ranges": false,
+    "flagged_CSV_DP_DN_match": {
+      "flagged_leg_records": 346,
+      "DP_positive_records": 173,
+      "DN_negative_records": 173,
+      "matched_distinct_records": 346,
+      "unmatched": 0,
+      "multiple_eligible_matches": 0,
+      "untagged_rows_not_interpreted_as_differential": 391,
+      "coordinate_metres_to_mm_and_impedance_values_matched": true,
+      "source": "Actual native execution of reviewed cdf436b1 matcher",
+      "matcher_sha256": "cdf436b1d1d220979e3e4283cf9420ff85b688245fcf7c5fd19da7ff57654bab",
+      "complete_normal_and_flagged_profile_proven": false
+    },
+    "report_csv_extrema_difference": {
+      "status": "REPORT_AGGREGATION_OR_FILTER_DIFFERENCE_UNRESOLVED",
+      "native_HTML_ETH_TX_top_worst_deviation_readout_ohm": 232.3,
+      "native_CSV_ETH_TX_P_top_maximum_flagged_ohm": 235.192,
+      "native_CSV_maximum_section_length_mm": 0.127,
+      "pair_label_swap_proven": false,
+      "extremes_are_not_used_to_infer_global_trace_widths": true
+    },
+    "model_limits": [
+      "Preliminary reference dielectric constants",
+      "Zero dielectric loss",
+      "Zero-thickness solder mask omitted",
+      "Local 2D sections, partial coupling/coverage and minimum-length processing",
+      "Not a 3D launch/TDR, magnetics/PHY/cable link or protocol/timing qualification"
+    ],
+    "source_geometry_context": "independent-mdi-flag-source-map-2026-12-08.json",
+    "native_width_calculator": "mdi-inner2-width-calculator-observations-2026-12-08.json",
+    "current_routing_is_qualified_100ohm": false
+  },
+  "readiness": {
+    "board_pass": false,
+    "hardware_order_approval": false,
+    "outstanding": [
+      "Analyze and independently retain the actual 800 ns waveform exports; no extrema or timing result is asserted here.",
+      "Resolve MDI routing/reference/coupling issues and verify any revised actual board export; uniform inner2 calculator candidate remains owner TBC.",
+      "Complete Ethernet clock-relative timing/PVT review; independent shape stimuli do not implement internal TCO or protocol timing.",
+      "Resolve the 2 A whole-board battery-branch connector against the motherboard/Jetson power budget.",
+      "Complete current CAD/PCB DRC and unrouted-net review; those checks are separate from this simulation evidence."
+    ]
+  },
+  "cad_modified_by_this_record": false
+}

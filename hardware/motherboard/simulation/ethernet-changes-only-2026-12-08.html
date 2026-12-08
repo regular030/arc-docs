@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARC · Remaining Ethernet changes · 8 December</title>
+<style>
+:root{color-scheme:light;font-family:Segoe UI,Arial,sans-serif;color:#18354b;background:#eef4f7}*{box-sizing:border-box}body{max-width:1160px;margin:auto;padding:26px 22px 60px;line-height:1.55}h1{font-size:34px;line-height:1.15;margin:8px 0 14px}h2{font-size:24px;line-height:1.25;margin:0 0 14px}h3{font-size:18px;margin:22px 0 8px}p{margin:10px 0}header{background:#163f50;color:white;border-radius:12px;padding:25px 28px}.eyebrow{font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#b9d8e0}.status{background:#fff1d5;color:#704610;border:1px solid #e4c785;padding:12px 16px;border-radius:8px;margin:18px 0}.card{background:white;border:1px solid #cbdce5;border-radius:10px;padding:23px 25px;margin:18px 0}.step{color:#087b72}.note{font-size:15px;color:#526a7c}.diagram{overflow:auto;border:1px solid #d2dfe6;border-radius:8px}.diagram img{display:block;width:100%;min-width:900px;height:auto}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 11px;border-bottom:1px solid #dce6ec}th{background:#eaf2f7}code{font:14px/1.5 Consolas,monospace;background:#edf3f7;border-radius:4px;padding:2px 5px;white-space:nowrap}li{margin:8px 0}a{color:#086c84;text-underline-offset:3px}.boundary{background:#edf7f3;border-left:4px solid #138b76;padding:12px 15px}details{margin-top:16px}summary{cursor:pointer;font-weight:600}.pill{display:inline-block;padding:2px 8px;border-radius:5px;background:#e4f4ee;color:#0c6d5d;font-size:14px;font-weight:600}.warn{background:#fff1d5;color:#704610}footer{font-size:14px;color:#526a7c;padding:10px 4px}ul,ol{padding-left:24px}@media(max-width:650px){body{padding:14px 12px 35px}header,.card{padding:19px 16px}h1{font-size:29px}h2{font-size:22px}th,td{padding:8px}.card{margin:14px 0}}@media print{body{padding:0;max-width:none;background:white}header{background:white;color:#18354b;border:1px solid #cbdce5}.eyebrow{color:#526a7c}.card{break-inside:avoid}.diagram img{min-width:0}details{display:block}}
+</style></head><body>
+<header><div class="eyebrow">ARC motherboard · 8 December 2026 · local draft</div><h1>Remaining Ethernet changes</h1><p>Use the existing components and net labels. The next copper change is the <strong>internal PHY-side TX pair</strong>; its current straight section is too low in differential impedance in the native model.</p></header>
+<div class="status"><strong>Current evidence:</strong> the local MDI scan has results. The 800 ns RMII diagnostic has completed; waveform review and acceptance are pending. These are separate checks. No board-order or timing approval is recorded here.</div>
+
+<section class="card"><h2><span class="step">1.</span> Give the internal TX pair its own routing rule</h2>
+<p>For <code>ETH_TX_P</code> and <code>ETH_TX_N</code> on <code>inner_layer2</code> / copper L3, use the following <strong>native-calculator candidate for the next layout iteration</strong>:</p>
+<div class="scroll"><table><thead><tr><th>EasyEDA rule field</th><th>Candidate</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Trace width, W</td><td><strong>0.127 mm / 5 mil</strong></td><td>Width of each copper trace</td></tr>
+<tr><td>Differential edge gap, G</td><td><strong>0.2794 mm / 11 mil</strong></td><td>Clear space between the copper edges</td></tr>
+<tr><td>Resulting center pitch, P</td><td><strong>0.4064 mm / 16 mil</strong></td><td>P = W + G; this is not the edge-gap field</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Candidate — owner and fabrication confirmation pending.</strong> The native calculator reproduced the present 0.254 mm width / 0.1524 mm gap at 66.383 Ω, then calculated 100.626 Ω for the candidate above on the same stack. Confirm fabrication limits and the final stack before changing copper; verify the actual rerouted export afterward. This is specific to internal TX, not a global top-layer or cable-side rule.</p>
+<div class="diagram"><img src="plots/ethernet-inner-tx-change-2026-12-08.svg" alt="Current internal TX traces are 10 mil wide with 6 mil edge gap. Candidate traces are 5 mil wide with 11 mil edge gap. Both retain 16 mil center pitch."></div>
+<p class="note"><a href="plots/ethernet-inner-tx-change-2026-12-08.svg">Open the full-size drawing</a>. Keep the two GND references continuous. Both are already present under the confirmed straight interval.</p>
+</section>
+
+<section class="card"><h2><span class="step">2.</span> Reroute both internal TX legs together</h2>
+<ol><li>Set or select a differential-pair rule scoped to these two nets and this internal layer. Confirm the rule uses <strong>edge gap 0.2794 mm</strong>, not pitch.</li><li>Reroute the uniform internal portions of <code>ETH_TX_P</code> and <code>ETH_TX_N</code> as a pair, with compact transitions into the existing PHY/ESD and transformer fanouts. The coordinates below locate the current copper; they are not an instruction to change only a 2 mm fragment.</li><li>Keep the existing pin connections and part footprints. Keep <strong>R30, R31 and R32 at 10 Ω in their present positions</strong>.</li></ol>
+<h3>Find the confirmed bad straight section</h3>
+<p>Both legs measure <strong>66.3829 Ω over 2.02836018 mm</strong> in the local native scan. Their full copper width lies over both GND reference polygons here, so a plane split does not explain this interval.</p>
+<div class="scroll"><table><thead><tr><th>Net / layer</th><th>Start X, Y (mm)</th><th>End X, Y (mm)</th></tr></thead><tbody>
+<tr><td><code>ETH_TX_P</code><br><code>inner_layer2</code></td><td><code>19.17883388, −176.52819406</code></td><td><code>21.20719406, −176.52819406</code></td></tr>
+<tr><td><code>ETH_TX_N</code><br><code>inner_layer2</code></td><td><code>19.17883388, −176.93459406</code></td><td><code>21.20719406, −176.93459406</code></td></tr>
+</tbody></table></div>
+<details><summary>Current TX via anchors and exact pin connections</summary><div class="scroll"><table><thead><tr><th>Net</th><th>PHY / transformer pins</th><th>Current PHY-side via X, Y (mm)</th><th>Current transformer-side via X, Y (mm)</th></tr></thead><tbody>
+<tr><td><code>ETH_TX_P</code></td><td>U9.21 ↔ U10.1<br>D4.4 is on this net</td><td><code>13.99365248, −172.27296000</code></td><td><code>22.86000000, −178.43500000</code></td></tr>
+<tr><td><code>ETH_TX_N</code></td><td>U9.20 ↔ U10.3<br>D4.6 is on this net</td><td><code>13.99931160, −170.37304000</code></td><td><code>20.32000000, −178.43500000</code></td></tr>
+</tbody></table></div><p class="note">Coordinates use the source ODB millimetre origin. Use the named pads/vias as the anchors if EasyEDA displays a different origin.</p></details>
+</section>
+
+<section class="card"><h2><span class="step">3.</span> Review RX and the local launches separately</h2>
+<div class="scroll"><table><thead><tr><th>Location to review</th><th>Confirmed source geometry</th><th>Next action</th></tr></thead><tbody>
+<tr><td><code>ETH_RX_P/N</code>, internal layer<br>74.3707 Ω over ≈1.0928 mm</td><td>0.254 mm width; 0.59133845 mm edge gap in the supplied diagonal. RX− approaches a GND-plane hole within 0.028699 mm of its centerline.</td><td>Check RX with its own layer-specific solution and review the plane-edge/via transition. The TX candidate above has not been validated for RX.</td></tr>
+<tr><td><code>ETH_TX_P</code> at D4.4<br>50.2667 Ω local section</td><td>Inside the wide ESD pad.<br><code>(12.29709250, −172.27296000)</code> → <code>(12.64188734, −172.27296000)</code></td><td>Review the compact pair approach in the rerouted export. Keep the actual footprint pad geometry; this is not a plain-track width measurement.</td></tr>
+<tr><td><code>ETH_TX_P</code> at U10.1<br>235.192 Ω over 0.127 mm</td><td>Inside the tapered transformer pad exit.<br><code>(22.86000000, −179.08668782)</code> → <code>(22.86000000, −178.95968782)</code></td><td>Review the pad/via fanout and its reference-plane hole. A short local peak alone does not establish a full-link failure.</td></tr>
+</tbody></table></div>
+<div class="boundary"><strong>Preserve cable-side isolation.</strong> Long <code>KETH_TX_P/N</code> and <code>KETH_RX_P/N</code> sections measured roughly 116–117 Ω in this preliminary scan. Those sections and pad peaks do not establish a whole-link pass. Review remaining fanouts on their own geometry; do not add blanket board-GND fill under the isolated cable side.</div>
+<details><summary>Existing labels and endpoints — retain these connections</summary><div class="scroll"><table><thead><tr><th>Pair</th><th>P leg</th><th>N leg</th></tr></thead><tbody>
+<tr><td>PHY-side TX</td><td><code>ETH_TX_P</code>: U9.21 ↔ U10.1</td><td><code>ETH_TX_N</code>: U9.20 ↔ U10.3</td></tr>
+<tr><td>PHY-side RX</td><td><code>ETH_RX_P</code>: U9.23 ↔ U10.6</td><td><code>ETH_RX_N</code>: U9.22 ↔ U10.8</td></tr>
+<tr><td>Cable-side TX</td><td><code>KETH_TX_P</code>: U10.16 ↔ RJ1.1</td><td><code>KETH_TX_N</code>: U10.14 ↔ RJ1.2</td></tr>
+<tr><td>Cable-side RX</td><td><code>KETH_RX_P</code>: U10.11 ↔ RJ1.3</td><td><code>KETH_RX_N</code>: U10.9 ↔ RJ1.6</td></tr>
+</tbody></table></div></details>
+</section>
+
+<section class="card"><h2>After the copper changes</h2><p>Export the newly saved board, rerun the local scan and review the launches as well as the long uniform sections. Check the actual full-channel results before accepting the route. A calculator result for one straight cross-section does not qualify the pad/via transitions, the cable side or the complete link.</p><p class="note">The 800 ns diagnostic covers the single-ended RMII/management channels. It is separate from these differential MDI pairs and is not an MDI acceptance test.</p></section>
+<footer>Local changes-only draft; the existing website and CAD are untouched. Evidence: <a href="independent-mdi-flag-source-map-2026-12-08.json">source coordinate audit</a> · <a href="mdi-inner2-width-calculator-observations-2026-12-08.json">operator-observed native calculator record</a>. Source revision: raw ODB <code>7acf3160…</code>, saved CAD <code>078496ba…</code>.</footer>
+</body></html>

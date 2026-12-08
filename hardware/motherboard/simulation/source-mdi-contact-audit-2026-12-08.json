@@ -1,0 +1,954 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-08",
+  "status": "CURRENT_SOURCE_CONTACTS_CONNECTED_NATIVE_FLAGS_CLEAR_AFTER_CLOSE_REOPEN",
+  "source_odb_sha256": "92c60ece12c1b392bfdc7e9817363968e1ba58373af185946970cfd7cdbab4a3",
+  "source_odb_path": "hardware/motherboard/simulation/input/odb++_pcb_2026-12-08-0215.fill-net-qualified.tgz",
+  "compatibility_odb_sha256": "ece2a537fafbdc7b8cdd515ddf934a8f99aeee2f85dec61de7c278a2861c743c",
+  "method": {
+    "coordinates": "Decimal exact equality; zero snapping tolerance",
+    "same_layer_edges": "Strict graph unions only line endpoints and pad centers with exactly identical coordinates on the same layer. Positive-contact graph additionally unions when the complete 0.127 mm-radius trace endpoint disk lies inside a pad. Each line itself is conductive.",
+    "interlayer_edges": "Union six-layer pads only within the same EDA SNT after a co-located plated-through/via drill is verified. Different via centers and arbitrary equal XYs are never shorted across layers.",
+    "pin_transform_check": "Package PIN local coordinate rotated clockwise by CMP rotation and translated by CMP origin; compare to component TOP and copper pad center.",
+    "positive_overlap": "Every reported SMD contact has a radius-0.127 mm round trace end disk entirely inside the pad. Plated endpoint routes leave the hole and traverse a positive radial annulus; drill barrels connect the six-layer pad stack.",
+    "strict_endpoint_exception": "The strict center-only graph gives ETH_TX_N two groups, while the positive-contact graph gives one; use the current per-pad contained-trace endpoint and margin records rather than treating an off-center trace endpoint as an open.",
+    "limitations": [
+      "This is a sufficient source contact graph, not a full arbitrary-polygon Boolean audit or electrical sign-off.",
+      "No unrelated-net short, impedance, plane-reference or fabrication DRC evaluation was performed.",
+      "Native SIwave geometry has not been reconciled primitive by primitive; native DISJOINT is not established as a physical CAD open.",
+      "This report does not authorize bridging or altering native/CAD copper."
+    ],
+    "native_flag_interpretation": "The official ScrNetIsDisjoint contract returns one Boolean for a net; it does not identify a pin-to-pin path, segment, physical cause or a cross-section result. The TRUE flags are retained, not overridden or declared false."
+  },
+  "archive_comparison": {
+    "members_equal": true,
+    "changed_members": [
+      "job/steps/pcb/layers/top_layer/attrlist",
+      "job/steps/pcb/layers/inner_layer1/attrlist",
+      "job/steps/pcb/layers/inner_layer2/attrlist",
+      "job/steps/pcb/layers/inner_layer3/attrlist",
+      "job/steps/pcb/layers/inner_layer4/attrlist",
+      "job/steps/pcb/layers/bottom_layer/attrlist"
+    ],
+    "geometry_eda_drill_members_byte_identical": true,
+    "geometry_eda_drill_member_count": 32
+  },
+  "nets": [
+    {
+      "net": "ETH_TX_P",
+      "copper_feature_count": 34,
+      "strict_endpoint_center_graph_component_count": 1,
+      "positive_contact_graph_component_count": 1,
+      "component_feature_sizes": [
+        34
+      ],
+      "trace_segments_by_layer": {
+        "top_layer": 12,
+        "inner_layer2": 6
+      },
+      "trace_minimum_segment_length_mm": 0.059606180000001174,
+      "trace_width_mm": "0.254",
+      "negative_copper_features": 0,
+      "unsupported_copper_primitives": 0,
+      "duplicate_trace_feature_count": 0,
+      "plated_stacks": [
+        {
+          "xy_mm": [
+            "22.86",
+            "-178.435"
+          ],
+          "type": "VIA",
+          "tool": 12,
+          "pad_diameter_mm": "0.61000132",
+          "drill_diameter_mm": "0.30499812",
+          "radial_annulus_mm": "0.15250160",
+          "copper_layers": 6
+        },
+        {
+          "xy_mm": [
+            "13.99365248",
+            "-172.27296"
+          ],
+          "type": "VIA",
+          "tool": 12,
+          "pad_diameter_mm": "0.61000132",
+          "drill_diameter_mm": "0.30499812",
+          "radial_annulus_mm": "0.15250160",
+          "copper_layers": 6
+        }
+      ],
+      "component_pad_contacts": [
+        {
+          "pin": "D4.4",
+          "pad_feature": 184,
+          "xy_mm": [
+            "12.833096",
+            "-172.27296"
+          ],
+          "pad_symbol": "rect532.003x1072.007",
+          "exact_center_trace_features": [
+            2724,
+            2734
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2724,
+            2734
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.2660015",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "R36.2",
+          "pad_feature": 358,
+          "xy_mm": [
+            "14.605",
+            "-167.631364"
+          ],
+          "pad_symbol": "rect806.4754x864.0064",
+          "exact_center_trace_features": [
+            2738
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2738,
+            2739
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.26481024",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "U9.21",
+          "pad_feature": 668,
+          "xy_mm": [
+            "16.4667946",
+            "-171.7081656"
+          ],
+          "pad_symbol": "rect299.974x699.9986",
+          "exact_center_trace_features": [
+            2688
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2688
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.1499870",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "U10.1",
+          "pad_feature": 689,
+          "xy_mm": [
+            "22.86",
+            "-179.947062"
+          ],
+          "pad_symbol": "oval672.0078x2145.9952",
+          "exact_center_trace_features": [
+            2680
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2680
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.3360039",
+          "incident_segment_spans_complete_radial_annulus": null
+        }
+      ],
+      "max_package_to_component_pin_coordinate_residual_mm": "0.000000"
+    },
+    {
+      "net": "ETH_TX_N",
+      "copper_feature_count": 37,
+      "strict_endpoint_center_graph_component_count": 2,
+      "positive_contact_graph_component_count": 1,
+      "component_feature_sizes": [
+        37
+      ],
+      "trace_segments_by_layer": {
+        "top_layer": 10,
+        "inner_layer2": 11
+      },
+      "trace_minimum_segment_length_mm": 0.04397756000000186,
+      "trace_width_mm": "0.254",
+      "negative_copper_features": 0,
+      "unsupported_copper_primitives": 0,
+      "duplicate_trace_feature_count": 0,
+      "plated_stacks": [
+        {
+          "xy_mm": [
+            "20.32",
+            "-178.435"
+          ],
+          "type": "VIA",
+          "tool": 12,
+          "pad_diameter_mm": "0.61000132",
+          "drill_diameter_mm": "0.30499812",
+          "radial_annulus_mm": "0.15250160",
+          "copper_layers": 6
+        },
+        {
+          "xy_mm": [
+            "13.9993116",
+            "-170.37304"
+          ],
+          "type": "VIA",
+          "tool": 12,
+          "pad_diameter_mm": "0.61000132",
+          "drill_diameter_mm": "0.30499812",
+          "radial_annulus_mm": "0.15250160",
+          "copper_layers": 6
+        }
+      ],
+      "component_pad_contacts": [
+        {
+          "pin": "D4.6",
+          "pad_feature": 186,
+          "xy_mm": [
+            "12.833096",
+            "-170.37304"
+          ],
+          "pad_symbol": "rect532.003x1072.007",
+          "exact_center_trace_features": [
+            2726,
+            2741
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2726,
+            2741
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.2660015",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "R35.2",
+          "pad_feature": 356,
+          "xy_mm": [
+            "16.002",
+            "-167.631364"
+          ],
+          "pad_symbol": "rect806.4754x864.0064",
+          "exact_center_trace_features": [],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2743,
+            2744
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.13781024",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "U9.20",
+          "pad_feature": 669,
+          "xy_mm": [
+            "16.4667946",
+            "-171.2080396"
+          ],
+          "pad_symbol": "rect299.974x699.9986",
+          "exact_center_trace_features": [
+            2685
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2685
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.1499870",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "U10.3",
+          "pad_feature": 691,
+          "xy_mm": [
+            "20.32",
+            "-179.947062"
+          ],
+          "pad_symbol": "oval672.0078x2145.9952",
+          "exact_center_trace_features": [
+            2676
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2676
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.3360039",
+          "incident_segment_spans_complete_radial_annulus": null
+        }
+      ],
+      "max_package_to_component_pin_coordinate_residual_mm": "0.000000"
+    },
+    {
+      "net": "ETH_RX_P",
+      "copper_feature_count": 42,
+      "strict_endpoint_center_graph_component_count": 1,
+      "positive_contact_graph_component_count": 1,
+      "component_feature_sizes": [
+        42
+      ],
+      "trace_segments_by_layer": {
+        "top_layer": 15,
+        "inner_layer2": 11
+      },
+      "trace_minimum_segment_length_mm": 0.004691379999997025,
+      "trace_width_mm": "0.254",
+      "negative_copper_features": 0,
+      "unsupported_copper_primitives": 0,
+      "duplicate_trace_feature_count": 0,
+      "plated_stacks": [
+        {
+          "xy_mm": [
+            "16.51",
+            "-178.435"
+          ],
+          "type": "VIA",
+          "tool": 12,
+          "pad_diameter_mm": "0.61000132",
+          "drill_diameter_mm": "0.30499812",
+          "radial_annulus_mm": "0.15250160",
+          "copper_layers": 6
+        },
+        {
+          "xy_mm": [
+            "9.525",
+            "-171.00933286"
+          ],
+          "type": "VIA",
+          "tool": 12,
+          "pad_diameter_mm": "0.61000132",
+          "drill_diameter_mm": "0.30499812",
+          "radial_annulus_mm": "0.15250160",
+          "copper_layers": 6
+        }
+      ],
+      "component_pad_contacts": [
+        {
+          "pin": "D4.1",
+          "pad_feature": 181,
+          "xy_mm": [
+            "10.534904",
+            "-170.37304"
+          ],
+          "pad_symbol": "rect532.003x1072.007",
+          "exact_center_trace_features": [
+            2721,
+            2732
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2720,
+            2721,
+            2732
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.16239236",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "R34.2",
+          "pad_feature": 354,
+          "xy_mm": [
+            "11.938",
+            "-167.631364"
+          ],
+          "pad_symbol": "rect806.4754x864.0064",
+          "exact_center_trace_features": [
+            2733
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2733
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.4032377",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "U9.23",
+          "pad_feature": 666,
+          "xy_mm": [
+            "16.4667946",
+            "-172.7079096"
+          ],
+          "pad_symbol": "rect299.974x699.9986",
+          "exact_center_trace_features": [
+            2692
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2692
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.1499870",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "U10.6",
+          "pad_feature": 694,
+          "xy_mm": [
+            "16.51",
+            "-179.947062"
+          ],
+          "pad_symbol": "oval672.0078x2145.9952",
+          "exact_center_trace_features": [
+            2675
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2675
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.3360039",
+          "incident_segment_spans_complete_radial_annulus": null
+        }
+      ],
+      "max_package_to_component_pin_coordinate_residual_mm": "0.000000"
+    },
+    {
+      "net": "ETH_RX_N",
+      "copper_feature_count": 72,
+      "strict_endpoint_center_graph_component_count": 1,
+      "positive_contact_graph_component_count": 1,
+      "component_feature_sizes": [
+        72
+      ],
+      "trace_segments_by_layer": {
+        "top_layer": 31,
+        "inner_layer2": 25
+      },
+      "trace_minimum_segment_length_mm": 0.003639819999989413,
+      "trace_width_mm": "0.254",
+      "negative_copper_features": 0,
+      "unsupported_copper_primitives": 0,
+      "duplicate_trace_feature_count": 0,
+      "plated_stacks": [
+        {
+          "xy_mm": [
+            "13.97",
+            "-178.308"
+          ],
+          "type": "VIA",
+          "tool": 12,
+          "pad_diameter_mm": "0.61000132",
+          "drill_diameter_mm": "0.30499812",
+          "radial_annulus_mm": "0.15250160",
+          "copper_layers": 6
+        },
+        {
+          "xy_mm": [
+            "10.534904",
+            "-173.10605714"
+          ],
+          "type": "VIA",
+          "tool": 12,
+          "pad_diameter_mm": "0.61000132",
+          "drill_diameter_mm": "0.30499812",
+          "radial_annulus_mm": "0.15250160",
+          "copper_layers": 6
+        }
+      ],
+      "component_pad_contacts": [
+        {
+          "pin": "D4.3",
+          "pad_feature": 183,
+          "xy_mm": [
+            "10.534904",
+            "-172.27296"
+          ],
+          "pad_symbol": "rect532.003x1072.007",
+          "exact_center_trace_features": [
+            2722,
+            2731
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2722,
+            2730,
+            2731
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.2660015",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "R33.2",
+          "pad_feature": 352,
+          "xy_mm": [
+            "13.208",
+            "-167.631364"
+          ],
+          "pad_symbol": "rect806.4754x864.0064",
+          "exact_center_trace_features": [
+            2728
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2728
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.4032377",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "U9.22",
+          "pad_feature": 667,
+          "xy_mm": [
+            "16.4667946",
+            "-172.2080376"
+          ],
+          "pad_symbol": "rect299.974x699.9986",
+          "exact_center_trace_features": [
+            2718
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2718
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.1499870",
+          "incident_segment_spans_complete_radial_annulus": null
+        },
+        {
+          "pin": "U10.8",
+          "pad_feature": 696,
+          "xy_mm": [
+            "13.97",
+            "-179.947062"
+          ],
+          "pad_symbol": "oval672.0078x2145.9952",
+          "exact_center_trace_features": [
+            2674
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2674
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.3360039",
+          "incident_segment_spans_complete_radial_annulus": null
+        }
+      ],
+      "max_package_to_component_pin_coordinate_residual_mm": "0.000000"
+    },
+    {
+      "net": "KETH_TX_P",
+      "copper_feature_count": 44,
+      "strict_endpoint_center_graph_component_count": 1,
+      "positive_contact_graph_component_count": 1,
+      "component_feature_sizes": [
+        44
+      ],
+      "trace_segments_by_layer": {
+        "top_layer": 37
+      },
+      "trace_minimum_segment_length_mm": 0.1524000000000001,
+      "trace_width_mm": "0.254",
+      "negative_copper_features": 0,
+      "unsupported_copper_primitives": 0,
+      "duplicate_trace_feature_count": 0,
+      "plated_stacks": [
+        {
+          "xy_mm": [
+            "36.068",
+            "-191.644016"
+          ],
+          "type": "PLATED",
+          "tool": 6,
+          "pad_diameter_mm": "1.524",
+          "drill_diameter_mm": "0.9144",
+          "radial_annulus_mm": "0.3048",
+          "copper_layers": 6
+        }
+      ],
+      "component_pad_contacts": [
+        {
+          "pin": "RJ1.1",
+          "pad_feature": 437,
+          "xy_mm": [
+            "36.068",
+            "-191.644016"
+          ],
+          "pad_symbol": "r1524.0",
+          "exact_center_trace_features": [
+            2345
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": false,
+          "contained_trace_endpoint_features": [
+            2345
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": null,
+          "incident_segment_spans_complete_radial_annulus": true
+        },
+        {
+          "pin": "U10.16",
+          "pad_feature": 704,
+          "xy_mm": [
+            "22.86",
+            "-188.352938"
+          ],
+          "pad_symbol": "oval672.0078x2145.9952",
+          "exact_center_trace_features": [
+            2380
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2380
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.3360039",
+          "incident_segment_spans_complete_radial_annulus": null
+        }
+      ],
+      "max_package_to_component_pin_coordinate_residual_mm": "0.000"
+    },
+    {
+      "net": "KETH_TX_N",
+      "copper_feature_count": 14,
+      "strict_endpoint_center_graph_component_count": 1,
+      "positive_contact_graph_component_count": 1,
+      "component_feature_sizes": [
+        14
+      ],
+      "trace_segments_by_layer": {
+        "top_layer": 7
+      },
+      "trace_minimum_segment_length_mm": 0.6743813136678181,
+      "trace_width_mm": "0.254",
+      "negative_copper_features": 0,
+      "unsupported_copper_primitives": 0,
+      "duplicate_trace_feature_count": 0,
+      "plated_stacks": [
+        {
+          "xy_mm": [
+            "37.338",
+            "-189.104016"
+          ],
+          "type": "PLATED",
+          "tool": 6,
+          "pad_diameter_mm": "1.524",
+          "drill_diameter_mm": "0.9144",
+          "radial_annulus_mm": "0.3048",
+          "copper_layers": 6
+        }
+      ],
+      "component_pad_contacts": [
+        {
+          "pin": "RJ1.2",
+          "pad_feature": 436,
+          "xy_mm": [
+            "37.338",
+            "-189.104016"
+          ],
+          "pad_symbol": "r1524.0",
+          "exact_center_trace_features": [
+            2342
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": false,
+          "contained_trace_endpoint_features": [
+            2342
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": null,
+          "incident_segment_spans_complete_radial_annulus": true
+        },
+        {
+          "pin": "U10.14",
+          "pad_feature": 702,
+          "xy_mm": [
+            "20.32",
+            "-188.352938"
+          ],
+          "pad_symbol": "oval672.0078x2145.9952",
+          "exact_center_trace_features": [
+            2338
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2338
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.3360039",
+          "incident_segment_spans_complete_radial_annulus": null
+        }
+      ],
+      "max_package_to_component_pin_coordinate_residual_mm": "0.000"
+    },
+    {
+      "net": "KETH_RX_P",
+      "copper_feature_count": 36,
+      "strict_endpoint_center_graph_component_count": 1,
+      "positive_contact_graph_component_count": 1,
+      "component_feature_sizes": [
+        36
+      ],
+      "trace_segments_by_layer": {
+        "top_layer": 29
+      },
+      "trace_minimum_segment_length_mm": 0.20996198021305545,
+      "trace_width_mm": "0.254",
+      "negative_copper_features": 0,
+      "unsupported_copper_primitives": 0,
+      "duplicate_trace_feature_count": 0,
+      "plated_stacks": [
+        {
+          "xy_mm": [
+            "38.608",
+            "-191.644016"
+          ],
+          "type": "PLATED",
+          "tool": 6,
+          "pad_diameter_mm": "1.524",
+          "drill_diameter_mm": "0.9144",
+          "radial_annulus_mm": "0.3048",
+          "copper_layers": 6
+        }
+      ],
+      "component_pad_contacts": [
+        {
+          "pin": "RJ1.3",
+          "pad_feature": 435,
+          "xy_mm": [
+            "38.608",
+            "-191.644016"
+          ],
+          "pad_symbol": "r1524.0",
+          "exact_center_trace_features": [
+            2336
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": false,
+          "contained_trace_endpoint_features": [
+            2336
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": null,
+          "incident_segment_spans_complete_radial_annulus": true
+        },
+        {
+          "pin": "U10.11",
+          "pad_feature": 699,
+          "xy_mm": [
+            "16.51",
+            "-188.352938"
+          ],
+          "pad_symbol": "oval672.0078x2145.9952",
+          "exact_center_trace_features": [
+            2309
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2309
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.3360039",
+          "incident_segment_spans_complete_radial_annulus": null
+        }
+      ],
+      "max_package_to_component_pin_coordinate_residual_mm": "0.000"
+    },
+    {
+      "net": "KETH_RX_N",
+      "copper_feature_count": 14,
+      "strict_endpoint_center_graph_component_count": 1,
+      "positive_contact_graph_component_count": 1,
+      "component_feature_sizes": [
+        14
+      ],
+      "trace_segments_by_layer": {
+        "top_layer": 7
+      },
+      "trace_minimum_segment_length_mm": 0.42233595999999807,
+      "trace_width_mm": "0.254",
+      "negative_copper_features": 0,
+      "unsupported_copper_primitives": 0,
+      "duplicate_trace_feature_count": 0,
+      "plated_stacks": [
+        {
+          "xy_mm": [
+            "42.418",
+            "-189.104016"
+          ],
+          "type": "PLATED",
+          "tool": 6,
+          "pad_diameter_mm": "1.524",
+          "drill_diameter_mm": "0.9144",
+          "radial_annulus_mm": "0.3048",
+          "copper_layers": 6
+        }
+      ],
+      "component_pad_contacts": [
+        {
+          "pin": "RJ1.6",
+          "pad_feature": 432,
+          "xy_mm": [
+            "42.418",
+            "-189.104016"
+          ],
+          "pad_symbol": "r1524.0",
+          "exact_center_trace_features": [
+            2307
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": false,
+          "contained_trace_endpoint_features": [
+            2307
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": null,
+          "incident_segment_spans_complete_radial_annulus": true
+        },
+        {
+          "pin": "U10.9",
+          "pad_feature": 697,
+          "xy_mm": [
+            "13.97",
+            "-188.352938"
+          ],
+          "pad_symbol": "oval672.0078x2145.9952",
+          "exact_center_trace_features": [
+            2302
+          ],
+          "component_to_pad_coordinate_error_mm": "0",
+          "positive_copper_overlap": true,
+          "trace_end_disk_inside_smd_pad": true,
+          "contained_trace_endpoint_features": [
+            2302
+          ],
+          "minimum_trace_endpoint_boundary_margin_mm": "0.3360039",
+          "incident_segment_spans_complete_radial_annulus": null
+        }
+      ],
+      "max_package_to_component_pin_coordinate_residual_mm": "0.000"
+    }
+  ],
+  "native_model_validated": false,
+  "analysis_script_sha256": "23d2eb64c6721051fc74de65171ccc4b2304abbdf9c6d88d47a740e3d257afe6",
+  "reproduction_script_path": "tools/siwave/audit_mdi_contacts_20261208.py",
+  "summary": {
+    "ethernet_nets": 8,
+    "positive_contact_components_per_net": 1,
+    "component_pins_with_proven_copper_overlap": 24,
+    "copper_features": 293,
+    "trace_segments": 201,
+    "plated_stacks": 12,
+    "all_component_package_pin_residuals_mm": "0",
+    "all_feature_coordinate_units": "MM",
+    "round_trace_endpoint_disk_area_mm2": 0.05067074790974978,
+    "no_cad_or_archive_edits": true
+  },
+  "source_raw_odb_sha256": "7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d",
+  "native_observation": {
+    "project": "runs/n8fabec480bf3c/p.siw",
+    "sha256": "263d32840610dd203f5e58adf4721f54d8bb9844bc1dae8b66a1e48d2973ec0b",
+    "flags": {
+      "ETH_RX_N": false,
+      "ETH_RX_P": false,
+      "ETH_TX_N": false,
+      "ETH_TX_P": false,
+      "KETH_RX_N": false,
+      "KETH_RX_P": false,
+      "KETH_TX_N": false,
+      "KETH_TX_P": false
+    },
+    "recording_method": "Actual downloaded native JSON independently hash/label/flag verified",
+    "source_sha256_unchanged_after_close_reopen": true,
+    "native_geometry_reconciled_primitive_by_primitive": false,
+    "downloaded_evidence": {
+      "file": "dec8-native-reopen-observations.json",
+      "bytes": 6306,
+      "sha256": "73e30271e77429c194a3ee91dc04cd58716da7291c7744ec1b5fa0dc88fd47aa",
+      "independently_verified": true,
+      "source_sha256": "263d32840610dd203f5e58adf4721f54d8bb9844bc1dae8b66a1e48d2973ec0b",
+      "proper_native_close_reopen": true,
+      "source_preserved": true,
+      "geometry_changed": false,
+      "mdi_flags_after": {
+        "ETH_RX_N": false,
+        "ETH_RX_P": false,
+        "ETH_TX_N": false,
+        "ETH_TX_P": false,
+        "KETH_RX_N": false,
+        "KETH_RX_P": false,
+        "KETH_TX_N": false,
+        "KETH_TX_P": false
+      },
+      "rmii_flags_after": {
+        "$9N2035": false,
+        "$9N2975": false,
+        "$9N3022": false,
+        "$9N3119": false,
+        "$9N3124": false,
+        "$9N3127": false,
+        "$9N3129": false,
+        "$9N3132": false,
+        "$9N685": false,
+        "ETH_CRS_DV": false,
+        "ETH_MDC": false,
+        "ETH_MDIO": false,
+        "ETH_REF_CLK": false,
+        "ETH_RXD0": false,
+        "ETH_RXD1": false,
+        "ETH_TXD0": false,
+        "ETH_TXD1": false,
+        "ETH_TX_EN": false
+      },
+      "dummy_raw_native_count": 80,
+      "dummy_normalized_unique_count": 79,
+      "dummy_normalized_label_sha256": "23d7566c237128d1f556cabc68d0432995eab6ed80e6a86caaf2266da9ec64d4",
+      "entire_normalized_label_set_matches_raw_and_compat": true,
+      "normalization": "Only DC1.0_1 to DC1.0; all other labels unchanged"
+    }
+  },
+  "source_hashes_preserved": true,
+  "source_contact_graph_is_native_import_connectivity_proof": false,
+  "local_cross_section_diagnostic_only": true,
+  "full_channel_end_to_end_qualified": false,
+  "solver_ran": false,
+  "board_pass": false,
+  "reproduction_script_sha256": "1a01035cb7b4f1e16fe91cab1fb952e9e7ae46ea49d961bece035059411c3895",
+  "native_api_reference": "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ScrNetIsDisjoint.htm",
+  "local_solver_reference": "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ImpedanceScan.htm",
+  "native_before_reopen_observation": {
+    "flags": {
+      "ETH_RX_N": true,
+      "ETH_RX_P": false,
+      "ETH_TX_N": false,
+      "ETH_TX_P": false,
+      "KETH_RX_N": true,
+      "KETH_RX_P": true,
+      "KETH_TX_N": true,
+      "KETH_TX_P": false
+    },
+    "source_sha256": "263d32840610dd203f5e58adf4721f54d8bb9844bc1dae8b66a1e48d2973ec0b",
+    "subsequent_close_reopen_cleared_all_eight_flags": true,
+    "native_flag_values_overridden": false
+  }
+}

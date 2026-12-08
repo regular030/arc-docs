@@ -1,0 +1,803 @@
+{
+  "date": "2026-12-08",
+  "status": "SOURCE_GEOMETRY_MAP_NOT_A_FULL_LINK_QUALIFICATION",
+  "source_raw_sha256": "7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d",
+  "source_cad_sha256": "078496bae71a983015f252ce203d78ac7e586e66020c46fb93c35c5aa8c5058d",
+  "native_Z_and_flag_coordinates_provenance": "Root-observed actual Dec8 flagged CSV; raw CSV not downloaded or audited by this script.",
+  "coordinate_basis": "Raw ODB++ features explicitly UNITS=MM. Saved-CAD to ODB comparison already independently matched endpoint/pad coordinates using mil x0.0254, with no XY offset. These native flagged coordinates directly locate the named source pads.",
+  "nets": [
+    {
+      "net": "ETH_TX_P",
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 12.320769763718369,
+        "inner_layer2": 11.666146737375637
+      },
+      "via_count": 2,
+      "centerline_reference_samples": [
+        {
+          "signal_layer": "top_layer",
+          "sampled_points": 132,
+          "inner1_counts": {
+            "on_main_gnd_surface": 111,
+            "not_on_main_gnd_surface": 21
+          },
+          "inner3_counts": {
+            "on_main_gnd_surface": 111,
+            "not_on_main_gnd_surface": 21
+          },
+          "outside_both_main_gnd_surfaces": 21
+        },
+        {
+          "signal_layer": "inner_layer2",
+          "sampled_points": 121,
+          "inner1_counts": {
+            "not_on_main_gnd_surface": 16,
+            "on_main_gnd_surface": 105
+          },
+          "inner3_counts": {
+            "not_on_main_gnd_surface": 16,
+            "on_main_gnd_surface": 105
+          },
+          "outside_both_main_gnd_surfaces": 16
+        }
+      ]
+    },
+    {
+      "net": "ETH_TX_N",
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 9.743567019307536,
+        "inner_layer2": 14.056769635772238
+      },
+      "via_count": 2,
+      "centerline_reference_samples": [
+        {
+          "signal_layer": "top_layer",
+          "sampled_points": 104,
+          "inner1_counts": {
+            "on_main_gnd_surface": 83,
+            "not_on_main_gnd_surface": 21
+          },
+          "inner3_counts": {
+            "on_main_gnd_surface": 83,
+            "not_on_main_gnd_surface": 21
+          },
+          "outside_both_main_gnd_surfaces": 21
+        },
+        {
+          "signal_layer": "inner_layer2",
+          "sampled_points": 147,
+          "inner1_counts": {
+            "on_main_gnd_surface": 108,
+            "not_on_main_gnd_surface": 39
+          },
+          "inner3_counts": {
+            "on_main_gnd_surface": 108,
+            "not_on_main_gnd_surface": 39
+          },
+          "outside_both_main_gnd_surfaces": 39
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 17.094496283498312,
+        "inner_layer2": 12.82499680068877
+      },
+      "via_count": 2,
+      "centerline_reference_samples": [
+        {
+          "signal_layer": "top_layer",
+          "sampled_points": 179,
+          "inner1_counts": {
+            "on_main_gnd_surface": 158,
+            "boundary_uncertain": 1,
+            "not_on_main_gnd_surface": 20
+          },
+          "inner3_counts": {
+            "on_main_gnd_surface": 158,
+            "boundary_uncertain": 1,
+            "not_on_main_gnd_surface": 20
+          },
+          "outside_both_main_gnd_surfaces": 20
+        },
+        {
+          "signal_layer": "inner_layer2",
+          "sampled_points": 134,
+          "inner1_counts": {
+            "on_main_gnd_surface": 98,
+            "not_on_main_gnd_surface": 36
+          },
+          "inner3_counts": {
+            "on_main_gnd_surface": 98,
+            "not_on_main_gnd_surface": 36
+          },
+          "outside_both_main_gnd_surfaces": 36
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_N",
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 19.066492196545454,
+        "inner_layer2": 11.087483859729925
+      },
+      "via_count": 2,
+      "centerline_reference_samples": [
+        {
+          "signal_layer": "top_layer",
+          "sampled_points": 208,
+          "inner1_counts": {
+            "on_main_gnd_surface": 186,
+            "not_on_main_gnd_surface": 22
+          },
+          "inner3_counts": {
+            "on_main_gnd_surface": 186,
+            "not_on_main_gnd_surface": 22
+          },
+          "outside_both_main_gnd_surfaces": 22
+        },
+        {
+          "signal_layer": "inner_layer2",
+          "sampled_points": 125,
+          "inner1_counts": {
+            "not_on_main_gnd_surface": 15,
+            "on_main_gnd_surface": 110
+          },
+          "inner3_counts": {
+            "not_on_main_gnd_surface": 15,
+            "on_main_gnd_surface": 110
+          },
+          "outside_both_main_gnd_surfaces": 15
+        }
+      ]
+    },
+    {
+      "net": "KETH_TX_P",
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 19.904213374296113
+      },
+      "via_count": 0,
+      "centerline_reference_samples": [
+        {
+          "signal_layer": "top_layer",
+          "sampled_points": 227,
+          "inner1_counts": {
+            "not_on_main_gnd_surface": 227
+          },
+          "inner3_counts": {
+            "not_on_main_gnd_surface": 227
+          },
+          "outside_both_main_gnd_surfaces": 227
+        }
+      ]
+    },
+    {
+      "net": "KETH_TX_N",
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 20.089530753835845
+      },
+      "via_count": 0,
+      "centerline_reference_samples": [
+        {
+          "signal_layer": "top_layer",
+          "sampled_points": 206,
+          "inner1_counts": {
+            "not_on_main_gnd_surface": 206
+          },
+          "inner3_counts": {
+            "not_on_main_gnd_surface": 206
+          },
+          "outside_both_main_gnd_surfaces": 206
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_P",
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 32.392767144546
+      },
+      "via_count": 0,
+      "centerline_reference_samples": [
+        {
+          "signal_layer": "top_layer",
+          "sampled_points": 342,
+          "inner1_counts": {
+            "not_on_main_gnd_surface": 342
+          },
+          "inner3_counts": {
+            "not_on_main_gnd_surface": 342
+          },
+          "outside_both_main_gnd_surfaces": 342
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_N",
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 32.4628131369699
+      },
+      "via_count": 0,
+      "centerline_reference_samples": [
+        {
+          "signal_layer": "top_layer",
+          "sampled_points": 329,
+          "inner1_counts": {
+            "not_on_main_gnd_surface": 329
+          },
+          "inner3_counts": {
+            "not_on_main_gnd_surface": 329
+          },
+          "outside_both_main_gnd_surfaces": 329
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "ETH_TX",
+      "parallel_candidate_windows": 17,
+      "minimum_parallel_edge_gap_mm": 0.15239969470775394,
+      "nearby_positive_gap_search_bound_mm": 1,
+      "nearby_window_gap_range_mm": [
+        0.15239969470775394,
+        0.9875742902745315
+      ],
+      "scope": "Geometric parallel projected-overlap windows only, not a continuous coupled-pair or impedance calculation."
+    },
+    {
+      "pair": "ETH_RX",
+      "parallel_candidate_windows": 45,
+      "minimum_parallel_edge_gap_mm": 0.15239969470775294,
+      "nearby_positive_gap_search_bound_mm": 1,
+      "nearby_window_gap_range_mm": [
+        0.15239969470775294,
+        0.966642719999999
+      ],
+      "scope": "Geometric parallel projected-overlap windows only, not a continuous coupled-pair or impedance calculation."
+    },
+    {
+      "pair": "KETH_TX",
+      "parallel_candidate_windows": 20,
+      "minimum_parallel_edge_gap_mm": 0.15239969470775416,
+      "nearby_positive_gap_search_bound_mm": 1,
+      "nearby_window_gap_range_mm": [
+        0.15239969470775416,
+        0.6292596000000024
+      ],
+      "scope": "Geometric parallel projected-overlap windows only, not a continuous coupled-pair or impedance calculation."
+    },
+    {
+      "pair": "KETH_RX",
+      "parallel_candidate_windows": 16,
+      "minimum_parallel_edge_gap_mm": 0.15239969470777281,
+      "nearby_positive_gap_search_bound_mm": 1,
+      "nearby_window_gap_range_mm": [
+        0.15239969470777281,
+        0.30086554000000865
+      ],
+      "scope": "Geometric parallel projected-overlap windows only, not a continuous coupled-pair or impedance calculation."
+    }
+  ],
+  "mapped_sections": [
+    {
+      "name": "low",
+      "net": "ETH_TX_P",
+      "layer": "top_layer",
+      "z_ohm_root_observed": 50.2667,
+      "start_mm": [
+        12.2970925,
+        -172.27296
+      ],
+      "end_mm": [
+        12.64188734,
+        -172.27296
+      ],
+      "source_pad": "D4.4",
+      "midpoint_mm": [
+        12.469489920000001,
+        -172.27296
+      ],
+      "source_pad_geometry": [
+        "D4.4",
+        "top_layer",
+        "RECT",
+        "12.833096",
+        "-172.27296",
+        "1.072007",
+        "0.532003"
+      ],
+      "all21_section_points_inside_source_pad": true,
+      "nearest_same_net_trace": {
+        "centerline_distance_mm": 0.1531097747617726,
+        "endpoints_mm": [
+          [
+            11.8040023,
+            -171.8240023
+          ],
+          [
+            12.543028,
+            -172.563028
+          ]
+        ],
+        "width_mm": 0.254
+      },
+      "main_ground_status_at_midpoint": {
+        "inner_layer1": "on_main_gnd_surface",
+        "inner_layer3": "on_main_gnd_surface"
+      },
+      "distance_to_nearest_main_ground_contour_mm": {
+        "inner_layer1": 0.8614710312483969,
+        "inner_layer3": 0.8614710312483969
+      }
+    },
+    {
+      "name": "high",
+      "net": "ETH_TX_P",
+      "layer": "top_layer",
+      "z_ohm_root_observed": 235.192,
+      "start_mm": [
+        22.86,
+        -179.086687815758
+      ],
+      "end_mm": [
+        22.86,
+        -178.959687815715
+      ],
+      "source_pad": "U10.1",
+      "midpoint_mm": [
+        22.86,
+        -179.0231878157365
+      ],
+      "source_pad_geometry": [
+        "U10.1",
+        "top_layer",
+        "OVAL",
+        "22.86",
+        "-179.947062",
+        "0.6720078",
+        "2.1459952"
+      ],
+      "all21_section_points_inside_source_pad": true,
+      "nearest_same_net_trace": {
+        "centerline_distance_mm": 0.0,
+        "endpoints_mm": [
+          [
+            22.86,
+            -179.947062
+          ],
+          [
+            22.86,
+            -178.435
+          ]
+        ],
+        "width_mm": 0.254
+      },
+      "main_ground_status_at_midpoint": {
+        "inner_layer1": "not_on_main_gnd_surface",
+        "inner_layer3": "not_on_main_gnd_surface"
+      },
+      "distance_to_nearest_main_ground_contour_mm": {
+        "inner_layer1": 0.07444323002072144,
+        "inner_layer3": 0.07444323002072144
+      }
+    }
+  ],
+  "source_feature_ids": {
+    "D4.4_pad_top": 184,
+    "U10.1_pad_top": 689,
+    "U10.1_vertical_trace_top": 2680
+  },
+  "bounded_interpretation": [
+    "Low50.2667 section is D4.4 pad metal, not a plain10mil track section. Wider pad with underlying reference offers a plausible local capacitive discontinuity; no numerical causality is claimed.",
+    "High235.192 section lies in the tapered U10.1 oval pad exit with no main-GND surface beneath on either examined reference plane. Its partner U10.3 is2.54mm away at this fanout, giving2.286mm gap between nominal0.254mm traces. This plausibly weakens local coupling/reference; no full-link failure or global trace-width change follows.",
+    "All eight source traces are0.254mm nominal; all four PHY-side legs transition top/inner2 through two six-layer vias each. Cable-side legs are top-only with zero vias.",
+    "Do not treat intentionally isolated cable-side plane clearance as a reason for blanket board-GND fill. Preserve transformer/RJ45 isolation boundaries; this audit makes no CAD change.",
+    "The supplied 2.02836 mm internal TX interval is uniform 0.254 mm copper / 0.1524 mm edge gap with main GND present at all 41 samples on each of both examined references. The reported 66.3829 ohm section is a genuine uniform-section mismatch in the current local stack/model, not a pad-launch or reference-split anomaly at that interval. Re-solve internal-layer width/gap against the confirmed stack before changing copper; no new dimensions are selected here."
+  ],
+  "limits": [
+    "Main-GND polygon coverage uses1um chord/boundary tolerance and0.1mm centerline samples. It is not a complete copper union, return-current simulation or DRC.",
+    "Gap windows are geometric candidates and include fanout; no global impedance is inferred.",
+    "Native values are local2D flagged sections, not a complete normal/flagged route profile. Short0.127mm section and pad transition need that context.",
+    "Source materials/mask and complete channel/IC model limitations remain; no new part or value decision is made."
+  ],
+  "cad_modified": false,
+  "board_pass": false,
+  "uniform_native_flagged_intervals": [
+    {
+      "pair": "ETH_TX",
+      "layer": "inner_layer2",
+      "native_Z_ohm_root_observed": 66.3829,
+      "source_parallel_edge_gap_mm": 0.15239999999999077,
+      "source_parallel_center_spacing_mm": 0.40639999999999077,
+      "legs": [
+        {
+          "net": "ETH_TX_P",
+          "native_start_mm": [
+            19.17883388,
+            -176.52819406
+          ],
+          "native_end_mm": [
+            21.20719406,
+            -176.52819406
+          ],
+          "native_interval_length_mm": 2.02836018,
+          "source_trace_endpoints_mm": [
+            [
+              19.17883388,
+              -176.52819406
+            ],
+            [
+              21.37553002,
+              -176.52819406
+            ]
+          ],
+          "source_trace_width_mm": 0.254,
+          "maximum_native_interval_to_source_centerline_error_mm": 0.0,
+          "reference_surface_counts_41_samples": {
+            "inner_layer1": {
+              "on_main_gnd_surface": 41
+            },
+            "inner_layer3": {
+              "on_main_gnd_surface": 41
+            }
+          },
+          "minimum_interval_centerline_to_main_ground_boundary_mm": {
+            "inner_layer1": 0.9870259529067198,
+            "inner_layer3": 0.9870259529067198
+          },
+          "entire_interval_and_nominal_halfwidth_inside_main_ground_projection": {
+            "inner_layer1": true,
+            "inner_layer3": true
+          },
+          "boundary_method": "Minimum segment-to-every-contour-edge distance, using source arcs flattened with <=1um chord error. Endpoint-inside plus no boundary crossing proves the supplied straight interval's projection remains within the same net-owned polygon; this is not a3Dreturn-current model."
+        },
+        {
+          "net": "ETH_TX_N",
+          "native_start_mm": [
+            19.17883388,
+            -176.93459406
+          ],
+          "native_end_mm": [
+            21.20719406,
+            -176.93459406
+          ],
+          "native_interval_length_mm": 2.02836018,
+          "source_trace_endpoints_mm": [
+            [
+              18.96652036,
+              -176.93459406
+            ],
+            [
+              21.20719406,
+              -176.93459406
+            ]
+          ],
+          "source_trace_width_mm": 0.254,
+          "maximum_native_interval_to_source_centerline_error_mm": 2.7755575615628914e-17,
+          "reference_surface_counts_41_samples": {
+            "inner_layer1": {
+              "on_main_gnd_surface": 41
+            },
+            "inner_layer3": {
+              "on_main_gnd_surface": 41
+            }
+          },
+          "minimum_interval_centerline_to_main_ground_boundary_mm": {
+            "inner_layer1": 0.7635623775890301,
+            "inner_layer3": 0.7635623775890301
+          },
+          "entire_interval_and_nominal_halfwidth_inside_main_ground_projection": {
+            "inner_layer1": true,
+            "inner_layer3": true
+          },
+          "boundary_method": "Minimum segment-to-every-contour-edge distance, using source arcs flattened with <=1um chord error. Endpoint-inside plus no boundary crossing proves the supplied straight interval's projection remains within the same net-owned polygon; this is not a3Dreturn-current model."
+        }
+      ],
+      "scope": "Maps only the supplied flagged interval. Does not infer every other section or a whole-link result."
+    },
+    {
+      "pair": "ETH_RX",
+      "layer": "inner_layer2",
+      "native_Z_ohm_root_observed": 74.3707,
+      "source_parallel_edge_gap_mm": 0.5913384494445938,
+      "source_parallel_center_spacing_mm": 0.8453384494445938,
+      "legs": [
+        {
+          "net": "ETH_RX_P",
+          "native_start_mm": [
+            11.62134455,
+            -172.99700859
+          ],
+          "native_end_mm": [
+            12.3940721495,
+            -173.7697361895
+          ],
+          "native_interval_length_mm": 1.0928018512329059,
+          "source_trace_endpoints_mm": [
+            [
+              10.65237392,
+              -172.02803796
+            ],
+            [
+              14.90999812,
+              -176.28566216
+            ]
+          ],
+          "source_trace_width_mm": 0.254,
+          "maximum_native_interval_to_source_centerline_error_mm": 7.542983016623164e-15,
+          "reference_surface_counts_41_samples": {
+            "inner_layer1": {
+              "on_main_gnd_surface": 41
+            },
+            "inner_layer3": {
+              "on_main_gnd_surface": 41
+            }
+          },
+          "minimum_interval_centerline_to_main_ground_boundary_mm": {
+            "inner_layer1": 0.428816977862382,
+            "inner_layer3": 0.428816977862382
+          },
+          "entire_interval_and_nominal_halfwidth_inside_main_ground_projection": {
+            "inner_layer1": true,
+            "inner_layer3": true
+          },
+          "boundary_method": "Minimum segment-to-every-contour-edge distance, using source arcs flattened with <=1um chord error. Endpoint-inside plus no boundary crossing proves the supplied straight interval's projection remains within the same net-owned polygon; this is not a3Dreturn-current model."
+        },
+        {
+          "net": "ETH_RX_N",
+          "native_start_mm": [
+            11.0236,
+            -173.594753414
+          ],
+          "native_end_mm": [
+            11.7963275995,
+            -174.3674803395
+          ],
+          "native_interval_length_mm": 1.0928013746430352,
+          "source_trace_endpoints_mm": [
+            [
+              10.534904,
+              -173.10605714
+            ],
+            [
+              11.95096924,
+              -174.52212238
+            ]
+          ],
+          "source_trace_width_mm": 0.254,
+          "maximum_native_interval_to_source_centerline_error_mm": 2.8284272661358447e-07,
+          "reference_surface_counts_41_samples": {
+            "inner_layer1": {
+              "on_main_gnd_surface": 41
+            },
+            "inner_layer3": {
+              "on_main_gnd_surface": 41
+            }
+          },
+          "minimum_interval_centerline_to_main_ground_boundary_mm": {
+            "inner_layer1": 0.028699159494184966,
+            "inner_layer3": 0.028699159494184966
+          },
+          "entire_interval_and_nominal_halfwidth_inside_main_ground_projection": {
+            "inner_layer1": false,
+            "inner_layer3": false
+          },
+          "boundary_method": "Minimum segment-to-every-contour-edge distance, using source arcs flattened with <=1um chord error. Endpoint-inside plus no boundary crossing proves the supplied straight interval's projection remains within the same net-owned polygon; this is not a3Dreturn-current model."
+        }
+      ],
+      "scope": "Maps only the supplied flagged interval. Does not infer every other section or a whole-link result."
+    },
+    {
+      "pair": "KETH_RX",
+      "layer": "top_layer",
+      "native_Z_ohm_root_observed": 117.327,
+      "source_parallel_edge_gap_mm": 0.15239999999999077,
+      "source_parallel_center_spacing_mm": 0.40639999999999077,
+      "legs": [
+        {
+          "net": "KETH_RX_P",
+          "native_start_mm": [
+            33.05235198,
+            -185.52553446
+          ],
+          "native_end_mm": [
+            37.465,
+            -185.52553446
+          ],
+          "native_interval_length_mm": 4.412648020000006,
+          "source_trace_endpoints_mm": [
+            [
+              31.93862294,
+              -185.52553446
+            ],
+            [
+              37.465,
+              -185.52553446
+            ]
+          ],
+          "source_trace_width_mm": 0.254,
+          "maximum_native_interval_to_source_centerline_error_mm": 2.220446049250313e-16,
+          "reference_surface_counts_41_samples": {
+            "inner_layer1": {
+              "not_on_main_gnd_surface": 41
+            },
+            "inner_layer3": {
+              "not_on_main_gnd_surface": 41
+            }
+          },
+          "minimum_interval_centerline_to_main_ground_boundary_mm": {
+            "inner_layer1": 1.352674460000003,
+            "inner_layer3": 1.352674460000003
+          },
+          "entire_interval_and_nominal_halfwidth_inside_main_ground_projection": {
+            "inner_layer1": false,
+            "inner_layer3": false
+          },
+          "boundary_method": "Minimum segment-to-every-contour-edge distance, using source arcs flattened with <=1um chord error. Endpoint-inside plus no boundary crossing proves the supplied straight interval's projection remains within the same net-owned polygon; this is not a3Dreturn-current model."
+        },
+        {
+          "net": "KETH_RX_N",
+          "native_start_mm": [
+            33.05235198,
+            -185.11913446
+          ],
+          "native_end_mm": [
+            37.465,
+            -185.11913446
+          ],
+          "native_interval_length_mm": 4.412648020000006,
+          "source_trace_endpoints_mm": [
+            [
+              15.45446998,
+              -185.11913446
+            ],
+            [
+              37.63333596,
+              -185.11913446
+            ]
+          ],
+          "source_trace_width_mm": 0.254,
+          "maximum_native_interval_to_source_centerline_error_mm": 0.0,
+          "reference_surface_counts_41_samples": {
+            "inner_layer1": {
+              "not_on_main_gnd_surface": 41
+            },
+            "inner_layer3": {
+              "not_on_main_gnd_surface": 41
+            }
+          },
+          "minimum_interval_centerline_to_main_ground_boundary_mm": {
+            "inner_layer1": 0.9462744600000121,
+            "inner_layer3": 0.9462744600000121
+          },
+          "entire_interval_and_nominal_halfwidth_inside_main_ground_projection": {
+            "inner_layer1": false,
+            "inner_layer3": false
+          },
+          "boundary_method": "Minimum segment-to-every-contour-edge distance, using source arcs flattened with <=1um chord error. Endpoint-inside plus no boundary crossing proves the supplied straight interval's projection remains within the same net-owned polygon; this is not a3Dreturn-current model."
+        }
+      ],
+      "scope": "Maps only the supplied flagged interval. Does not infer every other section or a whole-link result."
+    },
+    {
+      "pair": "KETH_TX",
+      "layer": "top_layer",
+      "native_Z_ohm_root_observed": 116.647,
+      "source_parallel_edge_gap_mm": 0.15239969470775416,
+      "source_parallel_center_spacing_mm": 0.40639969470775417,
+      "legs": [
+        {
+          "net": "KETH_TX_P",
+          "native_start_mm": [
+            33.03330991,
+            -186.99169389
+          ],
+          "native_end_mm": [
+            35.38530611,
+            -189.34369009
+          ],
+          "native_interval_length_mm": 3.3262249246899853,
+          "source_trace_endpoints_mm": [
+            [
+              32.88401602,
+              -186.8424
+            ],
+            [
+              36.068,
+              -190.02638398
+            ]
+          ],
+          "source_trace_width_mm": 0.254,
+          "maximum_native_interval_to_source_centerline_error_mm": 4.788781998985514e-15,
+          "reference_surface_counts_41_samples": {
+            "inner_layer1": {
+              "not_on_main_gnd_surface": 41
+            },
+            "inner_layer3": {
+              "not_on_main_gnd_surface": 41
+            }
+          },
+          "minimum_interval_centerline_to_main_ground_boundary_mm": {
+            "inner_layer1": 0.6186422215693524,
+            "inner_layer3": 0.6186422215693524
+          },
+          "entire_interval_and_nominal_halfwidth_inside_main_ground_projection": {
+            "inner_layer1": false,
+            "inner_layer3": false
+          },
+          "boundary_method": "Minimum segment-to-every-contour-edge distance, using source arcs flattened with <=1um chord error. Endpoint-inside plus no boundary crossing proves the supplied straight interval's projection remains within the same net-owned polygon; this is not a3Dreturn-current model."
+        },
+        {
+          "net": "KETH_TX_N",
+          "native_start_mm": [
+            33.32067789,
+            -186.70432591
+          ],
+          "native_end_mm": [
+            35.67267409,
+            -189.05632211
+          ],
+          "native_interval_length_mm": 3.3262249246899853,
+          "source_trace_endpoints_mm": [
+            [
+              33.05235198,
+              -186.436
+            ],
+            [
+              35.72036798,
+              -189.104016
+            ]
+          ],
+          "source_trace_width_mm": 0.254,
+          "maximum_native_interval_to_source_centerline_error_mm": 9.53839245223497e-15,
+          "reference_surface_counts_41_samples": {
+            "inner_layer1": {
+              "not_on_main_gnd_surface": 41
+            },
+            "inner_layer3": {
+              "not_on_main_gnd_surface": 41
+            }
+          },
+          "minimum_interval_centerline_to_main_ground_boundary_mm": {
+            "inner_layer1": 1.0250419162771116,
+            "inner_layer3": 1.0250419162771116
+          },
+          "entire_interval_and_nominal_halfwidth_inside_main_ground_projection": {
+            "inner_layer1": false,
+            "inner_layer3": false
+          },
+          "boundary_method": "Minimum segment-to-every-contour-edge distance, using source arcs flattened with <=1um chord error. Endpoint-inside plus no boundary crossing proves the supplied straight interval's projection remains within the same net-owned polygon; this is not a3Dreturn-current model."
+        }
+      ],
+      "scope": "Maps only the supplied flagged interval. Does not infer every other section or a whole-link result."
+    }
+  ],
+  "plots": [],
+  "plot_not_generated_reason": "Matplotlib is absent from the available Python runtime; exact source audit data is retained.",
+  "source_hashes_preserved": true
+}

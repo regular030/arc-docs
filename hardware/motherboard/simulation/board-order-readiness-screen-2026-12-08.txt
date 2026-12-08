@@ -1,0 +1,49 @@
+DECEMBER 8 — LIMITED BOARD ORDER-READINESS SCREEN
+
+No whole-board order approval follows. The definite unchanged future-NX battery-path budget conflict and missing current native DRC/qualification evidence remain. Current monitor, USB and owner-confirmed one-button STOP have progressed substantially; do not repeat obsolete blank-sheet findings or redesign confirmed owner choices.
+
+Sources
+CAD 078496bae71a983015f252ce203d78ac7e586e66020c46fb93c35c5aa8c5058d
+ODB 7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d
+
+POWER-XH — KNOWN_UNRESOLVED_POWER_BUDGET_HOLD
+CN3 remains ZX-XH2.54-4PZZ / C7429634 with one positive contact on pin4, one GND on pin1, pins2/3 unused. F1 remains0997015.WXN / C207027 (15A). The prior2A connector-path qualification hold remains physically unchanged.
+At16.8V, a2A path offers33.6W before losses, below the owner-confirmed future40W Jetson module mode alone. This is a battery-branch load/fuse/connector compatibility hold, not something the8.19A current-monitor range solves. Wall operation is a separate source budget.
+A compatible released battery operating load/power-delivery plan and coordinated fuse/cable/contact protection; this screen selects no replacement parts.
+
+POWER-REGULATOR — KNOWN_UNRESOLVED_LOAD_LOOP_QUALIFICATION
+C27–C31 remain five GRM31CR71H475KA12L 4.7uF output capacitors on+12V,23.5uF nominal. Existing LM5176/LM5146 stages and CSD18540Q5B powerFETs remain. No new startup, compensation, load-transient or temperature evidence was obtained by this screen.
+Do not infer full future Jetson current capability or stable converter operation from completed routing. This screen does not prescribe additional capacitors.
+Effective-capacitance/loop/current-limit/thermal qualification and actual Jetson startup/load tests for the selected operating load.
+
+MANUFACTURING-DRC — CURRENT_NATIVE_DRC_AND_UNROUTED_EVIDENCE_NOT_AVAILABLE
+No saved DRC result or authoritative unrouted count was found in the materialized PCB or DRC-like SQLite tables. The successful18-net Ethernet source audit is not a board-wide check.
+
+Run native current-design DRC/unrouted checks and verify fabrication/assembly exports match this saved revision. No all-board zero-error claim is made.
+
+CURRENT-MONITOR — TOPOLOGY_PRESENT_NO_NEW_CAPTURE_FAULT_IDENTIFIED
+U38 INA226 is present with A0/A1GND, ALERTNC, VS3V3, same-rail4.7kI2C pullups and10ohm/10ohm/100nF differentialfilter. R68 WSL2512R0100FEA is the10mohm shunt between sourceBOARD_PWR_RAW and downstreamLV_RUN_RAW. IN+ follows source throughR65;IN- and VBUS follow downstreamthroughR66/directVBUS respectively.
+Names are reversed relative to the older conceptual guide, but polarity/topology are consistent. Renaming alone is not an order blocker. Calibration/polling and meter comparison remain firmware/bench work.
+
+
+COMPUTE-OUTPUT — OUTPUT_CONNECTOR_PRESENT
+DC1 is PJ-063BH / C3095900, with pin1=+12V andpin2=GND. Do not repeat the earlier blank-sheet/output-connector finding.
+The actual mating carrier voltage/current/harness and normal-shutdown behavior still require system integration; this screen does not choose contacts or claim load qualification.
+
+
+USB — BASIC_CAPTURE_PRESENT_NOT_FUNCTIONALLY_OR_SI_QUALIFIED
+USBC1 device metadata resolves toTYPE-C-31-M-12 / C165948 despite its display-name expression. A/B D+ contacts shareDP;A/B D- shareDN; D5 USBLC6-2SC6 provides flow-throughDPP/DNP to U1.104/103. EachCC has a separate5.1k resistor R54/R56 toGND. VBUS_USBC is distinct fromboard5V/3V3 in the inventory.
+Do not label the connector unselected solely because the PCB display name is an unresolved expression. USB firmware/VBUS-sensing policy and actual operation remain unverified.
+
+
+STOP — OWNER_CONFIRMED_ONE_BUTTON_PROTOTYPE_PRESENT_NOT_PHYSICALLY_QUALIFIED
+U36 is the confirmed3-wire common/NC/NO E-stop header. Its1k send/return networks,100nF NC filter,1uF NO filter,10k pulldowns,HC14 inversion,HC74 latch,WD/POR-gatedLTC6994 qualifier andfourseparateLVC125 outputs are present. U14.4 now joinsA50S_BL_ESTOP_N.
+
+
+
+TOF-CONTROL — EIGHT_SIGNALS_HAVE_NO_MCU_CONNECTION
+TOF_1..4_XSHUT andTOF_1..4_GPIO1 each have onlyoneheaderpad andno routing/fill primitives in the saved inventory.
+Feature limitation, not automatically an electrical/fabrication defect: four independent I2C buses may use polling and one sensor perbus. Explicitly accept that reduced interface or finish its required GPIO mapping before treating these signals as implemented.
+
+
+No CAD, account metadata, native model, UI or Git changes. No solver or native DRC executed.

@@ -1,0 +1,540 @@
+{
+  "date": "2026-12-08",
+  "status": "FOUR_CONNECTOR_MODEL_ARTIFACTS_CONFIRMED_NARROW_DEACTIVATION_REVIEW_REQUIRED",
+  "scope": "Independent read-only source-package and two CE export comparison. Does not perform native model cleanup, solver, CAD edit or part selection.",
+  "source_hashes_preserved": true,
+  "evidence_hashes": {
+    "hardware/motherboard/easyeda/ARC Motherboard.eprj2": "078496bae71a983015f252ce203d78ac7e586e66020c46fb93c35c5aa8c5058d",
+    "hardware/motherboard/simulation/input/odb++_pcb_2026-12-08.tgz": "7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d",
+    "hardware/motherboard/simulation/runs/dec8-model-proof-ce66652b95/original-dec8.ce": "b7997cb8762247e39af17bc4906fad94c648c85c136c5829abcbed058a749512",
+    "hardware/motherboard/simulation/runs/dec8-model-proof-ce66652b95/corrected-dec8.ce": "4c146d535b51e56c77f3a8d045185f1d07ebf1b3a7c1dd1c3d2c7c267a0502a3"
+  },
+  "original_ce_defined_active": 197,
+  "corrected_ce_defined": 206,
+  "corrected_ce_active": 197,
+  "other184_complete_numeric_activation_and_binding_rows_exactly_unchanged": true,
+  "untouched184_refs": [
+    "C1",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C2",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C3",
+    "C30",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C4",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "C49",
+    "C5",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C54",
+    "C55",
+    "C56",
+    "C57",
+    "C58",
+    "C59",
+    "C6",
+    "C60",
+    "C61",
+    "C62",
+    "C63",
+    "C64",
+    "C65",
+    "C66",
+    "C67",
+    "C68",
+    "C69",
+    "C7",
+    "C70",
+    "C71",
+    "C72",
+    "C73",
+    "C74",
+    "C75",
+    "C76",
+    "C77",
+    "C78",
+    "C79",
+    "C8",
+    "C80",
+    "C81",
+    "C82",
+    "C83",
+    "C84",
+    "C85",
+    "C86",
+    "C87",
+    "C88",
+    "C9",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R2",
+    "R20",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R3",
+    "R33",
+    "R34",
+    "R35",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "R4",
+    "R40",
+    "R41",
+    "R42",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R48",
+    "R49",
+    "R5",
+    "R50",
+    "R51",
+    "R52",
+    "R53",
+    "R54",
+    "R55",
+    "R56",
+    "R57",
+    "R58",
+    "R59",
+    "R6",
+    "R60",
+    "R61",
+    "R62",
+    "R63",
+    "R64",
+    "R65",
+    "R66",
+    "R67",
+    "R68",
+    "R69",
+    "R7",
+    "R70",
+    "R71",
+    "R72",
+    "R73",
+    "R74",
+    "R75",
+    "R76",
+    "R77",
+    "R78",
+    "R79",
+    "R8",
+    "R80",
+    "R81",
+    "R83",
+    "R84",
+    "R85",
+    "R86",
+    "R87",
+    "R88",
+    "R89",
+    "R9",
+    "R90",
+    "U10_0",
+    "U10_1",
+    "U10_2",
+    "U10_3",
+    "U10_4",
+    "U10_5",
+    "U10_6",
+    "U10_7"
+  ],
+  "nine_corrected_physical_resistor_models_verified": true,
+  "nine_originals_only_deactivated_numeric_and_binding_preserved": true,
+  "connector_values_preserved_but_native_binding_auto_changed": true,
+  "connectors": [
+    {
+      "reference": "CN1",
+      "source_part": "B8B-XH-A(LF)(SN)",
+      "source_footprint": "CONN-TH_B8B-XH-A-LF-SN",
+      "source_pins": [
+        {
+          "pin": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "net": "LOGIC_3V3"
+        },
+        {
+          "pin": "3",
+          "net": "IMU_CG_CS_N"
+        },
+        {
+          "pin": "4",
+          "net": "IMU_CG_SCK"
+        },
+        {
+          "pin": "5",
+          "net": "IMU_CG_MOSI"
+        },
+        {
+          "pin": "6",
+          "net": "IMU_CG_MISO"
+        },
+        {
+          "pin": "7",
+          "net": "IMU_CG_DRDY"
+        },
+        {
+          "pin": "8",
+          "net": "GND"
+        }
+      ],
+      "odb_package_record": "PKG CONN-TH_B8B-XH-A-LF-SN 1.249934 -11.3469674 -2.477008 11.3469674 3.5269932",
+      "odb_package_pin_names": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "odb_component_part": "B8B-XH-A(LF)(SN)",
+      "original_imported_rlc": {
+        "kind": "cap",
+        "part": "B8B-XH-A(LF)(SN)",
+        "reference": "CN1",
+        "active": true,
+        "numeric_tokens_in_section_units": [
+          "1E-09",
+          "0",
+          "0"
+        ],
+        "positive_net": "GND",
+        "negative_net": "GND",
+        "positive_terminal": "",
+        "negative_terminal": ""
+      },
+      "corrected_imported_rlc": {
+        "kind": "cap",
+        "part": "B8B-XH-A(LF)(SN)",
+        "reference": "CN1",
+        "active": true,
+        "numeric_tokens_in_section_units": [
+          "1E-09",
+          "0",
+          "0"
+        ],
+        "positive_net": "GND",
+        "negative_net": "LOGIC_3V3",
+        "positive_terminal": "1(CN1)",
+        "negative_terminal": "2(CN1)"
+      },
+      "binding_preserved": false,
+      "classification": "Physical connector; source package has more than two pins, not a placed two-terminal capacitor/resistor. The shown lumped value and pair are imported simulation artifacts."
+    },
+    {
+      "reference": "CN2",
+      "source_part": "B8B-XH-A(LF)(SN)",
+      "source_footprint": "CONN-TH_B8B-XH-A-LF-SN",
+      "source_pins": [
+        {
+          "pin": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "net": "LOGIC_3V3"
+        },
+        {
+          "pin": "3",
+          "net": "IMU_FRONT_CS_N"
+        },
+        {
+          "pin": "4",
+          "net": "IMU_FRONT_SCK"
+        },
+        {
+          "pin": "5",
+          "net": "IMU_FRONT_MOSI"
+        },
+        {
+          "pin": "6",
+          "net": "IMU_FRONT_MISO"
+        },
+        {
+          "pin": "7",
+          "net": "IMU_FRONT_DRDY"
+        },
+        {
+          "pin": "8",
+          "net": "GND"
+        }
+      ],
+      "odb_package_record": "PKG CONN-TH_B8B-XH-A-LF-SN 1.249934 -11.3469674 -2.477008 11.3469674 3.5269932",
+      "odb_package_pin_names": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "odb_component_part": "B8B-XH-A(LF)(SN)",
+      "original_imported_rlc": {
+        "kind": "cap",
+        "part": "B8B-XH-A(LF)(SN)",
+        "reference": "CN2",
+        "active": true,
+        "numeric_tokens_in_section_units": [
+          "1E-09",
+          "0",
+          "0"
+        ],
+        "positive_net": "GND",
+        "negative_net": "GND",
+        "positive_terminal": "",
+        "negative_terminal": ""
+      },
+      "corrected_imported_rlc": {
+        "kind": "cap",
+        "part": "B8B-XH-A(LF)(SN)",
+        "reference": "CN2",
+        "active": true,
+        "numeric_tokens_in_section_units": [
+          "1E-09",
+          "0",
+          "0"
+        ],
+        "positive_net": "GND",
+        "negative_net": "LOGIC_3V3",
+        "positive_terminal": "1(CN2)",
+        "negative_terminal": "2(CN2)"
+      },
+      "binding_preserved": false,
+      "classification": "Physical connector; source package has more than two pins, not a placed two-terminal capacitor/resistor. The shown lumped value and pair are imported simulation artifacts."
+    },
+    {
+      "reference": "CN3",
+      "source_part": "ZX-XH2.54-4PZZ",
+      "source_footprint": "CONN-TH_4P-P2.50_4PIN",
+      "source_pins": [
+        {
+          "pin": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "net": ""
+        },
+        {
+          "pin": "3",
+          "net": ""
+        },
+        {
+          "pin": "4",
+          "net": "VBAT"
+        }
+      ],
+      "odb_package_record": "PKG CONN-TH_4P-P2.50_4PIN 1.249934 -6.35 -2.54 6.35 3.683",
+      "odb_package_pin_names": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "odb_component_part": "ZX-XH2.54-4PZZ",
+      "original_imported_rlc": {
+        "kind": "cap",
+        "part": "ZX-XH2.54-4PZZ",
+        "reference": "CN3",
+        "active": true,
+        "numeric_tokens_in_section_units": [
+          "1E-09",
+          "0",
+          "0"
+        ],
+        "positive_net": "VBAT",
+        "negative_net": "GND",
+        "positive_terminal": "",
+        "negative_terminal": ""
+      },
+      "corrected_imported_rlc": {
+        "kind": "cap",
+        "part": "ZX-XH2.54-4PZZ",
+        "reference": "CN3",
+        "active": true,
+        "numeric_tokens_in_section_units": [
+          "1E-09",
+          "0",
+          "0"
+        ],
+        "positive_net": "GND",
+        "negative_net": "DUMMY",
+        "positive_terminal": "1(CN3)",
+        "negative_terminal": "2(CN3)"
+      },
+      "binding_preserved": false,
+      "classification": "Physical connector; source package has more than two pins, not a placed two-terminal capacitor/resistor. The shown lumped value and pair are imported simulation artifacts."
+    },
+    {
+      "reference": "RJ1",
+      "source_part": "RC00234",
+      "source_footprint": "RJ45-TH_RC00234",
+      "source_pins": [
+        {
+          "pin": "1",
+          "net": "KETH_TX_P"
+        },
+        {
+          "pin": "11",
+          "net": "ETH_SHIELD"
+        },
+        {
+          "pin": "12",
+          "net": "ETH_SHIELD"
+        },
+        {
+          "pin": "2",
+          "net": "KETH_TX_N"
+        },
+        {
+          "pin": "3",
+          "net": "KETH_RX_P"
+        },
+        {
+          "pin": "4",
+          "net": "RJ4/5"
+        },
+        {
+          "pin": "5",
+          "net": "RJ4/5"
+        },
+        {
+          "pin": "6",
+          "net": "KETH_RX_N"
+        },
+        {
+          "pin": "7",
+          "net": "RJ7/8"
+        },
+        {
+          "pin": "8",
+          "net": "RJ7/8"
+        }
+      ],
+      "odb_package_record": "PKG RJ45-TH_RC00234 0.740008676 -9.1001215 -16.892016 9.1001215 4.8259746",
+      "odb_package_pin_names": [
+        "8",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "11",
+        "12"
+      ],
+      "odb_component_part": "RC00234",
+      "original_imported_rlc": {
+        "kind": "res",
+        "part": "RC00234",
+        "reference": "RJ1",
+        "active": true,
+        "numeric_tokens_in_section_units": [
+          "50",
+          "0",
+          "0"
+        ],
+        "positive_net": "",
+        "negative_net": "",
+        "positive_terminal": "",
+        "negative_terminal": ""
+      },
+      "corrected_imported_rlc": {
+        "kind": "res",
+        "part": "RC00234",
+        "reference": "RJ1",
+        "active": true,
+        "numeric_tokens_in_section_units": [
+          "50",
+          "0",
+          "0"
+        ],
+        "positive_net": "KETH_TX_P",
+        "negative_net": "ETH_SHIELD",
+        "positive_terminal": "1(RJ1)",
+        "negative_terminal": "11(RJ1)"
+      },
+      "binding_preserved": false,
+      "classification": "Physical connector; source package has more than two pins, not a placed two-terminal capacitor/resistor. The shown lumped value and pair are imported simulation artifacts."
+    }
+  ],
+  "review_boundaries": [
+    "Only the four explicitly identified connector circuit models are candidates for deactivation in a separate simulation derivative.",
+    "Do not remove connector physical copper pads, terminals or source CAD components.",
+    "Do not remove real C3 (1 nF isolation capacitor) or any other similarly valued physical capacitor/resistor.",
+    "Final followup CE must show exactly these four inactive, all 184 untouched original rows preserved and all nine intended resistor replacements retained.",
+    "Original CE blank terminal fields remain blank in this audit; no invented pad attachment or claim of full197 binding preservation."
+  ],
+  "cad_modified": false,
+  "native_modified_by_this_audit": false,
+  "solver_ran_by_this_audit": false,
+  "board_pass": false
+}
