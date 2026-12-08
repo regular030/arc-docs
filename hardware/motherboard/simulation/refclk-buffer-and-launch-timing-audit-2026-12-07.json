@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "VENDOR_PIN_ELECTRICAL_APPROXIMATION_WITH_CLOCK_TIMING_LIMITS",
+  "solver_ran_for_this_audit": false,
+  "cad_changed": false,
+  "timing_pass": false,
+  "board_pass": false,
+  "local_vendor_ibis": {
+    "file": "runs/lan8742-model-cache/lan8742i.ibs",
+    "sha256": "364ad0d4bf782733350b9a7e6edbcf3d1d0ea48abc94e37629412f3926faffdc",
+    "public_redistribution": false,
+    "component": "lan8742i",
+    "revision": "1.0",
+    "file_date": "21-APR-2009",
+    "pin": 14,
+    "historical_pin_label": "nINT/TXER/TXD4",
+    "declared_pin_selector": "diosh8_pupd_3vo",
+    "selected_3v3_model": "diosh8_pupd_3vo_3p3i",
+    "model_type": "I/O",
+    "pullup_and_pulldown_characterization_present": true,
+    "per_pin_package": {"r_ohm": 0.12115, "l_h": 1.01e-9, "c_f": 2.1e-13},
+    "pin_reference_rails": {"pulldown": "GND", "pullup": "VDDIO"},
+    "scope": "Derived pin/model metadata only; no licensed VI or waveform tables reproduced"
+  },
+  "current_phy_datasheet": {
+    "document": "DS00001989A",
+    "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/DS_LAN8742_00001989A.pdf",
+    "pin_function_source_pages": [12, 14, 15, 32],
+    "pin14_functions": {
+      "nINT": {"buffer_type": "VOD8", "mode": "open-drain"},
+      "REFCLKO": {"buffer_type": "VO8", "mode": "push-pull", "source_sink_ma": 8}
+    },
+    "refclko_selected_by": "nINTSEL low at reset capture",
+    "refclk_out_timing": {
+      "table": "5-12", "page": 110,
+      "period_ns": 20, "high_low_fraction": [0.4, 0.6],
+      "rx_output_valid_max_ns": 7, "rx_output_change_min_ns": 3,
+      "tx_setup_min_ns": 7.5, "tx_hold_min_ns": 2,
+      "specified_system_load_pf": [10, 25]
+    }
+  },
+  "model_interpretation": {
+    "inherently_invalid_due_only_to_historical_pin_name": false,
+    "not_an_arbitrary_cross_pin_model_substitution": true,
+    "basis": "The exact vendor pin14 selector supplies this I/O model; its sourced/sunk behavior agrees with the current VO8 function class.",
+    "defensible_use": "Conditional pin-buffer and board-response characterization with the pin14 package and declared 3.3 V output mode.",
+    "exact_refclko_buffer_equivalence_across_silicon_revisions_verified": false,
+    "functional_clock_or_internal_timing_model": false,
+    "not_established": ["PLL/crystal startup", "actual reset strap capture", "clock jitter/duty guarantee", "silicon-revision REFCLKO characterization equivalence"]
+  },
+  "stm32_rmii_launch_timing": {
+    "document": "DS13313 Rev 5, May 2025",
+    "source": "https://www.st.com/resource/en/datasheet/stm32h723zg.pdf#page=212",
+    "downloaded_pdf_sha256": "0a5bec4bfab75d44768e917943db1ffc8ebf7f291b6cdd2a17b8d1642e210492",
+    "table": 117, "table_page": 212, "condition_page": 211,
+    "figure": 60, "figure_visually_reviewed": true,
+    "launch_reference": "RMII_REF_CLK rising edge to TX_EN/TXD external-pin transition; next PHY rising edge captures the launched data.",
+    "td_txd_ns": {"min": 7, "typ": 8, "max": 9.5},
+    "td_txen_ns": {"min": 8, "typ": 9, "max": 10.5},
+    "rx_setup_hold_ns": [2, 2], "crs_dv_setup_hold_ns": [1.5, 1.5],
+    "conditions": {
+      "ospeedr_bits": "10", "load_pf": 20, "measurement_fraction_vdd": 0.5,
+      "io_compensation": "active", "vos": "VOS1", "hslv": "active when VDD <= 2.7 V"
+    },
+    "firmware_and_operating_conditions_verified": false
+  },
+  "conditional_board_budget": {
+    "status": "ARITHMETIC_NOT_MEASURED_SLACK",
+    "definitions": {
+      "c": "PHY clock external pad to MAC clock external pad board crossing delay",
+      "r": "PHY RX external pad to MAC RX external pad board crossing delay",
+      "d": "MAC TX external pad to PHY TX external pad board crossing delay",
+      "U": "Additional uncertainty not already counted"
+    },
+    "txd_setup_margin_ns": "3 - c_max - d_max - U",
+    "txen_setup_margin_ns": "2 - c_max - d_max - U",
+    "txd_hold_margin_ns": "5 + c_min + d_min - U",
+    "txen_hold_margin_ns": "6 + c_min + d_min - U",
+    "rxd_setup_margin_ns": "11 + c_min - r_max - U",
+    "rxd_hold_margin_ns": "1 + r_min - c_max - U",
+    "crs_setup_margin_ns": "11.5 + c_min - r_max - U",
+    "crs_hold_margin_ns": "1.5 + r_min - c_max - U",
+    "calibration": "Use external-pad threshold crossings and compatible specified loads. Do not add internal MAC/PHY TCO or package delays twice.",
+    "bounds_not_measured_for_current_board": true
+  },
+  "passive_extraction_scope": {
+    "useful_without_functional_clock_model": ["Current routed-channel transfer, phase and coupling", "Conditional reflection/settling sensitivity with declared driver/loading"],
+    "limitations": [
+      "Passive copper extraction is not a PLL or coherent Ethernet-frame simulation.",
+      "Typical IBIS and approximate Dk/Df do not establish PVT bounds.",
+      "Trace length sums are not calibrated endpoint delay.",
+      "No clock or full-link acceptance follows until actual delay extrema, jitter/loading, launch conditions and current hardware are verified."
+    ]
+  }
+}

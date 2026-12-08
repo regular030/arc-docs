@@ -58,6 +58,32 @@ def key_for(signal, model, resistance):
     return "%s:%s:%gohm" % (signal, model_tag(model), resistance)
 
 
+def qualify_serialization(expected, actual):
+    """Accept exact bytes or the reproduced IronPython os.fdopen CRLF expansion.
+
+    On Windows Ansys IronPython2.7, os.open without O_BINARY followed by
+    os.fdopen(fd,'wb') still maps each LF to CRLF. Existing CRLF therefore becomes
+    CRCRLF. This was reproduced independently with the exact writer, not inferred
+    merely from equivalent parsed records. Never normalize arbitrary whitespace.
+    """
+    canonical = expected.encode("utf-8")
+    if actual == canonical:
+        return {"kind": "EXACT_EXPECTED_UTF8_BYTES", "extra_carriage_returns": 0}
+    metrics.require(
+        "\r\n" in expected
+        and re.search(r"(?<!\r)\n|\r(?!\n)", expected) is None
+        and actual == expected.replace("\r\n", "\r\r\n").encode("utf-8"),
+        "Derived netlist differs beyond the one declared driver model "
+        "and reproduced native CRLF serialization",
+    )
+    return {
+        "kind": "REPRODUCED_IRONPYTHON_OS_FDOPEN_CRLF_TO_CRCRLF_ONLY",
+        "extra_carriage_returns": expected.count("\r\n"),
+        "source_or_actual_netlist_rewritten": False,
+        "comparison_scope": "Exact whole-file byte transform; no general whitespace normalization",
+    }
+
+
 def validate_config(config, signal):
     native, _ = ROUTES[signal]
     facts = preparation.FACTS[signal]
@@ -177,10 +203,7 @@ def inspect_case(root, summary_path, config, signal):
     s2p = older.matching_asset(root, "*.s2p", config["s2p_sha256"])
     network = older.validate_s2p(s2p)
     expected = preparation.replace_driver_model(read_text(base), model, vars(native))
-    metrics.require(
-        sp.read_bytes() == expected.encode("utf-8"),
-        "Derived netlist differs beyond the one declared driver model",
-    )
+    serialization = qualify_serialization(expected, sp.read_bytes())
     verified = native.verify_netlist(read_text(sp), config)
     metrics.require(summary["requested"] == verified, "Native requested bindings differ")
     log_path = older.matching_asset(root, "*.cir.log", summary["native_log_sha256"])
@@ -228,6 +251,7 @@ def inspect_case(root, summary_path, config, signal):
         "ideal_driver_series_resistance_ohm": resistance,
         "verified_ibis_bindings": bindings,
         "model_derivation": config["model_sensitivity"],
+        "native_serialization": serialization,
         "source_kind": "NEW_MODEL_SENSITIVITY_NATIVE_RUN",
         "sources": sources,
         "network": network,
@@ -263,6 +287,45 @@ def inspect_hs_reference(root, path, signal):
     return result, waves["receiver"]
 
 
+def sampled_settling(time, voltage, rising):
+    """Diagnostic settling to nominal +/-5% band, only within a half-UI window.
+
+    Report the first native sample after the last band violation, relative to the
+    first receiver 50% crossing. This is not a datasheet voltage/timing limit.
+    """
+    edge = old_d0.first_edge(time, voltage, rising)
+    facts = {
+        "available": False,
+        "receiver_acceptance": False,
+        "band_definition": "Nominal target +/- 5 percent of 3.3 V; diagnostic only",
+        "target_v": 3.3 if rising else 0.0,
+        "half_band_v": 0.165,
+        "observation_after_midpoint_s": 10e-9,
+        "method": "First native sample after last band violation before midpoint + 10 ns",
+    }
+    if not edge["available"]:
+        return facts
+    center, target = edge["midpoint_s"], facts["target_v"]
+    end = center + 10e-9
+    if time[-1] < end:
+        return facts
+    indices = [i for i, t in enumerate(time) if center <= t <= end]
+    if not indices:
+        return facts
+    last_bad = max((i for i in indices if abs(voltage[i] - target) > 0.165), default=-1)
+    settled = next((i for i in indices if i > last_bad), None)
+    facts.update(
+        available=True,
+        midpoint_s=center,
+        window_end_s=end,
+        settled_by_end_of_window=settled is not None,
+    )
+    if settled is not None:
+        facts["sampled_settling_after_midpoint_s"] = time[settled] - center
+        facts["sampled_settling_time_s"] = time[settled]
+    return facts
+
+
 def analyze(root, manifest_path, summaries, hs_references=()):
     manifest = load_json(manifest_path)
     signal, configs = validate_manifest(manifest)
@@ -281,6 +344,9 @@ def analyze(root, manifest_path, summaries, hs_references=()):
         key = key_for(signal, result["driver_model"], result["ideal_driver_series_resistance_ohm"])
         metrics.require(key not in cases, "Duplicate HS reference/new run")
         cases[key], waves[key] = result, wave
+    for key, wave in waves.items():
+        cases[key]["sampled_settling_rising"] = sampled_settling(*wave, True)
+        cases[key]["sampled_settling_falling"] = sampled_settling(*wave, False)
     comparisons = {}
     for resistance in (0, 33, 47, 68):
         hs, fs = (key_for(signal, model, resistance) for model in preparation.DRIVER_MODELS)
@@ -291,6 +357,12 @@ def analyze(root, manifest_path, summaries, hs_references=()):
                 **common.compare_waveforms(*waves[hs], *waves[fs]),
                 "only_declared_circuit_change": "Active driver HS3V3 to FS3V3 model",
             }
+            for direction in ("rising", "falling"):
+                a, b = (cases[key]["first_" + direction + "_edge"] for key in (hs, fs))
+                if a["available"] and b["available"]:
+                    comparisons["%gohm" % resistance][
+                        direction + "_midpoint_shift_fs_minus_hs_s"
+                    ] = b["midpoint_s"] - a["midpoint_s"]
     return {
         "schema_version": 1,
         "recorded_on": datetime.date.today().isoformat(),
@@ -310,6 +382,8 @@ def analyze(root, manifest_path, summaries, hs_references=()):
             "Nominal 0/3.3 V and 10/50/90 percent crossings are diagnostic references, "
             "not a receiver mask.",
             "No clock-relative setup/hold, Ethernet link/frame/BER or hardware acceptance.",
+            "Settling uses a chosen nominal +/-5 percent band over 10 ns after an edge; "
+            "it is sampled diagnostics, not a receiver specification or clock margin.",
             "Ideal candidate series resistors and preliminary Dk/Df=0; "
             "routing/package/channel unchanged.",
         ],

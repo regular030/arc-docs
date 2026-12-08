@@ -8,9 +8,14 @@ Reviewed 2026-12-07. This is an analysis checklist, not a selected resistor or f
    PB11 currently serves TOF_2_SDA. Do not move TX_EN there without reviewing that conflict.
 
 2. DO NOT CALL 68 OHMS THE FINAL FIX YET
-   It gives the strongest damping in the completed typical HS-model D0/D1 tests.
-   It can also delay a valid transition. The next comparison keeps 0/33/47/68 ohms
-   as diagnostic candidates and compares the vendor FS and HS drivers at typical only.
+   It gives the strongest damping in both completed typical FS- and HS-model D0/D1 tests.
+   The eight FS runs and eight existing HS references are now independently verified.
+   With FS, 68 ohms reduces D0/D1 minima to -45.34/-43.22 mV; 33 ohms still reaches
+   -396.26/-387.92 mV. These are typical diagnostics, not guaranteed voltage limits.
+   D0/D1 FS 68-ohm rising transitions are 1.064/1.060 ns (10-90 percent), and their
+   50-percent crossings occur 0.313 ns later than HS with the same 68-ohm channel.
+   Check the clock-relative budget before choosing a value. See
+   ethernet-fs-hs-findings-2026-12-07.txt and plots/siwizard-txd0-fs-hs-2026-12-07.png.
    Any new TXD0/TXD1/TX_EN resistor footprint belongs near the STM32 driver.
    After changing actual copper/pads, export the changed design before a rerun.
 
@@ -30,7 +35,10 @@ Reviewed 2026-12-07. This is an analysis checklist, not a selected resistor or f
    rmii-resistor-correction-readback-2026-12-07.txt. This is a simulation correction.
    Four two-member Extended Nets now group the clock/RXD0/RXD1/CRS_DV paths;
    these are analysis metadata and do not merge copper or rename the schematic nets.
-   Generated extraction/netlist results still need verification before timing conclusions.
+   A new coupled 18-port extraction and nine-path FS/PHY IBIS netlist have now been
+   generated and downloaded. Their embedded resistor network, stimulus and timing
+   still need verification before timing conclusions; a default generated circuit is
+   not itself a completed transient simulation.
    The direct D0/D1 endpoint nets and explicit netlists do not include these four resistors.
    Their preparers preserve imported RLCs; indirect coupled-network sensitivity is untested.
    See ethernet-resistor-import-audit-2026-12-07.txt and the prepare-only
@@ -45,7 +53,8 @@ Reviewed 2026-12-07. This is an analysis checklist, not a selected resistor or f
 
 6. MATCH THE SIMULATION TO THE INTENDED GPIO SETTING
    ST's Ethernet timing table uses OSPEEDR = 10, 20 pF reference load, compensation on,
-   VOS1 and 0.5*VDD measurement points. Existing diagnostics use io8_ft_hs_3v3.
+   VOS1 and 0.5*VDD measurement points. Completed diagnostics compare io8_ft_hs_3v3
+   with io8_ft_fs_3v3, preserving the same extracted channels and per-pin packages.
    ST HAL calls setting 2 'Fast speed' and setting 3 'High speed', matching the IBIS
    fs/hs terminology. This supports an FS-vs-HS sensitivity comparison, not a released
    firmware setting. The actual ARC board firmware pinmux/slew remains unfinished.
@@ -112,10 +121,12 @@ REPRODUCING THE SEPARATE FS/HS COMPARISON
    folder m["RUNS"] + "/d1798068c5bb79". Keep separate returned configs/namespaces.
    The eight configs per route cover HS/FS at each existing 0/33/47/68-ohm candidate,
    typical only. Each solve checks the active project and creates a new result folder.
-   Native FS TXD0 0/33/47-ohm cases have completed; the remaining five FS cases were
-   launched as a guarded batch. Downloaded logs/CSVs and the batch's final status are
-   still required before publishing comparison metrics. No completed eight-case result
-   or final resistor selection is claimed by this checklist.
+   All eight native FS cases completed. The downloaded archive's SHA256, all 62 asset
+   hashes, native completion logs, passive fits, 50-ps/400-ns configuration and three
+   CSV exports per case were verified. The exact IronPython CRLF-to-CRCRLF writer
+   transformation was reproduced and independently reviewed without rewriting inputs.
+   See siwizard-txd0-fs-hs-2026-12-07.json and siwizard-txd1-fs-hs-2026-12-07.json.
+   Clock-relative timing and the full nine-path transient review remain separate work.
    The older HS-only result analyzers deliberately reject FS netlists. A separate model-aware
    result review is needed; do not mix these cases into the published HS resistor sweep.
    Original netlists, channels, packages, prior results and official model files stay intact.

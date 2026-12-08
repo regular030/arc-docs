@@ -1,0 +1,59 @@
+ETHERNET: ACTUAL FS vs HS RESULTS — 2026-12-07
+
+Eight new FS runs versus eight preserved HS runs; same copper, packages, typical corner,
+receiver, 20 ns UI/pattern and 400 ns window. TXD0 is PB12/pin73 -> PHY17;
+TXD1 is PB13/pin74 -> PHY18. Each new receiver export has 8,123 native samples.
+
+RINGING AND SLEW COST (V; first nominal 10–90% rise in ns)
+R is an ideal diagnostic source resistor, not an approved physical value.
+
+TXD0
+R  | HS min/max       | FS min/max       | Rise HS -> FS | FS-HS 50% rise delay
+ 0 | -0.8558 / 4.0076 | -0.7954 / 3.6013 | 0.500 -> 0.762 | +0.288 ns
+33 | -0.4870 / 3.5650 | -0.3963 / 3.4095 | 0.621 -> 0.878 | +0.304 ns
+47 | -0.2664 / 3.4362 | -0.2092 / 3.3520 | 0.689 -> 0.943 | +0.309 ns
+68 | -0.0606 / 3.3204 | -0.0453 / 3.3172 | 0.818 -> 1.064 | +0.313 ns
+
+TXD1
+R  | HS min/max       | FS min/max       | Rise HS -> FS | FS-HS 50% rise delay
+ 0 | -0.8597 / 3.9988 | -0.7939 / 3.5911 | 0.499 -> 0.762 | +0.287 ns
+33 | -0.4775 / 3.5564 | -0.3879 / 3.4050 | 0.621 -> 0.877 | +0.304 ns
+47 | -0.2612 / 3.4315 | -0.2043 / 3.3495 | 0.688 -> 0.942 | +0.308 ns
+68 | -0.0584 / 3.3193 | -0.0432 / 3.3174 | 0.816 -> 1.060 | +0.313 ns
+
+INTERPRETATION
+FS reduces overshoot, but changing slew alone is insufficient: with no added resistor
+FS still undershoots to roughly -0.795 V. FS 47 ohms reaches -0.209/-0.204 V.
+FS 68 ohms gives the smallest excursions of the tested candidates on both lines:
+-45.34/-43.22 mV minima and 3.31717/3.31741 V maxima (TXD0/TXD1).
+
+That damping costs time. At 68 ohms, FS rise is 1.064/1.060 ns versus HS 0.818/0.816 ns;
+FS fall is 0.788/0.787 ns versus HS 0.722/0.721 ns. The first 1.65 V crossing arrives
++0.313/+0.313 ns later on rising edges and +0.282/+0.281 ns later on falling edges.
+
+Settling diagnostic: nominal target +/-0.165 V, observed for 10 ns after the first
+1.65 V crossing; first native sample after the last band violation. FS 68 ohms:
+rising settles after 0.746/0.752 ns; falling after 0.535/0.540 ns. FS 0 ohms falling
+needs 3.639/3.593 ns. FS does not improve every settling metric. This chosen band
+is a diagnostic reference, not a receiver voltage or timing specification.
+
+CONDITIONAL NEXT STEP
+For nominal voltage damping alone, 68 ohms remains the best of 0/33/47/68 for both
+models. Keep it provisional: finish clock, TX_EN and receive setup/hold and consistent
+voltage/temperature/slew checks before choosing the hardware resistor or GPIO speed.
+These isolated data channels do not contain the clock, so their crossing shifts are
+not setup/hold slack. Source resistors belong near the STM32 for these TX outputs.
+New physical resistor pads/routing require a fresh copper extraction.
+
+All native fits report passive, 50 ps maximum timestep, 8,122 transient steps; the
+large-voltage-ratio warning remains. Preliminary Dk/Df=0 and ideal supplies persist.
+No PVT, timestep convergence, receiver-mask, Ethernet link/frame or hardware pass.
+
+PROVENANCE / FILES
+Native ZIP: arc-rmii-fs-comparisons-20261207-2034.zip, 2,143,293 B; all 63 entries verified.
+SHA256 a1e3282eb23587079ebaef25df9232684f3d0adcd9c4570ee684b5f08d498026
+Exact model-only derivation plus reproduced IronPython CRLF -> CRCRLF serialization
+was checked for all eight new netlists; no source/model/result was rewritten.
+Details: siwizard-txd0-fs-hs-2026-12-07.json and siwizard-txd1-fs-hs-2026-12-07.json.
+Plots: plots/siwizard-txd0-fs-hs-2026-12-07.png and plots/siwizard-txd1-fs-hs-2026-12-07.png.
+Authoritative timing/remaining cases: ethernet-timing-next-cases-2026-12-07.json.

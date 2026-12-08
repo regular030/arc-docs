@@ -1,0 +1,27 @@
+REF_CLK BUFFER AND MCU LAUNCH TIMING REVIEW - 7 DECEMBER 2026
+
+The historical pin14 label does not inherently invalidate the vendor-pin model.
+Pin14 explicitly selects diosh8_pupd_3vo; its 3.3 V I/O model includes pullup and pulldown characterization.
+The current datasheet distinguishes same-pad nINT (open-drain VOD8) from REFCLKO (push-pull VO8).
+This supports conditional pad/board characterization, without proving clock-specific silicon-revision fidelity or PLL/jitter timing.
+
+STM32H723 DS13313 Rev 5 Table117 p212, visually checked Figure60:
+TXD delay from the RISING reference clock: 7/8/9.5 ns (min/typ/max).
+TX_EN delay: 8/9/10.5 ns. Do not assume zero minimum launch delay.
+Conditions p211: OSPEEDR10, 20 pF, 0.5 VDD measurement, compensation active, VOS1; HSLV when VDD <= 2.7 V.
+Firmware/operating conditions remain unverified.
+
+For c = clock board delay, d = TX board delay, r = RX board delay, U = additional uncertainty:
+TXD setup margin = 3-c_max-d_max-U; hold = 5+c_min+d_min-U (ns).
+TX_EN setup margin = 2-c_max-d_max-U; hold = 6+c_min+d_min-U (ns).
+RXD setup = 11+c_min-r_max-U; hold = 1+r_min-c_max-U (ns).
+CRS_DV setup = 11.5+c_min-r_max-U; hold = 1.5+r_min-c_max-U (ns).
+These are conditional budgets, not measured slack. Use external-pad crossings and compatible loading; avoid double-counting internal TCO/packages.
+
+No new simulation, CAD edit, resistor/firmware selection, timing pass or full-link approval.
+Sources:
+https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/DS_LAN8742_00001989A.pdf#page=12
+https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/DS_LAN8742_00001989A.pdf#page=110
+https://www.st.com/resource/en/datasheet/stm32h723zg.pdf#page=211
+https://www.st.com/resource/en/datasheet/stm32h723zg.pdf#page=212
+Vendor IBIS SHA256: 364ad0d4bf782733350b9a7e6edbcf3d1d0ea48abc94e37629412f3926faffdc

@@ -3,6 +3,7 @@
 import copy
 import csv
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -242,6 +243,61 @@ class ModelAwareAnalysisTests(unittest.TestCase):
             path.write_text('{"driver_model":"FS", "driver_model":"HS"}')
             with self.assertRaisesRegex(ValueError, "Duplicate JSON"):
                 analysis.load_json(path)
+
+    def test_native_crlf_expansion_is_exact_not_general_whitespace_tolerance(self):
+        text = "model=io8_ft_fs_3v3\r\npkg_selector=2\r\n"
+        actual = text.replace("\r\n", "\r\r\n").encode()
+        result = analysis.qualify_serialization(text, actual)
+        self.assertEqual(result["extra_carriage_returns"], 2)
+        self.assertFalse(result["source_or_actual_netlist_rewritten"])
+        for bad in (
+            actual.replace(b"pkg_selector=2", b"pkg_selector=0"),
+            actual.replace(b"pkg_selector=2", b"pkg_selector =2"),
+            actual.replace(b"\r\r\n", b"\r\r\r\n"),
+            actual.replace(b"\r\r\n", b"\r\n", 1),
+        ):
+            with self.assertRaisesRegex(ValueError, "reproduced native CRLF"):
+                analysis.qualify_serialization(text, bad)
+
+    def test_actual_ironpython_writer_reproduces_the_qualified_serialization(self):
+        ipy = Path(
+            "C:/Program Files/ANSYS Inc/ANSYS Student/v252/AnsysEM/"
+            "common/commonfiles/IronPython/ipy64.exe"
+        )
+        if not ipy.is_file():
+            self.skipTest("Native IronPython2.7 unavailable")
+        path = self.root / "native-binary-writer-proof.bin"
+        text = "a\r\nb\r\n"
+        code = (
+            'import os;f=os.fdopen(os.open(%r,os.O_CREAT|os.O_EXCL|os.O_WRONLY),"wb");'
+            'f.write(%r.encode("utf-8"));f.close()' % (str(path), text)
+        )
+        result = subprocess.run([str(ipy), "-c", code], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(path.read_bytes(), text.replace("\r\n", "\r\r\n").encode())
+        self.assertEqual(
+            analysis.qualify_serialization(text, path.read_bytes())["extra_carriage_returns"], 2
+        )
+
+    def test_settling_uses_last_violation_and_native_sample_without_claiming_timing_pass(self):
+        time = [t * 1e-9 for t in (0, 1, 2, 3, 4, 5, 8, 12)]
+        voltage = [0, 0, 3.3, 3.6, 3.3, 3.4, 3.3, 3.3]
+        result = analysis.sampled_settling(time, voltage, True)
+        self.assertTrue(result["available"])
+        self.assertTrue(result["settled_by_end_of_window"])
+        self.assertAlmostEqual(result["sampled_settling_time_s"], 4e-9)
+        self.assertFalse(result["receiver_acceptance"])
+        self.assertAlmostEqual(result["sampled_settling_after_midpoint_s"], 2.5e-9)
+
+    def test_settling_does_not_invent_stability_without_data_or_a_stable_band(self):
+        unavailable = analysis.sampled_settling([0, 1e-9, 2e-9], [0, 0, 3.3], True)
+        self.assertFalse(unavailable["available"])
+        unstable = analysis.sampled_settling(
+            [0, 1e-9, 2e-9, 10e-9, 12e-9], [0, 0, 3.3, 4, 4], True
+        )
+        self.assertTrue(unstable["available"])
+        self.assertFalse(unstable["settled_by_end_of_window"])
+        self.assertNotIn("sampled_settling_after_midpoint_s", unstable)
 
 
 if __name__ == "__main__":
