@@ -1,0 +1,49 @@
+{
+  "status": "SOURCE_QUALIFIED_EDA_ONLY_DERIVATIVE_NOT_NATIVE_VALIDATED",
+  "warning": "SIMULATION COPY ONLY. Original CAD/export unchanged. No solver ran.",
+  "source_odb_sha256": "2ec221e11385f446c178c5062897845b5650cfa7fcfa234088666b0a564b158f",
+  "source_cad_sha256": "085da17bf0525ec2448e119b9401ef530299593159bd26cba945ca2bb2829d49",
+  "source_cad_not_published": true,
+  "target_net": "LV_RUN_RAW",
+  "surface_matches": [
+    {
+      "vertices_including_closure": 26,
+      "changed_coordinate_count": 0,
+      "maximum_coordinate_difference_mm": "0.0000",
+      "per_coordinate_qualification_bound_mm": "0.00000127",
+      "feature_id": 0,
+      "source_fill_id": "59599eed988ef8a0",
+      "intended_net": "LV_RUN_RAW"
+    },
+    {
+      "vertices_including_closure": 9,
+      "changed_coordinate_count": 0,
+      "maximum_coordinate_difference_mm": "0E-8",
+      "per_coordinate_qualification_bound_mm": "0.00000127",
+      "feature_id": 1,
+      "source_fill_id": "78660e349cc913f1",
+      "intended_net": "LV_RUN_RAW"
+    },
+    {
+      "vertices_including_closure": 12,
+      "changed_coordinate_count": 0,
+      "maximum_coordinate_difference_mm": "0E-8",
+      "per_coordinate_qualification_bound_mm": "0.00000127",
+      "feature_id": 2,
+      "source_fill_id": "cd062982e3748e41",
+      "intended_net": "LV_RUN_RAW"
+    }
+  ],
+  "changed_members": [
+    "job/steps/pcb/eda/data"
+  ],
+  "all_copper_feature_bytes_identical": true,
+  "all_other_member_contents_identical": true,
+  "native_import_validated": false,
+  "solver_ran": false,
+  "derivative": {
+    "filename": "odb++_pcb_2026-12-08-1654.fill-net-qualified.tgz",
+    "sha256": "3620ffb8a003e9691861c181b9df89deaaea99935a4fb25b8d36366ff69d10d3"
+  },
+  "specification": "https://odbplusplus.com/wp-content/uploads/sites/2/2024/08/odb_spec_user.pdf"
+}

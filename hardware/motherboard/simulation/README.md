@@ -1,5 +1,30 @@
 # Motherboard SIwave workflow
 
+<!-- PENDING1734_START -->
+> **New 17:34 export received; fresh check pending.** The completed 16:54 values
+> below are comparison evidence only, not measurements of the new export.
+<!-- PENDING1734_END -->
+
+## Completed 16:54 comparison
+
+<!-- CURRENT1654_START -->
+> Completed 16:54 scan **completed — NOT READY**. Cable RX improved to 131.6 Ω over 20.193 mm
+> in the native longest-flag summary; cable TX remains 169.0 Ω over 3.886 mm.
+> Top PHY RX has 120.1 Ω /1.730 mm in the summary; ordinary RX diagonals read 114.435 Ω.
+> These are different spans. All four Top pair rows are flagged.
+> [16:54 results and screenshots](ethernet-1654-native-2026-12-08.html).
+
+Next: test the Top PHY RX 0.127 mm width /0.127 mm edge-gap candidate over continuous
+L2 GND (current correlated gaps are about 0.2794 mm). Preserve pads, the repaired
+cable RX approach and current internal ETH routes. KETH requires a dedicated
+no-ground-plane cross-section; no exact replacement recipe is selected.
+
+The 196 DP/DN-matched flagged rows are not a complete normal profile. Native raw
+CSV/HTML/JSON remain remote; no timing/PVT, full-link or board-order acceptance.
+<!-- CURRENT1654_END -->
+
+## Historical 14:54 checkpoint
+
 > New 14:54 native scan completed — NOT READY. All four pairs have Top flags.
 > KETH_RX longest-flag summary 168.4 Ω / 18.406 mm; KETH_TX 169.0 Ω / 3.886 mm.
 > Individual KETH_RX sections reach 267.22 Ω over 3.45 mm. Length differences are

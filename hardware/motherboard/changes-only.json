@@ -363,26 +363,22 @@
   },
   "simulationUpdate": {
     "date": "2026-12-08",
-    "title": "NOT READY — new 14:54 scan flags all four pairs",
-    "status": "The new rerouted board has long cable-side mismatches: KETH_RX 168.4 ohms over 18.406 mm and KETH_TX 169.0 ohms over 3.886 mm in the native longest-flag summary. Individual KETH_RX sections show 267.22 ohms over 3.45 mm. All four pairs have Top violations against 100 ohms.",
-    "nextChange": "Keep cable RX P/N adjacent until the RJ1 pins3/6 split; review KETH paired sections using their own cable-side geometry. Review actual 0.254 mm PHY Top RX tracks with a Top-specific 100 ohm rule. Preserve U9.21, D4.4 and resistor footprint pads: several worst-looking flags are pads or mixed track/pad spans. No exact replacement recipe is selected; preserve isolation and avoid length-only meanders.",
-    "scope": "The native raw-reader now reports 202 flagged Top records. Its ranges are flagged-only, not complete pair profiles; no Inner2 flagged rows does not establish a full normal profile. Original CSV/HTML/JSON transfer is pending. The3December schematic checklist remains the baseline; no whole-link or PCB-order acceptance is claimed.",
+    "title": "New 17:34 export received — fresh check pending",
+    "status": "The completed 16:54 comparison found KETH_RX 131.6 ohms /20.193 mm and unchanged KETH_TX 169.0 ohms /3.886 mm. Those values belong to 16:54, not the new 17:34 export. No new 17:34 result is established yet.",
+    "nextChange": "Check the new 17:34 source and native result before repeating earlier fixes. The 16:54 findings were Top PHY spacing/pair approaches, a remaining 0.254 mm ETH_TX_N trace outside D4.6, and dedicated no-ground-plane sizing for KETH. Preserve footprint pads, internal routing and the repaired RX approach.",
+    "scope": "The 16:54 native reader reported 196 DP/DN-matched flagged Top records, not a complete normal profile. Original native raw files remain remote. The 16 old schematic cards and sheet 08 are unchanged; no complete-link or board-order acceptance.",
     "links": [
       {
-        "href": "simulation/ethernet-1454-native-2026-12-08.html",
-        "label": "Actual new results and impedance overlay"
+        "href": "simulation/ethernet-1654-native-2026-12-08.html",
+        "label": "Completed 16:54 comparison and screenshots"
+      },
+      {
+        "href": "simulation/fresh1654-native-flags-source-map-2026-12-08.txt",
+        "label": "16:54 source-correlated fix locations"
       },
       {
         "href": "simulation/ethernet-changes-only-2026-12-08.html",
-        "label": "Current changes and historical routing reference"
-      },
-      {
-        "href": "simulation/fresh-source-change-audit-2026-12-08-d8h-1454-b509421630.txt",
-        "label": "New source geometry audit"
-      },
-      {
-        "href": "simulation/fresh1454-native-flags-source-map-2026-12-08.txt",
-        "label": "Which flagged copper to change or preserve"
+        "label": "Fresh-check status and historical changes"
       }
     ]
   }

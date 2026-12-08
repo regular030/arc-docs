@@ -1,0 +1,613 @@
+{
+  "status": "CURRENT_SOURCE_CORRELATION_OF_PARENT_OBSERVED_1654_DP_DN_FLAGS",
+  "source_revision": "2026-12-08 16:54 export",
+  "source_raw_sha256": "2ec221e11385f446c178c5062897845b5650cfa7fcfa234088666b0a564b158f",
+  "source_cad_sha256": "085da17bf0525ec2448e119b9401ef530299593159bd26cba945ca2bb2829d49",
+  "native_review_sha256_parent_observed": "ee22631b0b92b6aa5409aa0fc83677d573b9129998107ee75bc62af6df982229",
+  "native_project": "runs/z84886cc517422/p.siw",
+  "native_simulation": "d8i1654z",
+  "native_raw_packet_independently_retrieved_locally": false,
+  "native_basis": "Actual strict1654 reader reported196 DP/DN-matched flagged records; selected records were transcribed by the parent and checked against the clean capture. These mappings do not reparse original native raw bytes locally.",
+  "method": "Endpoint containment in source straight traces with1e-5mm descriptive coordinate bound, or41 sampled points in a source pad. Parallel overlap/gap is source geometry only, not a new impedance calculation.",
+  "flags": [
+    {
+      "net": "KETH_RX_P",
+      "impedance_ohm": 133.061,
+      "length_mm": 2.3348665914779896,
+      "start_mm": [
+        37.211,
+        -185.42
+      ],
+      "end_mm": [
+        38.862,
+        -187.071
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Parent-observed strict1654 DP/DN-matched record; native raw bytes remain remote",
+      "containing_footprint_pads": [],
+      "source_segment_index": 5,
+      "source_start_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_end_mm": [
+        38.862,
+        -187.071
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.1313623101357283,
+          "overlap_mm": 2.3348665914779896,
+          "layer": "top_layer",
+          "opposite_segment_index": 4,
+          "opposite_start_mm": [
+            37.322379483,
+            -185.166
+          ],
+          "opposite_end_mm": [
+            39.989379483,
+            -187.833
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_P",
+      "impedance_ohm": 131.966,
+      "length_mm": 4.357379896,
+      "start_mm": [
+        32.853620104,
+        -185.42
+      ],
+      "end_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Parent-observed strict1654 DP/DN-matched record; native raw bytes remain remote",
+      "containing_footprint_pads": [],
+      "source_segment_index": 6,
+      "source_start_mm": [
+        17.018,
+        -185.42
+      ],
+      "source_end_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.12699999999999068,
+          "overlap_mm": 4.357379895999998,
+          "layer": "top_layer",
+          "opposite_segment_index": 1,
+          "opposite_start_mm": [
+            16.849828788,
+            -185.166
+          ],
+          "opposite_end_mm": [
+            37.322379483,
+            -185.166
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_P",
+      "impedance_ohm": 131.392,
+      "length_mm": 3.419462095,
+      "start_mm": [
+        23.72614,
+        -185.42
+      ],
+      "end_mm": [
+        27.145602095,
+        -185.42
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Parent-observed strict1654 DP/DN-matched record; native raw bytes remain remote",
+      "containing_footprint_pads": [],
+      "source_segment_index": 6,
+      "source_start_mm": [
+        17.018,
+        -185.42
+      ],
+      "source_end_mm": [
+        37.211,
+        -185.42
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 8.881784197001252e-16,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.12699999999999068,
+          "overlap_mm": 3.419462095,
+          "layer": "top_layer",
+          "opposite_segment_index": 1,
+          "opposite_start_mm": [
+            16.849828788,
+            -185.166
+          ],
+          "opposite_end_mm": [
+            37.322379483,
+            -185.166
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "KETH_TX_P",
+      "impedance_ohm": 167.804,
+      "length_mm": 3.419462095,
+      "start_mm": [
+        23.72614,
+        -186.6435551081
+      ],
+      "end_mm": [
+        27.145602095,
+        -186.6435551081
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Parent-observed strict1654 DP/DN-matched record; native raw bytes remain remote",
+      "containing_footprint_pads": [],
+      "source_segment_index": 2,
+      "source_start_mm": [
+        23.541448892,
+        -186.643551108
+      ],
+      "source_end_mm": [
+        27.145602095,
+        -186.643551108
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 4.000100005896456e-06,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.2790052201000133,
+          "overlap_mm": 3.419462095,
+          "layer": "top_layer",
+          "opposite_segment_index": 2,
+          "opposite_start_mm": [
+            21.407450112,
+            -186.237549888
+          ],
+          "opposite_end_mm": [
+            32.853620104,
+            -186.237549888
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_TX_P",
+      "impedance_ohm": 119.713,
+      "length_mm": 2.5363009205,
+      "start_mm": [
+        12.53061502,
+        -169.53855602
+      ],
+      "end_mm": [
+        14.3240506,
+        -167.745120441
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Parent-observed strict1654 DP/DN-matched record; native raw bytes remain remote",
+      "containing_footprint_pads": [],
+      "source_segment_index": 10,
+      "source_start_mm": [
+        12.24113376,
+        -169.82803728
+      ],
+      "source_end_mm": [
+        14.43780704,
+        -167.631364
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 7.071219125804283e-10,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [
+        "R36.2"
+      ],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.6769556332923822,
+          "overlap_mm": 2.536300919771333,
+          "layer": "top_layer",
+          "opposite_segment_index": 6,
+          "opposite_start_mm": [
+            12.833096,
+            -170.37304
+          ],
+          "opposite_end_mm": [
+            14.89253308,
+            -168.31360292
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 120.064,
+      "length_mm": 1.2931568814,
+      "start_mm": [
+        11.0236,
+        -168.545764
+      ],
+      "end_mm": [
+        11.938,
+        -167.631364
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Parent-observed strict1654 DP/DN-matched record; native raw bytes remain remote",
+      "containing_footprint_pads": [],
+      "source_segment_index": 11,
+      "source_start_mm": [
+        10.534904,
+        -169.03446
+      ],
+      "source_end_mm": [
+        11.938,
+        -167.631364
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 1.648597081617964e-15,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [
+        "R34.2"
+      ],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.7710256121069126,
+          "overlap_mm": 1.293156881433959,
+          "layer": "top_layer",
+          "opposite_segment_index": 27,
+          "opposite_start_mm": [
+            11.34990872,
+            -169.48945528
+          ],
+          "opposite_end_mm": [
+            13.208,
+            -167.631364
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        },
+        {
+          "edge_gap_mm": 5.93456691469946,
+          "overlap_mm": 0.8823299204584969,
+          "layer": "top_layer",
+          "opposite_segment_index": 22,
+          "opposite_start_mm": [
+            15.16811292,
+            -172.97360122
+          ],
+          "opposite_end_mm": [
+            15.93367654,
+            -172.2080376
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": false
+        }
+      ]
+    },
+    {
+      "net": "ETH_TX_P",
+      "impedance_ohm": 121.161,
+      "length_mm": 0.67230752,
+      "start_mm": [
+        13.99365248,
+        -172.272961
+      ],
+      "end_mm": [
+        14.66596,
+        -172.272961
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Parent-observed strict1654 DP/DN-matched record; native raw bytes remain remote",
+      "containing_footprint_pads": [],
+      "source_segment_index": 4,
+      "source_start_mm": [
+        13.99365248,
+        -172.27296
+      ],
+      "source_end_mm": [
+        15.3652982,
+        -172.27296
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 9.999999974752427e-07,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 1.7729210000000062,
+          "overlap_mm": 0.6666483999999997,
+          "layer": "top_layer",
+          "opposite_segment_index": 5,
+          "opposite_start_mm": [
+            13.9993116,
+            -170.37304
+          ],
+          "opposite_end_mm": [
+            15.23711456,
+            -170.37304
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": false
+        },
+        {
+          "edge_gap_mm": 1.709421000000006,
+          "overlap_mm": 0.005659120000000684,
+          "layer": "top_layer",
+          "opposite_segment_index": 4,
+          "opposite_start_mm": [
+            12.833096,
+            -170.37304
+          ],
+          "opposite_end_mm": [
+            13.9993116,
+            -170.37304
+          ],
+          "opposite_width_mm": 0.254,
+          "covers_full_native_interval": false
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 114.435,
+      "length_mm": 0.65412904,
+      "start_mm": [
+        14.37600122,
+        -173.8425403
+      ],
+      "end_mm": [
+        14.8385403,
+        -173.38000122
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Parent-observed strict1654 DP/DN-matched record; native raw bytes remain remote",
+      "containing_footprint_pads": [],
+      "source_segment_index": 1,
+      "source_start_mm": [
+        14.37600122,
+        -173.8425403
+      ],
+      "source_end_mm": [
+        14.8385403,
+        -173.38000122
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.27939969470776493,
+          "overlap_mm": 0.654129040063574,
+          "layer": "top_layer",
+          "opposite_segment_index": 20,
+          "opposite_start_mm": [
+            13.96960122,
+            -173.67420434
+          ],
+          "opposite_end_mm": [
+            14.67020434,
+            -172.97360122
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ],
+      "uniform_interval_inner1_ground_projection": [
+        {
+          "net": "ETH_RX_P",
+          "start_mm": [
+            14.37600122,
+            -173.8425403
+          ],
+          "end_mm": [
+            14.8385403,
+            -173.38000122
+          ],
+          "inner1_main_ground_samples_41": {
+            "on_main_gnd_surface": 41
+          },
+          "minimum_centerline_to_main_ground_boundary_mm": 0.7304440549942881,
+          "entire_interval_and_halfwidth_inside_main_ground_projection": true
+        },
+        {
+          "net": "ETH_RX_N",
+          "start_mm": [
+            14.08863324,
+            -173.55517232
+          ],
+          "end_mm": [
+            14.551172320000006,
+            -173.09263324
+          ],
+          "inner1_main_ground_samples_41": {
+            "on_main_gnd_surface": 41
+          },
+          "minimum_centerline_to_main_ground_boundary_mm": 0.3281700468846454,
+          "entire_interval_and_halfwidth_inside_main_ground_projection": true
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "impedance_ohm": 114.435,
+      "length_mm": 0.6348592065,
+      "start_mm": [
+        15.45548217,
+        -173.26097047
+      ],
+      "end_mm": [
+        15.90439542,
+        -172.81205722
+      ],
+      "source_layer": "top_layer",
+      "native_basis": "Parent-observed strict1654 DP/DN-matched record; native raw bytes remain remote",
+      "containing_footprint_pads": [],
+      "source_segment_index": 5,
+      "source_start_mm": [
+        15.33645142,
+        -173.38000122
+      ],
+      "source_end_mm": [
+        16.00854304,
+        -172.7079096
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 1.468057439260158e-14,
+      "classification": "routed_trace",
+      "sampled_any_pad_overlap": [],
+      "opposite_leg_parallel_windows": [
+        {
+          "edge_gap_mm": 0.27940149075897236,
+          "overlap_mm": 0.6348592064789668,
+          "layer": "top_layer",
+          "opposite_segment_index": 22,
+          "opposite_start_mm": [
+            15.16811292,
+            -172.97360122
+          ],
+          "opposite_end_mm": [
+            15.93367654,
+            -172.2080376
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        },
+        {
+          "edge_gap_mm": 5.442942793351514,
+          "overlap_mm": 0.6348592064789668,
+          "layer": "top_layer",
+          "opposite_segment_index": 27,
+          "opposite_start_mm": [
+            11.34990872,
+            -169.48945528
+          ],
+          "opposite_end_mm": [
+            13.208,
+            -167.631364
+          ],
+          "opposite_width_mm": 0.127,
+          "covers_full_native_interval": true
+        }
+      ],
+      "uniform_interval_inner1_ground_projection": [
+        {
+          "net": "ETH_RX_P",
+          "start_mm": [
+            15.45548217,
+            -173.26097047
+          ],
+          "end_mm": [
+            15.90439542,
+            -172.81205722
+          ],
+          "inner1_main_ground_samples_41": {
+            "on_main_gnd_surface": 41
+          },
+          "minimum_centerline_to_main_ground_boundary_mm": 0.7628827127788673,
+          "entire_interval_and_halfwidth_inside_main_ground_projection": true
+        },
+        {
+          "net": "ETH_RX_N",
+          "start_mm": [
+            15.16811292000001,
+            -172.97360122
+          ],
+          "end_mm": [
+            15.617026169999999,
+            -172.52468797
+          ],
+          "inner1_main_ground_samples_41": {
+            "on_main_gnd_surface": 41
+          },
+          "minimum_centerline_to_main_ground_boundary_mm": 0.6765050694158969,
+          "entire_interval_and_halfwidth_inside_main_ground_projection": true
+        }
+      ]
+    }
+  ],
+  "cad_modified": false,
+  "solver_called": false,
+  "board_pass": false,
+  "whole_link_or_timing_pass": false,
+  "no_exact_groundless_KETH_replacement_selected": true,
+  "source_only_remaining_wide_trace": {
+    "net": "ETH_TX_N",
+    "layer": "top_layer",
+    "source_segment_index": 4,
+    "width_mm": 0.254,
+    "length_mm": 1.1662156,
+    "start_mm": [
+      12.833096,
+      -170.37304
+    ],
+    "end_mm": [
+      13.9993116,
+      -170.37304
+    ],
+    "start_overlaps_footprint_pad": "D4.6",
+    "pad_shape": [
+      "RECT",
+      12.833096,
+      -170.37304,
+      1.072007,
+      0.532003
+    ],
+    "action": "Bring this remaining route segment into the intended PHY Top trace rule; preserve the D4.6 footprint pad. No exact native impedance is attributed to this source-only segment."
+  },
+  "phy_top_candidate_context": {
+    "native_current_uniform_interval_ohm": 114.435,
+    "current_width_mm": 0.127,
+    "current_edge_gap_mm": 0.2794,
+    "native_previous_calculator_same_geometry_ohm": 114.435,
+    "baseline_agreement_scope": "Only the two source-mapped uniform Top RX intervals in this record, with continuous inner1 ground projection. This is same preliminary model agreement, not physical validation.",
+    "test_candidate_width_mm": 0.127,
+    "test_candidate_edge_gap_mm": 0.127,
+    "test_candidate_center_pitch_mm": 0.254,
+    "native_previous_calculator_candidate_ohm": 102.912,
+    "status": "TEST_CANDIDATE_NOT_APPLIED_OR_FAB_QUALIFIED",
+    "limits": [
+      "Continuous inner1 GND required for this PHY-side model; not the cable-side KETH void.",
+      "Preliminary Dk, zero physical mask thickness and real fabricator tolerances remain.",
+      "Other Top approaches have much larger local gaps and component-pad overlap; no uniform-profile or global recipe follows."
+    ],
+    "baseline_calculator_value_provenance": "Parent root observed the actual native GUI114.435-ohm result in the preceding calculator check; not a new calculation by this mapper and no independently retrieved baseline calculator packet.",
+    "candidate_calculator_reference_file": "mdi-top-width-calculator-observations-2026-12-08.json"
+  },
+  "current_actions": [
+    "KETH_RX tighter approach improved the mapped diagonal, but its native long coupled sections remain around131\u2013133ohms. Preserve its improved late split; no groundless replacement dimensions are selected here.",
+    "KETH_TX remains5mil/11mil with actual167.804ohm mapped straight and169ohm longest-summary result; it requires a separate cable-side cross-section solution.",
+    "Top PHY uniform RX5mil/11mil intervals nowmatch114.435ohm calculator baseline. The existing5mil/5mil calculator candidate is appropriate to TEST for those continuous-GND routes, followed by a new actual export/scan.",
+    "Correct the source-only leftover10mil ETH_TX_N route segment while preserving D4.6. Keep U9/D4/resistor footprint pads intact.",
+    "Keep P/N adjacent through the longer PHY approaches and split only as needed near component pins. Flagged119.713/120.064ohm approaches extend into R36.2/R34.2 pads and are not uniform across their entire spans.",
+    "The0.25mm line-sum goal is alreadymet; do not add length-only meanders or fill the cable-side isolation area with board GND."
+  ]
+}

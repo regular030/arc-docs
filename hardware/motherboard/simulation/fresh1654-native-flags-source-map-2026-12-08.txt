@@ -1,0 +1,26 @@
+NEW 16:54 ETHERNET FLAGS: SOURCE-CORRELATED FIX LOCATIONS
+
+Frozen ODB: 2ec221e11385f446c178c5062897845b5650cfa7fcfa234088666b0a564b158f
+Frozen CAD: 085da17bf0525ec2448e119b9401ef530299593159bd26cba945ca2bb2829d49
+Actual native review, parent observed: ee22631b0b92b6aa5409aa0fc83677d573b9129998107ee75bc62af6df982229
+Native run: d8i1654z, project runs/z84886cc517422/p.siw.
+The strict reader matched 196 flagged DP/DN records. Original native CSV/HTML/JSON bytes remain remote; this report independently maps selected observed coordinates to the frozen source. It is not a full normal impedance profile or link pass.
+
+WHAT IMPROVED
+- KETH_RX's replacement connector-approach diagonal measures 133.061 ohms over 2.334867 mm. Both source traces are 0.127 mm wide, separated by 0.131362 mm edge-to-edge over that interval. The former long 1.5025 mm separation is gone. The new diagonal and old 267.22-ohm diagonal are different routed geometries, not an identical-coordinate before/after sample.
+- Its long straight sections are now 0.127 mm width / 0.127 mm gap: examples are 131.966 ohms over 4.357380 mm and 131.392 ohms over 3.419462 mm. The scan's separate longest-flag summary is 131.6 ohms over 20.193 mm. It improved but remains above the 100-ohm target.
+
+WHAT STILL NEEDS ROUTING WORK
+1. KETH_TX is unchanged. Its 167.804-ohm / 3.419462 mm straight is real 0.127 mm-wide routing with approximately 0.279 mm gap. Keep its cable-side plane clearance. A separate groundless cross-section calculation is still required; no exact replacement dimensions are selected here.
+2. Ordinary Top ETH_RX diagonals are now 0.127 mm wide but still approximately 0.2794 mm apart, not 0.127 mm apart. They measure 114.435 ohms. Their mapped positive and negative intervals have continuous inner1 main-ground projection. The parent's earlier same-geometry native calculator readout was also 114.435 ohms.
+3. For those continuous-ground PHY-side Top traces, the existing 0.127 mm width / 0.127 mm EDGE GAP (0.254 mm center pitch) calculator result, 102.912 ohms, is a TEST CANDIDATE. It is not applied, fabrication-qualified or valid for KETH. Confirm it in a fresh routed export and native rerun.
+4. One ETH_TX_N Top route segment is still 0.254 mm wide over 1.166216 mm: (12.833096,-170.373040) to (13.9993116,-170.373040). It starts in the D4.6 pad. Bring the TRACE into the intended PHY Top rule; preserve the D4.6 FOOTPRINT PAD. No exact native impedance is attributed to this source-only remnant.
+5. The longer PHY approaches still spread apart: ETH_TX_P 119.713 ohms / 2.536301 mm maps to a 0.676956 mm partner gap and ends inside R36.2; ETH_RX_P 120.064 ohms / 1.293157 mm maps to a 0.771026 mm partner gap and ends inside R34.2. Keep partners together longer where practical, with necessary splits near pins. These are mixed track/pad spans, not uniform-width recipe checks.
+6. The ETH_TX_P 121.161-ohm / 0.672308 mm horizontal section is ordinary 0.127 mm routing, not a footprint pad; its opposite leg has no full-length parallel overlap at that interval. Review the local pair approach rather than shrinking component pads.
+
+PRESERVE
+- U9, D4 and resistor footprint pads. The old low-value footprint-pad mappings are not instructions to resize pads.
+- The cable-side isolation region; do not add blanket board GND to force an impedance value.
+- Existing acceptable P/N length matching. All four line-sum differences remain below 0.25 mm; additional length-only meanders are unnecessary.
+
+The JSON companion records exact observed intervals, containing source lines, pad overlap and opposite-leg parallel windows. Source mapping and same-model calculator agreement do not establish manufacturing tolerance, physical attenuation, complete-link timing/PVT, EMI or board-order acceptance. No CAD change or solver call is performed by this mapping work.
