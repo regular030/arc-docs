@@ -1,0 +1,57 @@
+ETHERNET ROUTE GEOMETRY AUDIT - 7 DECEMBER 2026
+
+Pinned 15:57 qualified ODB geometry only. No CAD edit, impedance calculation or solver run.
+Length sums include branches; they are not endpoint flight times.
+
+NET / WIDTHS / TRACE LENGTH / VIAS
+ETH_TX_P: widths [0.254] mm; total trace-feature sum 23.986917 mm; unique vias 2; layers {'top_layer': 12.320769763718369, 'inner_layer2': 11.666146737375637}
+ETH_TX_N: widths [0.254] mm; total trace-feature sum 23.800337 mm; unique vias 2; layers {'top_layer': 9.743567019307536, 'inner_layer2': 14.056769635772238}
+ETH_RX_P: widths [0.254] mm; total trace-feature sum 29.919493 mm; unique vias 2; layers {'top_layer': 17.094496283498312, 'inner_layer2': 12.82499680068877}
+ETH_RX_N: widths [0.254] mm; total trace-feature sum 30.153976 mm; unique vias 2; layers {'top_layer': 19.066492196545454, 'inner_layer2': 11.087483859729925}
+KETH_TX_P: widths [0.254] mm; total trace-feature sum 19.904213 mm; unique vias 0; layers {'top_layer': 19.904213374296113}
+KETH_TX_N: widths [0.254] mm; total trace-feature sum 20.089531 mm; unique vias 0; layers {'top_layer': 20.089530753835845}
+KETH_RX_P: widths [0.254] mm; total trace-feature sum 32.392767 mm; unique vias 0; layers {'top_layer': 32.392767144546}
+KETH_RX_N: widths [0.254] mm; total trace-feature sum 32.462813 mm; unique vias 0; layers {'top_layer': 32.4628131369699}
+ETH_TXD0: widths [0.254] mm; total trace-feature sum 13.410566 mm; unique vias 2; layers {'top_layer': 5.638035133783735, 'bottom_layer': 7.772530420285725}
+ETH_TXD1: widths [0.254] mm; total trace-feature sum 13.491454 mm; unique vias 2; layers {'top_layer': 5.385415419440695, 'bottom_layer': 8.106038401009862}
+ETH_TX_EN: widths [0.254] mm; total trace-feature sum 74.142763 mm; unique vias 2; layers {'top_layer': 48.775873907679795, 'bottom_layer': 25.36688903135191}
+ETH_REF_CLK: widths [0.254] mm; total trace-feature sum 95.719494 mm; unique vias 5; layers {'top_layer': 23.83873547369602, 'inner_layer2': 50.17189746586535, 'bottom_layer': 21.708860614469927}
+ETH_MDC: widths [0.254] mm; total trace-feature sum 57.987647 mm; unique vias 2; layers {'top_layer': 44.32524221497781, 'bottom_layer': 13.662405156608529}
+ETH_MDIO: widths [0.254] mm; total trace-feature sum 98.941138 mm; unique vias 5; layers {'top_layer': 23.548967055925214, 'inner_layer2': 54.309996967614964, 'bottom_layer': 21.082174388933513}
+ETH_RXD0: widths [0.254] mm; total trace-feature sum 7.558144 mm; unique vias 0; layers {'top_layer': 7.558144271181062}
+ETH_RXD1: widths [0.254] mm; total trace-feature sum 5.879696 mm; unique vias 0; layers {'top_layer': 5.879695631751881}
+ETH_CRS_DV: widths [0.254] mm; total trace-feature sum 6.685483 mm; unique vias 0; layers {'top_layer': 6.685483088004141}
+$9N2035: widths [0.254] mm; total trace-feature sum 6.248161 mm; unique vias 2; layers {'top_layer': 4.507508334269162, 'bottom_layer': 1.7406529696886714}
+$9N2975: widths [0.254] mm; total trace-feature sum 35.817830 mm; unique vias 2; layers {'top_layer': 15.342826629710594, 'bottom_layer': 20.475002984246707}
+$9N3022: widths [0.254] mm; total trace-feature sum 33.837199 mm; unique vias 2; layers {'top_layer': 15.432269000385592, 'bottom_layer': 18.404930232366333}
+$9N3119: widths [0.254] mm; total trace-feature sum 40.005194 mm; unique vias 2; layers {'top_layer': 19.905540763235123, 'bottom_layer': 20.099653416349696}
+PHY_NRST: widths [0.254] mm; total trace-feature sum 80.585672 mm; unique vias 4; layers {'top_layer': 51.900530327402336, 'bottom_layer': 28.685141459986255}
+
+PARALLEL WINDOW EDGE GAPS
+ETH_TX: 0.152400 to 0.549956 mm in nearby parallel windows (1 mm search bound only, not acceptance). Not one constant spacing or an impedance value.
+ETH_RX: 0.152400 to 0.644026 mm in nearby parallel windows (1 mm search bound only, not acceptance). Not one constant spacing or an impedance value.
+KETH_TX: 0.152400 to 0.508000 mm in nearby parallel windows (1 mm search bound only, not acceptance). Not one constant spacing or an impedance value.
+KETH_RX: 0.152400 to 0.300866 mm in nearby parallel windows (1 mm search bound only, not acceptance). Not one constant spacing or an impedance value.
+
+EXISTING PHY SOURCE-RESISTOR PLACEMENT
+U9.7 -> R30.2: straight-line pad-center distance 24.839825 mm; PHY-side trace sum 35.817830 mm; downstream named-net trace sum 5.879696 mm. Source placement review candidate, not a new resistor-value choice.
+U9.8 -> R31.2: straight-line pad-center distance 25.121896 mm; PHY-side trace sum 33.837199 mm; downstream named-net trace sum 7.558144 mm. Source placement review candidate, not a new resistor-value choice.
+U9.11 -> R32.2: straight-line pad-center distance 28.383044 mm; PHY-side trace sum 40.005194 mm; downstream named-net trace sum 6.685483 mm. Source placement review candidate, not a new resistor-value choice.
+U9.14 -> R21.1: straight-line pad-center distance 4.194750 mm; PHY-side trace sum 6.248161 mm; downstream named-net trace sum 95.719494 mm. Source placement review candidate, not a new resistor-value choice.
+
+REFERENCE COVERAGE SCOPE
+Net-owned main GND surface features only; pad/trace/via copper not unioned. Sampled centerlines, not full trace widths or continuous electromagnetic returns. Coverage absence near launches/antipads or cable-side keepout is not automatically a defect.
+Bottom signal traces are not included in this GND coverage calculation. The nearest inner copper layer is inner_layer4; its power copper is not automatically treated as a verified RF ground reference. Bottom-layer return paths need a separate review.
+PHY-side ETH pairs require a contiguous digital-ground reference. Cable-side KETH clearance is intentional; do not treat it as a defect automatically.
+Per-net sample counts and uncovered coordinates are in the companion JSON.
+https://ww1.microchip.com/downloads/en/DeviceDoc/LAN8742_QFN_Rev_A_Routing_Checklist.pdf, pp2/5
+
+CONCRETE REVIEW CANDIDATES
+- The existing PHY-output series resistors are 24.84-28.38 mm straight-line pad-center distance from their PHY source pins. Review moving their footprints close to U9 as recommended by Microchip; this is a placement proposal, not a new resistance selection.
+- The downstream named clock net has 95.719494 mm total exported trace length and 5 unique vias; the separate U9.14-to-R21 net has 6.248161 mm total trace and 2 unique vias. These are feature censuses, not proven endpoint paths. Review source-resistor proximity and shorter/simpler clock routing, then evaluate clock-relative timing; no timing failure is inferred from length alone.
+- All measured trace widths are 0.254 mm, but nearby parallel edge gaps vary. No characteristic impedance follows from that width or the simulation's 100 ohm port normalization. Review transitions/coupling against the physical stackup while retaining the PHY-side versus cable-side reference distinction.
+- Main-pour sample absence is a screening observation, not a demonstrated return-path fault. Inspect launches/antipads and bottom-layer reference/return continuity before assigning a routing change.
+
+SOURCE
+odb++_pcb_2026-12-07-1557.fill-net-qualified.tgz
+2c66b5c8fde6585e0735ef94e856de30a0b7130239bbb8f79a75786309b1d8af

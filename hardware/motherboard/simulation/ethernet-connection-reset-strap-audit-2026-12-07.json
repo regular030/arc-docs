@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "READ_ONLY_CURRENT_SNAPSHOT_LOGICAL_CONNECTION_REVIEW",
+  "board_pass": false,
+  "pcb_geometry_or_timing_pass": false,
+  "solver_ran": false,
+  "cad_changed": false,
+  "hardware_values_selected": false,
+  "proposed_finishing_diagram": {
+    "png": "plots/ethernet-finishing-wiring-2026-12-07.png",
+    "svg": "plots/ethernet-finishing-wiring-2026-12-07.svg",
+    "scope": "Proposed wiring and source-resistor placement plan, not an as-built PCB screenshot. Three new MCU TX footprints have TBC values. Existing PHY RX and clock resistor values are retained as the audited schematic values; physical placement and final model/timing checks remain open."
+  },
+  "physical_geometry_followup": {
+    "json": "ethernet-route-geometry-audit-2026-12-07.json",
+    "txt": "ethernet-route-geometry-audit-2026-12-07.txt",
+    "finding": "Pinned 15:57 ODB places R30/R31/R32 24.84-28.38 mm straight-line from their PHY source pads. Review moving those footprints toward U9. Clock totals are named-net trace-feature/via censuses, not a proved single endpoint path or timing failure."
+  },
+  "simulation_import_followup": {
+    "json": "ethernet-resistor-import-audit-2026-12-07.json",
+    "finding": "Separate audit records 13 of 22 imported resistor magnitudes at one millionth of the CAD/decoded ODB value. Correct and read back explicit numeric-ohm models in a new simulation derivative before using those parts in remaining RMII cases. This is not a proposed change to the PCB resistor values. Copper-only extraction and physical geometry observations have separate scope."
+  },
+  "sources": {
+    "schematic": {
+      "file": "C:/Users/kunsh/Downloads/SCH_Motherboard_2026-12-07.pdf",
+      "sha256": "38ce46ed9fb061cd352add9d6c7b6f16d352affa09019a7e408a665f440f77e1",
+      "page": 7,
+      "sheet_label": "07 - Ethernet to the Orin"
+    },
+    "saved_cad": {
+      "file": "../easyeda/ARC Motherboard.eprj2",
+      "sha256": "b54efa126e952547669603cf462e88872a193ddbae7a431e7a5a1c1caeecf7aa",
+      "size_bytes": 13561856,
+      "scope": "Query-only active-history materialization at audit start; inventory checks before/after extraction matched. Later rehash was blocked by a Windows file-sharing lock; subsequent live edits are not covered."
+    },
+    "primary_documents": {
+      "lan_datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf",
+      "lan_schematic_checklist": "https://ww1.microchip.com/downloads/en/DeviceDoc/LAN8742A%20QFN%20Rev%20A%20Schematic%20Checklist.pdf",
+      "lan_routing_checklist": "https://ww1.microchip.com/downloads/en/DeviceDoc/LAN8742_QFN_Rev_A_Routing_Checklist.pdf",
+      "transformer": "https://datasheet.lcsc.com/datasheet/pdf/962e7d4c6e6e364e73a8fce66c21c0d1.pdf?productCode=C19725172",
+      "esd": "https://www.st.com/resource/en/datasheet/usblc6-4.pdf",
+      "crystal": "https://datasheet.lcsc.com/datasheet/pdf/570d6929e66ea6f87f94e22a265aeb42.pdf?productCode=C843258",
+      "rj45_listing": "https://jlcpcb.com/partdetail/Rch-RC00234/C708601"
+    }
+  },
+  "confirmed_wrong_net_connections": [],
+  "parts": {
+    "U9": "LAN8742AI-CZ-TR",
+    "U10": "USAKRO KMS-1102NL / C19725172",
+    "RJ1": "RCH RC00234 / C708601",
+    "D4": "ST USBLC6-4SC6 / C111212",
+    "X1": "NDK NX2016SA-25MHZ-STD-CZS-2 / C843258"
+  },
+  "analog_pin_paths": [
+    {
+      "signal": "TX_P",
+      "net_phy": "ETH_TX_P",
+      "phy_pin": "U9.21",
+      "transformer_phy_pin": "U10.1",
+      "transformer_cable_pin": "U10.16",
+      "net_cable": "KETH_TX_P",
+      "rj45_pin": "RJ1.1"
+    },
+    {
+      "signal": "TX_N",
+      "net_phy": "ETH_TX_N",
+      "phy_pin": "U9.20",
+      "transformer_phy_pin": "U10.3",
+      "transformer_cable_pin": "U10.14",
+      "net_cable": "KETH_TX_N",
+      "rj45_pin": "RJ1.2"
+    },
+    {
+      "signal": "RX_P",
+      "net_phy": "ETH_RX_P",
+      "phy_pin": "U9.23",
+      "transformer_phy_pin": "U10.6",
+      "transformer_cable_pin": "U10.11",
+      "net_cable": "KETH_RX_P",
+      "rj45_pin": "RJ1.3"
+    },
+    {
+      "signal": "RX_N",
+      "net_phy": "ETH_RX_N",
+      "phy_pin": "U9.22",
+      "transformer_phy_pin": "U10.8",
+      "transformer_cable_pin": "U10.9",
+      "net_cable": "KETH_RX_N",
+      "rj45_pin": "RJ1.6"
+    }
+  ],
+  "termination": {
+    "phy_pullups": {
+      "parts": [
+        "R33",
+        "R34",
+        "R35",
+        "R36"
+      ],
+      "ohm_each": 49.9,
+      "to": "ETH_3V3A",
+      "type": "Shunt pull-ups on the four PHY signal nets; not series termination resistors"
+    },
+    "phy_center_taps": {
+      "pins": [
+        "U10.2",
+        "U10.7"
+      ],
+      "net": "ETH_3V3A",
+      "bypass": "C2 = 22 nF to GND"
+    },
+    "cable_center_taps": {
+      "paths": [
+        "U10.15 -> R37 (75 ohm) -> ETH_CABLE_TERM",
+        "U10.10 -> R40 (75 ohm) -> ETH_CABLE_TERM"
+      ]
+    },
+    "unused_cable_pairs": [
+      "RJ1.7/.8 share RJ7/8 -> R38 (75 ohm) -> ETH_CABLE_TERM",
+      "RJ1.4/.5 share RJ4/5 -> R39 (75 ohm) -> ETH_CABLE_TERM"
+    ],
+    "shield_capacitor": "C3 = 1 nF, MPN1808B102K302NT, from ETH_CABLE_TERM to ETH_SHIELD; RJ1.11/.12 use ETH_SHIELD",
+    "unconnected_transformer_pins": [
+      "U10.4",
+      "U10.5",
+      "U10.12",
+      "U10.13"
+    ],
+    "finding": "Topology agrees with the selected transformer pin map and Microchip PHY/cable-side termination guidance; isolation/creepage/ESD system performance remain unqualified.",
+    "source_refs": [
+      "transformer p1",
+      "lan_schematic_checklist pp2-5"
+    ]
+  },
+  "esd_pins": {
+    "D4.1": "ETH_RX_P",
+    "D4.2": "GND",
+    "D4.3": "ETH_RX_N",
+    "D4.4": "ETH_TX_P",
+    "D4.5": "ETH_3V3A",
+    "D4.6": "ETH_TX_N",
+    "finding": "Four independent signal protection channels. Diagram placement does not short RX to TX. Physical trace stubs and short GND/VBUS returns still need layout review.",
+    "source_ref": "esd p1, pp4-5"
+  },
+  "rmii_connections": [
+    [
+      "ETH_TXD0",
+      "U1.73 / PB12",
+      "U9.17",
+      "No physical series resistor in this snapshot"
+    ],
+    [
+      "ETH_TXD1",
+      "U1.74 / PB13",
+      "U9.18",
+      "No physical series resistor in this snapshot"
+    ],
+    [
+      "ETH_TX_EN",
+      "U1.126 / PG11",
+      "U9.16",
+      "Direct"
+    ],
+    [
+      "ETH_REF_CLK",
+      "U1.35 / PA1",
+      "U9.14 through R21=33 ohm",
+      "PHY-generated clock is an MCU input"
+    ],
+    [
+      "ETH_MDC",
+      "U1.27 / PC1",
+      "U9.13",
+      "MCU to PHY"
+    ],
+    [
+      "ETH_MDIO",
+      "U1.36 / PA2",
+      "U9.12",
+      "R28=1.5k pull-up to LOGIC_3V3"
+    ],
+    [
+      "ETH_RXD0",
+      "U1.44 / PC4",
+      "U9.8 through R31=10 ohm",
+      "PHY to MCU"
+    ],
+    [
+      "ETH_RXD1",
+      "U1.45 / PC5",
+      "U9.7 through R30=10 ohm",
+      "PHY to MCU"
+    ],
+    [
+      "ETH_CRS_DV",
+      "U1.43 / PA7",
+      "U9.11 through R32=10 ohm",
+      "PHY to MCU"
+    ]
+  ],
+  "straps": [
+    {
+      "pin": "U9.2",
+      "name": "nINTSEL",
+      "part": "R22 = 10k to GND",
+      "latched_value": 0,
+      "meaning": "REF_CLK Out mode; U9.14 supplies 50 MHz derived from the 25 MHz crystal"
+    },
+    {
+      "pin": "U9.3",
+      "name": "REGOFF",
+      "part": "R23 = 10k to GND",
+      "latched_value": 0,
+      "meaning": "Internal 1.2 V regulator enabled"
+    },
+    {
+      "pin": "U9.7",
+      "name": "MODE1",
+      "part": "R27 = 10k to LOGIC_3V3",
+      "latched_value": 1
+    },
+    {
+      "pin": "U9.8",
+      "name": "MODE0",
+      "part": "R25 = 10k to LOGIC_3V3",
+      "latched_value": 1
+    },
+    {
+      "pin": "U9.11",
+      "name": "MODE2",
+      "part": "R26 = 10k to LOGIC_3V3",
+      "latched_value": 1,
+      "meaning": "MODE[2:0]=111: all-capable autonegotiation"
+    },
+    {
+      "pin": "U9.10",
+      "name": "PHYAD0",
+      "part": "R24 = 10k to GND",
+      "latched_value": 0,
+      "meaning": "PHY management address0; firmware must agree"
+    }
+  ],
+  "reset": {
+    "net": "PHY_NRST",
+    "pins": [
+      "U1.1 / PE2",
+      "U9.15",
+      "R29.2"
+    ],
+    "pulldown": "R29 = 4.7k to GND",
+    "finding": "Defaults held in reset; MCU must actively drive high. Open-drain release alone cannot overcome the external pulldown.",
+    "required_checks": {
+      "pin_assertion_min_us": 100,
+      "power_valid_to_release_min_ms": 25,
+      "strap_setup_before_release_ns": 200,
+      "strap_hold_after_release_ns": 1,
+      "release": "Monotonic, push-pull high after valid rails and clock; MCU must not override sampled strap inputs during reset"
+    },
+    "status": "FIRMWARE_AND_BENCH_BEHAVIOR_NOT_VERIFIED",
+    "source_refs": [
+      "lan_datasheet Table5-11",
+      "lan_schematic_checklist p17"
+    ]
+  },
+  "crystal_and_power": {
+    "rbias": "U9.24 -> R19 nominal 12.1 kohm -> GND; Microchip specifies a 1% resistor.",
+    "ground": "U9.25 exposed pad uses GND; physical ground-paddle stitching is not qualified by logical connectivity.",
+    "crystal": "X1 25 MHz; pins1/3 active, pins2/4 GND",
+    "series_output_resistor": "U9.4 -> R20=499 ohm -> XTAL2/X1.3",
+    "load_caps": "C1/C4 = 12 pF to GND",
+    "finding": "R20 follows the datasheet 100 uW oscillator topology (495-505 ohm range), rather than being an accidental data-line resistor. Exact crystal8 pF load/80 ohm ESR, parasitic capacitance, drive and startup need circuit/bench qualification; this audit does not choose replacement capacitor values.",
+    "vddcr": "U9.6 only C36=1uF and C37=470pF to GND; not tied to 3.3V",
+    "analog_feed": "L3 BLM21PG221SN1D from LOGIC_3V3 to ETH_3V3A; C80/C81 10uF bulk before/after; C34/C35 local10nF analog bypass",
+    "vddio": "U9.9 LOGIC_3V3 with C33=10nF bypass",
+    "source_refs": [
+      "lan_datasheet Table5-17",
+      "crystal p2/p4",
+      "lan_schematic_checklist pp6-8"
+    ]
+  },
+  "remaining_checks": [
+    {
+      "item": "Source damping and clock-relative setup/hold",
+      "affected": [
+        "ETH_TXD0",
+        "ETH_TXD1",
+        "ETH_TX_EN",
+        "ETH_REF_CLK",
+        "ETH_RXD0",
+        "ETH_RXD1",
+        "ETH_CRS_DV"
+      ],
+      "finding": "Completed D0/D1 ideal-resistor diagnostics do not select a physical resistor or validate the other RMII paths, operating corners or clock-relative timing."
+    },
+    {
+      "item": "PHY versus cable-side routing references",
+      "affected": [
+        "ETH_*_P/N",
+        "KETH_*_P/N"
+      ],
+      "finding": "Microchip recommends contiguous digital ground beneath PHY-side pairs, and a cable-side plane-clear region through the magnetics boundary. Do not remove the cable-side keepout indiscriminately in response to a local impedance flag.",
+      "source_ref": "lan_routing_checklist pp2/5"
+    },
+    {
+      "item": "Actual ESD and bypass placement",
+      "affected": [
+        "D4",
+        "C11",
+        "C33",
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "L3"
+      ],
+      "finding": "Logical connections do not qualify physical return inductance, stubs, local bypass loop area or ground-paddle stitching."
+    },
+    {
+      "item": "Exact mechanical footprint check",
+      "affected": [
+        "U10",
+        "RJ1"
+      ],
+      "finding": "KMS pitch1.27mm agrees; exact row/land dimensions remain open because drawing labels8.89/9.40/10.67mm could not be visually assigned. RCH RC00234 manufacturer mechanical PDF was inaccessible. No mechanical mismatch is asserted."
+    }
+  ],
+  "scope": "This records logical schematic/source findings only. It does not change CAD, approve hardware values, certify all parts, validate firmware, qualify manufacturing isolation, or run an electrical solver."
+}

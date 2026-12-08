@@ -1,5 +1,24 @@
 # Motherboard SIwave workflow
 
+## Ethernet finishing work
+
+The [wiring and placement plan](plots/ethernet-finishing-wiring-2026-12-07.png)
+keeps the current pin map and net labels. It proposes TX source-resistor
+footprints, moving R30/R31/R32 toward their PHY drivers, and reviewing the
+long clock route. Final TX resistance remains TBC after the corrected timing
+and drive-model checks; the diagram does not edit CAD.
+[Owner checklist and native invocation](ethernet-fix-checklist-2026-12-07.txt)
+· [Connection/reset/strap audit](ethernet-connection-reset-strap-audit-2026-12-07.txt)
+· [Measured route geometry](ethernet-route-geometry-audit-2026-12-07.txt).
+
+The [22-resistor import audit](ethernet-resistor-import-audit-2026-12-07.json)
+finds 13 values imported one million times too small. The source CAD values
+are correct. A prepare-only helper replaces R21/R30/R31/R32 on a new simulation
+copy; native numeric readback is required before clock/RX extraction. The new
+FS/HS drive-model comparison is prepared and remains **NOT_RUN**. Completed
+D0/D1 typical diagnostics below are separate from clock-relative timing or a
+complete Ethernet-link test.
+
 ## Fresh 12 V output result
 
 **The current-export 12 V output-copper DCIR case completed.** Native simulation

@@ -1,0 +1,37 @@
+ETHERNET RESISTOR IMPORT AUDIT -2026-12-07
+
+13 of 22 audited resistors import one million times too small; 9 match.
+This is a simulation-import issue, not a proposed PCB resistor-value change.
+Raw ODB contains _u03a9; compatibility preserves the component file byte for byte.
+Micro-prefix misinterpretation is a strong inference, not instrumented parser proof.
+
+Reference  CAD/decoded ODB(ohm)  native(ohm)  status
+R19                     12100         12100  MATCH
+R20                       499      0.000499  MISMATCH
+R21                        33       3.3e-05  MISMATCH
+R22                     10000         10000  MATCH
+R23                     10000         10000  MATCH
+R24                     10000         10000  MATCH
+R25                     10000         10000  MATCH
+R26                     10000         10000  MATCH
+R27                     10000         10000  MATCH
+R28                      1500          1500  MATCH
+R29                      4700          4700  MATCH
+R30                        10         1e-05  MISMATCH
+R31                        10         1e-05  MISMATCH
+R32                        10         1e-05  MISMATCH
+R33                      49.9      4.99e-05  MISMATCH
+R34                      49.9      4.99e-05  MISMATCH
+R35                      49.9      4.99e-05  MISMATCH
+R36                      49.9      4.99e-05  MISMATCH
+R37                        75       7.5e-05  MISMATCH
+R38                        75       7.5e-05  MISMATCH
+R39                        75       7.5e-05  MISMATCH
+R40                        75       7.5e-05  MISMATCH
+
+First correction scope: R21=33ohm; R30/R31/R32=10ohm.
+Use a NEW derivative: disable originals by exact reference/type and place explicit numeric-ohm replacements on the same pads; verify exported CE values before solving.
+Keep verified pullups and copper unchanged. No model or source CAD/archive was modified.
+TXD0 U1.73-U9.17 and TXD1 U1.74-U9.18 have no series resistor in their direct nets; indirect coupled sensitivity remains untested.
+Completed MDI eight-port extraction disabled imported RLCs and remains copper-only.
+No hardware, timing, PVT or Ethernet-link approval follows from this audit.

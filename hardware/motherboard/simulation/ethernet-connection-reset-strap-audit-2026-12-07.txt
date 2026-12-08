@@ -1,0 +1,83 @@
+ETHERNET CONNECTION / RESET / STRAP AUDIT
+7 December 2026
+
+RESULT
+No definite wrong-net connection found in the audited sheet 07 / saved-CAD snapshot. Physical layout, firmware, timing and the complete link remain unqualified.
+
+SOURCE SNAPSHOTS
+PDF: SCH_Motherboard_2026-12-07.pdf, sheet 07, SHA256 38ce46ed9fb061cd352add9d6c7b6f16d352affa09019a7e408a665f440f77e1
+Saved CAD: ARC Motherboard.eprj2, SHA256 b54efa126e952547669603cf462e88872a193ddbae7a431e7a5a1c1caeecf7aa. Query-only extraction was stable at the start; later file sharing lock prevents extending this review to subsequent live edits.
+
+EXACT ANALOG PATHS
+ETH_TX_P: U9.21 -> U10.1 | magnetics | U10.16 -> KETH_TX_P -> RJ1.1
+ETH_TX_N: U9.20 -> U10.3 | magnetics | U10.14 -> KETH_TX_N -> RJ1.2
+ETH_RX_P: U9.23 -> U10.6 | magnetics | U10.11 -> KETH_RX_P -> RJ1.3
+ETH_RX_N: U9.22 -> U10.8 | magnetics | U10.9 -> KETH_RX_N -> RJ1.6
+U10 pins 4/5/12/13 are unconnected, matching the selected part's unused contacts.
+
+TERMINATION - KEEP THE TWO SIDES DISTINCT
+R33-R36 are four 49.9 ohm shunt pull-ups to ETH_3V3A, not series resistors.
+U10.2/.7 PHY center taps use ETH_3V3A; C2=22 nF goes to GND.
+Cable center taps U10.15/.10 go through separate 75 ohm R37/R40 to ETH_CABLE_TERM.
+RJ4/5 and RJ7/8 each use a 75 ohm resistor (R39/R38) to the same term node.
+C3=1 nF connects ETH_CABLE_TERM to ETH_SHIELD; RJ1.11/.12 are ETH_SHIELD.
+
+D4 IS NOT AN RX/TX SHORT
+D4 USBLC6-4SC6: 1 = RX_P, 2 = GND, 3 = RX_N, 4 = TX_P, 5 = ETH_3V3A, 6 = TX_N. The four signal pins are independent protected channels. Short physical stubs and GND/VBUS return connections still require review.
+
+RMII CONNECTIONS
+ETH_TXD0: U1.73 / PB12 <-> U9.17; No physical series resistor in this snapshot
+ETH_TXD1: U1.74 / PB13 <-> U9.18; No physical series resistor in this snapshot
+ETH_TX_EN: U1.126 / PG11 <-> U9.16; Direct
+ETH_REF_CLK: U1.35 / PA1 <-> U9.14 through R21=33 ohm; PHY-generated clock is an MCU input
+ETH_MDC: U1.27 / PC1 <-> U9.13; MCU to PHY
+ETH_MDIO: U1.36 / PA2 <-> U9.12; R28=1.5 k pull-up to LOGIC_3V3
+ETH_RXD0: U1.44 / PC4 <-> U9.8 through R31=10 ohm; PHY to MCU
+ETH_RXD1: U1.45 / PC5 <-> U9.7 through R30=10 ohm; PHY to MCU
+ETH_CRS_DV: U1.43 / PA7 <-> U9.11 through R32=10 ohm; PHY to MCU
+D0/D1 are separate single-ended digital signals, not a differential pair.
+
+CONFIGURATION STRAPS
+U9.2 nINTSEL: R22 = 10 k to GND; sampled 0; REF_CLK Out mode; U9.14 supplies 50 MHz derived from the 25 MHz crystal.
+U9.3 REGOFF: R23 = 10 k to GND; sampled 0; Internal 1.2 V regulator enabled.
+U9.7 MODE1: R27 = 10 k to LOGIC_3V3; sampled 1.
+U9.8 MODE0: R25 = 10 k to LOGIC_3V3; sampled 1.
+U9.11 MODE2: R26 = 10 k to LOGIC_3V3; sampled 1; MODE[2:0]=111: all-capable autonegotiation.
+U9.10 PHYAD0: R24 = 10 k to GND; sampled 0; PHY management address 0; firmware must agree.
+Keep the MCU inputs passive while the PHY samples straps. Use management address 0 in firmware.
+
+RESET MUST BE IMPLEMENTED
+PHY_NRST joins U9.15, U1.1/PE2 and R29=4.7 k to GND. It stays low until the MCU actively drives high. Open-drain release alone will not work with this pulldown. Verify monotonic push-pull release >=25 ms after supplies valid, assertion >=100 us, straps stable 200 ns before/1 ns after release. This behavior is not established by the schematic alone.
+
+CRYSTAL AND SUPPLIES
+Do not remove R20 = 499 ohm by assuming it is an error: LAN8742 Table 5-17 specifies 495-505 ohm for its 100 uW crystal circuit. X1 is 25 MHz / 8 pF / 80 ohm ESR; C1/C4 are 12 pF. Validate actual loading, startup and drive; no new capacitor value is selected here.
+U9.6 VDDCR uses its separate 1 uF / 470 pF bypass, not 3.3 V. L3 filters LOGIC_3V3 to ETH_3V3A with C80/C81 bulk bypass. U9.9 uses LOGIC_3V3.
+U9.24 RBIAS goes through nominal 12.1 kohm R19 to GND; the manufacturer specifies a 1% resistor. U9.25 exposed pad is GND; its physical stitching still requires layout review.
+
+WHAT REMAINS
+1. Complete D0/D1 tuning and clock-relative timing for TX_EN, REF_CLK and RX signals across operating corners. Existing ideal-resistor tests are not hardware value selection.
+2. Check actual widths, coupling, transitions and return planes against the chosen stackup. The PHY side should reference contiguous digital ground. The cable side has an intentional plane-clear region; do not blindly refill it to change a local impedance reading.
+3. Verify short ESD/bypass returns and PHY ground-paddle stitching physically.
+4. Complete the actual KMS and RCH mechanical drawing check. The RCH PDF was inaccessible; KMS dimension labels could not be independently assigned visually. No footprint mismatch is asserted.
+
+PRIMARY SOURCES
+lan_datasheet: https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf
+lan_schematic_checklist: https://ww1.microchip.com/downloads/en/DeviceDoc/LAN8742A%20QFN%20Rev%20A%20Schematic%20Checklist.pdf
+lan_routing_checklist: https://ww1.microchip.com/downloads/en/DeviceDoc/LAN8742_QFN_Rev_A_Routing_Checklist.pdf
+transformer: https://datasheet.lcsc.com/datasheet/pdf/962e7d4c6e6e364e73a8fce66c21c0d1.pdf?productCode=C19725172
+esd: https://www.st.com/resource/en/datasheet/usblc6-4.pdf
+crystal: https://datasheet.lcsc.com/datasheet/pdf/570d6929e66ea6f87f94e22a265aeb42.pdf?productCode=C843258
+rj45_listing: https://jlcpcb.com/partdetail/Rch-RC00234/C708601
+
+PROPOSED FINISHING DIAGRAM
+plots/ethernet-finishing-wiring-2026-12-07.png
+plots/ethernet-finishing-wiring-2026-12-07.svg
+This is a proposed wiring/placement plan, not an as-built PCB screenshot. New MCU TX resistor footprints have TBC values. The existing RX and clock values remain 10 ohm / 33 ohm in the schematic; source placement and final model/timing still need review.
+
+PHYSICAL GEOMETRY FOLLOW-UP
+ethernet-route-geometry-audit-2026-12-07.json and matching TXT record the pinned 15:57 ODB measurements. R30/R31/R32 are 24.84-28.38 mm straight-line from their driving PHY pads, making relocation toward U9 a concrete review candidate. The clock's 95.7195 mm trace-feature total and five unique named-net vias are censuses, not a proven single endpoint route or timing failure. PHY-side and cable-side plane treatment remain distinct.
+
+SIMULATION IMPORT FOLLOW-UP
+ethernet-resistor-import-audit-2026-12-07.json and matching TXT separately record 13 of 22 native imported resistor magnitudes at one millionth of the CAD/decoded ODB value. Correct the explicit numeric-ohm models in a new simulation derivative and verify native readback before remaining RMII cases. This is not a proposed PCB value change. Copper-only extraction and physical geometry findings retain their separate scope.
+
+No CAD changes, new circuit values, solver run, board acceptance or complete Ethernet link approval resulted from this audit.

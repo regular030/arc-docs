@@ -1,0 +1,130 @@
+ETHERNET: WHAT TO CHECK / WHAT THE OWNER MAY NEED TO REWIRE
+Reviewed 2026-12-07. This is an analysis checklist, not a selected resistor or firmware change.
+
+1. KEEP THE CURRENT PIN MAP AND NET LABELS
+   TXD0: U1.73 / PB12 / AF11 -> U9.17.
+   TXD1: U1.74 / PB13 / AF11 -> U9.18.
+   TX_EN: U1.126 / PG11 / AF11 -> U9.16.
+   PB11 currently serves TOF_2_SDA. Do not move TX_EN there without reviewing that conflict.
+
+2. DO NOT CALL 68 OHMS THE FINAL FIX YET
+   It gives the strongest damping in the completed typical HS-model D0/D1 tests.
+   It can also delay a valid transition. The next comparison keeps 0/33/47/68 ohms
+   as diagnostic candidates and compares the vendor FS and HS drivers at typical only.
+   Any new TXD0/TXD1/TX_EN resistor footprint belongs near the STM32 driver.
+   After changing actual copper/pads, export the changed design before a rerun.
+
+3. CHECK THE CLOCK AND THE LONG TX_EN ROUTE NEXT
+   Full clock: U9.14 -> $9N2035 -> R21 -> ETH_REF_CLK -> U1.35 / PA1.
+   Include both resistor-side nets and the physical R21; the named ETH_REF_CLK net alone
+   is not the full clock channel. The saved TX_EN trace-length sum is 74.142762939 mm;
+   length alone proves neither timing failure nor a requirement to equalize all data traces.
+   Confirm that the PHY really captures nINTSEL low after reset and supplies 50 MHz.
+
+4. CONFIRM IMPORTED RESISTOR VALUES BEFORE CLOCK / RECEIVE SIMULATION
+   Native CE lists R21 = 0.000033 ohm and R30/R31/R32 = 0.00001 ohm.
+   The source audit confirms R21 = 33 ohms and R30/R31/R32 = 10 ohms in CAD.
+   Read back corrected explicit native parameters before using those clock/receive paths.
+   The direct D0/D1 endpoint nets and explicit netlists do not include these four resistors.
+   Their preparers preserve imported RLCs; indirect coupled-network sensitivity is untested.
+   See ethernet-resistor-import-audit-2026-12-07.txt and the prepare-only
+   tools/siwave/siwave_prepare_rmii_resistor_correction.py helper.
+
+5. KEEP DRIVER DIRECTION STRAIGHT
+   STM32 drives TXD0, TXD1, TX_EN and MDC: source resistors go near STM32.
+   PHY drives RXD0, RXD1, CRS_DV and REF_CLK in clock-output mode: near PHY.
+   RXD0 uses R31; RXD1 uses R30; CRS_DV uses R32. Include both sides of each resistor.
+   MDIO is bidirectional; model its actual turnaround and existing 1.5 kohm pull-up.
+   Retain strap pull-ups and their short branches. Do not add an invented 50-ohm load.
+
+6. MATCH THE SIMULATION TO THE INTENDED GPIO SETTING
+   ST's Ethernet timing table uses OSPEEDR = 10, 20 pF reference load, compensation on,
+   VOS1 and 0.5*VDD measurement points. Existing diagnostics use io8_ft_hs_3v3.
+   ST HAL calls setting 2 'Fast speed' and setting 3 'High speed', matching the IBIS
+   fs/hs terminology. This supports an FS-vs-HS sensitivity comparison, not a released
+   firmware setting. The actual ARC board firmware pinmux/slew remains unfinished.
+   Keep ordinary 3.3 V pad models. Do not select the lower-voltage HSLV variants.
+
+7. CHECK ACTUAL SETUP / HOLD, NOT ONLY THE VOLTAGE PLOT
+   In PHY REF_CLK OUT mode the clock period is 20 ns; PHY TX setup/hold is 7.5/2 ns.
+   MCU TXD max valid delay is 9.5 ns and TX_EN max delay is 10.5 ns. This leaves
+   3 ns (TXD) or 2 ns (TX_EN) BEFORE clock flight, data flight, jitter and other uncertainty.
+   MCU RXD needs 2 ns setup and hold; CRS_DV needs 1.5 ns each.
+   PHY output valid delay is at most 7 ns, earliest change 3 ns, in this clock mode.
+   Clock-input mode has DIFFERENT limits; do not mix the tables.
+   IBIS does not implement the MAC's internal clock-to-output logic. Do not double-count
+   pad/package delays already included by the datasheet timing references.
+
+8. DO NOT RUN BLIND MIN/MIN AS A REAL OPERATING CORNER
+   MCU native model columns use 3.3/2.7/3.6 V and 25/140/-40 C.
+   PHY columns use 3.3/2.97/3.63 V and 42/85/-40 C.
+   Those are not identical shared-rail operating conditions. Preserve the original model
+   tables and label any column sensitivity explicitly. Typical-only is the next small step.
+
+9. KEEP THE RETURN PATH CONTINUOUS
+   Source-side RMII is single-ended digital routing; preserve its nearby ground return.
+   Do not copy the magnetics-to-RJ45 isolation plane clearance under RMII digital traces.
+   Microchip's routing checklist recommends 68-ohm RMII TRACE impedance; that is not
+   an instruction to fit a 68-ohm series RESISTOR or a new approved stackup rule.
+
+10. REVIEW THESE ACTUAL PLACEMENT / ROUTING FINDINGS
+   Move existing R30/R31/R32 toward their PHY driver pins. Their source pad distances
+   are 24.84/25.12/28.38 mm in the audited snapshot; keep 10 ohms for the next model.
+   ETH_REF_CLK has 95.72 mm total exported trace and five unique vias, in addition to
+   the separate PHY-to-R21 net. Review shorter, simpler routing with a ground return.
+   These are feature censuses, not proven endpoint flight times or timing failure.
+   Wiring diagram: plots/ethernet-finishing-wiring-2026-12-07.png (also SVG).
+   Detail: ethernet-route-geometry-audit-2026-12-07.txt.
+
+NEXT NATIVE INVOCATION
+   Transfer the reviewed aedt_prepare_rmii_model_sensitivity.py and updated D0/D1 runners
+   to the remote Downloads directory. The preparer checks each runner's exact SHA256.
+   It creates only new folders from preserved refined HS cases; it never opens or solves.
+
+   In an Ansys IronPython console (one route at a time), for TXD0:
+
+       from System import DateTime
+       from System.IO import File
+       script = r"C:\Users\kunshpreetbaweja\Downloads\aedt_prepare_rmii_model_sensitivity_v1.py"
+       m = {"__name__": "arc_rmii_model_sensitivity"}
+       exec(compile(File.ReadAllText(script), script, "exec"), m)
+       h = m["load_runner"](r"C:\Users\kunshpreetbaweja\Downloads\aedt_run_pb12_models_v1.py", "TXD0")
+       source = m["RUNS"] + "/s73e1e0c0f4b069"
+       configs = m["prepare_all"](h, "TXD0", source, str(DateTime.UtcNow.ToString("yyyyMMddTHHmmssfffffffZ")))
+       cfg = next(c for c in configs if c["driver_model"] == "io8_ft_fs_3v3" and c["driver_resistance_ohm"] == 0)
+       print(cfg["netlist_path"])
+
+   This last selection is an example diagnostic, not a hardware choice. Use AEDT File>Open
+   to open THAT returned new SP. Then explicitly run only its guarded configuration:
+
+   Close any previously open AEDT project with the same case name before opening the new
+   variant. The guards reject an automatically renamed or differently located project.
+
+       result = m["run_case"](oDesktop, h, cfg)
+
+   For TXD1 use the updated aedt_run_pb13_models_v1.py runner, signal "TXD1" and source
+   folder m["RUNS"] + "/d1798068c5bb79". Keep separate returned configs/namespaces.
+   The eight configs per route cover HS/FS at each existing 0/33/47/68-ohm candidate,
+   typical only. Each solve checks the active project and creates a new result folder.
+   Remote runs remain NOT_RUN until reconnected and actual native output is retrieved.
+   The older HS-only result analyzers deliberately reject FS netlists. A separate model-aware
+   result review is needed; do not mix these cases into the published HS resistor sweep.
+   Original netlists, channels, packages, prior results and official model files stay intact.
+
+PRIMARY SOURCES
+   STM32H723 timing conditions p211 and Table117 p212:
+   https://www.st.com/resource/en/datasheet/stm32h723zg.pdf
+   ST HAL speed names/values, lines127-130:
+   https://github.com/STMicroelectronics/stm32h7xx-hal-driver/blob/master/Inc/stm32h7xx_hal_gpio.h
+   Official STM32H7 IBIS models:
+   https://www.st.com/resource/en/ibis_model/stm32h7_ibis.zip
+   LAN8742 timing: Tables5-12/5-13 pp110-111; SMI Table5-14 p112:
+   https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf
+   Official industrial LAN IBIS (private use; do not publish the vendor file):
+   https://ww1.microchip.com/downloads/en/DeviceDoc/lan8742i.ibs
+   RMII resistor placement and routing notes, pp8-9 and12:
+   https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/SupportingCollateral/LAN8742_QFN_Rev_A_Routing_Checklist.pdf
+   Suggested PHY-output series provisions / MDIO pull-up, pp11-12:
+   https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/SupportingCollateral/LAN8742AQFNRevASchematicChecklist.pdf
+
+No hardware resistor, GPIO slew setting, pin reassignment or timing acceptance is selected here.

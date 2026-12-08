@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "REVIEW_AND_PROVISIONAL_ANALYSIS_PLAN_NOT_HARDWARE_DECISION",
+  "solver_ran_for_this_review": false,
+  "timing_pass": false,
+  "hardware_resistor_selected": false,
+  "firmware_slew_selected": false,
+  "scope": "Read-only timing/model review of current 15:57 copper and existing native D0/D1 diagnostics. The owner will wire CAD; no schematic, accepted systems decision or firmware change is made here.",
+  "current_routes": {
+    "ETH_TXD0": "U1.73 / PB12 / AF11 -> U9.17",
+    "ETH_TXD1": "U1.74 / PB13 / AF11 -> U9.18",
+    "ETH_TX_EN": "U1.126 / PG11 / AF11 -> U9.16",
+    "clock": "U9.14 -> $9N2035 -> R21.1 / R21.2 -> ETH_REF_CLK -> U1.35 / PA1",
+    "receive": [
+      "U9.8 -> $9N3022 -> R31.2 / R31.1 -> ETH_RXD0 -> U1.44 / PC4",
+      "U9.7 -> $9N2975 -> R30.2 / R30.1 -> ETH_RXD1 -> U1.45 / PC5",
+      "U9.11 -> $9N3119 -> R32.2 / R32.1 -> ETH_CRS_DV -> U1.43 / PA7"
+    ],
+    "clock_mode": "25 MHz crystal plus nINTSEL pull-down is consistent with REF_CLK OUT; actual reset/strap capture and operating mode still require verification.",
+    "pin_conflict": "PB11 / U1.70 supports TX_EN but is assigned to TOF_2_SDA in the current source. Do not repin it without owner review of ToF and firmware mapping."
+  },
+  "stm32_datasheet_timing": {
+    "source": "https://www.st.com/resource/en/datasheet/stm32h723zg.pdf#page=211",
+    "document": "DS13313 Rev5, Ethernet conditions p211 and Table117 p212",
+    "conditions": {"ospeedr_bits": "10", "reference_load_pf": 20, "measurement_level": "0.5 VDD", "io_compensation": "activated", "vos": "VOS1", "hslv": "activated only when VDD <= 2.7 V"},
+    "txd_clock_to_valid_ns": {"minimum": 7.0, "typical": 8.0, "maximum": 9.5},
+    "txen_clock_to_valid_ns": {"minimum": 8.0, "typical": 9.0, "maximum": 10.5},
+    "rxd_setup_ns": 2.0,
+    "rxd_hold_ns": 2.0,
+    "crs_dv_setup_ns": 1.5,
+    "crs_dv_hold_ns": 1.5,
+    "limit": "Characterized device pin timing under stated conditions; not measured board slack. IBIS alone does not implement internal MAC launch timing."
+  },
+  "phy_timing": {
+    "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf#page=110",
+    "document": "DS00001989A Tables5-12/5-13, pp110-111",
+    "reference_load_range_pf": [10, 25],
+    "refclk_out": {"period_ns": 20, "duty_cycle_fraction": [0.4, 0.6], "tx_setup_ns": 7.5, "tx_hold_ns": 2.0, "rx_output_valid_max_ns": 7.0, "rx_output_change_min_ns": 3.0},
+    "refclk_in": {"period_ns": 20, "duty_cycle_fraction": [0.35, 0.65], "tx_setup_ns": 4.0, "tx_hold_ns": 1.5, "rx_output_valid_max_ns": 15.0, "rx_output_change_min_ns": 3.0},
+    "clock_mode_warning": "REF_CLK OUT is a vendor extension to RMII and requires MAC/PHY timing analysis. Do not substitute IN-mode limits for this topology."
+  },
+  "conditional_refclk_out_budgets": {
+    "status": "ARITHMETIC_NOT_A_TIMING_PASS",
+    "definitions": {"tc": "PHY-clock PCB-pad to MAC-clock PCB-pad threshold-crossing delay", "td": "MAC-data PCB-pad to PHY-data PCB-pad effective delay including the actual series path", "tr": "PHY-data PCB-pad to MAC-data PCB-pad effective delay", "uncertainty": "Jitter, threshold, loading and timing-reference terms not already included in device specifications"},
+    "txd_setup_before_board_and_uncertainty_ns": 3.0,
+    "txen_setup_before_board_and_uncertainty_ns": 2.0,
+    "tx_setup_test": "tc + td + uncertainty must fit within 3 ns for TXD or 2 ns for TX_EN, under the specified launch/sampling convention.",
+    "receive_setup_expressions_ns": {"RXD": "11 + tc - tr - uncertainty", "CRS_DV": "11.5 + tc - tr - uncertainty"},
+    "receive_hold_expressions_ns": {"RXD": "1 + tr - tc - uncertainty", "CRS_DV": "1.5 + tr - tc - uncertainty"},
+    "limits": ["Clock flight is part of MAC-to-PHY setup cost, not a free common delay.", "Length sums alone are not threshold-crossing delay.", "Do not double-count package/buffer delays already included in datasheet timing. Calibrate comparisons at the documented pin reference points and loading.", "Adding a larger source resistor can improve ringing while consuming setup margin. Receive-side added delay can affect hold differently from setup."]
+  },
+  "buffer_mapping_and_corners": {
+    "stm32_vendor_ibis": "https://www.st.com/resource/en/ibis_model/stm32h7_ibis.zip",
+    "stm32_component": "stm32h723_730_733_lqfp144",
+    "phy_vendor_ibis": "https://ww1.microchip.com/downloads/en/DeviceDoc/lan8742i.ibs",
+    "phy_component": "lan8742i",
+    "existing_driver": "io8_ft_hs_3v3",
+    "candidate_driver": "io8_ft_fs_3v3",
+    "receiver_unchanged": "diosh8_pupd_3vo_3p3i in input mode",
+    "typical_only_sensitivity": true,
+    "hal_mapping_source": "https://github.com/STMicroelectronics/stm32h7xx-hal-driver/blob/master/Inc/stm32h7xx_hal_gpio.h#L127-L130",
+    "mapping_evidence": "ST HAL names value2/FREQ_HIGH 'Fast speed' and value3/FREQ_VERY_HIGH 'High speed'; vendor IBIS names fs 'Fast speed' and hs 'High speed'. This corroborates fs/OSPEED10 and hs/OSPEED11 by vendor terminology, but is not an explicit IBIS register mapping or a released firmware setting.",
+    "pad_selector": "PB12, PB13 and PG11 use io8_hslv_ft and permit ordinary io8_ft_*_3v3 models. Do not select the 1.2/1.8/2.5 V HSLV-optimized models for the board's 3.3 V pads.",
+    "stm32_voltage_corners_v": {"typical": 3.3, "minimum_column": 2.7, "maximum_column": 3.6},
+    "stm32_temperature_columns_c": {"typical": 25, "minimum_column": 140, "maximum_column": -40},
+    "phy_voltage_corners_v": {"typical": 3.3, "minimum_column": 2.97, "maximum_column": 3.63},
+    "phy_temperature_columns_c": {"typical": 42, "minimum_column": 85, "maximum_column": -40},
+    "corner_warning": "Blind min/min assigns different supply references to devices sharing LOGIC_3V3; PHY maximum column3.63V exceeds the datasheet3.6V operating limit. Record vendor-column V/T explicitly; do not call these common operating corners or silently rescale model tables.",
+    "threshold_warning": "PHY IBIS Vinl=0/Vinh=3.3 are not accepted RMII eye-mask thresholds. Use current datasheet VIS levels and timing reference definitions.",
+    "package": "Retain each endpoint's verified per-pin package once. PB12 L_pin9.4nH, PB13 L_pin9.1nH and PG11 L_pin6.3nH come from the vendor pin table, not a new added board inductor.",
+    "firmware_status": "firmware/sync-mcu/boards/arc/arc_sync/arc_sync.dts remains a skeleton; actual Ethernet pinmux, output speed, compensation and clock initialization are not released here."
+  },
+  "required_model_audit_before_clock_receive": {
+    "status": "SOURCE_VALUES_AUDITED_NATIVE_CORRECTION_READBACK_PENDING",
+    "source_audit": "ethernet-resistor-import-audit-2026-12-07.json",
+    "observed_native_ce_values_ohm": {"R21": 0.000033, "R30": 0.00001, "R31": 0.00001, "R32": 0.00001},
+    "verified_cad_values_ohm": {"R21": 33, "R30": 10, "R31": 10, "R32": 10},
+    "effect_on_completed_d0_d1": "R21/R30/R31/R32 are absent from the direct D0/D1 endpoint nets and generated explicit netlists. Their preparers preserve imported RLCs; indirect coupled-network sensitivity remains untested. The inactive CE table belongs to the separate field project.",
+    "action": "Use the guarded prepare-only resistor-correction helper on a new derivative and verify explicit native CE values before including the physical clock/RX series components. Do not use the imported microohm values."
+  },
+  "owner_fix_checklist": [
+    "Keep existing net labels and current PB12/PB13 pin assignments; do not select a final resistor from typical-only plots.",
+    "Reserve/position optional TXD0/TXD1/TX_EN series footprints at the STM32 source end; account for their pads and routing in the revised channel model.",
+    "Clock and RXD0/RXD1/CRS_DV series components belong near the PHY driver in REF_CLK OUT mode. Preserve existing source-side nets and strap branches.",
+    "Review continuous return planes and source-return paths; do not copy cable-side magnetics isolation keepouts under RMII digital signals.",
+    "Confirm actual PHY reset/strap/clock mode, complete clock path, firmware AF11 mapping and OSPEEDR/compensation/VOS conditions.",
+    "After owner CAD changes, supply a fresh current export before calling a simulation a validation of revised copper."
+  ],
+  "next_cases_in_priority_order": [
+    {"case": "FS_vs_HS_typical_D0_D1", "status": "PROPOSED_NOT_RUN", "models": ["io8_ft_fs_3v3", "io8_ft_hs_3v3"], "series_candidates_ohm": [0, 33, 47, 68], "scope": "Same preserved current channels, packages, receiver, typical columns, 20ns UI and passive50ps/400ns settings. Only driver model changes in isolated new netlists. No firmware or resistor selection."},
+    {"case": "TX_EN_and_full_REF_CLK", "status": "NOT_RUN", "scope": "Extract PG11/U1.126->U9.16 and complete U9.14->R21->U1.35 clock path. Validate physical R21 model value, thresholds, clock duty and setup/hold margin; include coupling where supported."},
+    {"case": "RXD0_RXD1_CRS_DV", "status": "NOT_RUN", "scope": "PHY-output models drive STM32 input models through their physical R31/R30/R32 paths; preserve pull-up straps and packages. Check receiver setup/hold against the actual received clock."},
+    {"case": "PVT_and_traffic", "status": "NOT_RUN", "scope": "Only after shared rail, allowable temperatures and model corner meanings are agreed: documented voltage/temperature/slew sensitivity, both data transition polarities, TX_EN bursts and multi-line switching. Do not infer all-net or Ethernet-frame acceptance from repeating two-port toggles."},
+    {"case": "management_and_startup", "status": "NOT_RUN", "scope": "MDC/MDIO with real bidirectional turnaround and1.5kohm pull-up, PHY reset and strap timing. MCU SMI reference:2.5MHz MDC,12.5ns read setup/0ns hold; PHY write setup/hold10/10ns. Separate from RMII data timing."}
+  ],
+  "vendor_placement_sources": [
+    {"url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/SupportingCollateral/LAN8742_QFN_Rev_A_Routing_Checklist.pdf#page=12", "finding": "Place optional RMII series resistors close to the driving source with a continuous reference plane. The document's68ohm RMII trace recommendation is not a68ohm resistor selection."},
+    {"url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/SupportingCollateral/LAN8742AQFNRevASchematicChecklist.pdf#page=11", "finding": "Exact source resistor values are application-dependent;10ohm is a suggested PHY-output starting point, not an accepted board value. MDIO pull-up1.5kohm is specified."}
+  ]
+}

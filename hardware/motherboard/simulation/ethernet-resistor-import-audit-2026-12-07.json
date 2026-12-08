@@ -1,0 +1,841 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "status": "READ_ONLY_IMPORT_VALUE_AUDIT",
+  "scope": "Only22 Ethernet-page resistors R19..R40; not a whole-board RLC qualification",
+  "source_files": {
+    "saved_cad": {
+      "file": "ARC Motherboard.eprj2",
+      "bytes": 13561856,
+      "sha256": "b54efa126e952547669603cf462e88872a193ddbae7a431e7a5a1c1caeecf7aa"
+    },
+    "raw_odb": {
+      "file": "odb++_pcb_2026-12-07.tgz",
+      "bytes": 519509,
+      "sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208"
+    },
+    "qualified_compat_odb": {
+      "file": "odb++_pcb_2026-12-07-1557.fill-net-qualified.ansys-compat.tgz",
+      "bytes": 514165,
+      "sha256": "b4de2fb1299f578cfbc070ba3f7ce140d15c6cffde51159fdc22792603a0cc7e"
+    },
+    "native_current_ce": {
+      "file": "nf10-current-sources.ce",
+      "bytes": 14369,
+      "sha256": "5306833c122fd206e965254ea33a688fac2d4d81d5490ab4a0d95225da7c08d5"
+    },
+    "native_voltage_ce": {
+      "file": "nf10-voltage-sources.ce",
+      "bytes": 14369,
+      "sha256": "5306833c122fd206e965254ea33a688fac2d4d81d5490ab4a0d95225da7c08d5"
+    }
+  },
+  "input_hashes_unchanged": true,
+  "raw_vs_compat_component_bytes_identical": true,
+  "component_member_sha256": "90072f94254659686b989815e551e968e8f6541d6e380bb5e9c2adc006438026",
+  "component_member": "job/steps/pcb/layers/comp_+_top/components",
+  "component_escape_count": 180,
+  "native_ce_derivative": "n33734481fa45; imported passives intentionally inactive for field fixture",
+  "native_values_preserved_but_activation_not_original_fixture": true,
+  "count": 22,
+  "match_count": 9,
+  "mismatch_count": 13,
+  "rows": [
+    {
+      "reference": "R19",
+      "role": "PHY RBIAS",
+      "cad_value": "12.1kΩ",
+      "cad_part": "FRC0603F1212TS",
+      "odb_value_token": "12.1k_u03a9",
+      "intended_resistance_ohm": 12100.0,
+      "native": {
+        "part": "FRC0603F1212TS",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 12100.0,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "$9N1504"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "GND"
+        }
+      },
+      "native_to_intended_ratio": 1.0,
+      "status": "MATCH",
+      "cad_pins": {
+        "1": "GND",
+        "2": "$9N1504"
+      },
+      "odb_pins": {
+        "2": "$9N1504",
+        "1": "GND"
+      }
+    },
+    {
+      "reference": "R20",
+      "role": "crystal XTAL2 series",
+      "cad_value": "499Ω",
+      "cad_part": "PTFR0603B499RP9",
+      "odb_value_token": "499_u03a9",
+      "intended_resistance_ohm": 499.0,
+      "native": {
+        "part": "PTFR0603B499RP9",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 0.000499,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "$9N1875"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "XTAL2"
+        }
+      },
+      "native_to_intended_ratio": 1e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "XTAL2",
+        "2": "$9N1875"
+      },
+      "odb_pins": {
+        "2": "$9N1875",
+        "1": "XTAL2"
+      }
+    },
+    {
+      "reference": "R21",
+      "role": "RMII REF_CLK series",
+      "cad_value": "33Ω",
+      "cad_part": "0603WAF330JT5E",
+      "odb_value_token": "33_u03a9",
+      "intended_resistance_ohm": 33.0,
+      "native": {
+        "part": "0603WAF330JT5E_1",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 3.3e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "ETH_REF_CLK"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "$9N2035"
+        }
+      },
+      "native_to_intended_ratio": 1.0000000000000002e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "$9N2035",
+        "2": "ETH_REF_CLK"
+      },
+      "odb_pins": {
+        "2": "ETH_REF_CLK",
+        "1": "$9N2035"
+      }
+    },
+    {
+      "reference": "R22",
+      "role": "nINTSEL strap",
+      "cad_value": "10kΩ",
+      "cad_part": "0402WGJ0103TCE",
+      "odb_value_token": "10k_u03a9",
+      "intended_resistance_ohm": 10000.0,
+      "native": {
+        "part": "0402WGJ0103TCE",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 10000.0,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "GND"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "$9N2229"
+        }
+      },
+      "native_to_intended_ratio": 1.0,
+      "status": "MATCH",
+      "cad_pins": {
+        "1": "$9N2229",
+        "2": "GND"
+      },
+      "odb_pins": {
+        "2": "GND",
+        "1": "$9N2229"
+      }
+    },
+    {
+      "reference": "R23",
+      "role": "REGOFF strap",
+      "cad_value": "10kΩ",
+      "cad_part": "0402WGJ0103TCE",
+      "odb_value_token": "10k_u03a9",
+      "intended_resistance_ohm": 10000.0,
+      "native": {
+        "part": "0402WGJ0103TCE",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 10000.0,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "GND"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "$9N2307"
+        }
+      },
+      "native_to_intended_ratio": 1.0,
+      "status": "MATCH",
+      "cad_pins": {
+        "1": "$9N2307",
+        "2": "GND"
+      },
+      "odb_pins": {
+        "2": "GND",
+        "1": "$9N2307"
+      }
+    },
+    {
+      "reference": "R24",
+      "role": "PHYAD0 strap",
+      "cad_value": "10kΩ",
+      "cad_part": "0402WGJ0103TCE",
+      "odb_value_token": "10k_u03a9",
+      "intended_resistance_ohm": 10000.0,
+      "native": {
+        "part": "0402WGJ0103TCE",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 10000.0,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "GND"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "$9N3067"
+        }
+      },
+      "native_to_intended_ratio": 1.0,
+      "status": "MATCH",
+      "cad_pins": {
+        "1": "$9N3067",
+        "2": "GND"
+      },
+      "odb_pins": {
+        "2": "GND",
+        "1": "$9N3067"
+      }
+    },
+    {
+      "reference": "R25",
+      "role": "MODE0 pullup",
+      "cad_value": "10kΩ",
+      "cad_part": "0402WGJ0103TCE",
+      "odb_value_token": "10k_u03a9",
+      "intended_resistance_ohm": 10000.0,
+      "native": {
+        "part": "0402WGJ0103TCE",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 10000.0,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "LOGIC_3V3"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "$9N3022"
+        }
+      },
+      "native_to_intended_ratio": 1.0,
+      "status": "MATCH",
+      "cad_pins": {
+        "1": "$9N3022",
+        "2": "LOGIC_3V3"
+      },
+      "odb_pins": {
+        "2": "LOGIC_3V3",
+        "1": "$9N3022"
+      }
+    },
+    {
+      "reference": "R26",
+      "role": "MODE2 pullup",
+      "cad_value": "10kΩ",
+      "cad_part": "0402WGJ0103TCE",
+      "odb_value_token": "10k_u03a9",
+      "intended_resistance_ohm": 10000.0,
+      "native": {
+        "part": "0402WGJ0103TCE",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 10000.0,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "LOGIC_3V3"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "$9N3119"
+        }
+      },
+      "native_to_intended_ratio": 1.0,
+      "status": "MATCH",
+      "cad_pins": {
+        "1": "$9N3119",
+        "2": "LOGIC_3V3"
+      },
+      "odb_pins": {
+        "2": "LOGIC_3V3",
+        "1": "$9N3119"
+      }
+    },
+    {
+      "reference": "R27",
+      "role": "MODE1 pullup",
+      "cad_value": "10kΩ",
+      "cad_part": "0402WGJ0103TCE",
+      "odb_value_token": "10k_u03a9",
+      "intended_resistance_ohm": 10000.0,
+      "native": {
+        "part": "0402WGJ0103TCE",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 10000.0,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "LOGIC_3V3"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "$9N2975"
+        }
+      },
+      "native_to_intended_ratio": 1.0,
+      "status": "MATCH",
+      "cad_pins": {
+        "1": "$9N2975",
+        "2": "LOGIC_3V3"
+      },
+      "odb_pins": {
+        "2": "LOGIC_3V3",
+        "1": "$9N2975"
+      }
+    },
+    {
+      "reference": "R28",
+      "role": "MDIO pullup",
+      "cad_value": "1.5kΩ",
+      "cad_part": "0603WAF1501T5E",
+      "odb_value_token": "1.5k_u03a9",
+      "intended_resistance_ohm": 1500.0,
+      "native": {
+        "part": "0603WAF1501T5E",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 1500.0,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "LOGIC_3V3"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_MDIO"
+        }
+      },
+      "native_to_intended_ratio": 1.0,
+      "status": "MATCH",
+      "cad_pins": {
+        "1": "ETH_MDIO",
+        "2": "LOGIC_3V3"
+      },
+      "odb_pins": {
+        "2": "LOGIC_3V3",
+        "1": "ETH_MDIO"
+      }
+    },
+    {
+      "reference": "R29",
+      "role": "reset pulldown",
+      "cad_value": "4.7kΩ",
+      "cad_part": "0603WAF4701T5E",
+      "odb_value_token": "4.7k_u03a9",
+      "intended_resistance_ohm": 4700.0,
+      "native": {
+        "part": "0603WAF4701T5E_1",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 4700.0,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "PHY_NRST"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "GND"
+        }
+      },
+      "native_to_intended_ratio": 1.0,
+      "status": "MATCH",
+      "cad_pins": {
+        "1": "GND",
+        "2": "PHY_NRST"
+      },
+      "odb_pins": {
+        "2": "PHY_NRST",
+        "1": "GND"
+      }
+    },
+    {
+      "reference": "R30",
+      "role": "RMII RXD1 series",
+      "cad_value": "10Ω",
+      "cad_part": "0603WAF100JT5E",
+      "odb_value_token": "10_u03a9",
+      "intended_resistance_ohm": 10.0,
+      "native": {
+        "part": "0603WAF100JT5E_1",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 1e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "$9N2975"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_RXD1"
+        }
+      },
+      "native_to_intended_ratio": 1.0000000000000002e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "ETH_RXD1",
+        "2": "$9N2975"
+      },
+      "odb_pins": {
+        "2": "$9N2975",
+        "1": "ETH_RXD1"
+      }
+    },
+    {
+      "reference": "R31",
+      "role": "RMII RXD0 series",
+      "cad_value": "10Ω",
+      "cad_part": "0603WAF100JT5E",
+      "odb_value_token": "10_u03a9",
+      "intended_resistance_ohm": 10.0,
+      "native": {
+        "part": "0603WAF100JT5E_1",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 1e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "$9N3022"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_RXD0"
+        }
+      },
+      "native_to_intended_ratio": 1.0000000000000002e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "ETH_RXD0",
+        "2": "$9N3022"
+      },
+      "odb_pins": {
+        "2": "$9N3022",
+        "1": "ETH_RXD0"
+      }
+    },
+    {
+      "reference": "R32",
+      "role": "RMII CRS_DV series",
+      "cad_value": "10Ω",
+      "cad_part": "0603WAF100JT5E",
+      "odb_value_token": "10_u03a9",
+      "intended_resistance_ohm": 10.0,
+      "native": {
+        "part": "0603WAF100JT5E_1",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 1e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "$9N3119"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_CRS_DV"
+        }
+      },
+      "native_to_intended_ratio": 1.0000000000000002e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "ETH_CRS_DV",
+        "2": "$9N3119"
+      },
+      "odb_pins": {
+        "2": "$9N3119",
+        "1": "ETH_CRS_DV"
+      }
+    },
+    {
+      "reference": "R33",
+      "role": "MDI RX_N termination",
+      "cad_value": "49.9Ω",
+      "cad_part": "RCC060349R9FKEA",
+      "odb_value_token": "49.9_u03a9",
+      "intended_resistance_ohm": 49.9,
+      "native": {
+        "part": "RCC060349R9FKEA",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 4.99e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "ETH_RX_N"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_3V3A"
+        }
+      },
+      "native_to_intended_ratio": 1e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "ETH_3V3A",
+        "2": "ETH_RX_N"
+      },
+      "odb_pins": {
+        "2": "ETH_RX_N",
+        "1": "ETH_3V3A"
+      }
+    },
+    {
+      "reference": "R34",
+      "role": "MDI RX_P termination",
+      "cad_value": "49.9Ω",
+      "cad_part": "RCC060349R9FKEA",
+      "odb_value_token": "49.9_u03a9",
+      "intended_resistance_ohm": 49.9,
+      "native": {
+        "part": "RCC060349R9FKEA",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 4.99e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "ETH_RX_P"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_3V3A"
+        }
+      },
+      "native_to_intended_ratio": 1e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "ETH_3V3A",
+        "2": "ETH_RX_P"
+      },
+      "odb_pins": {
+        "2": "ETH_RX_P",
+        "1": "ETH_3V3A"
+      }
+    },
+    {
+      "reference": "R35",
+      "role": "MDI TX_N termination",
+      "cad_value": "49.9Ω",
+      "cad_part": "RCC060349R9FKEA",
+      "odb_value_token": "49.9_u03a9",
+      "intended_resistance_ohm": 49.9,
+      "native": {
+        "part": "RCC060349R9FKEA",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 4.99e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "ETH_TX_N"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_3V3A"
+        }
+      },
+      "native_to_intended_ratio": 1e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "ETH_3V3A",
+        "2": "ETH_TX_N"
+      },
+      "odb_pins": {
+        "2": "ETH_TX_N",
+        "1": "ETH_3V3A"
+      }
+    },
+    {
+      "reference": "R36",
+      "role": "MDI TX_P termination",
+      "cad_value": "49.9Ω",
+      "cad_part": "RCC060349R9FKEA",
+      "odb_value_token": "49.9_u03a9",
+      "intended_resistance_ohm": 49.9,
+      "native": {
+        "part": "RCC060349R9FKEA",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 4.99e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "ETH_TX_P"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_3V3A"
+        }
+      },
+      "native_to_intended_ratio": 1e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "ETH_3V3A",
+        "2": "ETH_TX_P"
+      },
+      "odb_pins": {
+        "2": "ETH_TX_P",
+        "1": "ETH_3V3A"
+      }
+    },
+    {
+      "reference": "R37",
+      "role": "cable TX center-tap branch",
+      "cad_value": "75Ω",
+      "cad_part": "0603WAF750JT5E",
+      "odb_value_token": "75_u03a9",
+      "intended_resistance_ohm": 75.0,
+      "native": {
+        "part": "0603WAF750JT5E",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 7.5e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "$9N3084"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_CABLE_TERM"
+        }
+      },
+      "native_to_intended_ratio": 1e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "ETH_CABLE_TERM",
+        "2": "$9N3084"
+      },
+      "odb_pins": {
+        "2": "$9N3084",
+        "1": "ETH_CABLE_TERM"
+      }
+    },
+    {
+      "reference": "R38",
+      "role": "RJ7/8 branch",
+      "cad_value": "75Ω",
+      "cad_part": "0603WAF750JT5E",
+      "odb_value_token": "75_u03a9",
+      "intended_resistance_ohm": 75.0,
+      "native": {
+        "part": "0603WAF750JT5E",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 7.5e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "ETH_CABLE_TERM"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "RJ7_8"
+        }
+      },
+      "native_to_intended_ratio": 1e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "RJ7/8",
+        "2": "ETH_CABLE_TERM"
+      },
+      "odb_pins": {
+        "2": "ETH_CABLE_TERM",
+        "1": "RJ7/8"
+      }
+    },
+    {
+      "reference": "R39",
+      "role": "RJ4/5 branch",
+      "cad_value": "75Ω",
+      "cad_part": "0603WAF750JT5E",
+      "odb_value_token": "75_u03a9",
+      "intended_resistance_ohm": 75.0,
+      "native": {
+        "part": "0603WAF750JT5E",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 7.5e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "ETH_CABLE_TERM"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "RJ4_5"
+        }
+      },
+      "native_to_intended_ratio": 1e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "RJ4/5",
+        "2": "ETH_CABLE_TERM"
+      },
+      "odb_pins": {
+        "2": "ETH_CABLE_TERM",
+        "1": "RJ4/5"
+      }
+    },
+    {
+      "reference": "R40",
+      "role": "cable RX center-tap branch",
+      "cad_value": "75Ω",
+      "cad_part": "0603WAF750JT5E",
+      "odb_value_token": "75_u03a9",
+      "intended_resistance_ohm": 75.0,
+      "native": {
+        "part": "0603WAF750JT5E",
+        "active_in_exported_derivative": false,
+        "resistance_ohm": 7.5e-05,
+        "parasitic_capacitance_f": 0.0,
+        "parasitic_inductance_h": 0.0,
+        "positive": {
+          "pin": "2",
+          "net": "$9N3099"
+        },
+        "negative": {
+          "pin": "1",
+          "net": "ETH_CABLE_TERM"
+        }
+      },
+      "native_to_intended_ratio": 1e-06,
+      "status": "MISMATCH",
+      "cad_pins": {
+        "1": "ETH_CABLE_TERM",
+        "2": "$9N3099"
+      },
+      "odb_pins": {
+        "2": "$9N3099",
+        "1": "ETH_CABLE_TERM"
+      }
+    }
+  ],
+  "net_aliases": {
+    "RJ7/8": "RJ7_8",
+    "RJ4/5": "RJ4_5"
+  },
+  "cause": {
+    "direct_observation": "Raw user ODB already encodes the ohm symbol as _u03a9; compatibility preserves component bytes. Bare-ohm values import 1e-6 low; kilo-ohm values match.",
+    "inference": "The unit parser appears to consume the u in the escaped ohm suffix as the micro prefix.",
+    "confidence": "Strongly consistent numerical/string pattern; internal translator parser not instrumented"
+  },
+  "completed_direct_channels": {
+    "ETH_TXD0": [
+      {
+        "component": "U1",
+        "pin": "73"
+      },
+      {
+        "component": "U9",
+        "pin": "17"
+      }
+    ],
+    "ETH_TXD1": [
+      {
+        "component": "U1",
+        "pin": "74"
+      },
+      {
+        "component": "U9",
+        "pin": "18"
+      }
+    ]
+  },
+  "result_scope": [
+    "TXD0/TXD1 direct endpoints contain no audited resistor; do not reinterpret their completed traces as containing R21/R30..32.",
+    "Indirect coupled-network sensitivity has not been tested; this audit alone does not invalidate or certify completed TXD0/TXD1 waveforms.",
+    "The completed eight-port MDI model is copper-only with imported RLCs disabled; this value error does not change its explicitly passive copper fixture.",
+    "Remaining RMII cases using R21/R30/R31/R32 must not use these imported magnitudes as 33/10 ohm."
+  ],
+  "recommended_new_derivative_only": {
+    "status": "PROPOSED_NOT_EXECUTED",
+    "first_scope": [
+      "R21",
+      "R30",
+      "R31",
+      "R32"
+    ],
+    "method": "Disable each original by reference/type; add a uniquely named explicit numeric-ohm resistor at exactly its original pads. Zero added L/C is an ideal diagnostic assumption.",
+    "values_ohm": {
+      "R21": 33,
+      "R30": 10,
+      "R31": 10,
+      "R32": 10
+    },
+    "guards": [
+      "Hash-pin source project/input and SaveAs to a nonexistent new derivative before any changes.",
+      "Read exact part/reference/pins/net identities and original RLC census; refuse ambiguities.",
+      "ScrActivateCktElem(reference,'res',False) must return integer 0.",
+      "ScrPlaceCircuitElement(unique_ref,unique_part,2,0,original_part,reference,pinA,0,original_part,reference,pinB,0,0,R_ohm,0,0,0) must return true.",
+      "Read back terminal nets; export CE and verify originals inactive, replacements active exactly once at 33/10 ohm with zero declared L/C.",
+      "Keep verified pullups unchanged; do not autoextend across R28 into LOGIC_3V3. Preserve copper/materials/stack and all original files.",
+      "Record all other wrong Ethernet resistor values as unresolved for later appropriate crystal/analog models; no global guessed rescaling."
+    ],
+    "why_not_blind_set_rlc": "ScrSetRLCValues is documented by partName, not clearly per-reference; shared MPNs make uncontrolled part-level updates ambiguous.",
+    "official_2026r1_api": [
+      "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ScrActivateCktElem.htm",
+      "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ScrPlaceCircuitElement.htm",
+      "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ScrSetRLCValues.htm"
+    ]
+  },
+  "cad_or_native_model_modified": false,
+  "solver_run": false
+}

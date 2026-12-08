@@ -125,20 +125,15 @@ def prepare_refinement(config):
     original_stimulus = fields(original_eyes[0])
     original_ui = original_stimulus.get("ui")
     require(
-        original_ui in ("5ns", "20ns")
-        and original_stimulus.get("datalist") == "#10101010",
+        original_ui in ("5ns", "20ns") and original_stimulus.get("datalist") == "#10101010",
         "Original D1 source must have the observed 5ns or 20ns UI and known pattern",
     )
-    active_ui_count = sum(
-        len(re.findall(r"\bui\s*=", record, re.I)) for record in records(text)
-    )
+    active_ui_count = sum(len(re.findall(r"\bui\s*=", record, re.I)) for record in records(text))
     require(active_ui_count == 1, "Ambiguous active source UI token")
     if original_ui == "5ns":
         # Edit only lines belonging to the active eye-source record. Generated
         # '* .EYE ... ui=...' comments are neither active sources nor edit targets.
-        ui_pattern = re.compile(
-            r"\bui\s*=\s*(?:\"5ns\"|'5ns'|5ns)(?=\s|$)", re.I
-        )
+        ui_pattern = re.compile(r"\bui\s*=\s*(?:\"5ns\"|'5ns'|5ns)(?=\s|$)", re.I)
         chunks, replacements, in_eye_source = [], 0, False
         for line in text.splitlines(True):
             stripped = line.strip()
@@ -230,11 +225,16 @@ def fields(record):
 
 
 def verify_netlist(text, config):
+    driver_model = config.get("driver_model", "io8_ft_hs_3v3")
+    require(
+        driver_model in ("io8_ft_hs_3v3", "io8_ft_fs_3v3"),
+        "Only explicit FS/HS 3.3 V typical sensitivity is supported",
+    )
     lines = records(text)
     ibis = [line for line in lines if line.lower().startswith("b_io8_")]
     require(len(ibis) == 2, "Expected exactly the two reviewed IBIS instances")
     expected = [
-        ("io8_ft_hs_3v3", "stm32h723_730_733_lqfp144", "74", "__output__"),
+        (driver_model, "stm32h723_730_733_lqfp144", "74", "__output__"),
         ("diosh8_pupd_3vo_3p3i", "lan8742i", "18", "__input__"),
     ]
     for record, (model, component, pin, mode) in zip(ibis, expected):
@@ -292,7 +292,12 @@ def verify_netlist(text, config):
     require(len(eye) == 1, "One reviewed eye source required")
     ef = fields(eye[0])
     require(ef.get("ui") == "20ns" and ef.get("datalist") == "#10101010", "Wrong pattern")
-    return {"driver_resistance_ohm": resistor, "requested_maxstep_s": float(option_values[0])}
+    return {
+        "driver_resistance_ohm": resistor,
+        "requested_maxstep_s": float(option_values[0]),
+        "driver_model": driver_model,
+        "corner": "typ",
+    }
 
 
 def parse_log(text, expected_maxstep_s):
@@ -423,6 +428,9 @@ def run_case(desktop, config):
         "signal_net": "ETH_TXD1",
         "stimulus_derivation": config.get("stimulus_derivation"),
         "requested": facts,
+        "driver_model": facts["driver_model"],
+        "model_sensitivity": config.get("model_sensitivity"),
+        "firmware_slew_verified": False,
         "board_pass": False,
     }
     try:
