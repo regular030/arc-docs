@@ -21,10 +21,16 @@ Reviewed 2026-12-07. This is an analysis checklist, not a selected resistor or f
    length alone proves neither timing failure nor a requirement to equalize all data traces.
    Confirm that the PHY really captures nINTSEL low after reset and supplies 50 MHz.
 
-4. CONFIRM IMPORTED RESISTOR VALUES BEFORE CLOCK / RECEIVE SIMULATION
-   Native CE lists R21 = 0.000033 ohm and R30/R31/R32 = 0.00001 ohm.
+4. CORRECTED RESISTOR READBACK IS NOW VERIFIED
+   The original native import listed R21 = 0.000033 ohm and R30/R31/R32 = 0.00001 ohm.
    The source audit confirms R21 = 33 ohms and R30/R31/R32 = 10 ohms in CAD.
-   Read back corrected explicit native parameters before using those clock/receive paths.
+   The new rmc425c95f56b8e derivative now reads back explicit 33/10/10/10-ohm models
+   on the original pads, with the four incorrect originals inactive. All 188 other active
+   component identities are preserved. The independent numeric check passed; see
+   rmii-resistor-correction-readback-2026-12-07.txt. This is a simulation correction.
+   Four two-member Extended Nets now group the clock/RXD0/RXD1/CRS_DV paths;
+   these are analysis metadata and do not merge copper or rename the schematic nets.
+   Generated extraction/netlist results still need verification before timing conclusions.
    The direct D0/D1 endpoint nets and explicit netlists do not include these four resistors.
    Their preparers preserve imported RLCs; indirect coupled-network sensitivity is untested.
    See ethernet-resistor-import-audit-2026-12-07.txt and the prepare-only
@@ -76,7 +82,7 @@ Reviewed 2026-12-07. This is an analysis checklist, not a selected resistor or f
    Wiring diagram: plots/ethernet-finishing-wiring-2026-12-07.png (also SVG).
    Detail: ethernet-route-geometry-audit-2026-12-07.txt.
 
-NEXT NATIVE INVOCATION
+REPRODUCING THE SEPARATE FS/HS COMPARISON
    Transfer the reviewed aedt_prepare_rmii_model_sensitivity.py and updated D0/D1 runners
    to the remote Downloads directory. The preparer checks each runner's exact SHA256.
    It creates only new folders from preserved refined HS cases; it never opens or solves.
@@ -106,7 +112,10 @@ NEXT NATIVE INVOCATION
    folder m["RUNS"] + "/d1798068c5bb79". Keep separate returned configs/namespaces.
    The eight configs per route cover HS/FS at each existing 0/33/47/68-ohm candidate,
    typical only. Each solve checks the active project and creates a new result folder.
-   Remote runs remain NOT_RUN until reconnected and actual native output is retrieved.
+   Native FS TXD0 0/33/47-ohm cases have completed; the remaining five FS cases were
+   launched as a guarded batch. Downloaded logs/CSVs and the batch's final status are
+   still required before publishing comparison metrics. No completed eight-case result
+   or final resistor selection is claimed by this checklist.
    The older HS-only result analyzers deliberately reject FS netlists. A separate model-aware
    result review is needed; do not mix these cases into the published HS resistor sweep.
    Original netlists, channels, packages, prior results and official model files stay intact.
