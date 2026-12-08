@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "status": "FOUR_RMII_RESISTOR_CE_READBACK_VERIFIED_GUI_REVIEW_REQUIRED",
+  "numeric_resistance_readback_verified": true,
+  "gui_review_completed": false,
+  "verifier_started_solver": false,
+  "board_pass": false,
+  "timing_pass": false,
+  "defined_rlc_count": 196,
+  "active_rlc_count": 192,
+  "other188_imported_active_identities_preserved": true,
+  "imported_numeric_and_pad_baseline_checked": true,
+  "baseline_activation_scope": "Separate field CE states were NOT used for RMII activation",
+  "verified_replacements": [
+    {
+      "original_reference": "R21",
+      "replacement_reference": "ARC_RMII_R21",
+      "resistance_ohm": 33.0,
+      "positive": {
+        "reference": "R21",
+        "pin": "2",
+        "net": "ETH_REF_CLK"
+      },
+      "negative": {
+        "reference": "R21",
+        "pin": "1",
+        "net": "$9N2035"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "original_reference": "R30",
+      "replacement_reference": "ARC_RMII_R30",
+      "resistance_ohm": 10.0,
+      "positive": {
+        "reference": "R30",
+        "pin": "2",
+        "net": "$9N2975"
+      },
+      "negative": {
+        "reference": "R30",
+        "pin": "1",
+        "net": "ETH_RXD1"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "original_reference": "R31",
+      "replacement_reference": "ARC_RMII_R31",
+      "resistance_ohm": 10.0,
+      "positive": {
+        "reference": "R31",
+        "pin": "2",
+        "net": "$9N3022"
+      },
+      "negative": {
+        "reference": "R31",
+        "pin": "1",
+        "net": "ETH_RXD0"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    },
+    {
+      "original_reference": "R32",
+      "replacement_reference": "ARC_RMII_R32",
+      "resistance_ohm": 10.0,
+      "positive": {
+        "reference": "R32",
+        "pin": "2",
+        "net": "$9N3119"
+      },
+      "negative": {
+        "reference": "R32",
+        "pin": "1",
+        "net": "ETH_CRS_DV"
+      },
+      "original_inactive": true,
+      "replacement_active": true,
+      "explicit_l_h": 0,
+      "explicit_c_f": 0
+    }
+  ],
+  "source_native_project_sha256": "202ab97cb197e67f6575567d67aea4c8a000f2cea9d08466aa55e2f8c7a13314",
+  "scope": "Four existing CAD values in this derivative only; remaining wrong import values unresolved",
+  "provenance_limit": "CE format has no project identity; operator native export path/hash evidence is required",
+  "next_step": "Review native GUI and corrected logical-net grouping before new extraction; no solve performed by verifier",
+  "evidence": {
+    "native_ce": {
+      "file": "corrected-rmii.ce",
+      "sha256": "ef5ca028efabe003cc02a27bcfa012d2e26cb3073f4f497e7f6f9511f87d45cd",
+      "bytes": 14611
+    },
+    "native_preparation": {
+      "file": "rmii-resistor-correction-preparation.json",
+      "sha256": "6a964324d62a73171a680fb4a17fdb7671d2b38739ae75e2e0a8900f17ea6fa1",
+      "bytes": 24311
+    },
+    "imported_value_baseline_ce_sha256": "5306833c122fd206e965254ea33a688fac2d4d81d5490ab4a0d95225da7c08d5"
+  },
+  "raw_download_archive": {
+    "file": "arc-rmii-readback-proof2.zip",
+    "bytes": 11112,
+    "sha256": "2d565620f7ba2d40999ce1f451d2f800f67ad5a9fffc5dc4da1c8d6148fd4238"
+  },
+  "native_export_manifest": {
+    "file": "native-export-manifest.json",
+    "sha256": "bb646e2f677420e049613b6571f911f300e6e09463f0b94f3bfd33400f5f68f5",
+    "manifest_entries_verified": 3
+  },
+  "native_rmii_run_id": "rmc425c95f56b8e",
+  "native_run_id_provenance": "Operator observed native saved project and export in this run; CE format itself contains no project identity",
+  "base_preparation": {
+    "file": "rmii-batch-preparation.json",
+    "sha256": "0746edf0d90eb02697185cabaab16e4a636e5c858f65cedf315350f360542756",
+    "bytes": 28013,
+    "status": "PREPARED_MANUAL_SIWIZARD_AND_MATERIAL_REVIEW_REQUIRED",
+    "source_preserved": true,
+    "selected_physical_nets": 13,
+    "layer_records": 13
+  },
+  "qualified_import_archive_sha256": "b4de2fb1299f578cfbc070ba3f7ce140d15c6cffde51159fdc22792603a0cc7e",
+  "selected_net_and_layer_readbacks_match_base_preparation": true,
+  "native_ce_resistor_counts": {
+    "defined": 94,
+    "active": 90,
+    "inactive": 4
+  },
+  "readback_helper": "../../../tools/siwave/verify_rmii_resistor_readback.py",
+  "readback_helper_sha256": "39e94dd0167c4e94d9d764aaf683cfb810fe99c7b90006e9230dee63609fbbed",
+  "limitations": [
+    "This corrects four imported circuit models in a new simulation derivative, not the source PCB or CAD values.",
+    "Other known wrong imported Ethernet values remain unchanged and unresolved for their appropriate future models.",
+    "All192 original numeric/pad definitions match the pinned imported-value baseline; activation is validated against the RMII preparation, not the separate field model.",
+    "No logical-net grouping, IBIS, clock-relative timing, PVT, Ethernet link or manufacturing acceptance is established by this resistor readback."
+  ]
+}

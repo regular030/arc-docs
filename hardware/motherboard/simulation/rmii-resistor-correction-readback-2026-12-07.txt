@@ -1,0 +1,25 @@
+CORRECTED RMII RESISTORS - ACTUAL NATIVE READBACK, 7 DECEMBER 2026
+
+PASS: numeric model values and activation/pad identities verified in derivative rmc425c95f56b8e.
+GUI/logical-net grouping review is still required before remaining RMII extraction.
+
+Original       Replacement       Ohms   Original state   Replacement state
+R21            ARC_RMII_R21          33   OFF              ON
+R30            ARC_RMII_R30          10   OFF              ON
+R31            ARC_RMII_R31          10   OFF              ON
+R32            ARC_RMII_R32          10   OFF              ON
+
+Each replacement has zero added L/C and the exact original positive/negative pads and nets.
+196 defined RLCs; 192 active. All 188 other imported active identities are preserved.
+All 192 original numeric/pad properties match the hash-pinned imported-value baseline.
+The separate field baseline activation states were deliberately ignored.
+Resistor table: 94 defined, 90 active, 4 inactive.
+
+ZIP SHA256: 2d565620f7ba2d40999ce1f451d2f800f67ad5a9fffc5dc4da1c8d6148fd4238
+CE SHA256: ef5ca028efabe003cc02a27bcfa012d2e26cb3073f4f497e7f6f9511f87d45cd
+Preparation SHA256: 6a964324d62a73171a680fb4a17fdb7671d2b38739ae75e2e0a8900f17ea6fa1
+All 3 native-manifest entries verified; source 202ab97... and qualified archive b4de2fb... preserved.
+
+The correction changes simulation elements only. No PCB resistor-value or copper change is made.
+Other known import-value problems remain outside this narrow four-resistor correction.
+No timing, PVT, Ethernet-link, full-board or manufacturing pass is claimed.
