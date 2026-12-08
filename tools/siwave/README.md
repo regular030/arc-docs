@@ -19,6 +19,13 @@ Start with the [motherboard simulation instructions](../../hardware/motherboard/
 | `siwave_prepare_pb12_siwizard.py` | Guard the updated 15:57 export and U1.73 TXD0 endpoint; preserve imported passives and prepare a new native SI copy without solving |
 | `aedt_run_pb12_case.py` | Verify the fresh pin73 circuit and run isolated 0/33/47/68 ohm native transient diagnostics; preserve originals and export actual receiver/driver data |
 | `analyze_pb12_siwizard.py` | Verify fresh circuit, package, native log and CSV identities; compare the completed damping candidates without selecting a PCB value |
+| `analyze_rmii_s18p.py` | Verify the coupled 18-port channel and embedded clock/receive resistors; distinguish network diagnostics from trace impedance |
+| `aedt_run_rmii18_case.py` | Run a guarded fresh 18-port, nine-path typical IBIS diagnostic in native AEDT, preserving sources and exporting 400 ns pad/control data |
+| `aedt_prepare_rmii18_management.py` | Prepare the explicit 800 ns, 23-pad management-resistor diagnostic using the byte-pinned base runner |
+| `aedt_prepare_rmii18_mdio_reverse.py` | Prepare a separate active PHY-to-MCU MDIO direction; does not model turnaround or idle bias |
+| `analyze_rmii18_case.py` | Verify actual baseline/47/68-ohm native circuit, model, log and waveform exports; retain strict 400 ns/21-pad identities |
+| `analyze_rmii18_management.py` | Verify only the reviewed 800 ns/23-pad management and reverse profiles, with native units and model-scope checks |
+| `draw_ethernet_next_wiring.py` | Draw the proposed nine-path wiring and parts guide with unchanged net names; does not modify CAD or select final values |
 | `siwave_prepare_fresh_mdi.py` | Prepare four balanced Ethernet copper segments as a coupled eight-port network on the pinned current board; stop before solving |
 | `analyze_mdi_s8p.py` | Parse native row-major eight-port exports and verified port order; report insertion/return loss and cross-channel coupling, not trace impedance or full-link acceptance |
 | `siwave_prepare_rmii_batch.py` | Preserve imported series parts and prepare the thirteen physical nets for nine logical RMII/management signals; stop before manual SIwizard model review |

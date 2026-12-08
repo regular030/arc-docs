@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARC Ethernet — next wiring edits</title>
+<style>
+:root{color-scheme:light;
+font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+color:#17304a;
+background:#f3f6fa}
+
+body{max-width:1120px;
+margin:0 auto;
+padding:28px 20px 60px;
+line-height:1.55}
+h1{font-size:2.1rem;
+line-height:1.15;
+margin-bottom:10px}
+
+h2{font-size:1.35rem;
+margin-top:34px}
+p{max-width:88ch}
+.sub{color:#526479}
+.tag{display:inline-block;
+background:#fff0d9;
+border:1px solid #edc89c;
+border-radius:6px;
+padding:5px 10px;
+color:#87400a;
+font-weight:650}
+
+.card{background:#fff;
+border:1px solid #d8e2ec;
+border-radius:12px;
+padding:18px 22px;
+margin:20px 0}
+.diagram{width:100%;
+height:auto;
+display:block;
+border-radius:8px}
+a{color:#126b87}
+code{font-size:.95em;
+background:#edf3f8;
+padding:2px 5px;
+border-radius:4px}
+
+table{width:100%;
+border-collapse:collapse;
+background:#fff;
+font-size:.95rem}
+th,td{text-align:left;
+vertical-align:top;
+padding:11px 12px;
+border-bottom:1px solid #dce5ef}
+th{background:#e7eef7}
+.scroll{overflow-x:auto}
+li{margin:9px 0}
+details{background:#edf3f8;
+border-radius:8px;
+padding:12px 16px;
+margin-top:20px}
+summary{font-weight:650;
+cursor:pointer}
+.small{font-size:.9rem;
+color:#526479}
+
+@media print{body{padding:0}
+.card{break-inside:avoid}
+details{display:block}
+a{color:inherit}
+}
+
+</style>
+</head>
+<body>
+<p class="sub">ARC motherboard · Ethernet wiring guide · 7 December 2026</p>
+<h1>What to change next</h1>
+<p>Add five small resistor footprints beside the STM32, retain the PHY output resistor values,
+and improve their placement and the clock route.</p>
+<p class="tag">Proposed values — TBC after owner review</p>
+<div class="card">
+<img class="diagram" src="plots/ethernet-next-wiring-2026-12-07.png" alt="Nine single-ended
+connections between STM32 U1 and LAN8742 PHY U9. Five proposed MCU-side resistor footprints:
+four 68 ohm and one 47 ohm; four existing PHY-side source resistors retain their values.">
+<p class="small">
+<a href="plots/ethernet-next-wiring-2026-12-07.png">Full-size PNG</a> · <a
+href="plots/ethernet-next-wiring-2026-12-07.svg">Vector SVG</a>
+</p>
+</div>
+<h2>1. Add five footprints at the MCU</h2>
+<p>Break each existing direct connection and insert one series resistor. Keep the existing
+global <code>ETH_*</code> label only on the PHY side of that new resistor. Leave the short
+MCU-pad-to-resistor segment unlabeled. This keeps both sides electrically distinct.</p>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>STM32 pad</th>
+<th>New series footprint</th>
+<th>Existing net, PHY side</th>
+<th>PHY pad</th>
+<th>Candidate part</th>
+</tr>
+</thead>
+<tbody><tr><td>U1.73</td><td><strong>68 Ω — TBC</strong></td><td><code>ETH_TXD0</code></td><td>U9.17</td><td>C27592</td></tr>
+<tr><td>U1.74</td><td><strong>68 Ω — TBC</strong></td><td><code>ETH_TXD1</code></td><td>U9.18</td><td>C27592</td></tr>
+<tr><td>U1.126</td><td><strong>47 Ω — TBC</strong></td><td><code>ETH_TX_EN</code></td><td>U9.16</td><td>C23182</td></tr>
+<tr><td>U1.27</td><td><strong>68 Ω — TBC</strong></td><td><code>ETH_MDC</code></td><td>U9.13</td><td>C27592</td></tr>
+<tr><td>U1.36</td><td><strong>68 Ω — TBC</strong></td><td><code>ETH_MDIO</code></td><td>U9.12</td><td>C27592</td></tr></tbody>
+</table>
+</div>
+<p>
+<code>ETH_MDIO</code> carries data in both directions. Place its proposed resistor beside U1.36.
+Retain the existing <strong>R28 = 1.5 kΩ</strong> pull-up to <code>LOGIC_3V3</code> on the
+existing named-net side.</p>
+<h2>2. Keep the PHY output values; improve placement</h2>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Existing part</th>
+<th>Direction</th>
+<th>Existing net</th>
+</tr>
+</thead>
+<tbody><tr><td>R21 = 33 Ω</td><td>U9.14 → R21 → U1.35</td><td><code>ETH_REF_CLK</code></td></tr>
+<tr><td>R31 = 10 Ω</td><td>U9.8 → R31 → U1.44</td><td><code>ETH_RXD0</code></td></tr>
+<tr><td>R30 = 10 Ω</td><td>U9.7 → R30 → U1.45</td><td><code>ETH_RXD1</code></td></tr>
+<tr><td>R32 = 10 Ω</td><td>U9.11 → R32 → U1.43</td><td><code>ETH_CRS_DV</code></td></tr></tbody>
+</table>
+</div>
+<ul>
+<li>Move <strong>R30, R31 and R32</strong> close to their respective PHY output pins. Their
+short PHY-pad-to-resistor stubs remain on their current local nets.</li>
+<li>Keep <strong>R21</strong> near the PHY clock output. Shorten and simplify
+<code>ETH_REF_CLK</code>, with a continuous ground reference along its route.</li>
+<li>Keep all current global net names. These nine RMII and management lines are
+<strong>single-ended</strong>; TXD0 and TXD1 are separate data bits.</li>
+</ul>
+<h2>3. Candidate parts to place</h2>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>LCSC / JLC code</th>
+<th>Manufacturer part</th>
+<th>Value and package</th>
+<th>Quantity for this proposal</th>
+</tr>
+</thead>
+<tbody><tr><td><a href="https://www.lcsc.com/product-detail/C27592.html">C27592</a></td><td>0603WAF680JT5E</td><td>68 Ω · 1% · 0603</td><td>4</td></tr>
+<tr><td><a href="https://jlcpcb.com/partdetail/0603WAF470JT5E/C23182">C23182</a></td><td>0603WAF470JT5E</td><td>47 Ω · 1% · 0603</td><td>1</td></tr></tbody>
+</table>
+</div>
+<p class="small">Part identities are verified. Live availability is not claimed; check current
+assembly stock when ordering. Select each part's matching 0603 library footprint and verify
+symbol-to-pad mapping.</p>
+<h2>4. After the wiring and placement edits</h2>
+<p>Refill copper, run DRC, and export a fresh ODB++ file. Recheck the new routes and
+clock-relative timing before treating the resistor combination as final.</p>
+<details>
+<summary>What this proposal does and does not establish</summary>
+<p>The four 68 Ω candidates and the 47 Ω TX_EN candidate are a proposed
+mixed configuration.
+The drawing is not an as-built PCB image, and this exact new footprint geometry has not been
+extracted or validated.</p>
+<p>Current simulations are typical-model shape diagnostics. They do not establish all operating
+corners, real internal MAC/PHY timing, complete RMII setup/hold, or a working Ethernet link.</p>
+<p>The current extracted MDIO supply/pull-up representation is unqualified. Forward and reverse
+active-drive shape cases do not validate powered idle bias, high-impedance intervals or bus
+turnaround. Do not add a second pull-up to the extracted simulation without resolving that
+representation.</p>
+<p>Preserve the separate PHY-side ground-reference and cable-side isolation guidance for the
+analog ETH/KETH differential pairs. The clock route instruction above applies to the MCU-to-PHY
+digital interface.</p>
+</details>
+<h2>Completed simulation results</h2>
+<p><a href="ethernet-rmii18-comparison-findings-2026-12-07.txt">
+Baseline / 47 / 68 ohm coupled comparison</a> and
+<a href="ethernet-rmii18-management-findings-2026-12-07.txt">
+800 ns forward / active-reverse management results</a>.</p>
+<p class="small">These completed shape diagnostics support the proposed review choices above;
+they do not qualify the new mixed footprint layout, clock-relative timing or MDIO turnaround.</p>
+<p class="small">Pin-map evidence: <a
+href="ethernet-connection-reset-strap-audit-2026-12-07.json">schematic connection audit</a> ·
+<a href="ethernet-route-geometry-audit-2026-12-07.json">saved route audit</a> · <a
+href="rmii-mdio-bias-scope-2026-12-07.json">MDIO bias scope</a>. Source snapshot: saved 7
+December schematic and qualified 15:57 ODB++; later live CAD edits are not implied.</p>
+</body>
+</html>

@@ -1,0 +1,28 @@
+MDIO: what the current extraction can establish - 2026-12-07
+
+R28 is present in the native CE readback: active 1.5 kohm between ETH_MDIO
+and LOGIC_3V3. R25/R26/R27 are active 10 kohm branches from that same rail
+to the PHY's RXD0/RXD1/CRS_DV strap nets. The 18 exported signal ports do
+not expose a supply terminal, and the passive S network has no 3.3 V source.
+
+At DC, collapsing each signal's two endpoints to a common voltage gives
+MDIO-to-RXD0/RXD1/CRS_DV conductances of -68.496 uS each and an MDIO
+diagonal of 210.022 uS. A floating common-node star of 1.5 kohm and three
+10 kohm resistors predicts -68.966 uS each and 206.897 uS, respectively.
+This is evidence of retained shared-supply coupling; it does not prove the
+exact hidden supply termination. It is not a simple 1.5 kohm grounded shunt.
+
+Do not add another pullup blindly to this S18P model. Active forward or
+reverse drive can characterize conditional voltage shape, but does not
+validate actual powered idle bias, high-impedance intervals or turnaround.
+
+Microchip DS00001989A Table 2-3 (page 11) identifies MDIO as VIS/VO8 (PU).
+The revision history (page 119) explicitly corrects the older VOD8 wording
+to VO8. An active PHY output direction is therefore not rejected on an
+outdated open-drain assumption. Section 3.5 and Figure 3-5 separately show
+the bidirectional read transaction and turnaround interval.
+https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf
+
+The companion JSON preserves exact native S18P/CE/SP hashes, component
+readbacks and calculations. No hardware choice, powered-bus validation,
+setup/hold result or board pass follows from this review.

@@ -2,22 +2,34 @@
 
 ## Ethernet finishing work
 
-The [wiring and placement plan](plots/ethernet-finishing-wiring-2026-12-07.png)
-keeps the current pin map and net labels. It proposes TX source-resistor
-footprints, moving R30/R31/R32 toward their PHY drivers, and reviewing the
-long clock route. Final TX resistance remains TBC after the corrected timing
-and drive-model checks; the diagram does not edit CAD.
+The [current wiring guide](ethernet-next-wiring-2026-12-07.html) and
+[pin-by-pin diagram](plots/ethernet-next-wiring-2026-12-07.png) keep the current
+pin map and net labels. Proposed values are 68 ohms for TXD0/TXD1, 47 ohms for
+TX_EN, and 68-ohm provisions for MDC/MDIO, all TBC after owner review. Retain
+R21 at 33 ohms and R30/R31/R32 at 10 ohms; move the receive resistors toward
+their PHY drivers and shorten/simplify the clock route. No CAD was edited.
 [Owner checklist and native invocation](ethernet-fix-checklist-2026-12-07.txt)
 · [Connection/reset/strap audit](ethernet-connection-reset-strap-audit-2026-12-07.txt)
 · [Measured route geometry](ethernet-route-geometry-audit-2026-12-07.txt).
 
 The [22-resistor import audit](ethernet-resistor-import-audit-2026-12-07.json)
 finds 13 values imported one million times too small. The source CAD values
-are correct. A prepare-only helper replaces R21/R30/R31/R32 on a new simulation
-copy; native numeric readback is required before clock/RX extraction. The new
-FS/HS drive-model comparison is prepared and remains **NOT_RUN**. Completed
-D0/D1 typical diagnostics below are separate from clock-relative timing or a
-complete Ethernet-link test.
+are correct. The isolated R21/R30/R31/R32 simulation corrections passed
+[native numeric readback](rmii-resistor-correction-readback-2026-12-07.txt).
+The [coupled 18-port audit](rmii-full18port-extraction-audit-2026-12-07.txt)
+confirms those resistors are included once in the extracted channel.
+
+Actual native IBIS transients now include all nine logical RMII/management
+paths, the 0/47/68-ohm TX comparisons, and separate TXD0/TXD1 FS/HS checks.
+See the [coupled comparison](ethernet-rmii18-comparison-findings-2026-12-07.txt),
+[FS/HS findings](ethernet-fs-hs-findings-2026-12-07.txt), and completed
+[800 ns management/reverse results](ethernet-rmii18-management-findings-2026-12-07.txt).
+MDC and active MDIO waveforms improve with the tested 68-ohm provisions;
+[MDIO idle bias and turnaround remain unqualified](rmii-mdio-bias-scope-2026-12-07.txt).
+These are typical
+buffer/package/copper diagnostics with preliminary dielectric data and ideal
+buffer supplies; they do not implement internal MAC timing or qualify a complete
+Ethernet link. Any new resistor pads or routing require a fresh ODB++ export.
 
 ## Fresh 12 V output result
 

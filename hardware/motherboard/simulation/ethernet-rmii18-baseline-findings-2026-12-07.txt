@@ -1,0 +1,56 @@
+FULL NINE-PATH ETHERNET BASELINE — ACTUAL NATIVE DATA, 2026-12-07
+
+r9b: same coupled 18-port channel, existing PHY RX source resistors 10 ohms and
+clock source resistor 33 ohms embedded. No additional TX source resistors.
+Typical buffer shapes; nine independent controls, not coherent MAC/PHY/SMI traffic.
+
+RECEIVER VOLTAGES AND EXTERNAL 50% MIDPOINT DIFFERENCES
+ns columns are receiver minus driver board-side crossing. They are threshold
+diagnostics, NOT physical trace flight time, internal TCO, or setup/hold slack.
+Path       Min/Max V             Rising ns             Falling ns
+MDC           -0.86366 / 3.36226   not observed          +0.1673..+0.1673
+MDIO MAC->PHY -0.85557 / 3.44080   not observed          +0.4792..+0.4792
+TXD0          -0.80236 / 3.61232   +0.0015..+0.0025      +0.0454..+0.0458
+TXD1          -0.80257 / 3.60633   +0.0020..+0.0031      +0.0447..+0.0451
+TX_EN         -0.85634 / 4.01386   -0.0038..+0.0154      +0.2620..+0.2638
+RXD1          -0.07583 / 3.33307   +0.0779..+0.0814      +0.0246..+0.0279
+CRS_DV        -0.06391 / 3.33718   +0.0850..+0.0897      +0.0104..+0.0133
+RXD0          -0.08045 / 3.33746   +0.0826..+0.0856      +0.0331..+0.0387
+REF_CLK       -0.10389 / 3.28619   +0.6891..+0.7852      +0.8474..+0.8580
+
+EARLY FINDINGS
+TX_EN is the largest RMII excursion: -0.85634 / 4.01386 V. TXD0/TXD1 also ring
+with roughly -0.802 V minima and 3.612/3.606 V maxima. The pending 47/68-ohm
+candidate cases address these three STM32-driven outputs; no value selected here.
+
+Existing RX 10-ohm paths show much smaller excursions: RXD0 -80.45 mV,
+RXD1 -75.83 mV, CRS_DV -63.91 mV; maxima 3.333..3.337 V. This is a typical
+shape observation, not a reason to change their resistor values or declare a pass.
+
+Existing clock 33 ohms: MCU pad -0.10389 / 3.28619 V; rising midpoint difference
+0.6891..0.7852 ns and falling 0.8474..0.8580 ns. MCU clock has 18 measured complete
+cycles, periods 19.9258..20.0763 ns and duty 47.4955..47.7189%. The internal control
+is exactly 20 ns/50%; pad-crossing variation is deterministic in this model,
+not an oscillator-jitter, crystal-frequency or clock-timing qualification.
+
+MDC and MAC-driven MDIO each have only one falling edge in 400 ns, with minima
+-0.864/-0.856 V; examine these management outputs too. This case does not model
+PHY MDIO turnaround, contention or actual read/write protocol.
+
+TX_EN rising midpoint differences include -3.78 ps; TXD rises are only 1..3 ps.
+These distorted/coupled threshold differences are below the 50 ps maximum-step
+setting and must not be presented as physical zero/negative propagation or slack.
+
+VALIDATION AND LIMITS
+Actual native log: passive fit, 50 ps maximum step, 8,261 transient steps;
+8,262 samples per combined CSV; large-voltage-ratio warning remains.
+Controls were explicitly labeled mV and converted once to V before 0.5 V timing;
+external pads were explicitly V and use nominal 0.33/1.65/2.97 V diagnostic levels.
+Original six extraction source hashes and all seven ZIP entries were verified.
+No internal MAC/PHY TCO is inserted. REF_CLK OUT conditional datasheet arithmetic
+leaves 3 ns for TXD / 2 ns for TX_EN before board effects and uncertainty, but this
+case does not establish clock-relative setup/hold, PVT, link/frame or hardware pass.
+
+Files: siwizard-rmii18-baseline-2026-12-07.json; plots/same basename .png/.svg.
+Archive: arc-rmii18-baseline-20261207-2055.zip (1,307,389 B)
+SHA256 a5b356cfebad29cf9a7df1699182f8856a2af496e02890c198bad6c77dc5d5ab

@@ -4,6 +4,11 @@ hardware/**/*.stp  filter=lfs diff=lfs merge=lfs -text
 hardware/**/*.pdf  filter=lfs diff=lfs merge=lfs -text
 hardware/**/*.zip  filter=lfs diff=lfs merge=lfs -text
 
+# These native helpers verify each other's exact bytes; preserve their line endings.
+tools/siwave/aedt_run_rmii18_case.py -text whitespace=cr-at-eol
+tools/siwave/aedt_prepare_rmii18_management.py -text whitespace=cr-at-eol
+tools/siwave/aedt_prepare_rmii18_mdio_reverse.py -text whitespace=cr-at-eol
+
 # Generated from systems/icd/ by tools/gen-interfaces.sh: collapsed in diffs
 firmware/sync-mcu/app/generated/** linguist-generated=true
 ros/src/arc_backend_car/include/arc_mavlink/** linguist-generated=true

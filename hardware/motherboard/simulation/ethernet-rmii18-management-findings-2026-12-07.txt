@@ -1,0 +1,48 @@
+MANAGEMENT LINES: ACTUAL 800 ns RESULTS — 2026-12-07
+
+Both cases use the same coupled 18-port channel, typical buffers, five ideal
+68-ohm MAC-side resistors, and existing PHY RX10 / clock33 ohms. Both management
+polarities were observed: one rising and two falling transitions per case.
+
+RECEIVER PAD RESULTS
+Forward MDC (MAC n1 -> PHY13): -0.025343 .. 3.291984 V.
+Forward MDIO (MAC n2 -> PHY12): -0.000706 .. 3.382985 V.
+Reverse active MDIO (PHY12 -> MAC n2): -0.040789 .. 3.375645 V.
+For reverse, PHY driver itself is -0.003959 .. 3.338153 V; the MAC-side68-ohm
+resistor is now at the RECEIVER end. No extra PHY-side resistor was inserted.
+
+EXTERNAL 1.65 V CROSSING DIFFERENCES (receiver minus driver)
+MDC forward: rising0.674832 ns; falling0.577444..0.577447 ns.
+MDIO forward: rising0.944605 ns; falling1.028225..1.028238 ns.
+MDIO active reverse: rising0.346905 ns; falling0.095155..0.095160 ns.
+These are shape-model crossing differences, not internal MAC/PHY TCO, physical
+flight-time guarantees or measured setup/hold slack.
+
+WHAT CHANGED
+The earlier400 ns case with68 ohms only on TXD0/TXD1/TX_EN still reached about
+-0.863/-0.856 V on MDC/MDIO falling edges. Adding the two MAC-side68-ohm candidates
+strongly damps those observed falling transitions. The800 ns follow-up also
+captures their rising edges; MDIO still peaks about3.383 V forward /3.376 V reverse.
+This supports keeping management damping in the next design review. It does not
+select68 ohms or qualify all MDIO bus states.
+
+REMAINING LIMITS
+Reverse means ACTIVE PUSH-PULL only: MAC output disabled and PHY output active.
+High-impedance idle, read/write turnaround, contention, hidden pull-up/supply DC
+bias and protocol timing remain unqualified. No extra pull-up or supply was added.
+The other eight paths remain active in the coupled network. Clock pad crossing
+variation changes with the MDIO driver location; that is not oscillator jitter
+qualification or a clock/RX hold-time pass. Nominal thresholds and settling bands
+are diagnostics. No PVT, coherent traffic, frame/link or hardware acceptance.
+
+PROVENANCE
+Forward:16,525 samples /16,524 native steps; reverse:16,522 /16,521.
+Both logs report passive fit,50 ps maximum timestep, fit-error record0.0097864,
+and the existing large-voltage-ratio warning. Private vendor model files and
+all six extraction sources were preserved; all12 result assets verified.
+Outer ZIP:arc-rmii18-management-20261207-2112.zip (6,167,217 B).
+SHA256:debfd0ea2d4ea9b829973b397153f616a7714b75fc5438542776e6a2153815a2
+
+Public details/plots:siwizard-rmii18-management-forward-2026-12-07.json and
+siwizard-rmii18-management-reverse-2026-12-07.json; PNG/SVG under plots/samebase.
+No resistor value, firmware setting or accepted engineering decision changed.

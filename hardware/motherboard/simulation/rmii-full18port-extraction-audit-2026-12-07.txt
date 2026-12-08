@@ -1,0 +1,37 @@
+Full RMII extraction: independent numeric audit — 2026-12-07
+
+The new native extraction contains all 18 named ports for nine logical RMII/
+management signals. Touchstone port comments and the SP network node order
+match exactly. Its 827 finite samples increase strictly from DC to 5 GHz and
+match the native command file. The file is RI, normalized to 50 ohm per port.
+
+The four existing source resistors are already included in this extracted
+network. A DC S-to-Y conversion gives the following mutual-admittance
+diagnostics, consistent with the corrected components plus PCB resistance:
+
+  Clock R21, ports 15 -> 6:   33.3614 ohm (component nominal 33 ohm)
+  RXD1  R30, ports 16 -> 8:   10.1131 ohm (component nominal 10 ohm)
+  RXD0  R31, ports 17 -> 7:   10.1126 ohm (component nominal 10 ohm)
+  CRS_DV R32, ports 18 -> 1:  10.1309 ohm (component nominal 10 ohm)
+
+These numbers are -1/Yij of the coupled network, not exact isolated component
+measurements or exact endpoint two-terminal resistance. The independent CE
+readback also verifies four old models inactive/four corrected models active
+(196 defined RLC models, 192 active). The native SP has no separate R/L/C lines.
+Do not add R21/R30/R31/R32 again outside the S18P network.
+
+Sampled 10–100 MHz phase-slope delay is 0.798–0.839 ns for REF_CLK,
+0.112–0.116 ns for TXD0, 0.114–0.116 ns for TXD1 and 0.479–0.489 ns
+for TX_EN. These are 50-ohm-terminated network diagnostics, based on only
+nine frequency samples in that band. They are not CMOS receiver crossing
+times, clock-relative setup/hold slack or proof that these lengths are safe.
+
+Remaining work is the guarded IBIS/clock-relative transient analysis. This
+audit does not run a solver, choose a resistor or declare a timing/board pass.
+Native error-check bypass flags, 20 C setting and preliminary zero-Df material
+assumptions are recorded in the JSON rather than treated as qualification.
+
+Sources: pinned native r9.s18p, r9.sp, command file, CE and two preparation
+records; exact hashes and all port names are in the companion JSON.
+Touchstone matrix order: IBIS specification pp. 5, 17–18:
+https://ibis.org/touchstone_ver2.0/touchstone_ver2_0.pdf

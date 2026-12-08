@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "NATIVE_EXTRACTION_NUMERIC_AUDIT_NOT_TIMING_ACCEPTANCE",
+  "solver_run_by_this_analysis": false,
+  "hardware_resistor_selected": false,
+  "timing_pass": false,
+  "board_pass": false,
+  "format_reference": {
+    "title": "IBIS Touchstone File Format Specification 2.0",
+    "url": "https://ibis.org/touchstone_ver2.0/touchstone_ver2_0.pdf",
+    "pages": "5, 17-18",
+    "scope": "Original v1 syntax and row-wise ordering for three-plus-port matrices"
+  },
+  "evidence": [
+    {
+      "file": "p.siwaveresults/Designer/r9.sp",
+      "bytes": 10985,
+      "sha256": "0910e7fc9913cd896ac66f08e78b1efbb08a09dbfdc3f5de0caf076b0c88694d"
+    },
+    {
+      "file": "p.siwaveresults/Designer/r9.s18p",
+      "bytes": 14276976,
+      "sha256": "09baba50c815f4e191f32edf887fd1a6538c012ea296be7ed879bedee9033f4d"
+    },
+    {
+      "file": "p.siwaveresults/0000_Siwizard_Sim/0000_Siwizard_Sim.cfg",
+      "bytes": 19588,
+      "sha256": "0767ee95abc6c4f487eba45a942de29a27fefb79188c360bf9cce5ffb6498866"
+    },
+    {
+      "file": "corrected-rmii.ce",
+      "bytes": 14611,
+      "sha256": "ef5ca028efabe003cc02a27bcfa012d2e26cb3073f4f497e7f6f9511f87d45cd"
+    },
+    {
+      "file": "rmii-resistor-correction-preparation.json",
+      "bytes": 24311,
+      "sha256": "6a964324d62a73171a680fb4a17fdb7671d2b38739ae75e2e0a8900f17ea6fa1"
+    },
+    {
+      "file": "rmii-batch-preparation.json",
+      "bytes": 28013,
+      "sha256": "0746edf0d90eb02697185cabaab16e4a636e5c858f65cedf315350f360542756"
+    }
+  ],
+  "source": {
+    "native_project_sha256": "202ab97cb197e67f6575567d67aea4c8a000f2cea9d08466aa55e2f8c7a13314",
+    "raw_odb_sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208",
+    "import_compat_sha256": "b4de2fb1299f578cfbc070ba3f7ce140d15c6cffde51159fdc22792603a0cc7e",
+    "source_preserved_readback": true
+  },
+  "matrix": {
+    "ports": 18,
+    "ordering": "ROW_MAJOR_TOUCHSTONE_V1_3PLUS_PORTS",
+    "format": "HZ S RI R 50",
+    "named_port_comments_match_spice_order": true,
+    "finite_values": true,
+    "strictly_increasing_frequencies": true,
+    "frequency_points": 827,
+    "frequency_start_hz": 0.0,
+    "frequency_end_hz": 5000000000.0,
+    "frequencies_match_native_command_file": true,
+    "port_names": [
+      "ETH_CRS_DV_43_STM32H723ZGT6_U1",
+      "ETH_MDC_13_LAN8742AI-CZ-TR_U9",
+      "ETH_MDC_27_STM32H723ZGT6_U1",
+      "ETH_MDIO_12_LAN8742AI-CZ-TR_U9",
+      "ETH_MDIO_36_STM32H723ZGT6_U1",
+      "ETH_REF_CLK_35_STM32H723ZGT6_U1",
+      "ETH_RXD0_44_STM32H723ZGT6_U1",
+      "ETH_RXD1_45_STM32H723ZGT6_U1",
+      "ETH_TXD0_17_LAN8742AI-CZ-TR_U9",
+      "ETH_TXD0_73_STM32H723ZGT6_U1",
+      "ETH_TXD1_18_LAN8742AI-CZ-TR_U9",
+      "ETH_TXD1_74_STM32H723ZGT6_U1",
+      "ETH_TX_EN_16_LAN8742AI-CZ-TR_U9",
+      "ETH_TX_EN_126_STM32H723ZGT6_U1",
+      "_9N2035_14_LAN8742AI-CZ-TR_U9",
+      "_9N2975_7_LAN8742AI-CZ-TR_U9",
+      "_9N3022_8_LAN8742AI-CZ-TR_U9",
+      "_9N3119_11_LAN8742AI-CZ-TR_U9"
+    ]
+  },
+  "native_settings": {
+    "global_temperature_c": 20,
+    "first_order": true,
+    "automatic_mesh": true,
+    "skip_dc_short_error_checks": true,
+    "skip_disjoint_net_error_checks": true,
+    "preliminary_materials": true,
+    "dielectric_loss_factor": 0,
+    "actual_adaptive_convergence_verified": false
+  },
+  "corrected_resistor_readback": {
+    "defined_rlc_count": 196,
+    "active_rlc_count": 192,
+    "verified_replacements": [
+      {
+        "original_reference": "R21",
+        "replacement_reference": "ARC_RMII_R21",
+        "resistance_ohm": 33.0,
+        "positive": {
+          "reference": "R21",
+          "pin": "2",
+          "net": "ETH_REF_CLK"
+        },
+        "negative": {
+          "reference": "R21",
+          "pin": "1",
+          "net": "$9N2035"
+        },
+        "original_inactive": true,
+        "replacement_active": true,
+        "explicit_l_h": 0,
+        "explicit_c_f": 0
+      },
+      {
+        "original_reference": "R30",
+        "replacement_reference": "ARC_RMII_R30",
+        "resistance_ohm": 10.0,
+        "positive": {
+          "reference": "R30",
+          "pin": "2",
+          "net": "$9N2975"
+        },
+        "negative": {
+          "reference": "R30",
+          "pin": "1",
+          "net": "ETH_RXD1"
+        },
+        "original_inactive": true,
+        "replacement_active": true,
+        "explicit_l_h": 0,
+        "explicit_c_f": 0
+      },
+      {
+        "original_reference": "R31",
+        "replacement_reference": "ARC_RMII_R31",
+        "resistance_ohm": 10.0,
+        "positive": {
+          "reference": "R31",
+          "pin": "2",
+          "net": "$9N3022"
+        },
+        "negative": {
+          "reference": "R31",
+          "pin": "1",
+          "net": "ETH_RXD0"
+        },
+        "original_inactive": true,
+        "replacement_active": true,
+        "explicit_l_h": 0,
+        "explicit_c_f": 0
+      },
+      {
+        "original_reference": "R32",
+        "replacement_reference": "ARC_RMII_R32",
+        "resistance_ohm": 10.0,
+        "positive": {
+          "reference": "R32",
+          "pin": "2",
+          "net": "$9N3119"
+        },
+        "negative": {
+          "reference": "R32",
+          "pin": "1",
+          "net": "ETH_CRS_DV"
+        },
+        "original_inactive": true,
+        "replacement_active": true,
+        "explicit_l_h": 0,
+        "explicit_c_f": 0
+      }
+    ],
+    "explicit_external_resistor_lines_in_native_spice": 0,
+    "interpretation": "DC Y is consistent with corrected 33/10/10/10 ohm components plus copper already embedded in S18P; do not add these four components again."
+  },
+  "dc_admittance_method": {
+    "formula": "Y=(I-S) inverse(I+S) / 50 ohm, evaluated at native f=0",
+    "condition_number_i_plus_s": 3353.626388168309,
+    "mutual_reciprocal_is_exact_component_value": false,
+    "scope": "-1/Yij is a coupled-network mutual-admittance diagnostic, not an independently measured component resistance or exact endpoint two-terminal resistance."
+  },
+  "channels": [
+    {
+      "signal": "ETH_REF_CLK",
+      "source_port": 15,
+      "sink_port": 6,
+      "existing_series_component": "R21",
+      "verified_component_nominal_ohm": 33,
+      "dc_mutual_admittance_real_s": -0.029974771597676832,
+      "dc_mutual_admittance_imag_s": 0.0,
+      "negative_reciprocal_dc_mutual_admittance_real_ohm": 33.361388484358095,
+      "negative_reciprocal_dc_mutual_admittance_imag_ohm": -0.0,
+      "matched_50ohm_group_delay_10_to_100mhz_s": {
+        "sampled_frequencies": 9,
+        "minimum": 7.981690052546607e-10,
+        "maximum": 8.386134662333816e-10
+      }
+    },
+    {
+      "signal": "ETH_RXD1",
+      "source_port": 16,
+      "sink_port": 8,
+      "existing_series_component": "R30",
+      "verified_component_nominal_ohm": 10,
+      "dc_mutual_admittance_real_s": -0.09888192344298123,
+      "dc_mutual_admittance_imag_s": 0.0,
+      "negative_reciprocal_dc_mutual_admittance_real_ohm": 10.113071885951276,
+      "negative_reciprocal_dc_mutual_admittance_imag_ohm": -0.0,
+      "matched_50ohm_group_delay_10_to_100mhz_s": {
+        "sampled_frequencies": 9,
+        "minimum": 3.1408415814153293e-10,
+        "maximum": 3.1939683541399983e-10
+      }
+    },
+    {
+      "signal": "ETH_RXD0",
+      "source_port": 17,
+      "sink_port": 7,
+      "existing_series_component": "R31",
+      "verified_component_nominal_ohm": 10,
+      "dc_mutual_admittance_real_s": -0.09888654338393321,
+      "dc_mutual_admittance_imag_s": 0.0,
+      "negative_reciprocal_dc_mutual_admittance_real_ohm": 10.112599407155301,
+      "negative_reciprocal_dc_mutual_admittance_imag_ohm": -0.0,
+      "matched_50ohm_group_delay_10_to_100mhz_s": {
+        "sampled_frequencies": 9,
+        "minimum": 3.1228012570584595e-10,
+        "maximum": 3.178333875493345e-10
+      }
+    },
+    {
+      "signal": "ETH_CRS_DV",
+      "source_port": 18,
+      "sink_port": 1,
+      "existing_series_component": "R32",
+      "verified_component_nominal_ohm": 10,
+      "dc_mutual_admittance_real_s": -0.09870749068874714,
+      "dc_mutual_admittance_imag_s": 0.0,
+      "negative_reciprocal_dc_mutual_admittance_real_ohm": 10.130943386589424,
+      "negative_reciprocal_dc_mutual_admittance_imag_ohm": -0.0,
+      "matched_50ohm_group_delay_10_to_100mhz_s": {
+        "sampled_frequencies": 9,
+        "minimum": 3.4794208198719606e-10,
+        "maximum": 3.5307049082248327e-10
+      }
+    },
+    {
+      "signal": "ETH_MDC",
+      "source_port": 3,
+      "sink_port": 2,
+      "existing_series_component": null,
+      "verified_component_nominal_ohm": null,
+      "dc_mutual_admittance_real_s": -6.841044646676645,
+      "dc_mutual_admittance_imag_s": 0.0,
+      "negative_reciprocal_dc_mutual_admittance_real_ohm": 0.14617650543850733,
+      "negative_reciprocal_dc_mutual_admittance_imag_ohm": -0.0,
+      "matched_50ohm_group_delay_10_to_100mhz_s": {
+        "sampled_frequencies": 9,
+        "minimum": 3.788845001565514e-10,
+        "maximum": 3.8704175748535323e-10
+      }
+    },
+    {
+      "signal": "ETH_MDIO",
+      "source_port": 5,
+      "sink_port": 4,
+      "existing_series_component": null,
+      "verified_component_nominal_ohm": null,
+      "dc_mutual_admittance_real_s": -2.9790186724099312,
+      "dc_mutual_admittance_imag_s": 0.0,
+      "negative_reciprocal_dc_mutual_admittance_real_ohm": 0.3356810110864568,
+      "negative_reciprocal_dc_mutual_admittance_imag_ohm": -0.0,
+      "matched_50ohm_group_delay_10_to_100mhz_s": {
+        "sampled_frequencies": 9,
+        "minimum": 7.041241953753456e-10,
+        "maximum": 7.309313964439616e-10
+      }
+    },
+    {
+      "signal": "ETH_TXD0",
+      "source_port": 10,
+      "sink_port": 9,
+      "existing_series_component": null,
+      "verified_component_nominal_ohm": null,
+      "dc_mutual_admittance_real_s": -27.152698556972886,
+      "dc_mutual_admittance_imag_s": 0.0,
+      "negative_reciprocal_dc_mutual_admittance_real_ohm": 0.03682875195265618,
+      "negative_reciprocal_dc_mutual_admittance_imag_ohm": -0.0,
+      "matched_50ohm_group_delay_10_to_100mhz_s": {
+        "sampled_frequencies": 9,
+        "minimum": 1.1212834395317158e-10,
+        "maximum": 1.16394767540434e-10
+      }
+    },
+    {
+      "signal": "ETH_TXD1",
+      "source_port": 12,
+      "sink_port": 11,
+      "existing_series_component": null,
+      "verified_component_nominal_ohm": null,
+      "dc_mutual_admittance_real_s": -28.44090037736722,
+      "dc_mutual_admittance_imag_s": 0.0,
+      "negative_reciprocal_dc_mutual_admittance_real_ohm": 0.035160630877768655,
+      "negative_reciprocal_dc_mutual_admittance_imag_ohm": -0.0,
+      "matched_50ohm_group_delay_10_to_100mhz_s": {
+        "sampled_frequencies": 9,
+        "minimum": 1.1387178036856812e-10,
+        "maximum": 1.1624896782150953e-10
+      }
+    },
+    {
+      "signal": "ETH_TX_EN",
+      "source_port": 14,
+      "sink_port": 13,
+      "existing_series_component": null,
+      "verified_component_nominal_ohm": null,
+      "dc_mutual_admittance_real_s": -5.197083872547051,
+      "dc_mutual_admittance_imag_s": 0.0,
+      "negative_reciprocal_dc_mutual_admittance_real_ohm": 0.19241559777058354,
+      "negative_reciprocal_dc_mutual_admittance_imag_ohm": -0.0,
+      "matched_50ohm_group_delay_10_to_100mhz_s": {
+        "sampled_frequencies": 9,
+        "minimum": 4.78781893392794e-10,
+        "maximum": 4.890855373961221e-10
+      }
+    }
+  ],
+  "sampled_network_observations": {
+    "maximum_absolute_reciprocity_residual": 0.0,
+    "maximum_sampled_singular_value": 1.000000000099929,
+    "frequency_of_maximum_singular_value_hz": 15010020.04008016,
+    "interpretation": "The approximately 1e-10 singular-value excursion is at numerical scale; no continuous-band passivity or fit/stability signoff is inferred."
+  },
+  "limitations": [
+    "Group delay is a sampled phase-slope diagnostic with all other ports terminated in 50 ohm, not CMOS input loading, receiver threshold crossing or clock-relative setup/hold slack.",
+    "Only nine native frequency samples lie between 10 and 100 MHz; delay derivatives use neighboring nonuniform samples.",
+    "50 ohm port normalization is not measured trace impedance.",
+    "The native default stimulus, IBIS binding, simultaneous switching, receiver thresholds and clock timing require separately guarded transient analysis.",
+    "Native command-file error-check bypass flags are recorded, not a connectivity or mesh-convergence acceptance.",
+    "The preliminary Dk/zero-Df model does not qualify actual laminate loss, all PVT corners, PHY analog link or the current live CAD after further edits."
+  ]
+}

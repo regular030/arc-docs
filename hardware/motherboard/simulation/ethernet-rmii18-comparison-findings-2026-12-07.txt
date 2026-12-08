@@ -1,0 +1,57 @@
+COUPLED ETHERNET: ACTUAL 0 / 47 / 68 OHM COMPARISON — 2026-12-07
+
+Same 18-port channel, typical FS buffers and nine simultaneous diagnostic controls.
+47/68 ohms are inserted together on TXD0, TXD1 and TX_EN. PHY RX 10 ohms and
+clock 33 ohms remain embedded and unchanged. No hardware value is selected.
+
+PHY RECEIVER PAD MIN/MAX (V)
+Path   | No added R          | 47 ohms             | 68 ohms
+TXD0   | -0.802356 / 3.612324 | -0.233815 / 3.340371 | -0.064371 / 3.288108
+TXD1   | -0.802572 / 3.606333 | -0.229977 / 3.343938 | -0.061579 / 3.286327
+TX_EN  | -0.856340 / 4.013858 | -0.016219 / 3.293656 | -0.005915 / 3.283832
+
+TX_EN improves from -0.856 / 4.014 V to -16.22 mV / 3.294 V at 47 ohms;
+68 ohms gives -5.92 mV / 3.284 V. TXD0/TXD1 benefit more from the larger candidate:
+47 ohms leaves about -234/-230 mV; 68 ohms reduces this to -64.4/-61.6 mV.
+
+DAMPING COST: 68 MINUS 47 OHMS
+These are first receiver 1.65 V crossing shifts relative to each unchanged logic
+control, in the buffer/package/channel shape model; they are NOT MAC TCO or slack.
+TXD0   rising +0.0483 ns; falling +0.0346 ns
+TXD1   rising +0.0474 ns; falling +0.0346 ns
+TX_EN  rising +0.1208 ns; falling +0.0666 ns
+
+External TX_EN driver-board-side -> receiver 50% differences are 0.606..0.609 ns
+at 47 ohms and 0.797..0.817 ns at 68 ohms. Other pad-threshold differences can be
+near zero or negative on distorted waves; do not read them as trace velocity.
+
+OTHER PATHS / CURRENT VALUES
+RXD0/RXD1/CRS retain comparatively small voltage excursions with their existing
+10-ohm source models: minima roughly -81..-54 mV; maxima 3.334..3.337 V across
+candidate cases. Clock at the MCU remains about -0.106 / 3.287 V with 33 ohms.
+MCU clock periods are approximately 19.921..20.081 ns and duty 47.51..47.75%
+in these cases. No new clock/RX resistor is suggested by this nominal comparison.
+
+MDC/MDIO remain about -0.863/-0.856 V on their falling transitions; changing the
+other three TX resistors does not resolve that management-line ringing. These
+400 ns cases contain only one management falling edge, no rising edge or MDIO
+reverse/turnaround validation. That case-local gap was followed by the completed
+800 ns forward and active-reverse diagnostics documented in
+ethernet-rmii18-management-findings-2026-12-07.txt. Turnaround and bias remain unqualified.
+
+CONCLUSION / LIMITS
+68 ohms is the better voltage-damping candidate for TXD0/TXD1 among these values;
+47 ohms already strongly damps TX_EN with less crossing delay. This motivates
+comparing per-line choices after clock-relative timing and realistic corners;
+it does not select one universal resistor or approve the PCB.
+No internal MAC/PHY timing, PVT, consistent real traffic or hardware pass.
+All native runs report passive fitting and 50 ps maximum step; the large-voltage-
+ratio warning remains. Preliminary Dk/Df=0 and ideal buffer supplies persist.
+
+Files: siwizard-rmii18-damping-comparison-2026-12-07.json; matching plot
+plots/siwizard-rmii18-tx-comparison-2026-12-07.png/.svg. Full per-case nine-path
+reports/plots: siwizard-rmii18-baseline / -47ohm / -68ohm-2026-12-07.
+Outer candidate ZIP SHA256:
+3b3be0d495505428080bb5d0c5db75deaf6aa39bd44c6fe301f860d309fef54a
+Both inner archives and all 12 result-file hashes were independently checked.
+Original S18P and all six extraction source hashes remain unchanged.

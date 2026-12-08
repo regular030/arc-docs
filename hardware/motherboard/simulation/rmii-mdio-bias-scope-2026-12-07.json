@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "MDIO_POWERED_BIAS_NOT_QUALIFIED",
+  "solver_run_by_this_review": false,
+  "hardware_change_selected": false,
+  "reverse_mdio_or_turnaround_pass": false,
+  "source": {
+    "s18p_sha256": "09baba50c815f4e191f32edf887fd1a6538c012ea296be7ed879bedee9033f4d",
+    "corrected_ce_sha256": "ef5ca028efabe003cc02a27bcfa012d2e26cb3073f4f497e7f6f9511f87d45cd",
+    "sp_sha256": "0910e7fc9913cd896ac66f08e78b1efbb08a09dbfdc3f5de0caf076b0c88694d"
+  },
+  "actual_active_component_readbacks": {
+    "R28": {
+      "kind": "res",
+      "part": "0603WAF1501T5E",
+      "reference": "R28",
+      "active": true,
+      "resistance_ohm": 1500.0,
+      "capacitance_f": 0.0,
+      "inductance_h": 0.0,
+      "positive": {
+        "reference": "R28",
+        "pin": "2",
+        "net": "LOGIC_3V3"
+      },
+      "negative": {
+        "reference": "R28",
+        "pin": "1",
+        "net": "ETH_MDIO"
+      }
+    },
+    "R25": {
+      "kind": "res",
+      "part": "0402WGJ0103TCE",
+      "reference": "R25",
+      "active": true,
+      "resistance_ohm": 10000.0,
+      "capacitance_f": 0.0,
+      "inductance_h": 0.0,
+      "positive": {
+        "reference": "R25",
+        "pin": "2",
+        "net": "LOGIC_3V3"
+      },
+      "negative": {
+        "reference": "R25",
+        "pin": "1",
+        "net": "$9N3022"
+      }
+    },
+    "R26": {
+      "kind": "res",
+      "part": "0402WGJ0103TCE",
+      "reference": "R26",
+      "active": true,
+      "resistance_ohm": 10000.0,
+      "capacitance_f": 0.0,
+      "inductance_h": 0.0,
+      "positive": {
+        "reference": "R26",
+        "pin": "2",
+        "net": "LOGIC_3V3"
+      },
+      "negative": {
+        "reference": "R26",
+        "pin": "1",
+        "net": "$9N3119"
+      }
+    },
+    "R27": {
+      "kind": "res",
+      "part": "0402WGJ0103TCE",
+      "reference": "R27",
+      "active": true,
+      "resistance_ohm": 10000.0,
+      "capacitance_f": 0.0,
+      "inductance_h": 0.0,
+      "positive": {
+        "reference": "R27",
+        "pin": "2",
+        "net": "LOGIC_3V3"
+      },
+      "negative": {
+        "reference": "R27",
+        "pin": "1",
+        "net": "$9N2975"
+      }
+    }
+  },
+  "port_scope": {
+    "mdio_phy_port": 4,
+    "mdio_mcu_port": 5,
+    "logic_3v3_supply_port_exposed": false,
+    "explicit_external_3v3_bias_source_in_sp": false
+  },
+  "dc_method": {
+    "formula": "Y=(I-S)inverse(I+S)/50 at f=0; Ylogical=B_transpose Y B",
+    "collapse": "Each of the nine same-logical-signal port pairs is constrained to the same voltage; row/column sums retain the common-mode coupling.",
+    "mdio_pair_row_sums_s": [
+      4.493438542527324e-06,
+      4.064959395429007e-08
+    ],
+    "collapsed_mdio_diagonal_s": 0.00021002180280627059,
+    "collapsed_mdio_to_rx_signals_s": {
+      "ETH_RXD1": -6.849587054415159e-05,
+      "ETH_RXD0": -6.849583731608019e-05,
+      "ETH_CRS_DV": -6.849582118975754e-05
+    },
+    "collapsed_mdio_row_sum_s": 4.534088135079578e-06
+  },
+  "comparison_only_not_a_fitted_model": {
+    "ideal_1500ohm_to_ac_ground_s": 0.0006666666666666666,
+    "floating_shared_node_1500ohm_plus_three_10000ohm_star": {
+      "mdio_diagonal_s": 0.00020689655172413793,
+      "mdio_to_each_rx_signal_s": -6.896551724137931e-05
+    }
+  },
+  "interpretation": [
+    "The observable DC matrix is inconsistent with treating the pullup as a simple standalone 1.5 kohm AC-ground shunt.",
+    "The MDIO-to-three-RX coupling is numerically consistent with substantial retention of the shared unexposed supply/pullup network; exclusion of every supply branch is therefore not established.",
+    "The exact hidden supply termination is not proved by this reduction. A passive S network has no independent 3.3 V DC source, while the native IBIS models use their nominal supply behavior.",
+    "Do not blindly add another 1.5 kohm pullup to this extracted channel: it can double-count the retained network.",
+    "A PHY-to-MAC direction case can characterize conditional ringing, but does not validate the actual powered bidirectional bus, tri-state intervals, idle bias, turnaround, or protocol timing."
+  ],
+  "board_pass": false,
+  "timing_pass": false,
+  "primary_device_reference": {
+    "title": "Microchip LAN8742A/LAN8742Ai DS00001989A",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf",
+    "references": [
+      "Table 2-3, page 11: MDIO VIS/VO8 (PU)",
+      "Revision history, page 119: older VOD8 wording corrected to VO8",
+      "Section 3.5/Figure 3-5, page 26: read transaction and turnaround"
+    ],
+    "scope": "Supports active PHY output direction; does not validate the extracted supply bias or tri-state timing."
+  }
+}
