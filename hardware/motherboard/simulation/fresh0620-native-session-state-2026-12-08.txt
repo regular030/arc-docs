@@ -1,0 +1,40 @@
+Fresh 06:20 native session resume checkpoint - December 8, 2026, 07:19 Toronto
+
+Chrome detached after a 30-second typing timeout. Reconnection was requested; no
+reply was received at this checkpoint. This is a connection interruption, not
+an approval block. Remote Ansys inside Chrome was already authorized.
+
+COMPLETED: local differential impedance scan d8g0620z in
+runs/z8c2709cdc9aa5/p.siw. All four pairs are flagged. Native result-table,
+PHY-overlay and warning-coordinate screenshots 11/12/13 are saved locally;
+see fresh0620-native-screenshots-manifest-2026-12-08.json. Native HTML and
+flagged CSV were observed saved under the native n88 export names. Exact
+relative filenames must be captured on resume. Native solver files were
+observed in runs/z8c2709cdc9aa5/p.siwaveresults/0000_d8g0620z.
+
+RAW TRANSFER UNCONFIRMED: the ZIP command may only have been partially typed.
+Execution, archive completion, local retrieval and local raw parsing are NOT
+confirmed. Inspect the console input and actual files before resending or
+appending any command. Existing screenshot observations are not a raw download.
+
+DIGITAL MODEL PREPARED: runs/r84a14b99fb9a5/p.siw passed the native CE comparator:
+208 defined / 193 active / 15 inactive. The nine physical resistor values were
+verified; six imported connector placeholder models are inactive.
+Final CE SHA256:
+46712c289a2915f558ebef1028bab1343e3f3962744988ce55bd3c94b31a9208
+Preparation SHA256:
+1c7435e4addd2cb63147b5c673e83dcfcae8ed7acf51aff5e0f298d87998e1ff
+This is native component-model evidence, not local raw-CE/network acceptance.
+
+STILL UNFINISHED: all nine Extended Net memberships were re-exported correctly,
+with 193 active models retained. Component-matching CSV returned 1. That CSV does
+not configure the 18 pin models/directions/packages. The right native window
+remains on SIwizard Step 2, with per-pin setup incomplete. NO fresh coupled
+18-port extraction or fresh 800 ns transient has run. D8F plots remain historical.
+
+RESUME: reconnect; inspect the partial console line and raw export/archive
+state; preserve both native projects; finish the 18 intended U1/U9 assignments;
+review and launch the fresh extraction; qualify its actual SP/S18P/config and
+source assets before preparing/running the separate d8g 800 ns transient.
+
+No board, safety, timing/PVT or order approval is claimed.

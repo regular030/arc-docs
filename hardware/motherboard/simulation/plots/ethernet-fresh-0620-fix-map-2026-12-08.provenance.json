@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-08",
+  "kind": "Actual ODB++ source copper coordinate plot plus separate unimplemented candidate inset",
+  "native_SIwave_screenshot": false,
+  "source_raw_ODB_sha256": "851a95eac50d6ab306f46425decf77a25b8af09b8cec050b2f2b4ba4423fcc36",
+  "source_CAD_sha256": "f84e8a52c14a9add6e0285a0df9fe0bc752b6df9d4b67700e283fe409293096b",
+  "source_revision": "d8g-0620-851a95eac5",
+  "plotted_nets": [
+    "ETH_TX_P",
+    "ETH_TX_N",
+    "ETH_RX_P",
+    "ETH_RX_N",
+    "KETH_TX_P",
+    "KETH_TX_N",
+    "KETH_RX_P",
+    "KETH_RX_N"
+  ],
+  "plotted_component_pad_envelopes": [
+    "U9",
+    "D4",
+    "U10"
+  ],
+  "source_interpretation": {
+    "coordinates": "ODB++ MM",
+    "line_widths": "Actual feature symbol diameter; displayed to source plot scale",
+    "component_pads": "Actual EDA SNT-linked top copper feature shapes and coordinates",
+    "envelopes": "Derived bounding boxes of actual pad extents, not physical package body outlines"
+  },
+  "highlighted_interval": {
+    "layer": "inner_layer2",
+    "x_mm": [
+      19.17883388,
+      21.20719406
+    ],
+    "TX_P_y_mm": -176.52819406,
+    "TX_N_y_mm": -176.93459406,
+    "length_mm": 2.02836018,
+    "actual_width_mm": 0.254,
+    "actual_edge_gap_mm": 0.1524,
+    "fresh_ground_samples_per_leg_per_reference": "41/41 on inner_layer1 and inner_layer3",
+    "fresh_reference_boundary_proof": [
+      {
+        "net": "ETH_TX_P",
+        "reference_plane_projection": {
+          "inner_layer1": {
+            "minimum_interval_to_ground_contour_boundary_mm": 0.9870259529067198,
+            "endpoints_inside_main_ground": true,
+            "entire_interval_and_actual_halfwidth_inside_ground_projection": true
+          },
+          "inner_layer3": {
+            "minimum_interval_to_ground_contour_boundary_mm": 0.9870259529067198,
+            "endpoints_inside_main_ground": true,
+            "entire_interval_and_actual_halfwidth_inside_ground_projection": true
+          }
+        }
+      },
+      {
+        "net": "ETH_TX_N",
+        "reference_plane_projection": {
+          "inner_layer1": {
+            "minimum_interval_to_ground_contour_boundary_mm": 0.7635623775890301,
+            "endpoints_inside_main_ground": true,
+            "entire_interval_and_actual_halfwidth_inside_ground_projection": true
+          },
+          "inner_layer3": {
+            "minimum_interval_to_ground_contour_boundary_mm": 0.7635623775890301,
+            "endpoints_inside_main_ground": true,
+            "entire_interval_and_actual_halfwidth_inside_ground_projection": true
+          }
+        }
+      }
+    ],
+    "boundary_method": "Minimum interval-to-every-source-GND-contour edge distance. Endpoints inside and margin>actual0.127mm halfwidth+0.001mm arc chord bound. This proves projected containment, not3Dreturn current."
+  },
+  "candidate_only": {
+    "layer": "inner_layer2",
+    "width_mm": 0.127,
+    "edge_gap_mm": 0.2794,
+    "center_spacing_mm": 0.4064,
+    "applied_to_CAD": false,
+    "native_impedance_or_channel_simulation_completed": false,
+    "scope": "Reroute both uniform internal TX legs together using the layer-specific rule where GND remains continuous. The green 2.02836 mm interval only locates the diagnosed example, not a 2 mm patch boundary. Top launches and KETH isolation remain unchanged."
+  },
+  "solver_ran": false,
+  "board_acceptance": false,
+  "assets": [
+    {
+      "file": "plots/ethernet-fresh-0620-fix-map-2026-12-08.svg",
+      "sha256": "047a9522335701bd11127f30e06d35585a0496074057d223f9fc98883af66857",
+      "bytes": 95904
+    },
+    {
+      "file": "plots/ethernet-fresh-0620-fix-map-2026-12-08.png",
+      "sha256": "316b41e7ca8e189956c60172f416982b2c39f57cfbb24d03d6689b0caa9bc286",
+      "bytes": 364180
+    }
+  ]
+}

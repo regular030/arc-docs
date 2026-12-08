@@ -1,0 +1,74 @@
+Fresh source audit: d8g-0620-851a95eac5
+
+Raw ODB SHA256: 851a95eac50d6ab306f46425decf77a25b8af09b8cec050b2f2b4ba4423fcc36
+Saved CAD SHA256: f84e8a52c14a9add6e0285a0df9fe0bc752b6df9d4b67700e283fe409293096b
+Raw ODB: 528,830 bytes. Saved CAD: 15,728,640 bytes.
+Archive: 75 members; no unsafe entries or duplicates. All six copper feature files use MM.
+
+SOURCE CHANGES
+263 components (+1); 213 named CAD nets; 214 ODB nets including NONE.
+Added CN4: SMD SM02B-SRSS-TB(LF)(SN), 1.00 mm pitch.
+CN4 pin 1 = GND; pin 2 = LOGIC_5V; mechanical pads 3 and 4 are unassigned.
+CN4 placement: top layer; XY (46.863, -150.622) mm; rotation 270 degrees.
+No existing component parts, pin-net assignments or placements changed.
+LOGIC_5V now has nine pads, including CN4.2. The earlier LED-only audit is historical.
+CN4 power-polygon continuity was not audited by this line-only Ethernet check.
+
+ETHERNET GEOMETRY AND SOURCE CONTACTS
+No geometry changes in all eight MDI nets or eighteen RMII halves, in either CAD or ODB.
+All 26 CAD/ODB line, pad, via and drill sets match within source-coordinate quantization.
+All 26 Ethernet terminal sets have positive source-copper contact witnesses.
+All eight MDI nets still use 0.254 mm trace width.
+
+PAIR ROUTE CENSUS (straight centerline sums; not electrical path length or impedance)
+ETH_TX: P 23.986917 mm; N 23.800337 mm; difference 0.186580 mm; nearby parallel gap 0.152399695 to 0.549955633 mm.
+ETH_RX: P 29.919493 mm; N 30.153976 mm; difference 0.234483 mm; nearby parallel gap 0.152399695 to 0.644025612 mm.
+KETH_TX: P 19.904213 mm; N 20.089531 mm; difference 0.185317 mm; nearby parallel gap 0.152399695 to 0.508000000 mm.
+KETH_RX: P 32.392767 mm; N 32.462813 mm; difference 0.070046 mm; nearby parallel gap 0.152399695 to 0.300865540 mm.
+
+NET ROUTE CENSUS
+ETH_TX_P: widths [0.254] mm; top_layer 12.320770 mm; inner_layer2 11.666147 mm; 2 unique vias; 1 positive-contact graph groups.
+ETH_TX_N: widths [0.254] mm; top_layer 9.743567 mm; inner_layer2 14.056770 mm; 2 unique vias; 1 positive-contact graph groups.
+ETH_RX_P: widths [0.254] mm; top_layer 17.094496 mm; inner_layer2 12.824997 mm; 2 unique vias; 1 positive-contact graph groups.
+ETH_RX_N: widths [0.254] mm; top_layer 19.066492 mm; inner_layer2 11.087484 mm; 2 unique vias; 1 positive-contact graph groups.
+KETH_TX_P: widths [0.254] mm; top_layer 19.904213 mm; 0 unique vias; 1 positive-contact graph groups.
+KETH_TX_N: widths [0.254] mm; top_layer 20.089531 mm; 0 unique vias; 1 positive-contact graph groups.
+KETH_RX_P: widths [0.254] mm; top_layer 32.392767 mm; 0 unique vias; 1 positive-contact graph groups.
+KETH_RX_N: widths [0.254] mm; top_layer 32.462813 mm; 0 unique vias; 1 positive-contact graph groups.
+$9N2035: widths [0.254] mm; top_layer 4.507508 mm; bottom_layer 1.740653 mm; 2 unique vias; 1 positive-contact graph groups.
+$9N2975: widths [0.254] mm; top_layer 15.342827 mm; bottom_layer 20.475003 mm; 2 unique vias; 1 positive-contact graph groups.
+$9N3022: widths [0.254] mm; top_layer 15.432269 mm; bottom_layer 18.404930 mm; 2 unique vias; 1 positive-contact graph groups.
+$9N3119: widths [0.254] mm; top_layer 19.905541 mm; bottom_layer 20.099654 mm; 2 unique vias; 1 positive-contact graph groups.
+$9N3124: widths [0.254] mm; top_layer 4.809811 mm; bottom_layer 4.221815 mm; 2 unique vias; 1 positive-contact graph groups.
+$9N3127: widths [0.254] mm; top_layer 3.843972 mm; bottom_layer 4.185378 mm; 2 unique vias; 1 positive-contact graph groups.
+$9N3129: widths [0.254] mm; top_layer 44.709940 mm; bottom_layer 17.388726 mm; 4 unique vias; 1 positive-contact graph groups.
+$9N3132: widths [0.254] mm; top_layer 6.223507 mm; bottom_layer 34.979639 mm; 2 unique vias; 1 positive-contact graph groups.
+$9N685: widths [0.254] mm; inner_layer2 53.795417 mm; top_layer 16.863160 mm; bottom_layer 19.593026 mm; 5 unique vias; 1 positive-contact graph groups.
+ETH_CRS_DV: widths [0.254] mm; top_layer 6.685483 mm; 0 unique vias; 1 positive-contact graph groups.
+ETH_MDC: widths [0.254] mm; top_layer 1.805965 mm; 0 unique vias; 1 positive-contact graph groups.
+ETH_MDIO: widths [0.254] mm; top_layer 5.402352 mm; 0 unique vias; 1 positive-contact graph groups.
+ETH_REF_CLK: widths [0.254] mm; top_layer 24.451946 mm; inner_layer2 49.776137 mm; bottom_layer 21.708861 mm; 5 unique vias; 2 positive-contact graph groups.
+ETH_RXD0: widths [0.254] mm; top_layer 7.558144 mm; 0 unique vias; 1 positive-contact graph groups.
+ETH_RXD1: widths [0.254] mm; top_layer 5.879696 mm; 0 unique vias; 1 positive-contact graph groups.
+ETH_TXD0: widths [0.254] mm; top_layer 3.638707 mm; bottom_layer 5.015600 mm; 2 unique vias; 1 positive-contact graph groups.
+ETH_TXD1: widths [0.254] mm; top_layer 2.337311 mm; bottom_layer 3.918672 mm; 2 unique vias; 1 positive-contact graph groups.
+ETH_TX_EN: widths [0.254] mm; top_layer 1.962844 mm; 0 unique vias; 1 positive-contact graph groups.
+
+REFERENCE COVERAGE AND PRIOR INTERNAL TX EXAMPLE
+Inner 1 and inner 3 ground contours changed from 280 to 283 after repour.
+There are zero old/fresh ground-coverage status changes at the same sampled Ethernet centerline coordinates.
+The prior internal TX example remains 0.254 mm width / 0.1524 mm gap over a 2.02836018 mm parallel interval.
+For each TX leg, 41/41 fresh samples remain over main GND on each of inner 1 and inner 3.
+The complete interval and its 0.127 mm halfwidth remain inside both ground projections.
+Nearest fresh contour boundary: TX+ 0.987025953 mm; TX- 0.763562378 mm, on each reference.
+The prior 66.3829 ohm value is not a fresh impedance solve.
+
+FRESH UNASSIGNED INVENTORY
+82 raw NONE entries / 81 unique labels; the only new unique labels are CN4.3 and CN4.4.
+Normalized sorted newline-joined label SHA256: 5bc9be9900b8ab4d85577f124248ede63538da826d9dcbd4282dab3ee2669fb2
+Only native alias DC1.0_1 -> DC1.0 is allowed. Native model and DUMMY counts require fresh readback.
+
+LIMITS
+No solver, native-model acceptance, timing approval, 100 ohm qualification or board-order approval.
+Sampled reference coverage is not a full 3D return-current or unrelated-net-short audit.
+The source snapshots and canonical CAD/ODB bytes remain unchanged.

@@ -1,0 +1,175 @@
+{
+  "schema": "arc.native-screenshot-catalog.v2",
+  "date": "2026-12-08",
+  "revision": "d8g-0620",
+  "status": "fresh_local_impedance_scan_completed_digital_models_prepared_no_fresh_waveform_result",
+  "run": "d8g0620z",
+  "native_project": "z8c2709cdc9aa5",
+  "source": {
+    "raw_odb_sha256": "851a95eac50d6ab306f46425decf77a25b8af09b8cec050b2f2b4ba4423fcc36",
+    "saved_cad_sha256": "f84e8a52c14a9add6e0285a0df9fe0bc752b6df9d4b67700e283fe409293096b",
+    "pristine_native_project": "n88e66b1762e87/p.siw",
+    "pristine_native_sha256": "2d81b31ca507537e71096bdd306a5f42567e21c7bd113d480eef152574a9abcd",
+    "saved_cad_scope": "Frozen06:22 snapshot used by these checks; not a claim that the later live/open CAD is byte-identical.",
+    "saved_cad_snapshot_bytes": 15728640,
+    "raw_odb_bytes": 528830
+  },
+  "provenance": {
+    "capture_method": "Parent operator reports actual native CUA screenshot crops. Images independently viewed locally before public promotion.",
+    "byte_handling": "Original captures carry .png names but contain JPEG bytes. Public .jpg copies preserve every original byte; no conversion, replotting, interpolation or image editing.",
+    "crop_rectangle_css": null,
+    "crop_note": "Exact crop rectangles were not supplied; do not infer them from pixel dimensions.",
+    "results_scope": "Fresh local differential impedance scan completed, with summary/overlay/individual-coordinate native captures inspected locally. Earlier launch captures preserve their original in-progress state. The separate nine-resistor model table is digital preparation only. No fresh extracted digital network or waveform pass is established.",
+    "fresh_raw_exports_local_verification": "Native exports remain remote; archive transfer and independent local parsing are pending. No transferred archive is claimed."
+  },
+  "settings_observed": {
+    "differential_pairs": [
+      {
+        "name": "DIFF_ETH_RX",
+        "positive": "ETH_RX_P",
+        "negative": "ETH_RX_N"
+      },
+      {
+        "name": "DIFF_ETH_TX",
+        "positive": "ETH_TX_P",
+        "negative": "ETH_TX_N"
+      },
+      {
+        "name": "DIFF_KETH_RX",
+        "positive": "KETH_RX_P",
+        "negative": "KETH_RX_N"
+      },
+      {
+        "name": "DIFF_KETH_TX",
+        "positive": "KETH_TX_P",
+        "negative": "KETH_TX_N"
+      }
+    ],
+    "nominal_ohm": 100,
+    "warning_deviation_percent": 10,
+    "violation_deviation_percent": 20,
+    "frequency_MHz": 100,
+    "minimum_trace_length_mm": 0.1,
+    "si_mode": "Balanced",
+    "custom_advanced_settings": false
+  },
+  "images": [
+    {
+      "file": "plots/d8g0620-four-pair-definition-native-2026-12-08.jpg",
+      "original_capture_name": "05-fresh-four-pair-definition.png",
+      "sha256": "66aa14ad7df3b8d12fd1baa9801b9b63c78f951d3ffe69df399bf7b72e26b582",
+      "bytes": 31027,
+      "format": "JPEG",
+      "width_px": 614,
+      "height_px": 495,
+      "title": "Four differential pairs",
+      "caption": "The four PHY-side and cable-side pairs are identified with positive _P and negative _N legs.",
+      "alt": "Four native differential pair definitions: ETH RX, ETH TX, KETH RX and KETH TX.",
+      "visual_inspection": "Actual native application UI; no account or host metadata visible."
+    },
+    {
+      "file": "plots/d8g0620-z0-targets-native-2026-12-08.jpg",
+      "original_capture_name": "06-fresh-z0-targets.png",
+      "sha256": "c1a74384c9367ad1fac9612e13600707fbb426d9353f98b1ce335f85a39984fc",
+      "bytes": 54824,
+      "format": "JPEG",
+      "width_px": 794,
+      "height_px": 641,
+      "title": "Scan targets",
+      "caption": "All four pairs are checked: 100 ohms nominal, warning at 10% and violation at 20%, with 100 MHz analysis and a 0.1 mm minimum trace length. These are scan settings, not measured impedance.",
+      "alt": "Native impedance scan settings for d8g0620z.",
+      "visual_inspection": "Actual native application UI; no account or host metadata visible."
+    },
+    {
+      "file": "plots/d8g0620-z0-balanced-native-2026-12-08.jpg",
+      "original_capture_name": "07-fresh-z0-balanced.png",
+      "sha256": "f2b2316d27d34ffc6c98e4d6e5abaa5d513491bd942464c1c4d9784ba9e6bdc7",
+      "bytes": 26574,
+      "format": "JPEG",
+      "width_px": 655,
+      "height_px": 516,
+      "title": "Balanced SI settings",
+      "caption": "SI simulation is selected at Balanced. The custom advanced-settings checkbox is clear.",
+      "alt": "Native SIwave options with Balanced SI simulation selected.",
+      "visual_inspection": "Actual native application UI; no account or host metadata visible."
+    },
+    {
+      "file": "plots/d8g0620-z0-launched-native-2026-12-08.jpg",
+      "original_capture_name": "08-fresh-z0-launched.png",
+      "sha256": "5ac97a74c51374d73c418c2d22770c5a3f906c88d453c9d73aea0232550a853d",
+      "bytes": 31432,
+      "format": "JPEG",
+      "width_px": 1464,
+      "height_px": 192,
+      "title": "Scan launched",
+      "caption": "The process monitor shows geometry preprocessing, setup 36% and simulation 0% at capture. This records launch only; it does not establish completion.",
+      "alt": "Native d8g0620z process monitor during geometry preprocessing.",
+      "visual_inspection": "Actual native application UI; no account or host metadata visible."
+    },
+    {
+      "file": "plots/d8g0620-z0-result-table-native-2026-12-08.jpg",
+      "original_capture_name": "11-fresh-z0-result-table.png",
+      "sha256": "979a6c8c912dc1203d4901179b20ac49fe53e4ba4d66779e00dc0ed1fd2cd84d",
+      "bytes": 83320,
+      "format": "JPEG",
+      "width_px": 1768,
+      "height_px": 212,
+      "title": "Fresh impedance summary",
+      "caption": "The fresh d8g0620z summary flags all four pairs against the 100 ohm target. Internal ETH_TX is reported at 66.4 ohms over 2.028 mm at maximum deviation; the routing fix is still absent.",
+      "alt": "Native fresh impedance summary table, with all four differential pairs flagged.",
+      "evidence_kind": "completed_local_impedance_summary",
+      "visual_inspection": "Actual native application UI; no account or host metadata visible.",
+      "native_project": "z8c2709cdc9aa5",
+      "run": "d8g0620z"
+    },
+    {
+      "file": "plots/d8g0620-z0-phy-overlay-native-2026-12-08.jpg",
+      "original_capture_name": "12-fresh-z0-phy-overlay.png",
+      "sha256": "91ff54c028d4e2c9b8c17bbe95ddab0478838520a44e5b32df52e951e30e4106",
+      "bytes": 100604,
+      "format": "JPEG",
+      "width_px": 1256,
+      "height_px": 413,
+      "title": "Native PHY-area overlay",
+      "caption": "Actual native impedance overlay with its 24.9 to 235.2 ohm color legend. The overlay is local scan evidence, not a waveform or whole-link acceptance result.",
+      "alt": "Fresh native PHY-area local impedance overlay with color legend.",
+      "evidence_kind": "completed_local_impedance_overlay",
+      "visual_inspection": "Actual native application UI; no account or host metadata visible.",
+      "native_project": "z8c2709cdc9aa5",
+      "run": "d8g0620z"
+    },
+    {
+      "file": "plots/d8g0620-z0-warning-coordinates-native-2026-12-08.jpg",
+      "original_capture_name": "13-fresh-z0-warning-coordinates.png",
+      "sha256": "56929dcdcf6ba73fb3b28296170fa1f43760259fc619e3fcdd9467934c4b0286",
+      "bytes": 170014,
+      "format": "JPEG",
+      "width_px": 1262,
+      "height_px": 672,
+      "title": "Individual flagged coordinates",
+      "caption": "The native coordinate table shows 235.192 ohms over a displayed 0.13 mm at the top-layer TX pad/fanout area. This per-piece value is distinct from the summary table's aggregated 232.3 ohm / 0.652 mm entry; do not substitute one for the other.",
+      "alt": "Fresh native impedance warning table with individual coordinates and235.192 ohm TX entries.",
+      "evidence_kind": "completed_local_impedance_flag_coordinates",
+      "visual_inspection": "Actual native application UI; no account or host metadata visible.",
+      "native_project": "z8c2709cdc9aa5",
+      "run": "d8g0620z"
+    },
+    {
+      "file": "plots/d8g0620-nine-corrected-resistors-native-2026-12-08.jpg",
+      "original_capture_name": "09-fresh-nine-corrected-resistors.png",
+      "sha256": "3b6eae7c224ac0184112bac81f0d77d536657c5e5b531fda7b37e6f31db064fe",
+      "bytes": 54590,
+      "format": "JPEG",
+      "width_px": 742,
+      "height_px": 423,
+      "title": "Fresh digital model values",
+      "caption": "The separate fresh digital model table shows the nine corrected same-pad series resistor models active: R21 33 ohms; R30/R31/R32 10 ohms; R82/R91/R92/R93 68 ohms; R94 47 ohms. This is model preparation, not a fresh digital extraction or waveform result.",
+      "alt": "Fresh native component model table with nine corrected resistor values.",
+      "evidence_kind": "digital_component_models_not_waveform",
+      "visual_inspection": "Actual native application UI; no account or host metadata visible.",
+      "project_scope": "Fresh digital numeric-model derivative, distinct from impedance project z8c2709cdc9aa5. Fresh SIwizard is still at unfinished model setup, not extracted.",
+      "native_project": "r84a14b99fb9a5"
+    }
+  ],
+  "completion_observed": "07:12, parent operator report on 2026-12-08"
+}

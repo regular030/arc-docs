@@ -1,0 +1,116 @@
+{
+  "schema": "arc.native-session-resume-state.v1",
+  "date": "2026-12-08",
+  "revision": "d8g-0620",
+  "checkpoint_event_local": "2026-12-08 07:19 America/Toronto",
+  "status": "CHROME_DETACHED_MDI_SCAN_COMPLETED_DIGITAL_PIN_SETUP_UNFINISHED",
+  "basis": "Native operator native observations and existing locally inspected screenshot catalog; this file does not claim local retrieval of fresh raw solver exports.",
+  "source": {
+    "raw_odb_sha256": "851a95eac50d6ab306f46425decf77a25b8af09b8cec050b2f2b4ba4423fcc36",
+    "saved_cad_sha256": "f84e8a52c14a9add6e0285a0df9fe0bc752b6df9d4b67700e283fe409293096b",
+    "pristine_native_project": "n88e66b1762e87/p.siw",
+    "pristine_native_sha256": "2d81b31ca507537e71096bdd306a5f42567e21c7bd113d480eef152574a9abcd",
+    "saved_cad_scope": "Frozen06:22 snapshot used by these checks; not a claim that the later live/open CAD is byte-identical.",
+    "saved_cad_snapshot_bytes": 15728640,
+    "raw_odb_bytes": 528830
+  },
+  "connection": {
+    "blocking_condition": "Chrome remote browser detached after a 30-second typing timeout",
+    "reconnection_question_pending": true,
+    "user_reply_to_reconnection_question_received": false,
+    "approval_block": false,
+    "permission_for_remote_Ansys_inside_Chrome_already_given": true,
+    "remote_interaction_performed_by_this_checkpoint_writer": false,
+    "current_right_instance_gui": "SIwizard Step2: Assign Driver and Receiver Models, still open"
+  },
+  "mdi_local_impedance_scan": {
+    "native_project": "runs/z8c2709cdc9aa5/p.siw",
+    "simulation": "d8g0620z",
+    "native_scan_completed": true,
+    "all_four_pairs_flagged": true,
+    "flagged_pairs": [
+      "DIFF_ETH_RX",
+      "DIFF_ETH_TX",
+      "DIFF_KETH_RX",
+      "DIFF_KETH_TX"
+    ],
+    "screenshots_11_12_13_saved_locally": true,
+    "screenshots": [
+      {
+        "file": "plots/d8g0620-z0-result-table-native-2026-12-08.jpg",
+        "sha256": "979a6c8c912dc1203d4901179b20ac49fe53e4ba4d66779e00dc0ed1fd2cd84d",
+        "locally_saved": true
+      },
+      {
+        "file": "plots/d8g0620-z0-phy-overlay-native-2026-12-08.jpg",
+        "sha256": "91ff54c028d4e2c9b8c17bbe95ddab0478838520a44e5b32df52e951e30e4106",
+        "locally_saved": true
+      },
+      {
+        "file": "plots/d8g0620-z0-warning-coordinates-native-2026-12-08.jpg",
+        "sha256": "56929dcdcf6ba73fb3b28296170fa1f43760259fc619e3fcdd9467934c4b0286",
+        "locally_saved": true
+      }
+    ],
+    "native_html_export_saved_observed": true,
+    "native_flagged_csv_export_saved_observed": true,
+    "native_export_filenames": "Native n88 export names were observed; exact relative filenames must be captured on resume.",
+    "native_solver_files_directory": "runs/z8c2709cdc9aa5/p.siwaveresults/0000_d8g0620z",
+    "native_solver_files_present_observed": true,
+    "native_raw_archive_creation_confirmed": false,
+    "zip_command_may_have_been_only_partially_typed": true,
+    "zip_command_execution_confirmed": false,
+    "local_raw_archive_retrieval_verified": false,
+    "local_raw_html_csv_or_solver_parsing_verified": false,
+    "numerical_details_reference": "fresh0620-native-impedance-observations-2026-12-08.json"
+  },
+  "digital_rmii_management": {
+    "native_project": "runs/r84a14b99fb9a5/p.siw",
+    "native_ce_numeric_and_binding_comparator_observed_pass": true,
+    "defined_rlc_count": 208,
+    "active_rlc_count": 193,
+    "inactive_rlc_count": 15,
+    "final_ce_sha256": "46712c289a2915f558ebef1028bab1343e3f3962744988ce55bd3c94b31a9208",
+    "preparation_sha256": "1c7435e4addd2cb63147b5c673e83dcfcae8ed7acf51aff5e0f298d87998e1ff",
+    "ce_proof_scope": "Native filesystem-only component value/state/binding verification; not a coupled-network or waveform result.",
+    "fresh_final_ce_raw_bytes_independently_verified_locally": false,
+    "all_nine_extended_nets_reexported_and_memberships_verified": true,
+    "active_rlc_count_after_extended_net_import": 193,
+    "component_matching_csv_import_return_code_observed": 1,
+    "component_matching_csv_is_per_pin_model_setup": false,
+    "siwizard_step2_per_pin_model_direction_package_setup_completed": false,
+    "all_eighteen_fresh_pin_assignments_verified": false,
+    "fresh_coupled_18port_extraction_started": false,
+    "fresh_coupled_18port_extraction_completed": false,
+    "fresh_800ns_transient_started": false,
+    "fresh_800ns_transient_completed": false,
+    "fresh_waveform_result_available": false
+  },
+  "historical_waveforms": {
+    "case": "d8f",
+    "reference": "d8f-local-waveform-verification-2026-12-08.json",
+    "historical_only_for_this_checkpoint": true,
+    "must_not_be_relabeled_as_fresh_d8g0620": true
+  },
+  "resume_in_order": [
+    "Reconnect Chrome and inspect the existing native console input before typing anything; do not blindly append or resend the possibly partial ZIP command.",
+    "Verify native HTML/CSV filenames and solver-directory contents; determine whether any ZIP exists and is complete before packaging again. Download and hash-verify actual raw assets before claiming local retrieval or parsing.",
+    "Return to the right-instance digital project runs/r84a14b99fb9a5/p.siw with SIwizard Step2 open; preserve the completed MDI scan and numeric model.",
+    "Finish only the 18 intended U1/U9 external IBIS pin assignments: exact models/directions,Typical corner and package RLCs; leave physical resistor models embedded once.",
+    "Review the nine Extended Nets and native extraction settings, then perform the fresh 18-port extraction. This has not started at this checkpoint.",
+    "Qualify actual new SP/S18P/config and eight source assets with the reviewed fresh channel helper before preparing/running the separate 800 ns zero-extra-R d8g transient."
+  ],
+  "acceptance": {
+    "board_pass": false,
+    "timing_pass": false,
+    "PVT_pass": false,
+    "safety_pass_claimed": false,
+    "order_approved": false
+  },
+  "scope_limits": [
+    "A completed local impedance scan is distinct from coupled digital extraction and transient simulation.",
+    "Native screenshot evidence is locally available; fresh native raw solver/export retrieval is not independently verified locally.",
+    "Component matching success and nine Extended Net memberships do not establish18 per-pin IBIS model/direction/package assignments.",
+    "No newly completed waveform, safety result, timing/PVT result or PCB-order approval is inferred."
+  ]
+}

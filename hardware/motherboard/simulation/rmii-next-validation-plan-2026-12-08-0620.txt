@@ -1,0 +1,85 @@
+Fresh 06:20 Ethernet validation plan
+
+Source: raw ODB SHA256
+851a95eac50d6ab306f46425decf77a25b8af09b8cec050b2f2b4ba4423fcc36;
+CAD f84e8a52c14a9add6e0285a0df9fe0bc752b6df9d4b67700e283fe409293096b.
+The source audit found all 26 MDI/RMII routes and terminal sets unchanged.
+CN4 was added on LOGIC_5V/GND; other reference/coupling geometry can still matter.
+This plan selects no new resistor, firmware setting or accepted design decision.
+
+1. RUN THE FRESH REGRESSION FIRST
+   Save a new pristine import; properly close/reopen before connectivity checks.
+   Export its actual original CE. Do not assume the old 197/193 model counts:
+   CN4 may add another phantom model. Verify the nine physical series Rs and
+   disable only source-proven connector placeholders in a separate derivative.
+   Native numeric CE readback is mandatory before the nine-net extraction.
+
+   Preserve actual R91/R82/R92/R93=68, R94=47, R21=33 and R30/R31/R32=10 ohms.
+   Keep R28's 1.5k MDIO pull-up; add no second resistor in AEDT.
+   Reuse the verified nine Extended Net memberships only after fresh pin checks.
+   Supported native imports are ScrImportSettingsFile(verified_extended_only_sef)
+   and ScrImportIbisPartsMatchingFile(verified_basename_matching_csv). Require
+   readback; return code 1 alone did not prove IBIS matching in the earlier run.
+
+   Baseline: actual 18 endpoint buffers, FS 3.3V/PHY 3.3V typical, per-pin package
+   once, 50MHz clock, data UI20ns, management UI200ns, 800ns/50ps diagnostic.
+   Record the new source/channel/config hashes. Export both actual native CSVs,
+   log and plots; reparse the full records locally. No old channel is relabeled.
+
+2. CHECK THE SMALL TXD0 MARGIN BEFORE CHOOSING A FIX
+   Prior d8f TXD0 minimum was -0.30998090849V: 9.98mV below the PHY VIS table's
+   -0.3V operating floor, while above its -0.5V absolute stress limit. That is
+   not an operating-margin pass. The unchanged routes have not repaired it.
+   If repeated, compare the same new circuit at 25ps versus 50ps maximum step;
+   compare extrema, recrossings and edge times. A global 0.5% fit error is not
+   a calibrated 10mV waveform-error bound. Tighten extraction/fit if unresolved.
+   FS versus HS at the SAME actual Rs is a possible isolated slew sensitivity,
+   not a firmware selection. If an R change is later proposed, evaluate it at
+   its real component pads in a NEW extraction; e.g. 68/82 ohm damping or 47/68
+   ohm timing tradeoffs are TBC candidates, not selected values or added AEDT Rs.
+
+3. REAL CLOCK-RELATIVE TIMING NEEDS A DIFFERENT STIMULUS
+   Existing independent logic controls do not implement MAC/PHY internal TCO.
+   Merely shifting an IBIS input by the datasheet TCO double-counts portions of
+   buffer/package delay. First calibrate each transition at the documented
+   external-pin reference and test load, then generate clock-related schedules.
+   TX data/enable launch from the clock RECEIVED at the STM32; PHY captures at
+   its LOCAL REFCLKO. RX data is referenced to the PHY clock, then checked at
+   the STM32 clock input. Include both polarities and earliest/latest transitions.
+
+   ST DS13313 Rev5 requires OSPEEDR=10, compensation on, VOS1, CL20pF and 0.5VDD
+   measurement. Actual firmware settings, load/PVT bounds and jitter are TBD.
+   Table117 gives TXD min/max7/9.5ns and TXEN8/10.5ns; MCU RXD setup/hold2/2ns,
+   CRS_DV1.5/1.5ns. REF_CLK OUT PHY Table5-12 gives 20ns period, TX7.5/2ns and
+   RX latest-valid7ns/earliest-change3ns. Do not substitute REF_CLK IN limits.
+
+   Conditional setup budget BEFORE board/uncertainty: TXD3ns, TXEN2ns.
+   Let c=PHY-clock-pad->MCU-clock-pad delay, d=MCU-data-pad->PHY-data-pad,
+   r=PHY-data-pad->MCU-data-pad, U=remaining compatible uncertainty.
+   TXD setup: 3-c_max-d_max-U; TXEN: 2-c_max-d_max-U.
+   TXD hold: 5+c_min+d_min-U; TXEN: 6+c_min+d_min-U.
+   RXD setup/hold: 11+c_min-r_max-U / 1+r_min-c_max-U.
+   CRS setup/hold: 11.5+c_min-r_max-U / 1.5+r_min-c_max-U.
+   These are conditional arithmetic, not measured slack or PVT guarantees.
+   Use compatible common-rail/temperature conditions. Blindly combining the
+   vendor ST and PHY min/max columns does not define one physical PVT corner.
+
+4. MANAGEMENT / PATTERN FOLLOWUPS
+   Count crossings at relevant logic levels, not only the arbitrary +/-0.165V
+   settling band. Prior MDIO steady low .168-.169V explained band misses; the
+   downloaded typical waveform had no extra crossings at the reviewed logic
+   threshold probes. This does not verify high-Z idle, direction changes or PVT.
+   A later coherent MDC/MDIO case must model driver release, PHY turnaround,
+   the existing pull-up, real powered bias and the actual sampling edges.
+   The 800ns baseline spans only two MDC cycles, not a complete SMI transaction.
+   Microchip SMI is Table5-15 (not Table5-14): period>=400ns, write setup/hold
+   10/10ns; ST Table116 read setup/hold12.5/0ns. Keep clock/data timing distinct.
+   For RMII coupling, add synchronized/opposite transitions and quiet-victim
+   patterns only when the baseline indicates a question they will resolve.
+
+No PCB-order, waveform, clock-relative, PVT or functional-link pass is issued.
+Primary sources checked for this review:
+https://www.st.com/resource/en/datasheet/stm32h723zg.pdf (conditions p211, Tables116/117)
+https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf
+(Tables5-7,5-12,5-15; absolute ratings p103)
+https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/SupportingCollateral/LAN8742_QFN_Rev_A_Routing_Checklist.pdf

@@ -1,0 +1,2650 @@
+{
+  "revision": "d8g-0620-851a95eac5",
+  "recorded_on": "2026-12-08",
+  "source_ODB_bytes": 528830,
+  "source_ODB_sha256": "851a95eac50d6ab306f46425decf77a25b8af09b8cec050b2f2b4ba4423fcc36",
+  "source_CAD_bytes": 15728640,
+  "source_CAD_sha256": "f84e8a52c14a9add6e0285a0df9fe0bc752b6df9d4b67700e283fe409293096b",
+  "old_raw_ODB_sha256": "7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d",
+  "old_geometry_comparison_ODB_sha256": "92c60ece12c1b392bfdc7e9817363968e1ba58373af185946970cfd7cdbab4a3",
+  "old_CAD_sha256": "078496bae71a983015f252ce203d78ac7e586e66020c46fb93c35c5aa8c5058d",
+  "snapshot_directory": "hardware/motherboard/simulation/runs/d8g-0620-source-851a95eac5",
+  "source_inputs_preserved": true,
+  "archive_safety": {
+    "member_count": 75,
+    "unsafe_entries": 0,
+    "duplicate_entries": 0,
+    "extracted_to_filesystem": false
+  },
+  "archive_changed_members_vs_old_qualified": [
+    "job/misc/info",
+    "job/steps/pcb/eda/data",
+    "job/steps/pcb/layers/board_outline_layer/features",
+    "job/steps/pcb/layers/bottom_layer/features",
+    "job/steps/pcb/layers/bottom_paste_mask_layer/features",
+    "job/steps/pcb/layers/bottom_silkscreen_layer/features",
+    "job/steps/pcb/layers/bottom_solder_mask_layer/features",
+    "job/steps/pcb/layers/comp_+_bot/components",
+    "job/steps/pcb/layers/comp_+_top/components",
+    "job/steps/pcb/layers/document_layer/features",
+    "job/steps/pcb/layers/drill_drawing_layer/features",
+    "job/steps/pcb/layers/drill_pth_through/features",
+    "job/steps/pcb/layers/inner_layer1/features",
+    "job/steps/pcb/layers/inner_layer2/features",
+    "job/steps/pcb/layers/inner_layer3/features",
+    "job/steps/pcb/layers/inner_layer4/features",
+    "job/steps/pcb/layers/top_layer/features",
+    "job/steps/pcb/layers/top_paste_mask_layer/features",
+    "job/steps/pcb/layers/top_silkscreen_layer/features",
+    "job/steps/pcb/layers/top_solder_mask_layer/features",
+    "job/steps/pcb/netlists/cadnet/netlist"
+  ],
+  "raw_net_count_including_NONE": 214,
+  "saved_CAD_named_net_count": 213,
+  "saved_CAD_component_count": 263,
+  "old_saved_CAD_component_count": 262,
+  "added_components": [
+    {
+      "reference": "CN4",
+      "part": "SM02B-SRSS-TB(LF)(SN)",
+      "footprint": "CONN-SMD_2P-P1.00_SM02B-SRSS-TB-LF-SN",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "net": "LOGIC_5V"
+        },
+        {
+          "pin": "3",
+          "net": ""
+        },
+        {
+          "pin": "4",
+          "net": ""
+        }
+      ],
+      "placement": {
+        "side": "top",
+        "xy_mm": [
+          46.863,
+          -150.622
+        ],
+        "rotation_deg": 270.0,
+        "part": "SM02B-SRSS-TB(LF)(SN)"
+      }
+    }
+  ],
+  "removed_components": [],
+  "changed_existing_component_parts_or_pin_nets": [],
+  "raw_NONE_unique_pad_labels": [
+    "CN3.2",
+    "CN3.3",
+    "CN4.3",
+    "CN4.4",
+    "DC1.0",
+    "SCREW1.1",
+    "SCREW2.1",
+    "SCREW3.1",
+    "U1.110",
+    "U1.116",
+    "U1.125",
+    "U1.127",
+    "U1.128",
+    "U1.13",
+    "U1.132",
+    "U1.133",
+    "U1.134",
+    "U1.136",
+    "U1.14",
+    "U1.15",
+    "U1.18",
+    "U1.19",
+    "U1.2",
+    "U1.20",
+    "U1.21",
+    "U1.22",
+    "U1.23",
+    "U1.24",
+    "U1.26",
+    "U1.28",
+    "U1.29",
+    "U1.3",
+    "U1.34",
+    "U1.37",
+    "U1.4",
+    "U1.40",
+    "U1.46",
+    "U1.47",
+    "U1.48",
+    "U1.49",
+    "U1.5",
+    "U1.50",
+    "U1.53",
+    "U1.7",
+    "U1.77",
+    "U1.78",
+    "U1.8",
+    "U1.81",
+    "U1.82",
+    "U1.85",
+    "U1.86",
+    "U1.9",
+    "U1.91",
+    "U1.93",
+    "U1.96",
+    "U10.12",
+    "U10.13",
+    "U10.4",
+    "U10.5",
+    "U11.7",
+    "U12.7",
+    "U13.7",
+    "U15.2",
+    "U16.5",
+    "U16.7",
+    "U29.2",
+    "U29.5",
+    "U3.7",
+    "U32.6",
+    "U32.8",
+    "U32.9",
+    "U33.12",
+    "U33.8",
+    "U38.3",
+    "U4.13",
+    "U8.10",
+    "U8.16",
+    "U8.7",
+    "U8.9",
+    "USBC1.A8",
+    "USBC1.B8"
+  ],
+  "raw_NONE_unique_pad_label_count": 81,
+  "raw_NONE_SNT_count": 82,
+  "all_26_net_terminal_sets_connected": true,
+  "all_26_net_contacts_positive": true,
+  "all_26_CAD_ODB_copper_matches": true,
+  "changed_ethernet_nets": [],
+  "reference_sampling_available": true,
+  "ethernet_nets": [
+    {
+      "net": "ETH_TX_P",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-8",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 18,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 12.320769763718369,
+        "inner_layer2": 11.666146737375637
+      },
+      "trace_centerline_sum_mm": 23.986916501094008,
+      "old_trace_centerline_sum_mm": 23.986916501094008,
+      "vias": [
+        [
+          "22.86",
+          "-178.435",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "13.99365248",
+          "-172.27296",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "D4.4",
+        "R36.2",
+        "U10.1",
+        "U9.21"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 132,
+          "counts": {
+            "on_main_gnd_surface": 111,
+            "not_on_main_gnd_surface": 21
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer1",
+          "sample_count": 121,
+          "counts": {
+            "not_on_main_gnd_surface": 16,
+            "on_main_gnd_surface": 105
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer3",
+          "sample_count": 121,
+          "counts": {
+            "not_on_main_gnd_surface": 16,
+            "on_main_gnd_surface": 105
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_TX_N",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-7",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 21,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 9.743567019307536,
+        "inner_layer2": 14.056769635772238
+      },
+      "trace_centerline_sum_mm": 23.800336655079775,
+      "old_trace_centerline_sum_mm": 23.800336655079768,
+      "vias": [
+        [
+          "20.32",
+          "-178.435",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "13.9993116",
+          "-170.37304",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "D4.6",
+        "R35.2",
+        "U10.3",
+        "U9.20"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 2,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 104,
+          "counts": {
+            "on_main_gnd_surface": 83,
+            "not_on_main_gnd_surface": 21
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer1",
+          "sample_count": 147,
+          "counts": {
+            "on_main_gnd_surface": 108,
+            "not_on_main_gnd_surface": 39
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer3",
+          "sample_count": 147,
+          "counts": {
+            "on_main_gnd_surface": 108,
+            "not_on_main_gnd_surface": 39
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 26,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 17.094496283498312,
+        "inner_layer2": 12.82499680068877
+      },
+      "trace_centerline_sum_mm": 29.91949308418708,
+      "old_trace_centerline_sum_mm": 29.919493084187085,
+      "vias": [
+        [
+          "16.51",
+          "-178.435",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "9.525",
+          "-171.00933286",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "D4.1",
+        "R34.2",
+        "U10.6",
+        "U9.23"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 179,
+          "counts": {
+            "on_main_gnd_surface": 158,
+            "boundary_uncertain": 1,
+            "not_on_main_gnd_surface": 20
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer1",
+          "sample_count": 134,
+          "counts": {
+            "on_main_gnd_surface": 98,
+            "not_on_main_gnd_surface": 36
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer3",
+          "sample_count": 134,
+          "counts": {
+            "on_main_gnd_surface": 98,
+            "not_on_main_gnd_surface": 36
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_RX_N",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.000000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 56,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 19.066492196545454,
+        "inner_layer2": 11.087483859729925
+      },
+      "trace_centerline_sum_mm": 30.15397605627538,
+      "old_trace_centerline_sum_mm": 30.153976056275376,
+      "vias": [
+        [
+          "13.97",
+          "-178.308",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "10.534904",
+          "-173.10605714",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "D4.3",
+        "R33.2",
+        "U10.8",
+        "U9.22"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 208,
+          "counts": {
+            "on_main_gnd_surface": 186,
+            "not_on_main_gnd_surface": 22
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer1",
+          "sample_count": 125,
+          "counts": {
+            "not_on_main_gnd_surface": 15,
+            "on_main_gnd_surface": 110
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer3",
+          "sample_count": 125,
+          "counts": {
+            "not_on_main_gnd_surface": 15,
+            "on_main_gnd_surface": 110
+          }
+        }
+      ]
+    },
+    {
+      "net": "KETH_TX_P",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 37,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 19.904213374296113
+      },
+      "trace_centerline_sum_mm": 19.904213374296113,
+      "old_trace_centerline_sum_mm": 19.904213374296113,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "RJ1.1",
+        "U10.16"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 227,
+          "counts": {
+            "not_on_main_gnd_surface": 227
+          }
+        }
+      ]
+    },
+    {
+      "net": "KETH_TX_N",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 7,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 20.089530753835845
+      },
+      "trace_centerline_sum_mm": 20.089530753835845,
+      "old_trace_centerline_sum_mm": 20.089530753835845,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "RJ1.2",
+        "U10.14"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 206,
+          "counts": {
+            "not_on_main_gnd_surface": 206
+          }
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_P",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 29,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 32.392767144546
+      },
+      "trace_centerline_sum_mm": 32.392767144546,
+      "old_trace_centerline_sum_mm": 32.392767144546,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "RJ1.3",
+        "U10.11"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 342,
+          "counts": {
+            "not_on_main_gnd_surface": 342
+          }
+        }
+      ]
+    },
+    {
+      "net": "KETH_RX_N",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 7,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 32.4628131369699
+      },
+      "trace_centerline_sum_mm": 32.4628131369699,
+      "old_trace_centerline_sum_mm": 32.4628131369699,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "RJ1.6",
+        "U10.9"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 329,
+          "counts": {
+            "not_on_main_gnd_surface": 329
+          }
+        }
+      ]
+    },
+    {
+      "net": "$9N2035",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-8",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 11,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 4.507508334269162,
+        "bottom_layer": 1.7406529696886714
+      },
+      "trace_centerline_sum_mm": 6.248161303957834,
+      "old_trace_centerline_sum_mm": 6.248161303957834,
+      "vias": [
+        [
+          "21.03191374",
+          "-168.84986804",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "19.39997136",
+          "-168.58741746",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "R21.1",
+        "U9.14"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 2,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 52,
+          "counts": {
+            "not_on_main_gnd_surface": 18,
+            "on_main_gnd_surface": 34
+          }
+        }
+      ]
+    },
+    {
+      "net": "$9N2975",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-8",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 20,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 15.342826629710594,
+        "bottom_layer": 20.475002984246707
+      },
+      "trace_centerline_sum_mm": 35.8178296139573,
+      "old_trace_centerline_sum_mm": 35.8178296139573,
+      "vias": [
+        [
+          "10.2235",
+          "-160.4645",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "21.717",
+          "-173.482",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "R27.1",
+        "R30.2",
+        "U9.7"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 159,
+          "counts": {
+            "on_main_gnd_surface": 128,
+            "not_on_main_gnd_surface": 31
+          }
+        }
+      ]
+    },
+    {
+      "net": "$9N3022",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 23,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 15.432269000385592,
+        "bottom_layer": 18.404930232366333
+      },
+      "trace_centerline_sum_mm": 33.83719923275193,
+      "old_trace_centerline_sum_mm": 33.83719923275193,
+      "vias": [
+        [
+          "9.398",
+          "-160.909",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "22.479",
+          "-172.72",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "R25.1",
+        "R31.2",
+        "U9.8"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 165,
+          "counts": {
+            "on_main_gnd_surface": 133,
+            "not_on_main_gnd_surface": 32
+          }
+        }
+      ]
+    },
+    {
+      "net": "$9N3119",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-7",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 22,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 19.905540763235123,
+        "bottom_layer": 20.099654088521213
+      },
+      "trace_centerline_sum_mm": 40.005194851756336,
+      "old_trace_centerline_sum_mm": 40.005194851756336,
+      "vias": [
+        [
+          "7.595997",
+          "-158.623",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "21.65687058",
+          "-167.83387058",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "R26.1",
+        "R32.2",
+        "U9.11"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 208,
+          "counts": {
+            "on_main_gnd_surface": 183,
+            "not_on_main_gnd_surface": 25
+          }
+        }
+      ]
+    },
+    {
+      "net": "$9N3124",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 8,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 4.8098109824437,
+        "bottom_layer": 4.2218153672641705
+      },
+      "trace_centerline_sum_mm": 9.03162634970787,
+      "old_trace_centerline_sum_mm": 9.03162634970787,
+      "vias": [
+        [
+          "17.018",
+          "-166.497",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "17.399",
+          "-162.433",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "R82.1",
+        "U9.18"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 53,
+          "counts": {
+            "on_main_gnd_surface": 31,
+            "not_on_main_gnd_surface": 22
+          }
+        }
+      ]
+    },
+    {
+      "net": "$9N3127",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 7,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 3.843971724359633,
+        "bottom_layer": 4.1853782496855185
+      },
+      "trace_centerline_sum_mm": 8.029349974045152,
+      "old_trace_centerline_sum_mm": 8.029349974045152,
+      "vias": [
+        [
+          "17.78",
+          "-167.386",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "19.46895776",
+          "-164.592",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "R91.1",
+        "U9.17"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 42,
+          "counts": {
+            "on_main_gnd_surface": 26,
+            "not_on_main_gnd_surface": 16
+          }
+        }
+      ]
+    },
+    {
+      "net": "$9N3129",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-8",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 26,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 44.70993976822141,
+        "bottom_layer": 17.38872561415366
+      },
+      "trace_centerline_sum_mm": 62.098665382375074,
+      "old_trace_centerline_sum_mm": 62.098665382375074,
+      "vias": [
+        [
+          "18.542",
+          "-144.78",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "21.97099492",
+          "-139.88892012",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "22.098",
+          "-143.51",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "8.69018582",
+          "-141.90999812",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 4,
+      "component_pads": [
+        "R92.1",
+        "U9.13"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 460,
+          "counts": {
+            "on_main_gnd_surface": 413,
+            "not_on_main_gnd_surface": 47
+          }
+        }
+      ]
+    },
+    {
+      "net": "$9N3132",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 22,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 6.223506738899428,
+        "bottom_layer": 34.97963887962554
+      },
+      "trace_centerline_sum_mm": 41.20314561852497,
+      "old_trace_centerline_sum_mm": 41.203145618524964,
+      "vias": [
+        [
+          "43.49907988",
+          "-153.035",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "18.796",
+          "-166.624",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "R94.1",
+        "U9.16"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 2,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 67,
+          "counts": {
+            "on_main_gnd_surface": 51,
+            "not_on_main_gnd_surface": 16
+          }
+        }
+      ]
+    },
+    {
+      "net": "$9N685",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-8",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 28,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "inner_layer2": 53.79541689334642,
+        "top_layer": 16.863160453883868,
+        "bottom_layer": 19.59302562118984
+      },
+      "trace_centerline_sum_mm": 90.25160296842013,
+      "old_trace_centerline_sum_mm": 90.25160296842012,
+      "vias": [
+        [
+          "12.58727226",
+          "-177.48167196",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "25.4",
+          "-173.99",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "21.336",
+          "-170.18",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "6.12100376",
+          "-137.795",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "6.3109983",
+          "-178.34699916",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 5,
+      "component_pads": [
+        "R28.1",
+        "R93.2",
+        "U9.12"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 2,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer1",
+          "sample_count": 544,
+          "counts": {
+            "on_main_gnd_surface": 512,
+            "not_on_main_gnd_surface": 31,
+            "boundary_uncertain": 1
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer3",
+          "sample_count": 544,
+          "counts": {
+            "on_main_gnd_surface": 512,
+            "not_on_main_gnd_surface": 31,
+            "boundary_uncertain": 1
+          }
+        },
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 178,
+          "counts": {
+            "on_main_gnd_surface": 139,
+            "not_on_main_gnd_surface": 39
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_CRS_DV",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.000000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 4,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 6.685483088004141
+      },
+      "trace_centerline_sum_mm": 6.685483088004141,
+      "old_trace_centerline_sum_mm": 6.685483088004141,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "R32.1",
+        "U1.43"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 2,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 70,
+          "counts": {
+            "on_main_gnd_surface": 66,
+            "not_on_main_gnd_surface": 4
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_MDC",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.000000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 2,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 1.8059647768035125
+      },
+      "trace_centerline_sum_mm": 1.8059647768035125,
+      "old_trace_centerline_sum_mm": 1.8059647768035125,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "R92.2",
+        "U1.27"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 20,
+          "counts": {
+            "on_main_gnd_surface": 20
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_MDIO",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.000000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 2,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 5.402352386581139
+      },
+      "trace_centerline_sum_mm": 5.402352386581139,
+      "old_trace_centerline_sum_mm": 5.402352386581139,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "R93.1",
+        "U1.36"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 56,
+          "counts": {
+            "on_main_gnd_surface": 56
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_REF_CLK",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-7",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 30,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 24.451945718538777,
+        "inner_layer2": 49.77613653874173,
+        "bottom_layer": 21.708860614469927
+      },
+      "trace_centerline_sum_mm": 95.93694287175043,
+      "old_trace_centerline_sum_mm": 95.93694287175043,
+      "vias": [
+        [
+          "6.17200188",
+          "-136.906",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "6.14699812",
+          "-179.51399708",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "13.2799836",
+          "-177.92038076",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "22.479",
+          "-167.64",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "22.86123952",
+          "-168.21233566",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 5,
+      "component_pads": [
+        "R21.2",
+        "U1.35"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 2,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 2,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 255,
+          "counts": {
+            "on_main_gnd_surface": 214,
+            "not_on_main_gnd_surface": 41
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer1",
+          "sample_count": 502,
+          "counts": {
+            "on_main_gnd_surface": 486,
+            "not_on_main_gnd_surface": 16
+          }
+        },
+        {
+          "trace_layer": "inner_layer2",
+          "reference_layer": "inner_layer3",
+          "sample_count": 502,
+          "counts": {
+            "on_main_gnd_surface": 486,
+            "not_on_main_gnd_surface": 16
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_RXD0",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 2,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 7.558144271181062
+      },
+      "trace_centerline_sum_mm": 7.558144271181062,
+      "old_trace_centerline_sum_mm": 7.558144271181062,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "R31.1",
+        "U1.44"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 78,
+          "counts": {
+            "on_main_gnd_surface": 78
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_RXD1",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.0000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 2,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 5.879695631751881
+      },
+      "trace_centerline_sum_mm": 5.879695631751881,
+      "old_trace_centerline_sum_mm": 5.879695631751881,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "R30.1",
+        "U1.45"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 60,
+          "counts": {
+            "on_main_gnd_surface": 60
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_TXD0",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-8",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 10,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 3.6387071553343007,
+        "bottom_layer": 5.015600182872404
+      },
+      "trace_centerline_sum_mm": 8.654307338206705,
+      "old_trace_centerline_sum_mm": 8.654307338206705,
+      "vias": [
+        [
+          "18.97907812",
+          "-160.40801802",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "21.44287558",
+          "-164.40307988",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "R91.2",
+        "U1.73"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 2,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 41,
+          "counts": {
+            "on_main_gnd_surface": 15,
+            "not_on_main_gnd_surface": 26
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_TXD1",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0E-8",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 5,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 2.337310947051974,
+        "bottom_layer": 3.918672439371078
+      },
+      "trace_centerline_sum_mm": 6.255983386423052,
+      "old_trace_centerline_sum_mm": 6.255983386423052,
+      "vias": [
+        [
+          "18.88495588",
+          "-161.29",
+          "0.61000132",
+          "0.30499812"
+        ],
+        [
+          "15.38712442",
+          "-162.306",
+          "0.61000132",
+          "0.30499812"
+        ]
+      ],
+      "unique_via_count": 2,
+      "component_pads": [
+        "R82.2",
+        "U1.74"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 27,
+          "counts": {
+            "on_main_gnd_surface": 11,
+            "not_on_main_gnd_surface": 16
+          }
+        }
+      ]
+    },
+    {
+      "net": "ETH_TX_EN",
+      "old_to_new_copper_primitives_identical": true,
+      "cad_to_odb_quantized_match": {
+        "matches": true,
+        "max_errors_mm": {
+          "lines": "0.00000",
+          "vias": "0",
+          "pads": "0",
+          "component_drills": "0"
+        }
+      },
+      "line_count": 2,
+      "trace_widths_mm": [
+        0.254
+      ],
+      "trace_lengths_by_layer_mm": {
+        "top_layer": 1.9628444863388503
+      },
+      "trace_centerline_sum_mm": 1.9628444863388503,
+      "old_trace_centerline_sum_mm": 1.9628444863388503,
+      "vias": [],
+      "unique_via_count": 0,
+      "component_pads": [
+        "R94.2",
+        "U1.126"
+      ],
+      "odb_component_pads_match_cad": true,
+      "all_terminal_pads_share_contact_graph_component": true,
+      "positive_contact_graph_component_count": 1,
+      "all_pad_contact_witnesses_positive": true,
+      "strict_endpoint_graph_component_count": 1,
+      "sampled_net_owned_ground_surface_coverage": [
+        {
+          "trace_layer": "top_layer",
+          "reference_layer": "inner_layer1",
+          "sample_count": 21,
+          "counts": {
+            "on_main_gnd_surface": 21
+          }
+        }
+      ]
+    }
+  ],
+  "differential_pairs": [
+    {
+      "pair": "ETH_TX",
+      "positive_centerline_sum_mm": 23.986916501094008,
+      "negative_centerline_sum_mm": 23.800336655079768,
+      "absolute_sum_mismatch_mm": 0.18657984601424005,
+      "same_layer_nearest_parallel_windows": [
+        {
+          "edge_gap_mm": 2.285999999999999,
+          "overlap_mm": 1.512061999999986,
+          "layer": "top_layer",
+          "positive_segment": 0,
+          "negative_segment": 0
+        },
+        {
+          "edge_gap_mm": 2.8799836626674504,
+          "overlap_mm": 0.7987399004323826,
+          "layer": "top_layer",
+          "positive_segment": 1,
+          "negative_segment": 17
+        },
+        {
+          "edge_gap_mm": 0.31700977999999713,
+          "overlap_mm": 0.3946804400000019,
+          "layer": "top_layer",
+          "positive_segment": 2,
+          "negative_segment": 1
+        },
+        {
+          "edge_gap_mm": 1.6459200000000087,
+          "overlap_mm": 1.1605564800000003,
+          "layer": "top_layer",
+          "positive_segment": 3,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 1.6459200000000087,
+          "overlap_mm": 0.005659120000000684,
+          "layer": "top_layer",
+          "positive_segment": 4,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 1.3870381199999904,
+          "overlap_mm": 0.11481307999999935,
+          "layer": "inner_layer2",
+          "positive_segment": 5,
+          "negative_segment": 13
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 2.02836018,
+          "layer": "inner_layer2",
+          "positive_segment": 6,
+          "negative_segment": 7
+        },
+        {
+          "edge_gap_mm": 0.15239969470775394,
+          "overlap_mm": 0.254001156230781,
+          "layer": "inner_layer2",
+          "positive_segment": 7,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.15239999999999787,
+          "overlap_mm": 0.2539999999999907,
+          "layer": "inner_layer2",
+          "positive_segment": 8,
+          "negative_segment": 9
+        },
+        {
+          "edge_gap_mm": 2.4876760000000124,
+          "overlap_mm": 0.16719296000000128,
+          "layer": "top_layer",
+          "positive_segment": 14,
+          "negative_segment": 5
+        },
+        {
+          "edge_gap_mm": 0.5499556331875006,
+          "overlap_mm": 2.912483849390051,
+          "layer": "top_layer",
+          "positive_segment": 15,
+          "negative_segment": 17
+        },
+        {
+          "edge_gap_mm": 0.1523996947077545,
+          "overlap_mm": 0.4838023182664748,
+          "layer": "inner_layer2",
+          "positive_segment": 17,
+          "negative_segment": 12
+        }
+      ],
+      "nearby_search_bound_mm": 1.0,
+      "nearby_edge_gap_min_mm": 0.15239969470775394,
+      "nearby_edge_gap_max_mm": 0.5499556331875006,
+      "positive_segments_without_nearby_parallel_window": 12
+    },
+    {
+      "pair": "ETH_RX",
+      "positive_centerline_sum_mm": 29.919493084187085,
+      "negative_centerline_sum_mm": 30.153976056275376,
+      "absolute_sum_mismatch_mm": 0.2344829720882906,
+      "same_layer_nearest_parallel_windows": [
+        {
+          "edge_gap_mm": 2.286000000000001,
+          "overlap_mm": 1.512061999999986,
+          "layer": "top_layer",
+          "positive_segment": 0,
+          "negative_segment": 0
+        },
+        {
+          "edge_gap_mm": 0.15239969470776493,
+          "overlap_mm": 0.654129040063574,
+          "layer": "top_layer",
+          "positive_segment": 1,
+          "negative_segment": 20
+        },
+        {
+          "edge_gap_mm": 3.58709722,
+          "overlap_mm": 0.004691379999997025,
+          "layer": "top_layer",
+          "positive_segment": 2,
+          "negative_segment": 26
+        },
+        {
+          "edge_gap_mm": 0.15239969470775294,
+          "overlap_mm": 0.4399678920883135,
+          "layer": "top_layer",
+          "positive_segment": 3,
+          "negative_segment": 18
+        },
+        {
+          "edge_gap_mm": 0.2458719999999821,
+          "overlap_mm": 0.4582515600000008,
+          "layer": "top_layer",
+          "positive_segment": 4,
+          "negative_segment": 23
+        },
+        {
+          "edge_gap_mm": 0.1524014907589769,
+          "overlap_mm": 0.7821461831718702,
+          "layer": "top_layer",
+          "positive_segment": 5,
+          "negative_segment": 22
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.3295726200000004,
+          "layer": "top_layer",
+          "positive_segment": 6,
+          "negative_segment": 21
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.5986754600000008,
+          "layer": "top_layer",
+          "positive_segment": 7,
+          "negative_segment": 2
+        },
+        {
+          "edge_gap_mm": 1.5280096957429348,
+          "overlap_mm": 0.7988009661740065,
+          "layer": "top_layer",
+          "positive_segment": 8,
+          "negative_segment": 29
+        },
+        {
+          "edge_gap_mm": 4.0329371934367995,
+          "overlap_mm": 0.18940078579819275,
+          "layer": "inner_layer2",
+          "positive_segment": 16,
+          "negative_segment": 41
+        },
+        {
+          "edge_gap_mm": 0.1523996947077717,
+          "overlap_mm": 0.1908735478021148,
+          "layer": "inner_layer2",
+          "positive_segment": 18,
+          "negative_segment": 33
+        },
+        {
+          "edge_gap_mm": 0.15239999999999965,
+          "overlap_mm": 0.6960108000000105,
+          "layer": "inner_layer2",
+          "positive_segment": 19,
+          "negative_segment": 34
+        },
+        {
+          "edge_gap_mm": 0.5913384494445938,
+          "overlap_mm": 2.002618667613128,
+          "layer": "inner_layer2",
+          "positive_segment": 20,
+          "negative_segment": 55
+        },
+        {
+          "edge_gap_mm": 0.561004720000001,
+          "overlap_mm": 0.883584720000016,
+          "layer": "top_layer",
+          "positive_segment": 21,
+          "negative_segment": 28
+        },
+        {
+          "edge_gap_mm": 0.6440256121069103,
+          "overlap_mm": 1.7297122761962678,
+          "layer": "top_layer",
+          "positive_segment": 22,
+          "negative_segment": 27
+        },
+        {
+          "edge_gap_mm": 0.15239969470776782,
+          "overlap_mm": 0.18822616829762584,
+          "layer": "top_layer",
+          "positive_segment": 23,
+          "negative_segment": 1
+        },
+        {
+          "edge_gap_mm": 1.3909039999999986,
+          "overlap_mm": 0.5137759599999754,
+          "layer": "top_layer",
+          "positive_segment": 24,
+          "negative_segment": 25
+        },
+        {
+          "edge_gap_mm": 1.5280096957429345,
+          "overlap_mm": 0.0050289434277945855,
+          "layer": "top_layer",
+          "positive_segment": 25,
+          "negative_segment": 29
+        }
+      ],
+      "nearby_search_bound_mm": 1.0,
+      "nearby_edge_gap_min_mm": 0.15239969470775294,
+      "nearby_edge_gap_max_mm": 0.6440256121069103,
+      "positive_segments_without_nearby_parallel_window": 14
+    },
+    {
+      "pair": "KETH_TX",
+      "positive_centerline_sum_mm": 19.904213374296113,
+      "negative_centerline_sum_mm": 20.089530753835845,
+      "absolute_sum_mismatch_mm": 0.18531737953973249,
+      "same_layer_nearest_parallel_windows": [
+        {
+          "edge_gap_mm": 0.15239969470775416,
+          "overlap_mm": 3.6048077147877544,
+          "layer": "top_layer",
+          "positive_segment": 1,
+          "negative_segment": 5
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.42317415999999497,
+          "layer": "top_layer",
+          "positive_segment": 2,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.5080000000000005,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 4,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 6,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.5080000000000005,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 8,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 10,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.5080000000000005,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 12,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 14,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.5080000000000005,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 16,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 18,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.5080000000000005,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 20,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 22,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.5080000000000005,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 24,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 26,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.5080000000000005,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 28,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 30,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.5080000000000005,
+          "overlap_mm": 0.1524000000000001,
+          "layer": "top_layer",
+          "positive_segment": 32,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 2.285999999999999,
+          "overlap_mm": 1.3269975999999986,
+          "layer": "top_layer",
+          "positive_segment": 35,
+          "negative_segment": 0
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.7732344199999979,
+          "layer": "top_layer",
+          "positive_segment": 36,
+          "negative_segment": 6
+        }
+      ],
+      "nearby_search_bound_mm": 1.0,
+      "nearby_edge_gap_min_mm": 0.15239969470775416,
+      "nearby_edge_gap_max_mm": 0.5080000000000005,
+      "positive_segments_without_nearby_parallel_window": 19
+    },
+    {
+      "pair": "KETH_RX",
+      "positive_centerline_sum_mm": 32.392767144546,
+      "negative_centerline_sum_mm": 32.4628131369699,
+      "absolute_sum_mismatch_mm": 0.07004599242389986,
+      "same_layer_nearest_parallel_windows": [
+        {
+          "edge_gap_mm": 2.286000000000001,
+          "overlap_mm": 1.3269975999999986,
+          "layer": "top_layer",
+          "positive_segment": 0,
+          "negative_segment": 0
+        },
+        {
+          "edge_gap_mm": 0.15239999999999965,
+          "overlap_mm": 0.2539999999999907,
+          "layer": "top_layer",
+          "positive_segment": 2,
+          "negative_segment": 3
+        },
+        {
+          "edge_gap_mm": 0.15239969470777281,
+          "overlap_mm": 0.2540011562307798,
+          "layer": "top_layer",
+          "positive_segment": 3,
+          "negative_segment": 1
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 11.59535146,
+          "layer": "top_layer",
+          "positive_segment": 4,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 0.30086554000000865,
+          "overlap_mm": 0.35953446000000255,
+          "layer": "top_layer",
+          "positive_segment": 6,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.35953446000000255,
+          "layer": "top_layer",
+          "positive_segment": 8,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 0.30086554000000865,
+          "overlap_mm": 0.359534459999999,
+          "layer": "top_layer",
+          "positive_segment": 10,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.359534459999999,
+          "layer": "top_layer",
+          "positive_segment": 12,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 0.30086554000000865,
+          "overlap_mm": 0.35953446000000255,
+          "layer": "top_layer",
+          "positive_segment": 14,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.35953446000000255,
+          "layer": "top_layer",
+          "positive_segment": 16,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 0.30086554000000865,
+          "overlap_mm": 0.359534459999999,
+          "layer": "top_layer",
+          "positive_segment": 18,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 0.359534459999999,
+          "layer": "top_layer",
+          "positive_segment": 20,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 0.30086554000000865,
+          "overlap_mm": 0.359534459999999,
+          "layer": "top_layer",
+          "positive_segment": 22,
+          "negative_segment": 4
+        },
+        {
+          "edge_gap_mm": 24.085362040000003,
+          "overlap_mm": 1.3269975999999986,
+          "layer": "top_layer",
+          "positive_segment": 25,
+          "negative_segment": 0
+        },
+        {
+          "edge_gap_mm": 1.6287322483967688,
+          "overlap_mm": 0.4223378532714348,
+          "layer": "top_layer",
+          "positive_segment": 26,
+          "negative_segment": 6
+        },
+        {
+          "edge_gap_mm": 0.15239999999999077,
+          "overlap_mm": 5.526377060000005,
+          "layer": "top_layer",
+          "positive_segment": 28,
+          "negative_segment": 4
+        }
+      ],
+      "nearby_search_bound_mm": 1.0,
+      "nearby_edge_gap_min_mm": 0.15239969470777281,
+      "nearby_edge_gap_max_mm": 0.30086554000000865,
+      "positive_segments_without_nearby_parallel_window": 16
+    }
+  ],
+  "methods": {
+    "length": "Sum of routed straight line centerlines, not extracted electrical path length; excludes via barrel length and pad travel.",
+    "gap": "Nearest same-layer parallel N centerline window with positive projected overlap per P segment, minus both half-widths. Search1mm is descriptive, not a design limit; corners/pads/nonparallel parts excluded.",
+    "contact": "Reviewed Decimal source graph: exact per-layer endpoints plus strictly positive trace-end/pad contact. Plated layer joins require co-located verified same-SNT6layer drilled stacks.",
+    "reference": "0.1mm maximum trace-centerline sample spacing against net-owned GND surface contours. Main surface coverage only, not full conductor union, return current, fabrication DRC or electrical acceptance.",
+    "cad_odb_tolerance": "Half-source-coordinate quantum1.27nm (0.00000127mm); no geometry changes or snapping."
+  },
+  "limitations": [
+    "No solver, native import, material fit,100ohm qualification, timing or board-order approval.",
+    "Source contact graph is sufficient terminal connectivity evidence, not an unrelated-net short audit or full polygon Boolean audit.",
+    "Old reference geometry comparison uses old fill-net-qualified derivative; its copper/component/drill bytes were previously proven unchanged from raw.",
+    "Raw units may require separate compatibility metadata handling; no source metadata modified here.",
+    "Native model/RLC/DUMMY counts must be measured freshly; raw NONE count is not a native-model count.",
+    "CN4 pin1/pin2 net assignments and placement verified; full5V/GND polygon connectivity was not audited. The line-only helper correctly refused5V surface primitives."
+  ],
+  "cad_changed": false,
+  "solver_ran": false,
+  "board_pass": false,
+  "actual_saved_CAD_changed_ethernet_nets": [],
+  "changed_existing_component_placements": [],
+  "main_ground_reference_surfaces_unchanged_vs_prior": {
+    "inner_layer1": false,
+    "inner_layer3": false
+  },
+  "unchanged_prior_internal_TX_66ohm_interval": {
+    "previous_native_impedance_ohm_not_freshly_solved": 66.3829,
+    "width_mm": 0.254,
+    "edge_gap_mm": 0.1524,
+    "parallel_interval_length_mm": 2.02836018,
+    "fresh_plane_counts": [
+      {
+        "net": "ETH_TX_P",
+        "counts": {
+          "inner_layer1": {
+            "on_main_gnd_surface": 41
+          },
+          "inner_layer3": {
+            "on_main_gnd_surface": 41
+          }
+        }
+      },
+      {
+        "net": "ETH_TX_N",
+        "counts": {
+          "inner_layer1": {
+            "on_main_gnd_surface": 41
+          },
+          "inner_layer3": {
+            "on_main_gnd_surface": 41
+          }
+        }
+      }
+    ],
+    "geometry_unchanged": true,
+    "native_impedance_recomputed": false,
+    "fresh_complete_interval_ground_projection_proof": [
+      {
+        "net": "ETH_TX_P",
+        "reference_plane_projection": {
+          "inner_layer1": {
+            "minimum_interval_to_ground_contour_boundary_mm": 0.9870259529067198,
+            "endpoints_inside_main_ground": true,
+            "entire_interval_and_actual_halfwidth_inside_ground_projection": true
+          },
+          "inner_layer3": {
+            "minimum_interval_to_ground_contour_boundary_mm": 0.9870259529067198,
+            "endpoints_inside_main_ground": true,
+            "entire_interval_and_actual_halfwidth_inside_ground_projection": true
+          }
+        }
+      },
+      {
+        "net": "ETH_TX_N",
+        "reference_plane_projection": {
+          "inner_layer1": {
+            "minimum_interval_to_ground_contour_boundary_mm": 0.7635623775890301,
+            "endpoints_inside_main_ground": true,
+            "entire_interval_and_actual_halfwidth_inside_ground_projection": true
+          },
+          "inner_layer3": {
+            "minimum_interval_to_ground_contour_boundary_mm": 0.7635623775890301,
+            "endpoints_inside_main_ground": true,
+            "entire_interval_and_actual_halfwidth_inside_ground_projection": true
+          }
+        }
+      }
+    ],
+    "ground_projection_proof_scope": "Endpoint inside + minimum segment-to-every-contour-edge distance, allowing1um source arc flattening error; projected area proof only, not3Dreturn-current or impedance proof."
+  },
+  "current_LOGIC_5V_pad_labels": [
+    "C21.2",
+    "C38.2",
+    "C39.2",
+    "C40.2",
+    "CN4.2",
+    "L2.2",
+    "R46.1",
+    "R49.1",
+    "R74.2"
+  ],
+  "same_Ethernet_centerline_reference_sample_comparison_vs_prior": [
+    {
+      "net": "ETH_TX_P",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer1",
+      "sample_count": 121,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_TX_P",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer3",
+      "sample_count": 121,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_TX_P",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 132,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_TX_N",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer1",
+      "sample_count": 147,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_TX_N",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer3",
+      "sample_count": 147,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_TX_N",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 104,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_RX_P",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer1",
+      "sample_count": 134,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_RX_P",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer3",
+      "sample_count": 134,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_RX_P",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 179,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_RX_N",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer1",
+      "sample_count": 125,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_RX_N",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer3",
+      "sample_count": 125,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_RX_N",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 208,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "KETH_TX_P",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 227,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "KETH_TX_N",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 206,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "KETH_RX_P",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 342,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "KETH_RX_N",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 329,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N2035",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 52,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N2975",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 159,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N3022",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 165,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N3119",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 208,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N3124",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 53,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N3127",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 42,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N3129",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 460,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N3132",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 67,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N685",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer1",
+      "sample_count": 544,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N685",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer3",
+      "sample_count": 544,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "$9N685",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 178,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_CRS_DV",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 70,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_MDC",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 20,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_MDIO",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 56,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_REF_CLK",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer1",
+      "sample_count": 502,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_REF_CLK",
+      "trace_layer": "inner_layer2",
+      "reference_layer": "inner_layer3",
+      "sample_count": 502,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_REF_CLK",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 255,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_RXD0",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 78,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_RXD1",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 60,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_TXD0",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 41,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_TXD1",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 27,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    },
+    {
+      "net": "ETH_TX_EN",
+      "trace_layer": "top_layer",
+      "reference_layer": "inner_layer1",
+      "sample_count": 21,
+      "changed_sample_count": 0,
+      "changed_samples": []
+    }
+  ],
+  "reference_sample_status_changes_total": 0,
+  "archive_units": {
+    "top_layer": {
+      "features_UNITS": "MM",
+      "attrlist_UNITS": "MM"
+    },
+    "inner_layer1": {
+      "features_UNITS": "MM",
+      "attrlist_UNITS": "MM"
+    },
+    "inner_layer2": {
+      "features_UNITS": "MM",
+      "attrlist_UNITS": "MM"
+    },
+    "inner_layer3": {
+      "features_UNITS": "MM",
+      "attrlist_UNITS": "MM"
+    },
+    "inner_layer4": {
+      "features_UNITS": "MM",
+      "attrlist_UNITS": "MM"
+    },
+    "bottom_layer": {
+      "features_UNITS": "MM",
+      "attrlist_UNITS": "MM"
+    }
+  },
+  "canonical_sources_still_match_snapshot": {
+    "raw_ODB": true,
+    "CAD": true
+  },
+  "raw_NONE_normalized_unique_pad_label_sha256": "5bc9be9900b8ab4d85577f124248ede63538da826d9dcbd4282dab3ee2669fb2",
+  "raw_NONE_normalization_only": "Exact DC1.0_1 -> DC1.0 native alias; no other label rewrite."
+}

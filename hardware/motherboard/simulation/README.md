@@ -1,15 +1,58 @@
 # Motherboard SIwave workflow
 
-## Current Ethernet changes — 8 December 2026
+## Current revision — 06:20 export checked; routing fix not applied
+
+The [fresh source audit](fresh-source-change-audit-2026-12-08-d8g-0620-851a95eac5.json)
+confirms that all 26 Ethernet route, pad and via sets are unchanged in both
+the frozen 06:22 CAD snapshot and 06:20 ODB++. CN4 was added and GND was repoured; the internal TX
+example remains **0.254 mm width / 0.1524 mm edge gap**. The candidate reroute
+has not been applied. [Actual-copper fix map](plots/ethernet-fresh-0620-fix-map-2026-12-08.png)
+· [Vector map](plots/ethernet-fresh-0620-fix-map-2026-12-08.svg)
+· [Map provenance](plots/ethernet-fresh-0620-fix-map-2026-12-08.provenance.json).
+The map is a source-copper plot with an unapplied candidate inset, not a solve.
+
+The fresh native local MDI scan `d8g0620z` in project `z8c2709cdc9aa5`
+**completed; the routing improvement is still unapplied**. All four pairs have
+flagged sections against 100 ohms. The summary reports internal TX at 66.4 ohms
+over 2.028 mm; the longest internal TX flagged section is 68.1 ohms / 3.589 mm.
+[Actual native result table, overlay, coordinates and retained setup captures](ethernet-fresh-0620-native-2026-12-08.html)
+· [Displayed-precision observations](fresh0620-native-impedance-observations-2026-12-08.json)
+· [Byte-preserved screenshot catalog](fresh0620-native-screenshots-manifest-2026-12-08.json).
+The coordinate table's 235.192 ohm / 0.13 mm individual TX piece is distinct from
+the summary's 232.3 ohm / 0.652 mm aggregate. Raw native report/flag exports were
+saved remotely; archive transfer and independent local parsing are pending.
+No transferred archive is claimed.
+The fresh exported digital model table in `r84a14b99fb9a5` passed the observed 208 defined /193 active /15 inactive
+CE proof (SHA 46712c28…); **fresh digital extraction/waveforms are not complete**.
+
+Chrome control detached after the local scan completed. The [native resume checkpoint](fresh0620-native-session-state-2026-12-08.txt)
+and [machine-readable state](fresh0620-native-session-state-2026-12-08.json)
+retain the exact models, saved exports and unfinished SIwizard pin setup.
+
+The new pristine import `n88e66b1762e87` passed a native close/open and hash
+verification (SHA-256 `2d81b31ca507537e71096bdd306a5f42567e21c7bd113d480eef152574a9abcd`),
+with 199 imported RLC entries, including two additional CN4 model entries.
+The [fresh imported-board screenshot](plots/ethernet-d8g0620-imported-board-2026-12-08.png)
+shows layout only. No new nine-path waveform, full-link or board pass follows.
+
+The 66.3829-ohm scan, calculator references and eleven-image d8f waveform
+gallery below are **earlier-revision evidence**. Their local raw-data checks
+remain valid for that earlier revision, not a new 06:20 simulation result.
+Tested sources: 06:20 ODB `851a95ea…` and frozen 06:22 CAD snapshot
+`f84e8a52…` (15,728,640 bytes). The later live/open CAD has changed; this
+check does not claim it is byte-identical to the frozen snapshot.
+
+## Earlier-revision Ethernet analysis and remaining routing candidate
+
 
 Start with the [changes-only guide](ethernet-changes-only-2026-12-08.html) and
 [width/gap drawing](plots/ethernet-inner-tx-change-2026-12-08.svg). They use the
-actual 8 December saved routing and supersede the older routing instructions
+unchanged Ethernet copper, with an explicit fresh-revision status, and supersede older routing instructions
 below. **Keep R30, R31 and R32 at 10 ohms in their present positions.**
 
 The confirmed uniform internal `ETH_TX_P/N` section is 0.254 mm wide with a
-0.1524 mm edge gap and continuous GND references on both sides; the native local
-scan reports 66.3829 ohms. The separate native calculator reproduces that
+0.1524 mm edge gap and continuous GND references on both sides; the earlier native local
+scan reported 66.3829 ohms; the completed fresh summary now independently displays 66.4 ohms over 2.028 mm. The separate native calculator reproduces that
 baseline and gives a **preliminary candidate of 0.127 mm width / 0.2794 mm edge
 gap**, holding the **0.4064 mm center pitch**, at 100.626 ohms. This is specific
 to internal TX. Owner confirmation, the final fabrication stack and a fresh
@@ -18,7 +61,7 @@ apply this as a global rule or add blanket GND fill.
 [Native calculator observations](mdi-inner2-width-calculator-observations-2026-12-08.json)
 · [Exact source coordinates and reference coverage](independent-mdi-flag-source-map-2026-12-08.json).
 
-The new 800 ns RMII/management run and native nine-path typical-shape analysis
+The earlier-revision 800 ns RMII/management run and native nine-path typical-shape analysis
 have completed. The [native waveform gallery](ethernet-waveforms-2026-12-08.html)
 shows eleven actual cropped native-plot screenshots, with green driver and cyan
 receiver traces. Its [image manifest](waveform-native-screenshot-manifest-2026-12-08.json)
@@ -41,18 +84,15 @@ pitch, with continuous inner1 GND, preliminary Dk and zero mask thickness.
 The current actual top-route baseline was not matched. This is TBC after real
 stack/mask/fabrication review and a fresh export; it does not apply to KETH.
 
-## Current 5 V load check
+## 5 V update — CN4 is present in the 06:20 revision
 
-The saved 8 December CAD and ODB++ agree: `LOGIC_5V` presently feeds only
-its indicator LED through R74, plus the converter output/feedback network.
-No connector or IC supply pin is on that rail. U29 creates `LOGIC_3V3`
-directly from `+12V`. [Verified connectivity](logic-5v-load-audit-2026-12-08.txt).
-The [systems plan](../../../systems/adr/0014-ground-speed-event-camera.md)
-still requires 5 V ground-speed illumination. That planned load is not wired
-on this board; the audit does not select a replacement supply or remove it.
-The owner subsequently requested a 5 V output connector. Its
-[new wiring card](../changes-only.html#change-02-5v-output) specifies pin 1 GND
-and pin 2 `LOGIC_5V`; this is still an instruction to apply in CAD.
+The fresh source audit records the new CN4, `SM02B-SRSS-TB(LF)(SN)`: pin 1
+is GND and pin 2 is `LOGIC_5V`; mechanical pads 3 and 4 are unassigned.
+This source check did not audit CN4 power-polygon continuity or qualify its
+load/current rating. The earlier [LED-only load audit](logic-5v-load-audit-2026-12-08.txt)
+is now historical. The [systems plan](../../../systems/adr/0014-ground-speed-event-camera.md)
+still includes 5 V ground-speed illumination; adding CN4 does not qualify that
+planned load or select/remove the supply.
 
 ## Historical Ethernet finishing proposal — 7 December, routing superseded
 

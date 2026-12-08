@@ -360,5 +360,22 @@
     "title": "Owner-requested one-button prototype",
     "difference": "This prototype differs from accepted ADR-0039, ADR-0052 and ADR-0055, which still require operator software re-arm. Accepted system records and the released software contract are unchanged; reconciliation remains open.",
     "source": "page-04-one-button-connections.json"
+  },
+  "simulationUpdate": {
+    "date": "2026-12-08",
+    "title": "Latest Ethernet routing check",
+    "status": "Fresh 100 MHz local impedance scan completed: all four differential pairs have flagged sections. Internal ETH_TX is 66.4 ohms over 2.028 mm in the native summary, against a 100 ohm target.",
+    "nextChange": "The reroute is still pending. The internal TX candidate is 0.127 mm width / 0.2794 mm edge gap / 0.4064 mm center pitch (5 / 11 / 16 mil), subject to owner and fabrication confirmation, then a new routed export and scan.",
+    "scope": "Tested source: 06:20 ODB++ and the frozen 06:22 CAD snapshot. The checklist below remains the 3 December schematic baseline; keep sheet 08 connector wiring as-is. Fresh digital extraction and waveform review are not complete.",
+    "links": [
+      {
+        "href": "simulation/ethernet-changes-only-2026-12-08.html",
+        "label": "Ethernet routing changes and drawing"
+      },
+      {
+        "href": "simulation/ethernet-fresh-0620-native-2026-12-08.html",
+        "label": "Actual fresh native screenshots"
+      }
+    ]
   }
 }
