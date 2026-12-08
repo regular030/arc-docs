@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "status": "NATIVE_TOP_PHY_CALCULATOR_REFERENCE_NOT_APPLIED_OR_FAB_QUALIFIED",
+  "provenance": "Root-observed actual native GUI calculator readout plus locally saved cropped native screenshot; no Apply used.",
+  "settings": {
+    "signal_layer": "top_layer",
+    "reference_layers": [
+      "None",
+      "inner_layer1"
+    ],
+    "dielectric_height_mm": 0.0993902,
+    "copper_thickness_mm": 0.0350012,
+    "epsilon_r": 4.1,
+    "frequency_hz": 100000000,
+    "solder_mask_thickness_mm": 0,
+    "coplanar_waveguide_enabled": false,
+    "cross_section": "rectangle",
+    "stack_mode": "Original Stack"
+  },
+  "observations": [
+    {
+      "mode": "Analysis",
+      "width_mm": 0.127,
+      "center_pitch_mm": 0.3048,
+      "derived_edge_gap_mm": 0.1778,
+      "Zdiff_ohm": 108.705
+    },
+    {
+      "mode": "Synthesis",
+      "fixed_width_mm": 0.127,
+      "target_Zdiff_ohm": 100,
+      "approximate_center_pitch_mm": 0.2364,
+      "derived_approximate_edge_gap_mm": 0.1094
+    },
+    {
+      "mode": "Analysis",
+      "width_mm": 0.127,
+      "center_pitch_mm": 0.254,
+      "derived_edge_gap_mm": 0.127,
+      "Zdiff_ohm": 102.912,
+      "Zcommon_readout_ohm": 34.4779
+    }
+  ],
+  "current_actual_top_route_baseline_calculated_or_matched": false,
+  "scope": "Optional continuous-GND PHY-side top-layer reference only. Not KETH, pad/via launches or a global board rule. Actual laminate, mask, finished copper and fresh rerouted native export require confirmation.",
+  "screenshot": {
+    "file": "plots/mdi-top-5mil-calculator-native-2026-12-08.jpg",
+    "sha256": "25760d6391f0f0438c2e3c986afae7b6431db8e480c47ca35880f5f65626913c",
+    "bytes": 45287,
+    "pixel_dimensions_root_reported": [
+      285,
+      713
+    ],
+    "browser_clip_css_px_root_reported": {
+      "x": 425,
+      "y": 126,
+      "width": 285,
+      "height": 713
+    },
+    "screenshot_replotted_or_edited": false
+  },
+  "apply_clicked": false,
+  "cad_modified": false,
+  "owner_routing_choice_status": "TBC",
+  "board_pass": false,
+  "full_channel_qualified": false
+}

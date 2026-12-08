@@ -1,12 +1,16 @@
 {
   "schema_version": 1,
   "recorded_on": "2026-12-08",
-  "status": "NATIVE_SOLVES_COMPLETED_UI_AND_CONSOLE_EVIDENCE_RAW_RESULT_TRANSFER_AND_WAVEFORM_ANALYSIS_PENDING",
+  "status": "ACTUAL_NATIVE_AND_LOCAL_NETWORK_WAVEFORM_VERIFICATION_COMPLETED_NO_BOARD_RELEASE",
   "provenance": {
     "source": "Root operator actual native Ansys2026R1 UI/console readouts and native file metadata",
-    "raw_simulation_exports_downloaded_and_independently_reparsed_locally": false,
+    "raw_simulation_exports_downloaded_and_independently_reparsed_locally": true,
     "personal_account_paths_included": false,
-    "scope": "This record transcribes observed completion and readouts. It is not a substitute for the outstanding raw-export analysis."
+    "scope": "Actual native Ansys outputs downloaded. All23 packet asset hashes and extracted bytes, the coupled network/source SP order, nine DC branch diagnostics, all9 waveform path records/3clock records and the MDIO supplemental thresholds/samples were independently checked locally. Complete original eight-asset native custody and raw solver log are not all present in this packet; no receiver/timing/board acceptance is inferred.",
+    "raw_simulation_exports_downloaded": true,
+    "downloaded_archive_and_all23_asset_hashes_independently_verified_locally": true,
+    "independent_local_network_parse_completed": true,
+    "independent_local_MDIO_supplement_recomputed": true
   },
   "input": {
     "raw_odb": "input/odb++_pcb_2026-12-08.tgz",
@@ -19,7 +23,7 @@
     "case": "d8f",
     "logical_paths": 9,
     "coupled_network_ports": 18,
-    "status": "ACTUAL_NATIVE_TRANSIENT_COMPLETED_WAVEFORM_METRICS_PENDING",
+    "status": "ACTUAL_NATIVE_TRANSIENT_AND_INDEPENDENT_LOCAL_NINE_PATH_CHARACTERIZATION_COMPLETED_NO_ACCEPTANCE",
     "duration_s": 8e-07,
     "actual_native_maximum_step_s": 5e-11,
     "native_steps": 16521,
@@ -43,15 +47,17 @@
     "preparation_sha256": "b2f59967cb501fcbfe85cc2e0feb3eaa951cdf578d595df5202a88f772bef30a",
     "native_run_summary": {
       "bytes": 3304,
-      "sha256": null,
-      "hash_readback_observed": false
+      "sha256": "4f0b21de8dbcb5ed5a9ba50705c6b4be5737256be1e68bfb4f8591e8398757ad",
+      "hash_readback_observed": true,
+      "hash_verified_from_downloaded_packet": true,
+      "hash_readback_source": "Local downloaded bytes match the hash-verified packet manifest."
     },
     "native_exports": [
       {
         "role": "all_pads",
         "file": "d8f-all_pads.csv",
         "bytes": 6570637,
-        "sha256": "1ba63c6d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355",
+        "sha256": "be1ac36d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355",
         "lines_including_header": 16523,
         "node_columns": 21,
         "time_unit": "ns",
@@ -74,16 +80,635 @@
       "original_source_preserved": true,
       "derived_netlist_preserved": true,
       "network_preserved": true,
-      "independent_local_rehash_after_run_complete": false
+      "independent_local_rehash_after_run_complete": false,
+      "downloaded_original_SP_network_and_qualification_rehash_verified": true,
+      "full_eight_native_custody_files_independently_rehashed_locally": false
     },
-    "sampled_voltage_extrema": null,
-    "threshold_recrossing_results": null,
-    "external_pad_delay_results": null,
-    "clock_period_duty_results": null,
-    "waveform_analysis_completed": false,
+    "sampled_voltage_extrema": {
+      "CRS_DV": {
+        "sample_min_v": -0.0575486206767439,
+        "sample_max_v": 3.3433194502149,
+        "provenance": "Actual downloaded native analysis exactly matched by independent localCSVmath."
+      },
+      "MDC": {
+        "sample_min_v": -0.00902461558287254,
+        "sample_max_v": 3.31371463843271,
+        "provenance": "Actual downloaded native analysis exactly matched by independent localCSVmath."
+      },
+      "MDIO_MAC_TO_PHY_ONLY": {
+        "sample_min_v": 0.0424228144471024,
+        "sample_max_v": 3.3869766497545,
+        "provenance": "Actual downloaded native analysis exactly matched by independent localCSVmath."
+      },
+      "REF_CLK": {
+        "sample_min_v": -0.0325581022640762,
+        "sample_max_v": 3.32453865018802,
+        "provenance": "Actual downloaded native analysis exactly matched by independent localCSVmath."
+      },
+      "RXD0": {
+        "sample_min_v": -0.0900657445118294,
+        "sample_max_v": 3.36237815371159,
+        "provenance": "Actual downloaded native analysis exactly matched by independent localCSVmath."
+      },
+      "RXD1": {
+        "sample_min_v": -0.0831199067993107,
+        "sample_max_v": 3.35786522928946,
+        "provenance": "Actual downloaded native analysis exactly matched by independent localCSVmath."
+      },
+      "TXD0": {
+        "sample_min_v": -0.309980908490892,
+        "sample_max_v": 3.39456935896525,
+        "provenance": "Actual downloaded native analysis exactly matched by independent localCSVmath."
+      },
+      "TXD1": {
+        "sample_min_v": -0.252136470004017,
+        "sample_max_v": 3.37471039010605,
+        "provenance": "Actual downloaded native analysis exactly matched by independent localCSVmath."
+      },
+      "TX_EN": {
+        "sample_min_v": -0.0516384892419078,
+        "sample_max_v": 3.31769269732733,
+        "provenance": "Actual downloaded native analysis exactly matched by independent localCSVmath."
+      }
+    },
+    "threshold_recrossing_results": {
+      "MDC": {
+        "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+        "receiver_events_with_ambiguous_midpoint": 0,
+        "exact_repeated_threshold_breakdown_observed": null
+      },
+      "MDIO_MAC_TO_PHY_ONLY": {
+        "receiver_events_with_repeated_nominal_threshold_crossings": 2,
+        "receiver_events_with_ambiguous_midpoint": 0,
+        "exact_repeated_threshold_breakdown_observed": true,
+        "nominal_event_breakdown": [
+          {
+            "actual_control_midpoint_ns": 201.00049997500003,
+            "direction": "falling",
+            "crossing_counts_10_50_90": {
+              "10": 2,
+              "50": 1,
+              "90": 1
+            }
+          },
+          {
+            "actual_control_midpoint_ns": 401.000500025,
+            "direction": "rising",
+            "crossing_counts_10_50_90": {
+              "10": 1,
+              "50": 1,
+              "90": 1
+            }
+          },
+          {
+            "actual_control_midpoint_ns": 601.0004999749999,
+            "direction": "falling",
+            "crossing_counts_10_50_90": {
+              "10": 2,
+              "50": 1,
+              "90": 1
+            }
+          }
+        ]
+      },
+      "TXD0": {
+        "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+        "receiver_events_with_ambiguous_midpoint": 0,
+        "exact_repeated_threshold_breakdown_observed": null
+      },
+      "TXD1": {
+        "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+        "receiver_events_with_ambiguous_midpoint": 0,
+        "exact_repeated_threshold_breakdown_observed": null
+      },
+      "TX_EN": {
+        "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+        "receiver_events_with_ambiguous_midpoint": 0,
+        "exact_repeated_threshold_breakdown_observed": null
+      },
+      "RXD0": {
+        "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+        "receiver_events_with_ambiguous_midpoint": 0,
+        "exact_repeated_threshold_breakdown_observed": null
+      },
+      "RXD1": {
+        "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+        "receiver_events_with_ambiguous_midpoint": 0,
+        "exact_repeated_threshold_breakdown_observed": null
+      },
+      "CRS_DV": {
+        "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+        "receiver_events_with_ambiguous_midpoint": 0,
+        "exact_repeated_threshold_breakdown_observed": null
+      },
+      "REF_CLK": {
+        "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+        "receiver_events_with_ambiguous_midpoint": 0,
+        "exact_repeated_threshold_breakdown_observed": null
+      }
+    },
+    "external_pad_delay_results": {
+      "method": "External source-PCB-pad to receiver-PCB-pad nominal50% crossing difference; own-control event association.",
+      "paths": {
+        "CRS_DV": {
+          "falling": {
+            "delay_max_s": 1.3855040566438831e-11,
+            "delay_min_s": 1.1989338364119265e-11,
+            "events": 20,
+            "unambiguous_propagation_events": 20
+          },
+          "rising": {
+            "delay_max_s": 9.440290290041131e-11,
+            "delay_min_s": 8.816831585572181e-11,
+            "events": 19,
+            "unambiguous_propagation_events": 19
+          }
+        },
+        "MDC": {
+          "falling": {
+            "delay_max_s": 6.229751729848341e-10,
+            "delay_min_s": 6.229739041562666e-10,
+            "events": 2,
+            "unambiguous_propagation_events": 2
+          },
+          "rising": {
+            "delay_max_s": 7.212721013632989e-10,
+            "delay_min_s": 7.212721013632989e-10,
+            "events": 1,
+            "unambiguous_propagation_events": 1
+          }
+        },
+        "MDIO_MAC_TO_PHY_ONLY": {
+          "falling": {
+            "delay_max_s": 9.501305167350041e-10,
+            "delay_min_s": 9.501152278801446e-10,
+            "events": 2,
+            "unambiguous_propagation_events": 2
+          },
+          "rising": {
+            "delay_max_s": 9.124527664158721e-10,
+            "delay_min_s": 9.124527664158721e-10,
+            "events": 1,
+            "unambiguous_propagation_events": 1
+          }
+        },
+        "REF_CLK": {
+          "falling": {
+            "delay_max_s": 8.439089151744065e-10,
+            "delay_min_s": 8.413537388100911e-10,
+            "events": 40,
+            "unambiguous_propagation_events": 40
+          },
+          "rising": {
+            "delay_max_s": 7.809693276290143e-10,
+            "delay_min_s": 7.487455815347617e-10,
+            "events": 39,
+            "unambiguous_propagation_events": 39
+          }
+        },
+        "RXD0": {
+          "falling": {
+            "delay_max_s": 1.855812354140948e-11,
+            "delay_min_s": 1.8000770076001e-11,
+            "events": 20,
+            "unambiguous_propagation_events": 20
+          },
+          "rising": {
+            "delay_max_s": 8.691306878084361e-11,
+            "delay_min_s": 8.540880877322486e-11,
+            "events": 19,
+            "unambiguous_propagation_events": 19
+          }
+        },
+        "RXD1": {
+          "falling": {
+            "delay_max_s": 1.3306479692108759e-11,
+            "delay_min_s": 1.2074716894081428e-11,
+            "events": 20,
+            "unambiguous_propagation_events": 20
+          },
+          "rising": {
+            "delay_max_s": 8.305514788708461e-11,
+            "delay_min_s": 8.242697718442721e-11,
+            "events": 19,
+            "unambiguous_propagation_events": 19
+          }
+        },
+        "TXD0": {
+          "falling": {
+            "delay_max_s": 2.392284969501997e-10,
+            "delay_min_s": 2.3910627073289954e-10,
+            "events": 20,
+            "unambiguous_propagation_events": 20
+          },
+          "rising": {
+            "delay_max_s": 2.414949669984624e-10,
+            "delay_min_s": 2.405689222951101e-10,
+            "events": 19,
+            "unambiguous_propagation_events": 19
+          }
+        },
+        "TXD1": {
+          "falling": {
+            "delay_max_s": 2.4010892465814567e-10,
+            "delay_min_s": 2.4005267939648216e-10,
+            "events": 20,
+            "unambiguous_propagation_events": 20
+          },
+          "rising": {
+            "delay_max_s": 2.4546771774415414e-10,
+            "delay_min_s": 2.447309293992382e-10,
+            "events": 19,
+            "unambiguous_propagation_events": 19
+          }
+        },
+        "TX_EN": {
+          "falling": {
+            "delay_max_s": 3.7984703375472117e-10,
+            "delay_min_s": 3.7958168253387764e-10,
+            "events": 20,
+            "unambiguous_propagation_events": 20
+          },
+          "rising": {
+            "delay_max_s": 3.8643882389239254e-10,
+            "delay_min_s": 3.856451652921768e-10,
+            "events": 19,
+            "unambiguous_propagation_events": 19
+          }
+        }
+      },
+      "internal_mac_or_phy_TCO_included": false,
+      "midpoint_difference_is_physical_flight_time": false,
+      "setup_hold_acceptance": false
+    },
+    "clock_period_duty_results": {
+      "receiver_pad": "U1.35",
+      "complete_cycles": 38,
+      "period_min_ns": 19.93482218402862,
+      "period_max_ns": 20.06549810573411,
+      "duty_high_min_percent": 47.77150095351131,
+      "duty_high_max_percent": 48.085560737070395,
+      "logic_control_duty_percent": 50,
+      "measured_at_v": 1.65,
+      "oscillator_jitter_qualification": false,
+      "clock_specification_acceptance": false,
+      "scope": "Nominal-threshold clock-pad waveform measurements under the declared coupled stimulus; not oscillator/PLL jitter certification."
+    },
+    "waveform_analysis_completed": true,
     "setup_hold_acceptance_computed": false,
     "timing_pass": false,
-    "receiver_pass": false
+    "receiver_pass": false,
+    "native_waveform_analysis": {
+      "status": "ACTUAL_NATIVE_DEC8_NINE_PATH_800NS_CHARACTERIZATION_NO_ACCEPTANCE",
+      "result_sha256": "0661969f1faaf501eb18cbca094e03cb5e6b5eb6893c55bdcc580f290b4c1f5c",
+      "provenance": "Actual native analyzer output downloaded and SHA0661969f... verified. Sibling independent local CSV math reproduces all9 fullpath records and3fullclock records with9117numeric/6499exactcomparisons and zero arithmetic difference.",
+      "shape_thresholds_v": [
+        0.33,
+        1.65,
+        2.97
+      ],
+      "settling_half_band_v": 0.165,
+      "shape_thresholds_are_datasheet_receiver_mask": false,
+      "downloaded_sha256_independently_verified": true
+    },
+    "sampled_nominal_band_settling_results": {
+      "CRS_DV": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.490719263721248e-10,
+        "time_after_midpoint_min_s": 8.706943549843713e-10
+      },
+      "MDC": {
+        "available_event_count": 3,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 3,
+        "time_after_midpoint_max_s": 1.8156816909139775e-09,
+        "time_after_midpoint_min_s": 1.7417065084609698e-09
+      },
+      "MDIO_MAC_TO_PHY_ONLY": {
+        "available_event_count": 3,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 1,
+        "time_after_midpoint_max_s": 2.4412076668086866e-09,
+        "time_after_midpoint_min_s": 2.4412076668086866e-09
+      },
+      "REF_CLK": {
+        "available_event_count": 79,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 79,
+        "time_after_midpoint_max_s": 3.0470012930545444e-09,
+        "time_after_midpoint_min_s": 2.8679759816238206e-09
+      },
+      "RXD0": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.023081933876499e-10,
+        "time_after_midpoint_min_s": 7.727256894726013e-10
+      },
+      "RXD1": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.476470111785118e-10,
+        "time_after_midpoint_min_s": 8.19079725433292e-10
+      },
+      "TXD0": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 1.0327219262173463e-09,
+        "time_after_midpoint_min_s": 6.289719745028818e-10
+      },
+      "TXD1": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.980038704124638e-10,
+        "time_after_midpoint_min_s": 6.446768402660071e-10
+      },
+      "TX_EN": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.584098858625016e-10,
+        "time_after_midpoint_min_s": 6.633462721712953e-10
+      }
+    },
+    "independent_local_waveform_reparse_completed": true,
+    "io_limits_review": {
+      "primary_sources": [
+        {
+          "device": "LAN8742A/LAN8742Ai",
+          "document": "DS00001989A",
+          "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/DS_LAN8742_00001989A.pdf",
+          "pages": [
+            103,
+            107,
+            110
+          ],
+          "sections": [
+            "5.1",
+            "Table5-7",
+            "Table5-12"
+          ]
+        },
+        {
+          "device": "STM32H723xE/G",
+          "document": "DS13313Rev5",
+          "url": "https://www.st.com/resource/en/datasheet/stm32h723zg.pdf",
+          "pages": [
+            88,
+            89,
+            90,
+            126
+          ],
+          "sections": [
+            "Table9",
+            "Table10",
+            "Table12",
+            "Table51"
+          ]
+        }
+      ],
+      "LAN_VIS_operating_input_range_v": [
+        -0.3,
+        3.6
+      ],
+      "LAN_digital_input_absolute_min_v": -0.5,
+      "LAN_digital_input_absolute_max_formula": "VDDIO+2.0 V; excludes XTAL1/CLKIN, XTAL2 and RBIAS; absolute-stress ratings are not operating acceptance.",
+      "LAN_VIS_schmitt_typical_at3v3_v": {
+        "falling": 1.41,
+        "rising": 1.65
+      },
+      "LAN_VIS_table_global_threshold_bounds_v": {
+        "falling": [
+          0.64,
+          1.76
+        ],
+        "rising": [
+          0.81,
+          1.9
+        ]
+      },
+      "LAN_threshold_scope": "Table5-7 min/max span variable-voltage characteristics; do not relabel the typical3.3V thresholds as PVT timing bounds.",
+      "STM_conservative3v3_logic_levels_v": {
+        "input_low_max": 0.99,
+        "input_high_min": 2.31
+      },
+      "STM_digital_input_absolute_min_v": -0.3,
+      "STM_FT_absolute_max_formula": "Min(Min(VDD,VDDA,VDD33USB,VBAT)+4.0 V,6 V), subject to Table9 footnotes and actual pin/supply configuration.",
+      "actual_IBIS_receiver_level_metadata": {
+        "STM_io8_ft_fs_3v3": {
+          "Vinl_v": 0.99,
+          "Vinh_v": 2.31,
+          "Vmeas_v": 1.65
+        },
+        "LAN_diosh8_pupd_3vo_3p3i": {
+          "Vinl_v": 0.0,
+          "Vinh_v": 3.3,
+          "Vmeas_v": 1.65,
+          "Vinl_Vinh_are_not_a_valid_datasheet_eye_mask": true
+        }
+      },
+      "TXD0_interpretation": "The observed nominal \u22120.30998090849 V minimum is about10mV below the listed LAN operating-input floor, but remains above its \u22120.5V absolute minimum. This is a small typical-model margin concern, not evidence of damage or a receiver pass.",
+      "MDIO_interpretation": "Two repeated nominal events are falling10%=0.33V recrossings. The exact waveform has one rising/two falling crossings at each tested0.64/0.81/1.41/1.65/1.76/1.90V level, matching the stimulus event counts. Selected first-at-or-after low samples0.168-0.169V exceed the arbitrary0.165V settling band by a few millivolts; these are not the entire plateau range. No digital-switching/PVT/turnaround pass is inferred.",
+      "no_new_hardware_resistor_value_selected": true,
+      "receiver_or_timing_pass": false
+    },
+    "export_hash_corrections": [
+      {
+        "role": "all_pads",
+        "incorrect_initial_operator_transcription_sha256": "1ba63c6d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355",
+        "correct_native_sha256": "be1ac36d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355",
+        "native_sha256_groups": [
+          "be1ac36d",
+          "3ebae328",
+          "2810360a",
+          "32ae3da2",
+          "35d7daef",
+          "8a21b235",
+          "6cdbc459",
+          "4de65355"
+        ],
+        "basis": "Root re-read the native hash in eight explicit groups after the plot helper safely rejected the incorrect fingerprint before outputs.",
+        "actual_export_or_simulation_changed": false,
+        "native_analyzer_had_validated_actual_source_and_summary": true,
+        "analysis_result_sha256_unchanged": "0661969f1faaf501eb18cbca094e03cb5e6b5eb6893c55bdcc580f290b4c1f5c"
+      }
+    ],
+    "mdio_additional_native_readout": {
+      "provenance": "Root supplemental readout, independently reproduced from the actual SHA-verified local padCSV; six threshold counts and six first-at-or-after sample values match.",
+      "direction": "MAC_TO_PHY_ONLY",
+      "csv_sha256": "be1ac36d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355",
+      "tested_threshold_crossing_totals": [
+        {
+          "threshold_v": 0.64,
+          "rising": 1,
+          "falling": 2,
+          "matches_logic_control_event_counts": true
+        },
+        {
+          "threshold_v": 0.81,
+          "rising": 1,
+          "falling": 2,
+          "matches_logic_control_event_counts": true
+        },
+        {
+          "threshold_v": 1.41,
+          "rising": 1,
+          "falling": 2,
+          "matches_logic_control_event_counts": true
+        },
+        {
+          "threshold_v": 1.65,
+          "rising": 1,
+          "falling": 2,
+          "matches_logic_control_event_counts": true
+        },
+        {
+          "threshold_v": 1.76,
+          "rising": 1,
+          "falling": 2,
+          "matches_logic_control_event_counts": true
+        },
+        {
+          "threshold_v": 1.9,
+          "rising": 1,
+          "falling": 2,
+          "matches_logic_control_event_counts": true
+        }
+      ],
+      "steady_state_samples": [
+        {
+          "time_ns": 250,
+          "voltage_v": 0.167755726208666,
+          "level": "low"
+        },
+        {
+          "time_ns": 390,
+          "voltage_v": 0.169420853646278,
+          "level": "low"
+        },
+        {
+          "time_ns": 650,
+          "voltage_v": 0.167784633081928,
+          "level": "low"
+        },
+        {
+          "time_ns": 790,
+          "voltage_v": 0.169422834608308,
+          "level": "low"
+        },
+        {
+          "time_ns": 450,
+          "voltage_v": 3.30539286506048,
+          "level": "high"
+        },
+        {
+          "time_ns": 590,
+          "voltage_v": 3.3072186915556,
+          "level": "high"
+        }
+      ],
+      "interpretation": "Repeated falling crossings occur at nominal10%=0.33V, not at the six tested0.64/0.81/1.41/1.65/1.76/1.90V levels. Selected low samples are about0.168-0.169V, a few millivolts above the arbitrary0.165V settling-band edge, consistent with the two low-event band failures. These selected snapshots are not a bound on the entire low plateau. No extra crossing occurred at these six tested levels in this typical waveform.",
+      "all_possible_receiver_thresholds_or_PVT_verified": false,
+      "MDIO_turnaround_or_high_impedance_bias_verified": false,
+      "receiver_or_protocol_pass": false,
+      "independent_local_verification": {
+        "completed": true,
+        "method": "DirectCSVDictReader with explicitTime[ns]/pad[V],finite/strictmonotonic800ns data; same crossing inequalities. Operator snapshot values match the FIRST native sample AT OR AFTER each requested time, not an exact-time interpolation or nearest sample.",
+        "samples": [
+          {
+            "requested_time_ns": 250,
+            "first_native_sample_at_or_after_requested_time_ns": 250.041000000001,
+            "voltage_v": 0.167755726208666
+          },
+          {
+            "requested_time_ns": 390,
+            "first_native_sample_at_or_after_requested_time_ns": 390.041000000001,
+            "voltage_v": 0.169420853646278
+          },
+          {
+            "requested_time_ns": 650,
+            "first_native_sample_at_or_after_requested_time_ns": 650.041000000001,
+            "voltage_v": 0.167784633081928
+          },
+          {
+            "requested_time_ns": 790,
+            "first_native_sample_at_or_after_requested_time_ns": 790.041000000001,
+            "voltage_v": 0.169422834608308
+          },
+          {
+            "requested_time_ns": 450,
+            "first_native_sample_at_or_after_requested_time_ns": 450.041000000001,
+            "voltage_v": 3.30539286506048
+          },
+          {
+            "requested_time_ns": 590,
+            "first_native_sample_at_or_after_requested_time_ns": 590.041000000001,
+            "voltage_v": 3.3072186915556
+          }
+        ],
+        "threshold_crossing_totals": [
+          {
+            "threshold_v": 0.64,
+            "rising": 1,
+            "falling": 2
+          },
+          {
+            "threshold_v": 0.81,
+            "rising": 1,
+            "falling": 2
+          },
+          {
+            "threshold_v": 1.41,
+            "rising": 1,
+            "falling": 2
+          },
+          {
+            "threshold_v": 1.65,
+            "rising": 1,
+            "falling": 2
+          },
+          {
+            "threshold_v": 1.76,
+            "rising": 1,
+            "falling": 2
+          },
+          {
+            "threshold_v": 1.9,
+            "rising": 1,
+            "falling": 2
+          }
+        ],
+        "receiver_pass": false,
+        "timing_pass": false
+      },
+      "steady_state_samples_are_exact_requested_times": false
+    },
+    "local_downloaded_originals_hash_verified": {
+      "original_source_sp": {
+        "bytes": 10979,
+        "sha256": "0b87a0d3996dff37356dd1e2c0661b213b5b21d7065dca8e653736b7ba7e349c"
+      },
+      "network": {
+        "bytes": 14276579,
+        "sha256": "e4550e10d0a5652433a1cb046a20dcf726e8950e641956f9d2c057f824c26606"
+      },
+      "qualification_manifest": "11c8c958be9511078a1b992938d695a98041ca397c8a3365c9cf69556fec425f",
+      "full_eight_custody_assets_in_this_packet": false
+    }
   },
   "dc_component_inclusion_diagnostics": {
     "global_open_other_ports_effective_resistance_audit": {
@@ -115,58 +740,59 @@
           "path": "TXD0",
           "physical_component": "R91",
           "nominal_component_ohm": 68,
-          "paired_offdiagonal_coupling_equivalent_ohm": 68.0488966199
+          "paired_offdiagonal_coupling_equivalent_ohm": 68.04889661992686
         },
         {
           "path": "TXD1",
           "physical_component": "R82",
           "nominal_component_ohm": 68,
-          "paired_offdiagonal_coupling_equivalent_ohm": 68.040618698
+          "paired_offdiagonal_coupling_equivalent_ohm": 68.0406186979508
         },
         {
           "path": "TX_EN",
           "physical_component": "R94",
           "nominal_component_ohm": 47,
-          "paired_offdiagonal_coupling_equivalent_ohm": 47.1207696392
+          "paired_offdiagonal_coupling_equivalent_ohm": 47.12076963916333
         },
         {
           "path": "MDC",
           "physical_component": "R92",
           "nominal_component_ohm": 68,
-          "paired_offdiagonal_coupling_equivalent_ohm": 68.17522403
+          "paired_offdiagonal_coupling_equivalent_ohm": 68.17522402998334
         },
         {
           "path": "MDIO",
           "physical_component": "R93",
           "nominal_component_ohm": 68,
-          "paired_offdiagonal_coupling_equivalent_ohm": 68.3241706318
+          "paired_offdiagonal_coupling_equivalent_ohm": 68.3241706318363
         },
         {
           "path": "REF_CLK",
           "physical_component": "R21",
           "nominal_component_ohm": 33,
-          "paired_offdiagonal_coupling_equivalent_ohm": 33.3646354012
+          "paired_offdiagonal_coupling_equivalent_ohm": 33.36463540124547
         },
         {
           "path": "RXD0",
           "physical_component": "R31",
           "nominal_component_ohm": 10,
-          "paired_offdiagonal_coupling_equivalent_ohm": 10.1111082981
+          "paired_offdiagonal_coupling_equivalent_ohm": 10.111108298124748
         },
         {
           "path": "RXD1",
           "physical_component": "R30",
           "nominal_component_ohm": 10,
-          "paired_offdiagonal_coupling_equivalent_ohm": 10.1115315298
+          "paired_offdiagonal_coupling_equivalent_ohm": 10.111531529783393
         },
         {
           "path": "CRS_DV",
           "physical_component": "R32",
           "nominal_component_ohm": 10,
-          "paired_offdiagonal_coupling_equivalent_ohm": 10.1328734903
+          "paired_offdiagonal_coupling_equivalent_ohm": 10.132873490284775
         }
       ],
-      "interpretation": "Well-conditioned branch diagnostics support retention of the intended 9 resistors. Coupling equivalents include copper and the reduced network; they are not exact isolated component measurements or a replacement pass for the failed global audit."
+      "interpretation": "Well-conditioned branch diagnostics support retention of the intended 9 resistors. Coupling equivalents include copper and the reduced network; they are not exact isolated component measurements or a replacement pass for the failed global audit.",
+      "direct_local_network_verification": "actual-network-local-verification-2026-12-08.json"
     }
   },
   "mdi_local_impedance_scan": {
@@ -286,12 +912,45 @@
     "board_pass": false,
     "hardware_order_approval": false,
     "outstanding": [
-      "Analyze and independently retain the actual 800 ns waveform exports; no extrema or timing result is asserted here.",
+      "Review remaining receiver-voltage/PVT margin and qualified MDIO turnaround/rail-bias behavior. Actual800ns exports, nine receiver extrema/external-pad delay summaries and three clock records have completed independent local verification; these remain conditional shape diagnostics, not timing or board acceptance.",
       "Resolve MDI routing/reference/coupling issues and verify any revised actual board export; uniform inner2 calculator candidate remains owner TBC.",
       "Complete Ethernet clock-relative timing/PVT review; independent shape stimuli do not implement internal TCO or protocol timing.",
       "Resolve the 2 A whole-board battery-branch connector against the motherboard/Jetson power budget.",
       "Complete current CAD/PCB DRC and unrouted-net review; those checks are separate from this simulation evidence."
     ]
   },
-  "cad_modified_by_this_record": false
+  "cad_modified_by_this_record": false,
+  "local_network_verification": {
+    "file": "actual-network-local-verification-2026-12-08.json",
+    "sha256": "92dcb0934a21af22e66c150a5e917ccc1e2f1147de130f046a1ebd970e649396",
+    "status": "ACTUAL_DOWNLOADED_NETWORK_DIRECT_LOCAL_PARSE_AND_BRANCH_VERIFICATION_COMPLETED_NO_ACCEPTANCE",
+    "full827_point_network_and18_pin_order_verified": true,
+    "all9_branch_admittances_recomputed": true,
+    "five_original_global_guard_failures_retained": true
+  },
+  "local_waveform_verification": {
+    "file": "d8f-local-waveform-verification-2026-12-08.json",
+    "sha256": "c973c6d1f35ce718e167fdb0885e1a29150ca83b3eb9af94b8d3bd292c4751f7",
+    "status": "LOCAL_RAW_CSV_RECOMPUTATION_MATCHES_NATIVE_ANALYSIS_NO_HARDWARE_ACCEPTANCE",
+    "full9_path_and3_clock_records_matched": true,
+    "comparison": {
+      "absolute_arithmetic_tolerance": 1e-18,
+      "exact_scalar_comparisons": 6499,
+      "full_clock_records_matched": 3,
+      "full_path_records_matched": 9,
+      "maximum_absolute_numeric_difference": 0.0,
+      "numeric_comparisons": 9117,
+      "relative_arithmetic_tolerance": 1e-12,
+      "tolerances_are_electrical_acceptance_masks": false
+    },
+    "raw_solver_log_and_all8_original_native_custody_assets_present": false,
+    "actual_derived_SP_downloaded": false
+  },
+  "downloaded_packet": {
+    "file": "runs/review-aae3c14a.zip",
+    "bytes": 7075299,
+    "sha256": "240a29ef7e6238f0507547e6bc7f95cd1031ef86e33043b66fe0388bda997a63",
+    "unique_members": 24,
+    "manifest_assets_verified": 23
+  }
 }

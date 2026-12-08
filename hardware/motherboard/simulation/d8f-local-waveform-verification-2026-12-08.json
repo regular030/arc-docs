@@ -1,0 +1,448 @@
+{
+  "actual_derived_file_independently_downloaded": false,
+  "archive": {
+    "bytes": 7075299,
+    "file": "review-aae3c14a.zip",
+    "manifest_asset_hashes_verified": 23,
+    "sha256": "240a29ef7e6238f0507547e6bc7f95cd1031ef86e33043b66fe0388bda997a63",
+    "zip_members_verified": 24
+  },
+  "board_pass": false,
+  "clock": {
+    "logic_control": {
+      "ambiguous_cycle_intervals": 0,
+      "available": true,
+      "clock_acceptance": false,
+      "complete_cycle_count": 38,
+      "duty_max_fraction": 0.49999999750004576,
+      "duty_min_fraction": 0.49999999749998886,
+      "frequency_max_hz": 50000000.000000216,
+      "frequency_min_hz": 49999999.999999814,
+      "frequency_variation_is_oscillator_jitter_qualification": false,
+      "period_max_s": 2.0000000000000073e-08,
+      "period_min_s": 1.9999999999999914e-08,
+      "raw_falling_count": 40,
+      "raw_rising_count": 39,
+      "threshold_v": 0.5
+    },
+    "mcu_input_pad": {
+      "ambiguous_cycle_intervals": 0,
+      "available": true,
+      "clock_acceptance": false,
+      "complete_cycle_count": 38,
+      "duty_max_fraction": 0.48085560737070393,
+      "duty_min_fraction": 0.47771500953511303,
+      "frequency_max_hz": 50163477.294579536,
+      "frequency_min_hz": 49836789.235460356,
+      "frequency_variation_is_oscillator_jitter_qualification": false,
+      "period_max_s": 2.006549810573411e-08,
+      "period_min_s": 1.9934822184028617e-08,
+      "raw_falling_count": 40,
+      "raw_rising_count": 39,
+      "threshold_v": 1.65
+    },
+    "phy_output_pad": {
+      "ambiguous_cycle_intervals": 0,
+      "available": true,
+      "clock_acceptance": false,
+      "complete_cycle_count": 38,
+      "duty_max_fraction": 0.47625747942800495,
+      "duty_min_fraction": 0.4738025809862935,
+      "frequency_max_hz": 50136128.650467746,
+      "frequency_min_hz": 49865899.54526547,
+      "frequency_variation_is_oscillator_jitter_qualification": false,
+      "period_max_s": 2.0053784432230205e-08,
+      "period_min_s": 1.9945696385368407e-08,
+      "raw_falling_count": 40,
+      "raw_rising_count": 39,
+      "threshold_v": 1.65
+    }
+  },
+  "comparison": {
+    "absolute_arithmetic_tolerance": 1e-18,
+    "exact_scalar_comparisons": 6499,
+    "full_clock_records_matched": 3,
+    "full_path_records_matched": 9,
+    "maximum_absolute_numeric_difference": 0.0,
+    "numeric_comparisons": 9117,
+    "relative_arithmetic_tolerance": 1e-12,
+    "tolerances_are_electrical_acceptance_masks": false
+  },
+  "csv": {
+    "comparison_voltage_unit": "V",
+    "control_native_voltage_units": {
+      "eyesrc_driver0": "mV",
+      "eyesrc_driver1": "mV",
+      "eyesrc_driver2": "mV",
+      "eyesrc_driver3": "mV",
+      "eyesrc_driver4": "mV",
+      "eyesrc_driver5": "mV",
+      "eyesrc_driver6": "mV",
+      "eyesrc_driver7": "mV",
+      "eyesrc_driver8": "mV"
+    },
+    "control_nodes": 9,
+    "control_time_unit": "ns",
+    "end_s": 8.000000000000001e-07,
+    "pad_control_grids_identical": true,
+    "pad_native_voltage_units": {
+      "ETH_CRS_DV_43_STM32H723ZGT6_U1": "V",
+      "ETH_MDC_27_STM32H723ZGT6_U1": "V",
+      "ETH_MDIO_36_STM32H723ZGT6_U1": "V",
+      "ETH_REF_CLK_35_STM32H723ZGT6_U1": "V",
+      "ETH_RXD0_44_STM32H723ZGT6_U1": "V",
+      "ETH_RXD1_45_STM32H723ZGT6_U1": "V",
+      "ETH_TXD0_73_STM32H723ZGT6_U1": "V",
+      "ETH_TXD1_74_STM32H723ZGT6_U1": "V",
+      "ETH_TX_EN_126_STM32H723ZGT6_U1": "V",
+      "_9N2035_14_LAN8742AI-CZ-TR_U9": "V",
+      "_9N2975_7_LAN8742AI-CZ-TR_U9": "V",
+      "_9N3022_8_LAN8742AI-CZ-TR_U9": "V",
+      "_9N3119_11_LAN8742AI-CZ-TR_U9": "V",
+      "_9N3124_18_LAN8742AI-CZ-TR_U9": "V",
+      "_9N3127_17_LAN8742AI-CZ-TR_U9": "V",
+      "_9N3129_13_LAN8742AI-CZ-TR_U9": "V",
+      "_9N3132_16_LAN8742AI-CZ-TR_U9": "V",
+      "_9N685_12_LAN8742AI-CZ-TR_U9": "V",
+      "n3": "V",
+      "n4": "V",
+      "n5": "V"
+    },
+    "pad_nodes": 21,
+    "pad_time_unit": "ns",
+    "sample_step_max_s": 5.000000000106255e-11,
+    "sample_step_min_s": 4.999999999079227e-13,
+    "samples": 16522,
+    "start_s": 0.0
+  },
+  "date": "2026-12-08",
+  "expected_derived_circuit_reconstruction_matches_native_reported_hash": true,
+  "full_eight_asset_native_source_custody_independently_rechecked": false,
+  "independent_local_raw_download_verification_completed": true,
+  "limitations": [
+    "This verifies downloaded waveform math and transferred bytes, not hardware or PVT operation",
+    "Original SP/S18P/analysis/CSVs are locally hash-verified; the complete eight-asset source bundle, raw circuit log and actual derived netlist were not all in this packet",
+    "Independent stimuli have no internal clock-to-output, coherent protocol, MDIO turnaround or setup/hold acceptance",
+    "Nominal thresholds and +/-0.165 V settling are diagnostics; a band miss is not by itself a receiver logic failure",
+    "The separate global effective-resistance guard remains failed; branch-admittance evidence is distinct"
+  ],
+  "local_math_sha256": "6df41a5328c13df2723508ab5a18c311c47495bb336629bfca2662e9620e3b1e",
+  "local_math_source": "tools/siwave/analyze_rmii18_case.py",
+  "native_log_independently_downloaded_and_reparsed": false,
+  "native_solver_reported": {
+    "actual_maxstep_s": 5e-11,
+    "fit_error_records": [
+      0.004951
+    ],
+    "fit_passive": true,
+    "large_voltage_ratio_warning": true,
+    "native_steps": 16521,
+    "simulation_succeeded": true,
+    "warning_count": 3
+  },
+  "original_global_dc_guard_failure_waived": false,
+  "paths": [
+    {
+      "control_node": "eyesrc_driver7",
+      "driver_node": "ETH_MDC_27_STM32H723ZGT6_U1",
+      "external_pad_delay": {
+        "falling": {
+          "delay_max_s": 6.229751729848341e-10,
+          "delay_min_s": 6.229739041562666e-10,
+          "events": 2,
+          "unambiguous_propagation_events": 2
+        },
+        "rising": {
+          "delay_max_s": 7.212721013632989e-10,
+          "delay_min_s": 7.212721013632989e-10,
+          "events": 1,
+          "unambiguous_propagation_events": 1
+        }
+      },
+      "receiver_events_with_ambiguous_midpoint": 0,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "receiver_max_v": 3.31371463843271,
+      "receiver_min_v": -0.00902461558287254,
+      "receiver_node": "_9N3129_13_LAN8742AI-CZ-TR_U9",
+      "sampled_settling": {
+        "available_event_count": 3,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 3,
+        "time_after_midpoint_max_s": 1.8156816909139775e-09,
+        "time_after_midpoint_min_s": 1.7417065084609698e-09
+      },
+      "signal": "MDC"
+    },
+    {
+      "control_node": "eyesrc_driver3",
+      "driver_node": "ETH_MDIO_36_STM32H723ZGT6_U1",
+      "external_pad_delay": {
+        "falling": {
+          "delay_max_s": 9.501305167350041e-10,
+          "delay_min_s": 9.501152278801446e-10,
+          "events": 2,
+          "unambiguous_propagation_events": 2
+        },
+        "rising": {
+          "delay_max_s": 9.124527664158721e-10,
+          "delay_min_s": 9.124527664158721e-10,
+          "events": 1,
+          "unambiguous_propagation_events": 1
+        }
+      },
+      "receiver_events_with_ambiguous_midpoint": 0,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 2,
+      "receiver_max_v": 3.3869766497545,
+      "receiver_min_v": 0.0424228144471024,
+      "receiver_node": "_9N685_12_LAN8742AI-CZ-TR_U9",
+      "sampled_settling": {
+        "available_event_count": 3,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 1,
+        "time_after_midpoint_max_s": 2.4412076668086866e-09,
+        "time_after_midpoint_min_s": 2.4412076668086866e-09
+      },
+      "signal": "MDIO_MAC_TO_PHY_ONLY"
+    },
+    {
+      "control_node": "eyesrc_driver5",
+      "driver_node": "ETH_TXD0_73_STM32H723ZGT6_U1",
+      "external_pad_delay": {
+        "falling": {
+          "delay_max_s": 2.392284969501997e-10,
+          "delay_min_s": 2.3910627073289954e-10,
+          "events": 20,
+          "unambiguous_propagation_events": 20
+        },
+        "rising": {
+          "delay_max_s": 2.414949669984624e-10,
+          "delay_min_s": 2.405689222951101e-10,
+          "events": 19,
+          "unambiguous_propagation_events": 19
+        }
+      },
+      "receiver_events_with_ambiguous_midpoint": 0,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "receiver_max_v": 3.39456935896525,
+      "receiver_min_v": -0.309980908490892,
+      "receiver_node": "_9N3127_17_LAN8742AI-CZ-TR_U9",
+      "sampled_settling": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 1.0327219262173463e-09,
+        "time_after_midpoint_min_s": 6.289719745028818e-10
+      },
+      "signal": "TXD0"
+    },
+    {
+      "control_node": "eyesrc_driver4",
+      "driver_node": "ETH_TXD1_74_STM32H723ZGT6_U1",
+      "external_pad_delay": {
+        "falling": {
+          "delay_max_s": 2.4010892465814567e-10,
+          "delay_min_s": 2.4005267939648216e-10,
+          "events": 20,
+          "unambiguous_propagation_events": 20
+        },
+        "rising": {
+          "delay_max_s": 2.4546771774415414e-10,
+          "delay_min_s": 2.447309293992382e-10,
+          "events": 19,
+          "unambiguous_propagation_events": 19
+        }
+      },
+      "receiver_events_with_ambiguous_midpoint": 0,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "receiver_max_v": 3.37471039010605,
+      "receiver_min_v": -0.252136470004017,
+      "receiver_node": "_9N3124_18_LAN8742AI-CZ-TR_U9",
+      "sampled_settling": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.980038704124638e-10,
+        "time_after_midpoint_min_s": 6.446768402660071e-10
+      },
+      "signal": "TXD1"
+    },
+    {
+      "control_node": "eyesrc_driver6",
+      "driver_node": "ETH_TX_EN_126_STM32H723ZGT6_U1",
+      "external_pad_delay": {
+        "falling": {
+          "delay_max_s": 3.7984703375472117e-10,
+          "delay_min_s": 3.7958168253387764e-10,
+          "events": 20,
+          "unambiguous_propagation_events": 20
+        },
+        "rising": {
+          "delay_max_s": 3.8643882389239254e-10,
+          "delay_min_s": 3.856451652921768e-10,
+          "events": 19,
+          "unambiguous_propagation_events": 19
+        }
+      },
+      "receiver_events_with_ambiguous_midpoint": 0,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "receiver_max_v": 3.31769269732733,
+      "receiver_min_v": -0.0516384892419078,
+      "receiver_node": "_9N3132_16_LAN8742AI-CZ-TR_U9",
+      "sampled_settling": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.584098858625016e-10,
+        "time_after_midpoint_min_s": 6.633462721712953e-10
+      },
+      "signal": "TX_EN"
+    },
+    {
+      "control_node": "eyesrc_driver0",
+      "driver_node": "_9N2975_7_LAN8742AI-CZ-TR_U9",
+      "external_pad_delay": {
+        "falling": {
+          "delay_max_s": 1.3306479692108759e-11,
+          "delay_min_s": 1.2074716894081428e-11,
+          "events": 20,
+          "unambiguous_propagation_events": 20
+        },
+        "rising": {
+          "delay_max_s": 8.305514788708461e-11,
+          "delay_min_s": 8.242697718442721e-11,
+          "events": 19,
+          "unambiguous_propagation_events": 19
+        }
+      },
+      "receiver_events_with_ambiguous_midpoint": 0,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "receiver_max_v": 3.35786522928946,
+      "receiver_min_v": -0.0831199067993107,
+      "receiver_node": "ETH_RXD1_45_STM32H723ZGT6_U1",
+      "sampled_settling": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.476470111785118e-10,
+        "time_after_midpoint_min_s": 8.19079725433292e-10
+      },
+      "signal": "RXD1"
+    },
+    {
+      "control_node": "eyesrc_driver1",
+      "driver_node": "_9N3119_11_LAN8742AI-CZ-TR_U9",
+      "external_pad_delay": {
+        "falling": {
+          "delay_max_s": 1.3855040566438831e-11,
+          "delay_min_s": 1.1989338364119265e-11,
+          "events": 20,
+          "unambiguous_propagation_events": 20
+        },
+        "rising": {
+          "delay_max_s": 9.440290290041131e-11,
+          "delay_min_s": 8.816831585572181e-11,
+          "events": 19,
+          "unambiguous_propagation_events": 19
+        }
+      },
+      "receiver_events_with_ambiguous_midpoint": 0,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "receiver_max_v": 3.3433194502149,
+      "receiver_min_v": -0.0575486206767439,
+      "receiver_node": "ETH_CRS_DV_43_STM32H723ZGT6_U1",
+      "sampled_settling": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.490719263721248e-10,
+        "time_after_midpoint_min_s": 8.706943549843713e-10
+      },
+      "signal": "CRS_DV"
+    },
+    {
+      "control_node": "eyesrc_driver8",
+      "driver_node": "_9N3022_8_LAN8742AI-CZ-TR_U9",
+      "external_pad_delay": {
+        "falling": {
+          "delay_max_s": 1.855812354140948e-11,
+          "delay_min_s": 1.8000770076001e-11,
+          "events": 20,
+          "unambiguous_propagation_events": 20
+        },
+        "rising": {
+          "delay_max_s": 8.691306878084361e-11,
+          "delay_min_s": 8.540880877322486e-11,
+          "events": 19,
+          "unambiguous_propagation_events": 19
+        }
+      },
+      "receiver_events_with_ambiguous_midpoint": 0,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "receiver_max_v": 3.36237815371159,
+      "receiver_min_v": -0.0900657445118294,
+      "receiver_node": "ETH_RXD0_44_STM32H723ZGT6_U1",
+      "sampled_settling": {
+        "available_event_count": 39,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 39,
+        "time_after_midpoint_max_s": 9.023081933876499e-10,
+        "time_after_midpoint_min_s": 7.727256894726013e-10
+      },
+      "signal": "RXD0"
+    },
+    {
+      "control_node": "eyesrc_driver2",
+      "driver_node": "_9N2035_14_LAN8742AI-CZ-TR_U9",
+      "external_pad_delay": {
+        "falling": {
+          "delay_max_s": 8.439089151744065e-10,
+          "delay_min_s": 8.413537388100911e-10,
+          "events": 40,
+          "unambiguous_propagation_events": 40
+        },
+        "rising": {
+          "delay_max_s": 7.809693276290143e-10,
+          "delay_min_s": 7.487455815347617e-10,
+          "events": 39,
+          "unambiguous_propagation_events": 39
+        }
+      },
+      "receiver_events_with_ambiguous_midpoint": 0,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "receiver_max_v": 3.32453865018802,
+      "receiver_min_v": -0.0325581022640762,
+      "receiver_node": "ETH_REF_CLK_35_STM32H723ZGT6_U1",
+      "sampled_settling": {
+        "available_event_count": 79,
+        "half_band_v": 0.165,
+        "receiver_acceptance": false,
+        "settled_event_count": 79,
+        "time_after_midpoint_max_s": 3.0470012930545444e-09,
+        "time_after_midpoint_min_s": 2.8679759816238206e-09
+      },
+      "signal": "REF_CLK"
+    }
+  ],
+  "physical_pin_bindings_verified": 18,
+  "schema_version": 1,
+  "status": "LOCAL_RAW_CSV_RECOMPUTATION_MATCHES_NATIVE_ANALYSIS_NO_HARDWARE_ACCEPTANCE",
+  "strict_source_netlist_pin_model_package_facts_verified": true,
+  "timing_pass": false,
+  "trusted_assets": {
+    "SIwizard1.s18p": "e4550e10d0a5652433a1cb046a20dcf726e8950e641956f9d2c057f824c26606",
+    "SIwizard1.sp": "0b87a0d3996dff37356dd1e2c0661b213b5b21d7065dca8e653736b7ba7e349c",
+    "d8f-all_pads.csv": "be1ac36d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355",
+    "d8f-logic_controls.csv": "b92c6fb6d0ecc93d3bc6a1e4592deac41e249517c1c5dc23c3c06938bd2db52a",
+    "d8f-native-waveform-analysis.json": "0661969f1faaf501eb18cbca094e03cb5e6b5eb6893c55bdcc580f290b4c1f5c",
+    "dec8-channel-qualification.json": "11c8c958be9511078a1b992938d695a98041ca397c8a3365c9cf69556fec425f"
+  },
+  "waveform_math_match_is_timing_or_board_pass": false
+}

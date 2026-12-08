@@ -1,0 +1,24 @@
+Fresh d8f: independent local waveform verification
+
+Actual ZIP and all 23 manifest assets verified. Reparsed both native CSVs:
+16522 samples, 21 pad nodes and 9 controls, full 0..800 ns with identical grids.
+Controls were exported in mV and converted to V.
+
+All nine full path records and all three clock records match the reviewed
+Python3 recalculation of extrema, crossings, settling and pad delays.
+
+Signal                   Receiver min V    Receiver max V
+MDC                        -0.009024616       3.313714638
+MDIO_MAC_TO_PHY_ONLY        0.042422814       3.386976650
+TXD0                       -0.309980908       3.394569359
+TXD1                       -0.252136470       3.374710390
+TX_EN                      -0.051638489       3.317692697
+RXD1                       -0.083119907       3.357865229
+CRS_DV                     -0.057548621       3.343319450
+RXD0                       -0.090065745       3.362378154
+REF_CLK                    -0.032558102       3.324538650
+
+This is a waveform-analysis verification, not a board-order or timing approval.
+The raw native log and complete eight-asset source set were not all transferred;
+their previously observed native guards are not relabeled as local reparses.
+Nominal +/-0.165 V settling-band misses are not automatically logic failures.

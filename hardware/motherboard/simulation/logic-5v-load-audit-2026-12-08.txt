@@ -1,0 +1,17 @@
+LOGIC_5V load audit - saved Dec8 motherboard
+CAD: hardware/motherboard/easyeda/ARC Motherboard.eprj2
+CAD SHA256: 078496bae71a983015f252ce203d78ac7e586e66020c46fb93c35c5aa8c5058d
+ODB: hardware/motherboard/simulation/input/odb++_pcb_2026-12-08.tgz
+ODB SHA256: 7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d
+Saved CAD and ODB agree on all eight LOGIC_5V component pads.
+LOGIC_5V pads: C21.2, C38.2, C39.2, C40.2, L2.2, R46.1, R49.1, R74.2
+Only wired application load: LOGIC_5V -> R74 (2.2 kOhm) -> 5V0 (KT-0603R indicator LED) -> GND.
+C21/C38/C39/C40 are output capacitors; L2 is the output inductor.
+R46 (10.5 kOhm) and R47 (2 kOhm) are the U8 feedback divider.
+R49 (150 Ohm) and C47 (3.3 nF) form a feedback/compensation branch.
+No connector pin, sensor supply pin, MCU supply pin or offboard output is on LOGIC_5V.
+Only net names containing 5V: LOGIC_5V and SW_5V; SW_5V is the converter switching node.
+U29 TPSM863253RDXR: VIN pin 1 = +12V; VOUT pin 3 and VOS pin 7 = LOGIC_3V3.
+Therefore the 3.3 V rail does not use LOGIC_5V as its input in the saved board.
+Future systems-level 5 V plans are not proof of a wired PCB load. No deletion or engineering decision made.
+Connectivity evidence only: no runtime load or regulator validation performed.

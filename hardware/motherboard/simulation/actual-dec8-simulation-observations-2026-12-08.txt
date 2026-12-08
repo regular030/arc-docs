@@ -1,13 +1,35 @@
-Actual December 8 simulation observations â€” no board release
+Actual December 8 simulation observations - no board release
 
-Evidence: actual native Ansys 2026R1 UI/console readouts and native file hashes. Raw simulation exports have not been downloaded and independently reparsed locally.
+Evidence: actual native Ansys 2026 R1 outputs are now downloaded. The 7,075,299-byte packet has 24 unique members; all 23 manifest asset hashes and extracted bytes were independently verified locally. Network/SP structure, nine branch diagnostics, all nine waveform records, three clock records and the supplemental MDIO checks were verified locally.
+Packet SHA256: 240a29ef7e6238f0507547e6bc7f95cd1031ef86e33043b66fe0388bda997a63
 
 RMII d8f: the 9-path, 18-port, 800 ns transient COMPLETED. Native maximum step 50 ps; 16,521 steps; passive fit reported; fit error 0.004951. This is not receiver or timing acceptance.
 The 21-pad and 9-control exports each have 16,523 lines including header and end at 800 ns. Time is ns; pads are V; controls are mV.
-All-pad CSV: 6,570,637 bytes; SHA256 1ba63c6d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355
+All-pad CSV: 6,570,637 bytes; SHA256 be1ac36d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355
 Control CSV: 1,665,207 bytes; SHA256 b92c6fb6d0ecc93d3bc6a1e4592deac41e249517c1c5dc23c3c06938bd2db52a
-Run-summary file: 3,304 bytes; its hash has not been read back. Preparation SHA256 b2f59967cb501fcbfe85cc2e0feb3eaa951cdf578d595df5202a88f772bef30a
-Original source, derived netlist and network preservation were reported true natively. Voltage extrema, recrossings, pad delays and clock metrics have NOT yet been analyzed.
+Run-summary file: 3,304 bytes; downloaded SHA256 4f0b21de8dbcb5ed5a9ba50705c6b4be5737256be1e68bfb4f8591e8398757ad verified. Preparation SHA256: b2f59967cb501fcbfe85cc2e0feb3eaa951cdf578d595df5202a88f772bef30a
+Original source, derived netlist and network preservation were reported true natively. The completed native waveform analyzer output has SHA256 0661969f1faaf501eb18cbca094e03cb5e6b5eb6893c55bdcc580f290b4c1f5c. The actual raw exports and analyzer output are now downloaded, hash-verified and independently recomputed locally. All nine path and three clock records matched: 9,117 numeric and 6,499 exact scalar comparisons, with a maximum numeric difference of 0.0. The raw solver log, actual derived SP and complete set of eight original source assets are not all included in this packet.
+
+Actual sampled receiver-pad minima/maxima (V):
+MDC       -0.009025 ..3.313715
+MDIO       0.042423 ..3.386977 (MAC-to-PHY only)
+TXD0      -0.309981 ..3.394569
+TXD1      -0.252136 ..3.374710
+TX_EN     -0.051638 ..3.317693
+RXD0      -0.090066 ..3.362378
+RXD1      -0.083120 ..3.357865
+CRS_DV    -0.057549 ..3.343319
+REF_CLK   -0.032558 ..3.324539
+MDIO supplemental check: repeated events are falling 10% (0.33 V) crossings after control midpoints at 201.000499975 ns and 601.000499975 ns (two crossings each). Their 50%/90% counts are one; the rising event at 401.000500025 ns has one crossing at all three levels. Separately, each tested level (0.64, 0.81, 1.41, 1.65, 1.76 and 1.90 V) has exactly one rising and two falling crossings, matching the control events. No extra crossing was observed at these six tested levels in this typical waveform.
+Selected steady low samples: 250 ns = .167755726208666 V; 390 ns = .169420853646278 V; 650 ns = .167784633081928 V; 790 ns = .169422834608308 V. Selected steady highs: 450 ns = 3.30539286506048 V; 590 ns = 3.3072186915556 V. These use the first native sample at or after each target (250.041/390.041/650.041/790.041/450.041/590.041 ns), not exact-time interpolation or the whole low-plateau range. The selected lows are a few millivolts above the arbitrary 0.165 V settling-band boundary, consistent with the two low-event band misses. These are conditional shape diagnostics, not PVT, MDIO turnaround or receiver acceptance.
+Export fingerprint correction: the initial operator transcription started 1ba63c6d; explicit native readback confirms be1ac36d. The complete corrected all-pad SHA is printed above. The plot guard rejected the initial typo before outputs; actual CSV, simulation, analyzer result SHA 0661969f... and metrics did not change.
+Clock at the MCU pad: 38 complete cycles; periods 19.934822184..20.065498106 ns; high duty 47.77105953..48.08556074% at 1.65 V. The logic source has ideal 50% duty; this is not oscillator/PLL jitter qualification.
+All nine external-pad 50% delay summaries are recorded in the JSON from locally matched full path records. They omit internal MAC/PHY clock-to-output delay and are not clock-relative setup/hold margins.
+
+Primary I/O limit check:
+LAN8742A DS00001989A pp. 103/107: VIS listed input range -0.3..3.6 V; absolute input minimum -0.5 V; positive absolute maximum VDDIO+2 V has pin exclusions. TXD0's -0.309981 V is about 10 mV below the operating floor but above the absolute minimum. This is a typical-model margin concern; no damage or pass is claimed.
+ST DS13313 Rev 5, Table 51: conservative 3.3 V CMOS thresholds are .99 V low / 2.31 V high, consistent with the actual ST IBIS metadata. LAN IBIS 0/3.3 V Vinl/Vinh fields are not a valid datasheet input mask.
+Sources: https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/DS_LAN8742_00001989A.pdf and https://www.st.com/resource/en/datasheet/stm32h723zg.pdf
 
 DC branch diagnostic (ohms; includes copper/reduced-network effects):
 Path       Component   Nominal    Paired-admittance equivalent
@@ -22,6 +44,8 @@ RXD1       R30             10    10.1115315298
 CRS_DV     R32             10    10.1328734903
 I+S was rank 18, condition 10.929, two-sided inverse residual 1.20e-15. These values support resistor inclusion. The earlier global effective-resistance voltage-uniqueness guard remains FAILED; gauge-dependent candidate values are not treated as verified effective resistance.
 
+Direct local network verification: actual-network-local-verification-2026-12-08.json. All 827 finite matrices at strictly increasing frequencies from 0..5 GHz and all 18 port names match the unchanged qualification manifest and original 10,979-byte SP. All nine branch-admittance resistances match the native transcription within 4.92e-11 ohm; independent NumPy inversion agrees with the pinned native math within 1.249e-16 S. All five original global guard failures remain failures. No native manifest paths were rewritten or source/CAD/model/solver changed. Full local waveform proof: d8f-local-waveform-verification-2026-12-08.json.
+
 MDI local 2D scan: all 4 pairs have native 20% violations against the 100 ohm classifier. These selected worst-deviation sections are not complete route ranges.
 Pair          Layer          Worst-Z(ohm)   Segment(mm)   Pairing(%)
 DIFF_ETH_RX   inner_layer2         66.4       0.696       42.0
@@ -34,4 +58,4 @@ The 346 flagged leg records match 173 DP and 173 DN records with no unmatched or
 CSV 235.192 ohm at a 0.127 mm TX pad section and HTML 232.3 ohm summary differ; report aggregation/filter cause remains unresolved. Pair memberships were verified. Pad/fanout extrema do not determine global routing widths.
 The separate native inner2 calculator observation gives 100.626 ohm for W 0.127 mm / edge gap 0.2794 mm / center pitch 0.4064 mm under the preliminary model. It was NOT applied, is owner TBC, and makes no top-layer or KETH claim.
 
-Not ready to claim board approval: waveform analysis and clock-relative/PVT timing remain; MDI routing must be reviewed/rechecked after any change. The whole-board 2 A input connector and current DRC/unrouted review remain separate outstanding issues. No CAD was changed.
+Not ready to claim board approval: clock-relative/PVT timing, receiver and MDIO turnaround qualification, and documented source/model limitations remain. MDI routing must be reviewed and checked after any change. The whole-board 2 A input connector and current DRC/unrouted review remain separate outstanding issues. No CAD was changed by this analysis.

@@ -18,12 +18,38 @@ apply this as a global rule or add blanket GND fill.
 [Native calculator observations](mdi-inner2-width-calculator-observations-2026-12-08.json)
 · [Exact source coordinates and reference coverage](independent-mdi-flag-source-map-2026-12-08.json).
 
-The new 800 ns RMII/management diagnostic has completed; waveform review and
-acceptance remain separate from the differential MDI scan and uniform-section
-calculator. [Actual native completion and scope](actual-dec8-simulation-observations-2026-12-08.txt)
+The new 800 ns RMII/management run and native nine-path typical-shape analysis
+have completed. The [native waveform gallery](ethernet-waveforms-2026-12-08.html)
+shows eleven actual cropped native-plot screenshots, with green driver and cyan
+receiver traces. Its [image manifest](waveform-native-screenshot-manifest-2026-12-08.json)
+records dimensions, capture region and file hashes. The actual packet and all 23 manifest assets are hash-verified. Independent
+local reparse exactly matched all nine path records and three clock records
+(9,117 numeric and 6,499 scalar comparisons; maximum numeric difference 0.0).
+[Local waveform verification](d8f-local-waveform-verification-2026-12-08.json)
+· [Actual network verification](actual-network-local-verification-2026-12-08.json).
+The complete eight-asset source bundle, full native log and actual derived SP
+remain outside the completed local verification scope. Clock-relative timing,
+PVT, MDIO turnaround and differential MDI routing remain unqualified.
+[Actual native completion and scope](actual-dec8-simulation-observations-2026-12-08.txt)
 · [Current branch/value findings](ethernet-rmii-dec8-branch-findings-2026-12-08.txt)
 · [Operator-observed native setup](rmii-extraction-setup-observations-2026-12-08.json).
 No result here is a hardware, complete-link, timing or board-order pass.
+
+A separate optional [top PHY-side calculator reference](mdi-top-width-calculator-observations-2026-12-08.json)
+gives 102.912 ohms for 0.127 mm width / 0.127 mm edge gap / 0.254 mm center
+pitch, with continuous inner1 GND, preliminary Dk and zero mask thickness.
+The current actual top-route baseline was not matched. This is TBC after real
+stack/mask/fabrication review and a fresh export; it does not apply to KETH.
+
+## Current 5 V load check
+
+The saved 8 December CAD and ODB++ agree: `LOGIC_5V` presently feeds only
+its indicator LED through R74, plus the converter output/feedback network.
+No connector or IC supply pin is on that rail. U29 creates `LOGIC_3V3`
+directly from `+12V`. [Verified connectivity](logic-5v-load-audit-2026-12-08.txt).
+The [systems plan](../../../systems/adr/0014-ground-speed-event-camera.md)
+still requires 5 V ground-speed illumination. That planned load is not wired
+on this board; the audit does not select a replacement supply or remove it.
 
 ## Historical Ethernet finishing proposal — 7 December, routing superseded
 

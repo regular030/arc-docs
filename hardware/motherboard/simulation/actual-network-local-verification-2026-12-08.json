@@ -1,0 +1,376 @@
+{
+  "board_pass": false,
+  "branch_admittance": {
+    "comparison_tolerance_is_nominal_component_acceptance": false,
+    "independent_numpy_inverse_max_abs_difference_siemens": 1.249000902703301e-16,
+    "maximum_absolute_local_minus_native_transcription_ohm": 4.919797902402934e-11,
+    "method": "Y=(I-S)(I+S)^-1/50 at actual0Hz; -1/Y_MAC,PHY for negative real paired offdiagonal coupling. Original two-sided inverse residual guards retained.",
+    "native_transcription_comparison_absolute_tolerance_ohm": 5e-09,
+    "numerical_checks": {
+      "i_plus_s_infinity_condition_number": 10.928999140214787,
+      "inverse_left_max_residual": 1.1965495956095459e-15,
+      "inverse_right_max_residual": 1.196549595612777e-15,
+      "rank_i_plus_s": 18
+    },
+    "paths": [
+      {
+        "component": "R91",
+        "coupling_resistance_ohm": 68.04889661992686,
+        "difference_from_nominal_ohm": 0.04889661992686456,
+        "local_minus_native_transcription_ohm": 2.6858515411731787e-11,
+        "mac_diagonal_plus_paired_y_magnitude_siemens": 2.9065864298738475e-11,
+        "mac_diagonal_y_real_siemens": 0.014695315451816869,
+        "mac_other_offdiagonal_abs_max_siemens": 9.082023605278512e-07,
+        "mac_other_offdiagonal_abs_sum_siemens": 7.76390129437453e-06,
+        "mac_other_to_paired_admittance_ratio": 0.0005283249165482088,
+        "mac_phy_y_imag_siemens": 0.0,
+        "mac_phy_y_real_siemens": -0.014695315422751005,
+        "mac_row_sum_real_siemens": 8.33313205336763e-11,
+        "native_console_transcription_ohm": 68.0488966199,
+        "negative_real_resistive_coupling": true,
+        "nominal_component_ohm": 68.0,
+        "phy_mac_y_real_siemens": -0.014695315422751003,
+        "reciprocal_pair_error_siemens": 1.734723475976807e-18,
+        "signal": "TXD0"
+      },
+      {
+        "component": "R82",
+        "coupling_resistance_ohm": 68.0406186979508,
+        "difference_from_nominal_ohm": 0.04061869795080497,
+        "local_minus_native_transcription_ohm": -4.919797902402934e-11,
+        "mac_diagonal_plus_paired_y_magnitude_siemens": 7.719780023562883e-11,
+        "mac_diagonal_y_real_siemens": 0.014697103353686925,
+        "mac_other_offdiagonal_abs_max_siemens": 1.8360740919920967e-06,
+        "mac_other_offdiagonal_abs_sum_siemens": 9.44000383092907e-06,
+        "mac_other_to_paired_admittance_ratio": 0.0006423037011674397,
+        "mac_phy_y_imag_siemens": 0.0,
+        "mac_phy_y_real_siemens": -0.014697103276489125,
+        "mac_row_sum_real_siemens": 4.7849081672541033e-11,
+        "native_console_transcription_ohm": 68.040618698,
+        "negative_real_resistive_coupling": true,
+        "nominal_component_ohm": 68.0,
+        "phy_mac_y_real_siemens": -0.014697103276489121,
+        "reciprocal_pair_error_siemens": 3.469446951953614e-18,
+        "signal": "TXD1"
+      },
+      {
+        "component": "R94",
+        "coupling_resistance_ohm": 47.12076963916333,
+        "difference_from_nominal_ohm": 0.12076963916332772,
+        "local_minus_native_transcription_ohm": -3.667111059257877e-11,
+        "mac_diagonal_plus_paired_y_magnitude_siemens": 4.782196860730892e-11,
+        "mac_diagonal_y_real_siemens": 0.0212220642810189,
+        "mac_other_offdiagonal_abs_max_siemens": 1.4754241182601292e-06,
+        "mac_other_offdiagonal_abs_sum_siemens": 7.158131766218099e-06,
+        "mac_other_to_paired_admittance_ratio": 0.0003372966780027403,
+        "mac_phy_y_imag_siemens": 0.0,
+        "mac_phy_y_real_siemens": -0.021222064233196933,
+        "mac_row_sum_real_siemens": 1.9154388491982033e-10,
+        "native_console_transcription_ohm": 47.1207696392,
+        "negative_real_resistive_coupling": true,
+        "nominal_component_ohm": 47.0,
+        "phy_mac_y_real_siemens": -0.021222064233196936,
+        "reciprocal_pair_error_siemens": 3.469446951953614e-18,
+        "signal": "TX_EN"
+      },
+      {
+        "component": "R92",
+        "coupling_resistance_ohm": 68.17522402998334,
+        "difference_from_nominal_ohm": 0.1752240299833403,
+        "local_minus_native_transcription_ohm": -1.6655121726216748e-11,
+        "mac_diagonal_plus_paired_y_magnitude_siemens": 4.773937148372376e-11,
+        "mac_diagonal_y_real_siemens": 0.014668085326934081,
+        "mac_other_offdiagonal_abs_max_siemens": 3.2213947375808775e-06,
+        "mac_other_offdiagonal_abs_sum_siemens": 1.0365316529208898e-05,
+        "mac_other_to_paired_admittance_ratio": 0.000706657776520506,
+        "mac_phy_y_imag_siemens": 0.0,
+        "mac_phy_y_real_siemens": -0.01466808527919471,
+        "mac_row_sum_real_siemens": 3.98633576903653e-11,
+        "native_console_transcription_ohm": 68.17522403,
+        "negative_real_resistive_coupling": true,
+        "nominal_component_ohm": 68.0,
+        "phy_mac_y_real_siemens": -0.01466808527919471,
+        "reciprocal_pair_error_siemens": 0.0,
+        "signal": "MDC"
+      },
+      {
+        "component": "R93",
+        "coupling_resistance_ohm": 68.3241706318363,
+        "difference_from_nominal_ohm": 0.3241706318362958,
+        "local_minus_native_transcription_ohm": 3.629452294262592e-11,
+        "mac_diagonal_plus_paired_y_magnitude_siemens": 8.187560268657634e-09,
+        "mac_diagonal_y_real_siemens": 0.014636117060194583,
+        "mac_other_offdiagonal_abs_max_siemens": 7.2584817323967065e-06,
+        "mac_other_offdiagonal_abs_sum_siemens": 1.9988242334835656e-05,
+        "mac_other_to_paired_admittance_ratio": 0.0013656800799158053,
+        "mac_phy_y_imag_siemens": 0.0,
+        "mac_phy_y_real_siemens": -0.014636108872634314,
+        "mac_row_sum_real_siemens": 2.34067515701907e-10,
+        "native_console_transcription_ohm": 68.3241706318,
+        "negative_real_resistive_coupling": true,
+        "nominal_component_ohm": 68.0,
+        "phy_mac_y_real_siemens": -0.014636108872634319,
+        "reciprocal_pair_error_siemens": 5.204170427930421e-18,
+        "signal": "MDIO"
+      },
+      {
+        "component": "R21",
+        "coupling_resistance_ohm": 33.36463540124547,
+        "difference_from_nominal_ohm": 0.3646354012454722,
+        "local_minus_native_transcription_ohm": 4.547473508864641e-11,
+        "mac_diagonal_plus_paired_y_magnitude_siemens": 2.7586179868199778e-11,
+        "mac_diagonal_y_real_siemens": 0.029971854541598498,
+        "mac_other_offdiagonal_abs_max_siemens": 7.258481710378035e-06,
+        "mac_other_offdiagonal_abs_sum_siemens": 2.3399256321894344e-05,
+        "mac_other_to_paired_admittance_ratio": 0.0007807076558402929,
+        "mac_phy_y_imag_siemens": 0.0,
+        "mac_phy_y_real_siemens": -0.029971854569184678,
+        "mac_row_sum_real_siemens": 3.495692326269562e-12,
+        "native_console_transcription_ohm": 33.3646354012,
+        "negative_real_resistive_coupling": true,
+        "nominal_component_ohm": 33.0,
+        "phy_mac_y_real_siemens": -0.029971854569184674,
+        "reciprocal_pair_error_siemens": 3.469446951953614e-18,
+        "signal": "REF_CLK"
+      },
+      {
+        "component": "R31",
+        "coupling_resistance_ohm": 10.111108298124748,
+        "difference_from_nominal_ohm": 0.11110829812474776,
+        "local_minus_native_transcription_ohm": 2.474820348652429e-11,
+        "mac_diagonal_plus_paired_y_magnitude_siemens": 3.639482119843773e-08,
+        "mac_diagonal_y_real_siemens": 0.09890116281094954,
+        "mac_other_offdiagonal_abs_max_siemens": 0.00023442798949767718,
+        "mac_other_offdiagonal_abs_sum_siemens": 0.0005776340696087473,
+        "mac_other_to_paired_admittance_ratio": 0.005840520634500573,
+        "mac_phy_y_imag_siemens": 0.0,
+        "mac_phy_y_real_siemens": -0.09890112641612835,
+        "mac_row_sum_real_siemens": 6.920934847770781e-10,
+        "native_console_transcription_ohm": 10.1111082981,
+        "negative_real_resistive_coupling": true,
+        "nominal_component_ohm": 10.0,
+        "phy_mac_y_real_siemens": -0.09890112641612835,
+        "reciprocal_pair_error_siemens": 0.0,
+        "signal": "RXD0"
+      },
+      {
+        "component": "R30",
+        "coupling_resistance_ohm": 10.111531529783393,
+        "difference_from_nominal_ohm": 0.11153152978339342,
+        "local_minus_native_transcription_ohm": -1.660716009155294e-11,
+        "mac_diagonal_plus_paired_y_magnitude_siemens": 2.9578762342219456e-08,
+        "mac_diagonal_y_real_siemens": 0.09889701635613747,
+        "mac_other_offdiagonal_abs_max_siemens": 0.00023442798949767712,
+        "mac_other_offdiagonal_abs_sum_siemens": 0.0005605237162273452,
+        "mac_other_to_paired_admittance_ratio": 0.005667753229824161,
+        "mac_phy_y_imag_siemens": 0.0,
+        "mac_phy_y_real_siemens": -0.09889698677737513,
+        "mac_row_sum_real_siemens": 5.674735481073191e-10,
+        "native_console_transcription_ohm": 10.1115315298,
+        "negative_real_resistive_coupling": true,
+        "nominal_component_ohm": 10.0,
+        "phy_mac_y_real_siemens": -0.09889698677737513,
+        "reciprocal_pair_error_siemens": 0.0,
+        "signal": "RXD1"
+      },
+      {
+        "component": "R32",
+        "coupling_resistance_ohm": 10.132873490284775,
+        "difference_from_nominal_ohm": 0.13287349028477458,
+        "local_minus_native_transcription_ohm": -1.5225154470499547e-11,
+        "mac_diagonal_plus_paired_y_magnitude_siemens": 8.349380330174849e-08,
+        "mac_diagonal_y_real_siemens": 0.09868877243863054,
+        "mac_other_offdiagonal_abs_max_siemens": 5.143350528877964e-05,
+        "mac_other_offdiagonal_abs_sum_siemens": 0.00020721498526829677,
+        "mac_other_to_paired_admittance_ratio": 0.0020996832310148745,
+        "mac_phy_y_imag_siemens": 0.0,
+        "mac_phy_y_real_siemens": -0.09868868894482724,
+        "mac_row_sum_real_siemens": 1.0477463248780598e-09,
+        "native_console_transcription_ohm": 10.1328734903,
+        "negative_real_resistive_coupling": true,
+        "nominal_component_ohm": 10.0,
+        "phy_mac_y_real_siemens": -0.0986886889448272,
+        "reciprocal_pair_error_siemens": 4.163336342344337e-17,
+        "signal": "CRS_DV"
+      }
+    ]
+  },
+  "cad_or_model_changed": false,
+  "dependencies": [
+    {
+      "file": "tools/siwave/audit_rmii_dec8_dc_resistance.py",
+      "functions": [
+        "first_dc",
+        "nodes",
+        "solve_with_nullspace",
+        "resistance"
+      ],
+      "sha256": "a2ff6411e4fecd9bedc24f90033f476f315bcb1937f1eb19daedae06fd08822c"
+    },
+    {
+      "file": "runs/transfer/audit_rmii_dec8_branch_y_v1.py",
+      "functions": [
+        "branch_matrix",
+        "path_rows"
+      ],
+      "sha256": "2cb0e35b04e6e6d0a02fb5687189ccb125023434537320836baa7bfb39178cea"
+    },
+    {
+      "file": "tools/siwave/analyze_rmii_s18p.py",
+      "functions": [
+        "parse_touchstone",
+        "spice_port_order"
+      ],
+      "sha256": "96b31e757eff09f6546e705f38c900b58b7c88d302961e15cebbb95655ffaee3"
+    }
+  ],
+  "limitations": [
+    "Branch coupling equivalents contain copper and retained reduced-network paths; they are not isolated exact component measurements.",
+    "The separate original global effective-resistance uniqueness failures remain failures.",
+    "This DC diagnostic does not prove broadband attenuation, impedance matching, clock-relative timing, PVT, MDIO turnaround or protocol behavior.",
+    "The50ohm Touchstone reference is normalization, not a measured50ohm or100ohm trace impedance.",
+    "Waveform CSV math is independently reviewed in a separate sibling-owned local verification record."
+  ],
+  "network": {
+    "SP_and_qualification_port_order_exact": true,
+    "all_numbers_finite_and_frequencies_strictly_increasing": true,
+    "bytes": 14276579,
+    "format": "Touchstone HZ S RI R50; eighteen-port matrices in row-major order",
+    "frequency_points": 827,
+    "frequency_start_hz": 0.0,
+    "frequency_stop_hz": 5000000000.0,
+    "normalization_is_actual_trace_impedance": false,
+    "normalization_ohm": 50,
+    "physical_endpoint_names": [
+      "ETH_CRS_DV_43_STM32H723ZGT6_U1",
+      "ETH_MDC_27_STM32H723ZGT6_U1",
+      "ETH_MDIO_36_STM32H723ZGT6_U1",
+      "ETH_REF_CLK_35_STM32H723ZGT6_U1",
+      "ETH_RXD0_44_STM32H723ZGT6_U1",
+      "ETH_RXD1_45_STM32H723ZGT6_U1",
+      "ETH_TXD0_73_STM32H723ZGT6_U1",
+      "ETH_TXD1_74_STM32H723ZGT6_U1",
+      "ETH_TX_EN_126_STM32H723ZGT6_U1",
+      "_9N685_12_LAN8742AI-CZ-TR_U9",
+      "_9N2035_14_LAN8742AI-CZ-TR_U9",
+      "_9N2975_7_LAN8742AI-CZ-TR_U9",
+      "_9N3022_8_LAN8742AI-CZ-TR_U9",
+      "_9N3119_11_LAN8742AI-CZ-TR_U9",
+      "_9N3124_18_LAN8742AI-CZ-TR_U9",
+      "_9N3127_17_LAN8742AI-CZ-TR_U9",
+      "_9N3129_13_LAN8742AI-CZ-TR_U9",
+      "_9N3132_16_LAN8742AI-CZ-TR_U9"
+    ],
+    "port_count": 18,
+    "sha256": "e4550e10d0a5652433a1cb046a20dcf726e8950e641956f9d2c057f824c26606"
+  },
+  "original_global_effective_resistance_guard": {
+    "checks": [
+      {
+        "reason": "Terminal voltage difference is not uniquely determined",
+        "result_not_substituted_by_branch_value": true,
+        "signal": "TXD0",
+        "status": "ORIGINAL_GUARD_FAILED_AND_RETAINED"
+      },
+      {
+        "reason": "Terminal voltage difference is not uniquely determined",
+        "result_not_substituted_by_branch_value": true,
+        "signal": "TXD1",
+        "status": "ORIGINAL_GUARD_FAILED_AND_RETAINED"
+      },
+      {
+        "max_current_residual_a": 6.12489621195679e-11,
+        "max_raw_null_voltage_ambiguity_v": 9.818537449746145e-08,
+        "open_other_ports_effective_resistance_ohm": 47.12076981740729,
+        "rank": 17,
+        "signal": "TX_EN",
+        "status": "ORIGINAL_GUARD_RETURNED"
+      },
+      {
+        "reason": "Terminal voltage difference is not uniquely determined",
+        "result_not_substituted_by_branch_value": true,
+        "signal": "MDC",
+        "status": "ORIGINAL_GUARD_FAILED_AND_RETAINED"
+      },
+      {
+        "reason": "Terminal voltage difference is not uniquely determined",
+        "result_not_substituted_by_branch_value": true,
+        "signal": "MDIO",
+        "status": "ORIGINAL_GUARD_FAILED_AND_RETAINED"
+      },
+      {
+        "reason": "Terminal voltage difference is not uniquely determined",
+        "result_not_substituted_by_branch_value": true,
+        "signal": "REF_CLK",
+        "status": "ORIGINAL_GUARD_FAILED_AND_RETAINED"
+      },
+      {
+        "max_current_residual_a": 2.346864334305568e-11,
+        "max_raw_null_voltage_ambiguity_v": 1.1815888013860287e-09,
+        "open_other_ports_effective_resistance_ohm": 10.111164152169748,
+        "rank": 17,
+        "signal": "RXD0",
+        "status": "ORIGINAL_GUARD_RETURNED"
+      },
+      {
+        "max_current_residual_a": 8.215176276901386e-11,
+        "max_raw_null_voltage_ambiguity_v": 2.4785275713933907e-08,
+        "open_other_ports_effective_resistance_ohm": 10.111587247834272,
+        "rank": 17,
+        "signal": "RXD1",
+        "status": "ORIGINAL_GUARD_RETURNED"
+      },
+      {
+        "max_current_residual_a": 4.978749723968374e-11,
+        "max_raw_null_voltage_ambiguity_v": 2.2817456907199204e-09,
+        "open_other_ports_effective_resistance_ohm": 10.132869723109687,
+        "rank": 17,
+        "signal": "CRS_DV",
+        "status": "ORIGINAL_GUARD_RETURNED"
+      }
+    ],
+    "failed_signals": [
+      "TXD0",
+      "TXD1",
+      "MDC",
+      "MDIO",
+      "REF_CLK"
+    ],
+    "failures_reclassified_as_pass": false,
+    "original_math_bytes_unchanged": true,
+    "relaxed": false
+  },
+  "provenance": {
+    "archive": {
+      "all_manifest_asset_sizes_hashes_and_extracted_bytes_verified": true,
+      "bytes": 7075299,
+      "file": "runs/review-aae3c14a.zip",
+      "manifest_listed_assets": 23,
+      "manifest_sha256": "4eb01501afb6137c3b68e49cad26f7594119ddeea797990828ebce7a72ee477f",
+      "sha256": "240a29ef7e6238f0507547e6bc7f95cd1031ef86e33043b66fe0388bda997a63",
+      "unique_members": 24
+    },
+    "full_eight_native_custody_assets_revalidated_from_this_packet": false,
+    "independently_pinned_assets": {
+      "SIwizard1.s18p": "e4550e10d0a5652433a1cb046a20dcf726e8950e641956f9d2c057f824c26606",
+      "SIwizard1.sp": "0b87a0d3996dff37356dd1e2c0661b213b5b21d7065dca8e653736b7ba7e349c",
+      "d8f-all_pads.csv": "be1ac36d3ebae3282810360a32ae3da235d7daef8a21b2356cdbc4594de65355",
+      "d8f-logic_controls.csv": "b92c6fb6d0ecc93d3bc6a1e4592deac41e249517c1c5dc23c3c06938bd2db52a",
+      "d8f-native-waveform-analysis.json": "0661969f1faaf501eb18cbca094e03cb5e6b5eb6893c55bdcc580f290b4c1f5c",
+      "dec8-channel-qualification.json": "11c8c958be9511078a1b992938d695a98041ca397c8a3365c9cf69556fec425f"
+    },
+    "method": "Direct read of immutable downloaded packet and extracted bytes on local CPython; byte-pinned original native math functions executed without manifest rewrites, guard relaxation or source mutation.",
+    "native_pristine_sha256": "263d32840610dd203f5e58adf4721f54d8bb9844bc1dae8b66a1e48d2973ec0b",
+    "native_qualification_manifest_unchanged": true,
+    "qualification_paths_rewritten": false,
+    "qualified_native_source_run": "r89bede8489ceb",
+    "scope": "The unchanged native qualification manifest is hash-anchored; this packet does not contain every original CE/cfg/correction asset. Direct local network/SP structural and branch calculations are independently performed here."
+  },
+  "receiver_pass": false,
+  "recorded_on": "2026-12-08",
+  "schema_version": 1,
+  "solver_called": false,
+  "source_and_archive_hashes_unchanged_after_audit": true,
+  "status": "ACTUAL_DOWNLOADED_NETWORK_DIRECT_LOCAL_PARSE_AND_BRANCH_VERIFICATION_COMPLETED_NO_ACCEPTANCE",
+  "timing_pass": false
+}

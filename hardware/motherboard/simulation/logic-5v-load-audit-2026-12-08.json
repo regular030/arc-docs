@@ -1,0 +1,48 @@
+{
+  "audit": "Saved Dec8 LOGIC_5V load connectivity (not electrical simulation)",
+  "sources": [
+    {
+      "path": "hardware/motherboard/easyeda/ARC Motherboard.eprj2",
+      "sha256": "078496bae71a983015f252ce203d78ac7e586e66020c46fb93c35c5aa8c5058d"
+    },
+    {
+      "path": "hardware/motherboard/simulation/input/odb++_pcb_2026-12-08.tgz",
+      "sha256": "7acf31608e751cdf3d922a3beb9214bbb7ae3ddc49efc22ffd8304dbe6d0b95d"
+    }
+  ],
+  "cad_odb_LOGIC_5V_nodes_agree": true,
+  "LOGIC_5V_nodes": [
+    "C21.2",
+    "C38.2",
+    "C39.2",
+    "C40.2",
+    "L2.2",
+    "R46.1",
+    "R49.1",
+    "R74.2"
+  ],
+  "5V_net_names": [
+    "LOGIC_5V",
+    "SW_5V"
+  ],
+  "application_load": "LOGIC_5V -> R74 (2.2 kOhm) -> 5V0 (KT-0603R LED) -> GND",
+  "regulator_only_branches": {
+    "C21 C38 C39 C40": "Output capacitance to GND",
+    "L2": "Output inductor from SW_5V",
+    "R46": "10.5 kOhm feedback divider to U8 pin 5 FB; R47 bottom 2 kOhm to GND",
+    "R49": "150 Ohm series C47 (3.3 nF) branch to feedback/compensation network"
+  },
+  "offboard_or_connector_pins_on_LOGIC_5V": [],
+  "3V3_regulator": {
+    "reference": "U29",
+    "part": "TPSM863253RDXR",
+    "VIN_pin_1": "+12V",
+    "VOUT_pin_3": "LOGIC_3V3",
+    "VOS_pin_7": "LOGIC_3V3"
+  },
+  "limitations": [
+    "Saved file only; unsaved editor changes not inspected.",
+    "No firmware runtime load, regulator efficiency or hardware measurement performed.",
+    "Official future 5 V consumers must be checked separately in systems; unconnected plans are not present loads."
+  ]
+}

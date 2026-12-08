@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "status": "LOCAL_NATIVE_UI_SCREENSHOTS_WITH_INDEPENDENTLY_VERIFIED_DOWNLOADED_WAVEFORM_DATA",
+  "image_count": 11,
+  "logical_path_count": 9,
+  "native_analysis_result_sha256_reported": "0661969f1faaf501eb18cbca094e03cb5e6b5eb6893c55bdcc580f290b4c1f5c",
+  "analysis_scope": {
+    "native_case": "d8f",
+    "duration_ns": 800,
+    "maximum_step_ps": 50,
+    "typical_3v3_models": true,
+    "MCU_model": "io8_ft_fs_3v3",
+    "PHY_model": "diosh8_pupd_3vo_3p3i",
+    "18_pin_package_RLCs_enabled": true,
+    "coupled_network_ports": 18,
+    "active_RLC_models": 193,
+    "physical_series_resistors_in_network": 9,
+    "extra_AEDT_series_resistors": 0
+  },
+  "legend": {
+    "green": "driver pad voltage",
+    "cyan": "receiver pad voltage"
+  },
+  "provenance": {
+    "images": "Root saved cropped captures of actual native Ansys report plots; local JPEG files independently opened and visually checked for this gallery.",
+    "numeric_summaries": "Actual native analysis and all nine waveform/three clock records independently recomputed from downloaded native CSVs; no metrics are measured from screenshot pixels.",
+    "raw_CSV_downloaded_and_independently_reparsed_locally": true,
+    "screenshot_is_raw_waveform_data": false,
+    "browser_clip_coordinates_root_reported": true,
+    "local_jpeg_dimensions_independently_read": true,
+    "capture_timestamps_not_recorded": true,
+    "independent_local_verification": "d8f-local-waveform-verification-2026-12-08.json",
+    "complete_original_source_bundle_and_raw_solver_log_downloaded": false
+  },
+  "images": [
+    {
+      "file": "plots/d8f-mdc-native-2026-12-08.jpg",
+      "sha256": "4982d49975aa5a535ea97be0b61683f044e050085e487a21c48888c386922323",
+      "bytes": 67096,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "MDC",
+      "native_plot_view": "mdc",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-mdio-falling-native-2026-12-08.jpg",
+      "sha256": "64e07d85c2c96ff886a722fbc32c9d9d53acc17a3d0938521df58bd10d619c34",
+      "bytes": 74452,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "MDIO_MAC_TO_PHY_ONLY",
+      "native_plot_view": "mdio-falling",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-txd0-rising-native-2026-12-08.jpg",
+      "sha256": "a47692387e97cbe500b1c9ce1cc9f3e2ad5d0ecd5e91a23cfaba1c7c86cedb8a",
+      "bytes": 62761,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "TXD0",
+      "native_plot_view": "txd0-rising",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-txd0-falling-native-2026-12-08.jpg",
+      "sha256": "41fd845ada0294a569acc0be856ed98ccbf7267ac78826a0aa9f4af6be6443e6",
+      "bytes": 64200,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "TXD0",
+      "native_plot_view": "txd0-falling",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-txd1-rising-native-2026-12-08.jpg",
+      "sha256": "c8a1c720ba9a2a939fb01817ad7799e63ae93487d47e9d1585c25d12def393cf",
+      "bytes": 62635,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "TXD1",
+      "native_plot_view": "txd1-rising",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-txd1-falling-native-2026-12-08.jpg",
+      "sha256": "a4616cef602b721cfc62b60db1c1e80daa8ddac58bd32d0f2cfff5706d5c732c",
+      "bytes": 63884,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "TXD1",
+      "native_plot_view": "txd1-falling",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-tx-en-native-2026-12-08.jpg",
+      "sha256": "569786d085b512b9165be393d11a28b0dbdbea3ac9d66c197eaa68e8fd55ab66",
+      "bytes": 63123,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "TX_EN",
+      "native_plot_view": "tx-en",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-rxd0-native-2026-12-08.jpg",
+      "sha256": "26ab64706ac644e3d9bc545bdf5196ebdbb84280234f4bf40ad4cbc090580167",
+      "bytes": 63362,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "RXD0",
+      "native_plot_view": "rxd0",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-rxd1-native-2026-12-08.jpg",
+      "sha256": "825c0ab779a81030978462baf4dc377b7faa28457e92bebc497e5cea344be441",
+      "bytes": 63399,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "RXD1",
+      "native_plot_view": "rxd1",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-crs-dv-native-2026-12-08.jpg",
+      "sha256": "94b17ed82994832f7b45acb61c236d678e548be98060aa7cf93984b6373815dc",
+      "bytes": 63605,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "CRS_DV",
+      "native_plot_view": "crs-dv",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    },
+    {
+      "file": "plots/d8f-ref-clk-native-2026-12-08.jpg",
+      "sha256": "d268b0b65b8f1bea27ef27634c56571370726c9252d0ac9caca13b11496c29f0",
+      "bytes": 76643,
+      "pixel_width": 1650,
+      "pixel_height": 380,
+      "format": "JPEG",
+      "logical_path": "REF_CLK",
+      "native_plot_view": "ref-clk",
+      "capture_kind": "Cropped screenshot of actual native Ansys report UI",
+      "crop_2d_metadata": {
+        "source_browser_viewport_css_px": {
+          "width": 1920,
+          "height": 889
+        },
+        "browser_screenshot_clip_css_px": {
+          "x": 260,
+          "y": 196,
+          "width": 1650,
+          "height": 380
+        },
+        "delivered_image_rectangle_pixels": {
+          "x": 0,
+          "y": 0,
+          "width": 1650,
+          "height": 380
+        },
+        "coordinate_provenance": "Root recorded the actual browserScreenshot clip. CSS clip dimensions and local JPEG pixel dimensions are stated separately; no device-pixel-ratio inference is made."
+      },
+      "source_capture_operator_reported": "Root operator via CUA browserScreenshot",
+      "waveform_values_redrawn_or_interpolated_by_gallery": false,
+      "source_image_modified_by_gallery": false
+    }
+  ],
+  "source_images_modified": false,
+  "board_pass": false,
+  "timing_pass": false,
+  "MDI_routing_qualified": false,
+  "PVT_or_clock_relative_timing_qualified": false,
+  "personal_account_or_host_metadata_included": false,
+  "waveform_data_interpolated_or_replotted_by_gallery": false,
+  "native_trace_rendering_retained": true,
+  "local_raw_verification": {
+    "record": "d8f-local-waveform-verification-2026-12-08.json",
+    "network_record": "actual-network-local-verification-2026-12-08.json",
+    "archive": {
+      "bytes": 7075299,
+      "file": "review-aae3c14a.zip",
+      "manifest_asset_hashes_verified": 23,
+      "sha256": "240a29ef7e6238f0507547e6bc7f95cd1031ef86e33043b66fe0388bda997a63",
+      "zip_members_verified": 24
+    },
+    "comparison": {
+      "absolute_arithmetic_tolerance": 1e-18,
+      "exact_scalar_comparisons": 6499,
+      "full_clock_records_matched": 3,
+      "full_path_records_matched": 9,
+      "maximum_absolute_numeric_difference": 0.0,
+      "numeric_comparisons": 9117,
+      "relative_arithmetic_tolerance": 1e-12,
+      "tolerances_are_electrical_acceptance_masks": false
+    },
+    "samples": 16522,
+    "pad_nodes": 21,
+    "control_nodes": 9,
+    "time_range_ns": [
+      0,
+      800
+    ],
+    "native_control_voltage_unit": "mV",
+    "waveform_data_interpolated_or_replotted_by_gallery": false,
+    "actual_derived_SP_independently_downloaded": false,
+    "full_native_log_locally_verified": false,
+    "full_eight_asset_source_bundle_local_verification_complete": false,
+    "receiver_or_timing_acceptance": false
+  }
+}
