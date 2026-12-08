@@ -1,0 +1,22 @@
+FRESH 14:54 ETHERNET FLAGS: SOURCE CORRELATION
+
+Source ODB: b50942163033d2170fa0d12ab5defe53f017038c551d057f499974a3659ef474
+Native review (operator observed): 9f615a312cb24373ca34bd4744d8d00a4eb6438e5191ae18ef14dcc71b509936
+Native CSV/review bytes remain remote. These mappings independently read the frozen CAD-matched source geometry; they do not independently reparse the native raw packet.
+
+WHAT THE FLAGS ACTUALLY LAND ON
+- KETH_RX_P 267.22 ohms over 3.447657 mm: a long Top diagonal approaching RJ1, not a tiny pad. Its own N diagonal is separated by 1.502515 mm edge to edge. Keep the pair adjacent through the approach; reserve the necessary pin 3 / pin 6 split for near the connector.
+- KETH_TX_P 167.134 ohms over 3.419462 mm: the 0.127 mm-wide straight from X=23.541449 to X=27.145602, Y=-186.643551. The opposite N track has 0.279001 mm edge gap. Both KETH pairs need their own cable-side cross-section validation; the internal candidate was not a cable-side rule.
+- ETH_TX_P 69.0933 and 69.1005 ohms over 0.350 mm each: left and right halves of the 0.700 mm-long U9.21 footprint pad. Do not shrink that pad to fix a track rule.
+- ETH_TX_P 50.2667 ohms over 0.344795 mm: inside the D4.4 rectangular ESD footprint pad. Preserve the pad.
+- ETH_RX_P 74.6267 ohms over 0.654129 and 0.634859 mm: actual 0.254 mm-wide Top diagonal tracks. Review these routes with Top-specific geometry and reference conditions.
+- ETH_TX_P 81.7964 ohms over 2.536301 mm and ETH_RX_P 82.1654 ohms over 1.293157 mm: Top routed approaches ending inside R36.2 and R34.2 pads. They are not uniformly plain track over their entire flagged lengths.
+
+SOURCE CHECKS
+All 26 Ethernet terminal sets connect and all 26 saved-CAD/ODB copper sets match. All four P/N routed line-sum differences are within the 0.25 mm working goal. Length matching does not validate 100 ohms.
+
+NEXT LAYOUT REVIEW
+1. Use a separate KETH cable-side rule; validate its actual isolation-region geometry.
+2. Correct the long RX P/N separation approaching RJ1.
+3. Review actual PHY-side Top track flags, preserving U9/D4 and resistor footprint pads.
+No exact replacement width/gap is selected here. No CAD edit, whole-link acceptance, EMI acceptance or board-order approval is claimed.

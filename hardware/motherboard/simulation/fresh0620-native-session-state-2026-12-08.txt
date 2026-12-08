@@ -1,40 +1,47 @@
-Fresh 06:20 native session resume checkpoint - December 8, 2026, 07:19 Toronto
+CURRENT HISTORICAL06:20 OUTCOME: actual native 800 ns waveform analysis and 15 plot generation completed. Native analysis SHA dbc01daae542594124324d57ca65abcacb121707c38cbcacc76201ad517d2d3c. Nine receiver extrema/crossing/shape-settling summaries and five actual native graph captures are published in the 06:20 gallery. Protocol/timing/PVT/full-link/order acceptance is NOT established. New14:54 KETH issues remain primary. Earlier checkpoints follow.
 
-Chrome detached after a 30-second typing timeout. Reconnection was requested; no
-reply was received at this checkpoint. This is a connection interruption, not
-an approval block. Remote Ansys inside Chrome was already authorized.
+NEW14:54 REMOTE RAW REVIEW COMPLETE:202 flagged Top records, native review SHA 9f615a312cb24373ca34bd4744d8d00a4eb6438e5191ae18ef14dcc71b509936. Flagged-only ranges and actual KETH coordinates are in fresh1454-native-impedance-observations-2026-12-08.json. Complete normal profile/whole-link pass and original-file local retrieval are NOT established.
 
-COMPLETED: local differential impedance scan d8g0620z in
-runs/z8c2709cdc9aa5/p.siw. All four pairs are flagged. Native result-table,
-PHY-overlay and warning-coordinate screenshots 11/12/13 are saved locally;
-see fresh0620-native-screenshots-manifest-2026-12-08.json. Native HTML and
-flagged CSV were observed saved under the native n88 export names. Exact
-relative filenames must be captured on resume. Native solver files were
-observed in runs/z8c2709cdc9aa5/p.siwaveresults/0000_d8g0620z.
+NEW14:54 SCAN COMPLETED /NOT READY: all 4 pairs flagged. KETH_RX 168.4 Ω / 18.406 mm and KETH_TX 169.0 Ω / 3.886 mm in the longest-flag summary; individual KETH_RX 267.22 Ω / 3.45 mm. New raw review/local retrieval pending; no exact replacement geometry selected. Older checkpoint history follows.
 
-RAW TRANSFER UNCONFIRMED: the ZIP command may only have been partially typed.
-Execution, archive completion, local retrieval and local raw parsing are NOT
-confirmed. Inspect the console input and actual files before resending or
-appending any command. Existing screenshot observations are not a raw download.
+CURRENT: the earlier 06:20 800 ns diagnostic completed and exported native CSVs
+remotely (simulation_succeeded=True; 16,521 reported steps; 50 ps max step;
+18 ports /9 signals;193 active RLCs, 9 physical series models once). Fit error 0.0049858,
+passive=True. Numerical Vmin/Vmax, thresholds and native plots are NOT yet
+reviewed. New 14:54 d8h1454z scan is running; no completed result is recorded.
+Local original raw/result custody remains unverified. No waveform, board or
+order acceptance is claimed. The paragraphs below preserve earlier checkpoints.
 
-DIGITAL MODEL PREPARED: runs/r84a14b99fb9a5/p.siw passed the native CE comparator:
-208 defined / 193 active / 15 inactive. The nine physical resistor values were
-verified; six imported connector placeholder models are inactive.
-Final CE SHA256:
-46712c289a2915f558ebef1028bab1343e3f3962744988ce55bd3c94b31a9208
-Preparation SHA256:
-1c7435e4addd2cb63147b5c673e83dcfcae8ed7acf51aff5e0f298d87998e1ff
-This is native component-model evidence, not local raw-CE/network acceptance.
+Checkpoint — December8,2026
 
-STILL UNFINISHED: all nine Extended Net memberships were re-exported correctly,
-with 193 active models retained. Component-matching CSV returned 1. That CSV does
-not configure the 18 pin models/directions/packages. The right native window
-remains on SIwizard Step 2, with per-pin setup incomplete. NO fresh coupled
-18-port extraction or fresh 800 ns transient has run. D8F plots remain historical.
+TESTED06:20 SOURCE: native 18-port digital extraction completed and the e98
+channel qualifier passed (193 active RLCs, all 18 pins 3.3 V Typical and package
+setting 2 verified). Nine physical series resistors are included once.
+No transient, waveform, whole-link, safety or order pass follows.
+Qualified native manifest: qualified-0620.json
+SHA256: 91af1f3e43a2fe0e70392934c788e337890a269fab6c185af26ce7d414344e3f
+Model proof SHA256: dce2859d433d180a586ed0fb9ed215c642c2c36d80b7f4e903e366f3bfe5e54c
+Correct preparation SHA256: 1c7435e4addd2cb63147b5c673e83dfcfae8ed7acf51aff5e0f298d87998e1ff
+These are native-observed hashes, not independent local manifest/network bytes.
 
-RESUME: reconnect; inspect the partial console line and raw export/archive
-state; preserve both native projects; finish the 18 intended U1/U9 assignments;
-review and launch the fresh extraction; qualify its actual SP/S18P/config and
-source assets before preparing/running the separate d8g 800 ns transient.
+NEW14:54 SOURCE:529,324-byte rawb509421630… has all eight MDI nets rerouted.
+Source audit confirms connected terminals and P/N line-sum differences:
+TX0.028923 mm; RX0.113045 mm; KETH_TX0.196376 mm; KETH_RX0.168527 mm.
+Internal TX/RX now use 0.127 mm widths with long edge gaps near 0.279–0.2794 mm.
+Cable-side KETH copied similar geometry; it was not qualified by the internal
+calculator. A new native impedance/full-channel review remains pending.
+The old 66.3829-ohm straight example is absent from the new source.
 
-No board, safety, timing/PVT or order approval is claimed.
+RAW CUSTODY: the native06:20 ZIP exists (88,939 bytes). Native flagged CSV was
+parsed remotely (344 flagged records), but original-packet local retrieval and
+independent local raw/manifest/network parsing remain unverified. Historical
+07:19 detachment/partial-command state and later launch progress are preserved
+in the JSON checkpoint history; they are not the current execution state.
+
+Prepared, NOT run: the baseline 06:20 native d8g.sp refinement is 800 ns with
+a 50 ps maximum timestep and 0 extra series resistance. Native file SHA-256:
+55f55954fd7aa4d5b744dd43c7687019d6b8203d4ec40c5fdf35c4febf41566a
+It has not been opened or run in AEDT. The new 14:54 MDI scan takes priority.
+
+SUBSEQUENT: new 14:54 d8h1454z scan launched 15:18 in z8962fbd6880e1 after proper close/reopen and all 8 MDI native flags verified non-disjoint. Actual new numerical results remain pending.
+The earlier 06:20 800 ns diagnostic was opened in AEDT and run_case invoked 15:14. It is started, NOT completed or waveform-qualified. This supersedes the earlier prepared-but-unrun checkpoint.

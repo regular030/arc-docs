@@ -13,6 +13,7 @@ tools/siwave/inspect_siwizard_outputs.py -text whitespace=cr-at-eol
 tools/siwave/*dec8*.py -text whitespace=cr-at-eol
 tools/siwave/*20261208*.py -text whitespace=cr-at-eol
 tools/siwave/*0620*.py -text whitespace=cr-at-eol
+tools/siwave/*1454*.py -text whitespace=cr-at-eol
 
 # Generated from systems/icd/ by tools/gen-interfaces.sh: collapsed in diffs
 firmware/sync-mcu/app/generated/** linguist-generated=true

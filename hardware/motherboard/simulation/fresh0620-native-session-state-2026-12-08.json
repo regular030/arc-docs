@@ -2,8 +2,8 @@
   "schema": "arc.native-session-resume-state.v1",
   "date": "2026-12-08",
   "revision": "d8g-0620",
-  "checkpoint_event_local": "2026-12-08 07:19 America/Toronto",
-  "status": "CHROME_DETACHED_MDI_SCAN_COMPLETED_DIGITAL_PIN_SETUP_UNFINISHED",
+  "checkpoint_event_local": "Subsequent parent-observed06:20 extraction completion and native qualifierPASS; no new wall-clock time asserted.",
+  "status": "HISTORICAL0620_NATIVE_WAVEFORM_ANALYSIS_COMPLETED_CURRENT1454_MDI_NOT_READY",
   "basis": "Native operator native observations and existing locally inspected screenshot catalog; this file does not claim local retrieval of fresh raw solver exports.",
   "source": {
     "raw_odb_sha256": "851a95eac50d6ab306f46425decf77a25b8af09b8cec050b2f2b4ba4423fcc36",
@@ -15,13 +15,12 @@
     "raw_odb_bytes": 528830
   },
   "connection": {
-    "blocking_condition": "Chrome remote browser detached after a 30-second typing timeout",
-    "reconnection_question_pending": true,
-    "user_reply_to_reconnection_question_received": false,
+    "current_attachment_not_queried_by_this_writer": true,
+    "parent_subsequently_observed_native_extraction_launch": true,
+    "prior_detachment_preserved_in": "prior_0719_checkpoint",
     "approval_block": false,
     "permission_for_remote_Ansys_inside_Chrome_already_given": true,
-    "remote_interaction_performed_by_this_checkpoint_writer": false,
-    "current_right_instance_gui": "SIwizard Step2: Assign Driver and Receiver Models, still open"
+    "remote_interaction_performed_by_this_checkpoint_writer": false
   },
   "mdi_local_impedance_scan": {
     "native_project": "runs/z8c2709cdc9aa5/p.siw",
@@ -57,12 +56,23 @@
     "native_export_filenames": "Native n88 export names were observed; exact relative filenames must be captured on resume.",
     "native_solver_files_directory": "runs/z8c2709cdc9aa5/p.siwaveresults/0000_d8g0620z",
     "native_solver_files_present_observed": true,
-    "native_raw_archive_creation_confirmed": false,
-    "zip_command_may_have_been_only_partially_typed": true,
-    "zip_command_execution_confirmed": false,
+    "native_raw_archive_creation_confirmed": true,
+    "zip_command_may_have_been_only_partially_typed": false,
+    "zip_command_execution_confirmed": true,
     "local_raw_archive_retrieval_verified": false,
     "local_raw_html_csv_or_solver_parsing_verified": false,
-    "numerical_details_reference": "fresh0620-native-impedance-observations-2026-12-08.json"
+    "numerical_details_reference": "fresh0620-native-impedance-observations-2026-12-08.json",
+    "remote_native_flagged_csv_parse_observed": true,
+    "remote_flagged_record_count": 344,
+    "native_archive": {
+      "filename": "d8g0620-native-z0.zip",
+      "bytes": 88939,
+      "sha256_native_observed": "617a3c87a03f7326a0d1ebc19766aac0dcdc0a6f3a8299be17eb51e81927b6b2",
+      "native_exists_confirmed_by_operator": true,
+      "retrieved_or_hashverified_locally": false
+    },
+    "remote_native_review_json_sha256": "0d29a1f52f4064b044be65685f5ba9034cd41024865df08bf83c862800a1ecd5",
+    "public_remote_review_capture": "plots/d8g0620-native-z0-review-excerpt-2026-12-08.jpg"
   },
   "digital_rmii_management": {
     "native_project": "runs/r84a14b99fb9a5/p.siw",
@@ -71,20 +81,177 @@
     "active_rlc_count": 193,
     "inactive_rlc_count": 15,
     "final_ce_sha256": "46712c289a2915f558ebef1028bab1343e3f3962744988ce55bd3c94b31a9208",
-    "preparation_sha256": "1c7435e4addd2cb63147b5c673e83dcfcae8ed7acf51aff5e0f298d87998e1ff",
+    "preparation_sha256": "1c7435e4addd2cb63147b5c673e83dfcfae8ed7acf51aff5e0f298d87998e1ff",
     "ce_proof_scope": "Native filesystem-only component value/state/binding verification; not a coupled-network or waveform result.",
     "fresh_final_ce_raw_bytes_independently_verified_locally": false,
     "all_nine_extended_nets_reexported_and_memberships_verified": true,
     "active_rlc_count_after_extended_net_import": 193,
     "component_matching_csv_import_return_code_observed": 1,
     "component_matching_csv_is_per_pin_model_setup": false,
-    "siwizard_step2_per_pin_model_direction_package_setup_completed": false,
-    "all_eighteen_fresh_pin_assignments_verified": false,
-    "fresh_coupled_18port_extraction_started": false,
-    "fresh_coupled_18port_extraction_completed": false,
-    "fresh_800ns_transient_started": false,
-    "fresh_800ns_transient_completed": false,
-    "fresh_waveform_result_available": false
+    "siwizard_step2_per_pin_model_direction_package_setup_completed": true,
+    "all_eighteen_fresh_pin_assignments_verified": true,
+    "fresh_coupled_18port_extraction_started": true,
+    "fresh_coupled_18port_extraction_completed": true,
+    "fresh_800ns_transient_started": true,
+    "fresh_800ns_transient_completed": true,
+    "fresh_waveform_result_available": true,
+    "all_eighteen_assignments_verification_basis": "Parent native operator reports all 18; local screenshot16 shows9 MCU and only3 PHY rows. No full local exported config has been reparsed.",
+    "model_settings_operator_observed": "Typical 3.3 V with package RLCs;9 corrected physical series models included once.",
+    "launch_screenshot": "plots/d8g0620-siwizard-extraction-running-native-2026-12-08.jpg",
+    "native_readiness": {
+      "asset_count": 8,
+      "source_assets_copied_and_hashverified_native_operator_observed": true,
+      "readiness_proof_sha256_native_observed": "dce2859d433d180a586ed0fb9ed215c642c2c36d80b7f4e903e366f3bfe5e54c",
+      "independent_local_eight_asset_bundle_verified": false
+    },
+    "native_channel_qualified": true,
+    "native_qualification": {
+      "status": "PASS, native e98 qualifier observed by parent and clean screenshot25",
+      "manifest_file": "qualified-0620.json",
+      "manifest_sha256_native_observed": "91af1f3e43a2fe0e70392934c788e337890a269fab6c185af26ce7d414344e3f",
+      "model_proof_sha256_native_observed": "dce2859d433d180a586ed0fb9ed215c642c2c36d80b7f4e903e366f3bfe5e54c",
+      "preparation_sha256": "1c7435e4addd2cb63147b5c673e83dfcfae8ed7acf51aff5e0f298d87998e1ff",
+      "active_rlc_count": 193,
+      "ports": 18,
+      "model_scope": "All18pins3.3V Typical with package setting2 verified natively. Nine physical series resistors are included once.",
+      "native_manifest_or_network_bytes_independently_verified_locally": false,
+      "transient_or_waveform_result": false,
+      "applies_to_source": "06:20 raw851a95ea… only; not14:54 sourceb509421630…"
+    },
+    "prior_launch_checkpoint": {
+      "label": "14:53",
+      "setup_percent": 60,
+      "simulation_percent": 0,
+      "SP_or_S18P_available": false,
+      "scope": "Parent native operator report; no fresh completed network inferred."
+    },
+    "latest_operator_checkpoint": {
+      "scope": "Native06:20 network completed and qualified; no fresh transient or waveform."
+    },
+    "fresh_800ns_transient_prepared_native": true,
+    "native_transient_preparation": {
+      "file": "r84a14b99fb9a5/d8g-input/d8g.sp",
+      "sha256_native_observed": "55f55954fd7aa4d5b744dd43c7687019d6b8203d4ec40c5fdf35c4febf41566a",
+      "duration_ns": 800,
+      "maximum_timestep_ps": 50,
+      "extra_series_resistance_ohm": 0,
+      "opened_or_run_in_AEDT": true,
+      "waveform_result_available": true,
+      "source_scope": "Tested06:20 extracted network, not newer14:54 routing.",
+      "run_case_invoked_native_operator_observed": true,
+      "invoked_label": "15:14, parent observation"
+    },
+    "waveform_result_available_scope": "Actual native remote CSV exports exist; no independent local raw retrieval or numerical/native-plot review yet.",
+    "waveform_numerical_analysis_completed": true,
+    "native_diagnostic_completion": {
+      "status": "NATIVE_TRANSIENT_AND_EXPORTS_COMPLETED_NO_ACCEPTANCE",
+      "simulation_succeeded": true,
+      "native_reported_steps": 16521,
+      "maximum_timestep_ps": 50,
+      "ports": 18,
+      "signals": 9,
+      "active_rlc_count": 193,
+      "physical_series_resistor_count_included_once": 9,
+      "stm32_model": "io8_ft_fs_3v3",
+      "corner": "Typical",
+      "package_rlcs": true,
+      "native_fit_error": 0.0049858,
+      "native_fit_passive": true,
+      "exports_directory": "r84a14b99fb9a5/d8g-output",
+      "Vmin_Vmax_or_native_plot_analysis_complete": true,
+      "native_result_file_independently_retrieved_locally": false,
+      "source_scope": "Tested06:20 source only; not the new14:54 reroute."
+    },
+    "native_waveform_analysis": {
+      "status": "Actual native analysis and15plot generation completed; no acceptance",
+      "analysis_sha256_native_displayed": "dbc01daae542594124324d57ca65abcacb121707c38cbcacc76201ad517d2d3c",
+      "public_observations": "baseline0620-waveform-observations-2026-12-08.json",
+      "native_original_pngs_and_numeric_csvs_retrieved_locally": false,
+      "summary": [
+        {
+          "signal": "CRS_DV",
+          "min_V": -0.056821,
+          "max_V": 3.344046,
+          "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+          "sampled_settling_available_events": 39,
+          "sampled_settling_total_events": 39,
+          "max_available_sampled_settling_ns": 0.947995
+        },
+        {
+          "signal": "MDC",
+          "min_V": -0.008801,
+          "max_V": 3.31435,
+          "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+          "sampled_settling_available_events": 3,
+          "sampled_settling_total_events": 3,
+          "max_available_sampled_settling_ns": 1.814868
+        },
+        {
+          "signal": "MDIO_MAC_TO_PHY_ONLY",
+          "min_V": 0.041443,
+          "max_V": 3.387982,
+          "receiver_events_with_repeated_nominal_threshold_crossings": 2,
+          "sampled_settling_available_events": 1,
+          "sampled_settling_total_events": 3,
+          "max_available_sampled_settling_ns": 2.441952
+        },
+        {
+          "signal": "REF_CLK",
+          "min_V": -0.032893,
+          "max_V": 3.244447,
+          "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+          "sampled_settling_available_events": 79,
+          "sampled_settling_total_events": 79,
+          "max_available_sampled_settling_ns": 3.047494
+        },
+        {
+          "signal": "RXD0",
+          "min_V": -0.088275,
+          "max_V": 3.361086,
+          "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+          "sampled_settling_available_events": 39,
+          "sampled_settling_total_events": 39,
+          "max_available_sampled_settling_ns": 0.901829
+        },
+        {
+          "signal": "RXD1",
+          "min_V": -0.081873,
+          "max_V": 3.357187,
+          "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+          "sampled_settling_available_events": 39,
+          "sampled_settling_total_events": 39,
+          "max_available_sampled_settling_ns": 0.948023
+        },
+        {
+          "signal": "TXD0",
+          "min_V": -0.308147,
+          "max_V": 3.392378,
+          "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+          "sampled_settling_available_events": 39,
+          "sampled_settling_total_events": 39,
+          "max_available_sampled_settling_ns": 1.032547
+        },
+        {
+          "signal": "TXD1",
+          "min_V": -0.253537,
+          "max_V": 3.377277,
+          "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+          "sampled_settling_available_events": 39,
+          "sampled_settling_total_events": 39,
+          "max_available_sampled_settling_ns": 0.998379
+        },
+        {
+          "signal": "TX_EN",
+          "min_V": -0.05143,
+          "max_V": 3.317697,
+          "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+          "sampled_settling_available_events": 39,
+          "sampled_settling_total_events": 39,
+          "max_available_sampled_settling_ns": 0.958928
+        }
+      ],
+      "protocol_timing_PVT_or_board_pass": false
+    }
   },
   "historical_waveforms": {
     "case": "d8f",
@@ -93,12 +260,9 @@
     "must_not_be_relabeled_as_fresh_d8g0620": true
   },
   "resume_in_order": [
-    "Reconnect Chrome and inspect the existing native console input before typing anything; do not blindly append or resend the possibly partial ZIP command.",
-    "Verify native HTML/CSV filenames and solver-directory contents; determine whether any ZIP exists and is complete before packaging again. Download and hash-verify actual raw assets before claiming local retrieval or parsing.",
-    "Return to the right-instance digital project runs/r84a14b99fb9a5/p.siw with SIwizard Step2 open; preserve the completed MDI scan and numeric model.",
-    "Finish only the 18 intended U1/U9 external IBIS pin assignments: exact models/directions,Typical corner and package RLCs; leave physical resistor models embedded once.",
-    "Review the nine Extended Nets and native extraction settings, then perform the fresh 18-port extraction. This has not started at this checkpoint.",
-    "Qualify actual new SP/S18P/config and eight source assets with the reviewed fresh channel helper before preparing/running the separate 800 ns zero-extra-R d8g transient."
+    "New14:54 native flagged CSV reader completed:202Top records; review the complete normal profiles/source geometry before acceptance. Original raw local custody remains pending.",
+    "Investigate dedicated KETH cable-side geometry; no exact replacement width/gap has been selected. Preserve isolation and avoid extra length-only meanders.",
+    "Keep historical06:20 typical-waveform outcomes separate from current14:54 MDI geometry fixes. Original numeric/nativePNG local custody and protocol/timing/PVT acceptance remain open."
   ],
   "acceptance": {
     "board_pass": false,
@@ -112,5 +276,75 @@
     "Native screenshot evidence is locally available; fresh native raw solver/export retrieval is not independently verified locally.",
     "Component matching success and nine Extended Net memberships do not establish18 per-pin IBIS model/direction/package assignments.",
     "No newly completed waveform, safety result, timing/PVT result or PCB-order approval is inferred."
-  ]
+  ],
+  "prior_0719_checkpoint": {
+    "event_local": "2026-12-08 07:19 America/Toronto",
+    "status": "CHROME_DETACHED_MDI_SCAN_COMPLETED_DIGITAL_PIN_SETUP_UNFINISHED",
+    "connection": {
+      "blocking_condition": "Chrome remote browser detached after a 30-second typing timeout",
+      "reconnection_question_pending": true,
+      "user_reply_to_reconnection_question_received": false,
+      "approval_block": false,
+      "permission_for_remote_Ansys_inside_Chrome_already_given": true,
+      "remote_interaction_performed_by_this_checkpoint_writer": false,
+      "current_right_instance_gui": "SIwizard Step 2: Assign Driver and Receiver Models, still open"
+    },
+    "raw_transfer_state": {
+      "native_raw_archive_creation_confirmed": false,
+      "zip_command_may_have_been_only_partially_typed": true,
+      "zip_command_execution_confirmed": false,
+      "local_raw_archive_retrieval_verified": false,
+      "local_raw_html_csv_or_solver_parsing_verified": false
+    },
+    "resume_in_order": [
+      "Reconnect Chrome and inspect the existing native console input before typing anything; do not blindly append or resend the possibly partial ZIP command.",
+      "Verify native HTML/CSV filenames and solver-directory contents; determine whether any ZIP exists and is complete before packaging again. Download and hash-verify actual raw assets before claiming local retrieval or parsing.",
+      "Return to the right-instance digital project runs/r84a14b99fb9a5/p.siw with SIwizard Step 2 open; preserve the completed MDI scan and numeric model.",
+      "Finish only the 18 intended U1/U9 external IBIS pin assignments: exact models/directions,Typical corner and package RLCs; leave physical resistor models embedded once.",
+      "Review the nine Extended Nets and native extraction settings, then perform the fresh 18-port extraction. This has not started at this checkpoint.",
+      "Qualify actual new SP/S18P/config and eight source assets with the reviewed fresh channel helper before preparing/running the separate 800 ns zero-extra-R d8g transient."
+    ]
+  },
+  "newer_export": {
+    "received_label": "14:54 /2:54 PM, parent report",
+    "bytes": 529324,
+    "sha256": "b50942163033d2170fa0d12ab5defe53f017038c551d057f499974a3659ef474",
+    "routing_change_operator_report": "PHY-side and cable-side Ethernet TX/RX rerouted.",
+    "route_geometry_validated": false,
+    "new_native_simulation_result_verified": false,
+    "tested0620_results_must_not_be_relabelled_as_new_revision": true,
+    "saved_cad_sha256": "b73e738491929bbb5b592be469cc2012cbbc89b8d9f6ace1693b03f296691f2c",
+    "source_geometry_audited": true,
+    "source_audit": "fresh-source-change-audit-2026-12-08-d8h-1454-b509421630.json",
+    "pn_line_sum_differences_mm": {
+      "ETH_TX": 0.028923,
+      "ETH_RX": 0.113045,
+      "KETH_TX": 0.196376,
+      "KETH_RX": 0.168527
+    },
+    "native_scan_started": true,
+    "native_scan_completed": true,
+    "native_scan": {
+      "run": "d8h1454z",
+      "import_project": "n87f2679173cd1/p.siw",
+      "derivative_project": "z8962fbd6880e1/p.siw",
+      "launch_label": "15:18, parent observation",
+      "all_eight_native_mdi_non_disjoint_operator_verified": true,
+      "manifest": "fresh1454-native-screenshots-manifest-2026-12-08.json",
+      "new_numerical_result_available": true,
+      "completion_label": "15:30, parent native report",
+      "all_four_pairs_flagged": true,
+      "observations": "fresh1454-native-impedance-observations-2026-12-08.json",
+      "raw_review_observations": "fresh1454-native-impedance-observations-2026-12-08.json"
+    },
+    "native_summary_observed": true,
+    "raw_native_csv_html_retrieved_locally": false,
+    "new_native_simulation_result_verified_scope": "Actual native summary/coordinates observed; full raw profile, full-channel and acceptance not yet verified.",
+    "board_or_order_ready": false,
+    "native_raw_flagged_parse_observed": true,
+    "flagged_record_count": 202,
+    "native_review_sha256_displayed": "9f615a312cb24373ca34bd4744d8d00a4eb6438e5191ae18ef14dcc71b509936",
+    "complete_normal_profile_reviewed": false,
+    "native_raw_csv_html_retrieved_locally": false
+  }
 }

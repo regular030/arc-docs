@@ -1,0 +1,269 @@
+{
+  "schema": "arc.native-local-impedance-ui-observations.v1",
+  "date": "2026-12-08",
+  "revision": "d8h-1454",
+  "run": "d8h1454z",
+  "native_project": "z8962fbd6880e1",
+  "source": {
+    "raw_odb_sha256": "b50942163033d2170fa0d12ab5defe53f017038c551d057f499974a3659ef474",
+    "raw_odb_bytes": 529324,
+    "saved_cad_snapshot_sha256": "b73e738491929bbb5b592be469cc2012cbbc89b8d9f6ace1693b03f296691f2c",
+    "source_scope": "New14:54 source snapshot, distinct from tested06:20 raw851a95ea…."
+  },
+  "status": "COMPLETED_ALL_FOUR_PAIRS_FLAGGED_NOT_READY_FOR_ACCEPTANCE",
+  "basis": "Native summary/overlay screenshots plus actual native-remote flagged CSV reader output. Summary aggregation and individual flagged rows remain separate. Original native raw assets have not been independently retrieved/parsed locally.",
+  "completion_label": "15:30, parent native operator report",
+  "nominal_ohm": 100,
+  "warning_deviation_percent": 10,
+  "violation_deviation_percent": 20,
+  "summary_rows": [
+    {
+      "pair": "DIFF_ETH_RX",
+      "layer": "top_layer",
+      "violation": "Yes",
+      "z_at_max_deviation_ohm": 50.3,
+      "length_at_max_deviation_mm": 0.46,
+      "z_at_longest_flagged_summary_ohm": 74.7,
+      "longest_flagged_summary_length_mm": 0.822,
+      "pairing_ratio_percent": 50.6,
+      "displayed_signed_deviation_percent": -49.7
+    },
+    {
+      "pair": "DIFF_ETH_TX",
+      "layer": "top_layer",
+      "violation": "Yes",
+      "z_at_max_deviation_ohm": 50.3,
+      "length_at_max_deviation_mm": 0.345,
+      "z_at_longest_flagged_summary_ohm": 69.1,
+      "longest_flagged_summary_length_mm": 0.7,
+      "pairing_ratio_percent": 56.6,
+      "displayed_signed_deviation_percent": -49.7
+    },
+    {
+      "pair": "DIFF_KETH_RX",
+      "layer": "top_layer",
+      "violation": "Yes",
+      "z_at_max_deviation_ohm": 292.6,
+      "length_at_max_deviation_mm": 0.127,
+      "z_at_longest_flagged_summary_ohm": 168.4,
+      "longest_flagged_summary_length_mm": 18.406,
+      "pairing_ratio_percent": 73.0,
+      "displayed_signed_deviation_percent": 192.6
+    },
+    {
+      "pair": "DIFF_KETH_TX",
+      "layer": "top_layer",
+      "violation": "Yes",
+      "z_at_max_deviation_ohm": 200.6,
+      "length_at_max_deviation_mm": 0.22,
+      "z_at_longest_flagged_summary_ohm": 169.0,
+      "longest_flagged_summary_length_mm": 3.886,
+      "pairing_ratio_percent": 55.0,
+      "displayed_signed_deviation_percent": 100.6
+    }
+  ],
+  "inner_layer2_rows_in_displayed_summary": 0,
+  "inner_layer2_interpretation_limit": "No Inner2 rows appear in the displayed summary or202-row flagged export. This is a bounded observation of flag coverage, not proof of a complete normal100ohm profile.",
+  "coordinate_example": {
+    "nets": [
+      "KETH_RX_P",
+      "KETH_RX_N"
+    ],
+    "layer": "top_layer",
+    "impedance_ohm_displayed": 267.22,
+    "length_mm_displayed": 3.45,
+    "note": "Individual diagonal flagged sections, longer than a tiny pad launch; distinct from native summary aggregation.",
+    "positive_displayed_start_mm": [
+      36.17,
+      -186.32
+    ],
+    "positive_displayed_end_mm": [
+      38.61,
+      -188.76
+    ],
+    "negative_displayed_start_mm": [
+      37.32,
+      -185.17
+    ],
+    "negative_displayed_end_mm": [
+      39.76,
+      -187.6
+    ]
+  },
+  "next_geometry_review": "Cable-side KETH needs its own layer/reference/isolation-context geometry. Wider and/or closer traces are a proposal to investigate, not a released replacement width/gap. Existing P/N line-sum differences already meet the0.25mm working goal; do not add meanders merely for exact equality. Preserve isolation; no blanket board GND.",
+  "native_export_filenames": [
+    "d8h1454z-flags.csv",
+    "d8h1454z-report.html"
+  ],
+  "native_raw_csv_or_html_retrieved_locally": false,
+  "native_raw_parser_complete_observed": true,
+  "board_pass": false,
+  "whole_link_or_timing_pass": false,
+  "source_audit": "fresh-source-change-audit-2026-12-08-d8h-1454-b509421630.json",
+  "native_raw_parse": {
+    "basis": "Actual clean native console screenshot12 independently opened; parent operator reports native reader completion.",
+    "native_review_sha256_displayed": "9f615a312cb24373ca34bd4744d8d00a4eb6438e5191ae18ef14dcc71b509936",
+    "native_review_json_bytes_verified_locally": false,
+    "flagged_record_count": 202,
+    "all_flagged_rows_layer": "top_layer",
+    "complete_normal_profile_reviewed": false,
+    "per_leg_flagged_ranges": [
+      {
+        "net": "ETH_TX_P",
+        "layer": "top_layer",
+        "flagged_rows": 9,
+        "min_ohm": 50.2667,
+        "max_ohm": 83.257
+      },
+      {
+        "net": "ETH_TX_N",
+        "layer": "top_layer",
+        "flagged_rows": 9,
+        "min_ohm": 50.2667,
+        "max_ohm": 83.257
+      },
+      {
+        "net": "ETH_RX_P",
+        "layer": "top_layer",
+        "flagged_rows": 31,
+        "min_ohm": 50.2667,
+        "max_ohm": 235.192
+      },
+      {
+        "net": "ETH_RX_N",
+        "layer": "top_layer",
+        "flagged_rows": 31,
+        "min_ohm": 50.2667,
+        "max_ohm": 235.192
+      },
+      {
+        "net": "KETH_TX_P",
+        "layer": "top_layer",
+        "flagged_rows": 18,
+        "min_ohm": 167.134,
+        "max_ohm": 200.597
+      },
+      {
+        "net": "KETH_TX_N",
+        "layer": "top_layer",
+        "flagged_rows": 18,
+        "min_ohm": 167.134,
+        "max_ohm": 200.597
+      },
+      {
+        "net": "KETH_RX_P",
+        "layer": "top_layer",
+        "flagged_rows": 43,
+        "min_ohm": 167.791,
+        "max_ohm": 292.614
+      },
+      {
+        "net": "KETH_RX_N",
+        "layer": "top_layer",
+        "flagged_rows": 43,
+        "min_ohm": 167.791,
+        "max_ohm": 292.614
+      }
+    ],
+    "native_capture": "plots/d8h1454-raw-impedance-review-native-2026-12-08.jpg",
+    "locate_long_keth_sections": [
+      {
+        "net": "KETH_RX_P",
+        "layer": "top_layer",
+        "impedance_ohm": 267.22,
+        "length_mm_rounded_6": 3.447657,
+        "start_mm": [
+          36.1701386335,
+          -186.3182408495
+        ],
+        "end_mm": [
+          38.608,
+          -188.7561022161
+        ],
+        "scope": "Native console coordinate record; displayed length rounded to six decimals."
+      },
+      {
+        "net": "KETH_TX_P",
+        "layer": "top_layer",
+        "impedance_ohm": 167.134,
+        "length_mm": 3.419462095,
+        "start_mm": [
+          23.72614,
+          -186.6435551081
+        ],
+        "end_mm": [
+          27.145602095,
+          -186.6435551081
+        ],
+        "scope": "Native console coordinate record."
+      }
+    ]
+  },
+  "source_geometry_correlation_operator_forwarded": {
+    "basis": "Parent forwards independent source-auditor correlation to the actual native coordinates; not a new solver calculation by this writer.",
+    "KETH_RX_267ohm_diagonal": {
+      "width_mm": 0.127,
+      "p_to_n_physical_edge_gap_mm": 1.502515,
+      "extent": "Throughout the overlapping3.4477mm diagonal; a routed RJ1fanout, not just pad copper.",
+      "action": "Route P/N adjacent through the approach and separate only near RJ1pins3/6; avoid premature separation and unnecessary meanders."
+    },
+    "KETH_TX_167ohm_straight": {
+      "width_mm": 0.127,
+      "edge_gap_description": "Regular11mil edge-gap straight section",
+      "length_mm": 3.419462095,
+      "action": "Size its cable-side cross-section in the actual layer/reference/isolation context. The internal5mil/11mil candidate is not qualified for this region."
+    },
+    "new_exact_replacement_width_gap_selected": false,
+    "top_phy_reroute_not_prescribed": "Use source-correlated classification: RX actual Top tracks need their own Top100ohm rule/reference review; preserve U9/D4/resistor pads. No blanket all-flag reroute."
+  },
+  "source_geometry_correlation_reference": {
+    "json": "fresh1454-native-flags-source-map-2026-12-08.json",
+    "readable": "fresh1454-native-flags-source-map-2026-12-08.txt",
+    "scope": "Independent frozen-source geometry mapping to operator-observed native flagged coordinates; native raw bytes remain remote."
+  },
+  "phy_top_flag_classification": [
+    {
+      "net": "ETH_TX_P",
+      "ohm": [
+        69.0933,
+        69.1005
+      ],
+      "length_each_mm_rounded": 0.35,
+      "geometry": "Two halves of U9.21 rectangular footprint pad",
+      "action": "Preserve PHY footprint pad."
+    },
+    {
+      "net": "ETH_TX_P",
+      "ohm": 50.2667,
+      "length_mm": 0.344795,
+      "geometry": "Inside D4.4 rectangular ESD footprint pad",
+      "action": "Preserve ESD footprint pad."
+    },
+    {
+      "net": "ETH_RX_P",
+      "ohm": 74.6267,
+      "lengths_mm": [
+        0.654129,
+        0.634859
+      ],
+      "geometry": "Actual0.254mm-wide Top diagonal tracks",
+      "action": "Review Top-specific100ohm geometry and references."
+    },
+    {
+      "nets": [
+        "ETH_TX_P",
+        "ETH_RX_P"
+      ],
+      "ohm": [
+        81.7964,
+        82.1654
+      ],
+      "lengths_mm": [
+        2.536301,
+        1.293157
+      ],
+      "geometry": "Mixed routed approaches ending in R36.2/R34.2 pads; not uniformly plain track throughout",
+      "action": "Review track portions separately; preserve resistor pads."
+    }
+  ]
+}

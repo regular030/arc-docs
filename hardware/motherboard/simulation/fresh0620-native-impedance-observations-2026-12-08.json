@@ -14,7 +14,7 @@
     "raw_odb_bytes": 528830
   },
   "status": "completed_local_impedance_scan_all_four_pairs_flagged_not_hardware_acceptance",
-  "basis": "Actual native screenshots independently opened locally. Summary numbers transcribed at displayed precision; native raw result parsing pending.",
+  "basis": "Actual native summary/overlay/coordinate screenshots independently opened locally. Summary numbers retain displayed precision. Subsequent native-remote CSV parsing is recorded separately; original-packet retrieval and independent local raw parsing remain unverified.",
   "nominal_ohm": 100,
   "warning_deviation_percent": 10,
   "violation_deviation_percent": 20,
@@ -120,7 +120,19 @@
     },
     "fresh_extracted_waveform_verified": false,
     "native_project": "r84a14b99fb9a5",
-    "fresh_siwizard_scope": "Step2 model setup unfinished; no fresh extraction."
+    "fresh_siwizard_scope": "Tested06:20 network and subsequent800ns diagnostic completed natively; remote CSV outputs await numerical/native-plot analysis. New14:54 scan remains separate and running.",
+    "fresh_extraction_started": true,
+    "fresh_extraction_completed": true,
+    "native_channel_qualified": true,
+    "native_qualification_manifest_sha256": "91af1f3e43a2fe0e70392934c788e337890a269fab6c185af26ce7d414344e3f",
+    "preparation_sha256": "1c7435e4addd2cb63147b5c673e83dfcfae8ed7acf51aff5e0f298d87998e1ff",
+    "native_model_proof_sha256": "dce2859d433d180a586ed0fb9ed215c642c2c36d80b7f4e903e366f3bfe5e54c",
+    "fresh_800ns_transient_started": true,
+    "fresh_800ns_transient_completed": true,
+    "remote_csv_outputs_available": true,
+    "native_waveform_analysis_completed": true,
+    "native_waveform_observations": "baseline0620-waveform-observations-2026-12-08.json",
+    "fresh_extracted_waveform_verified_scope": "Native typical-shape analysis complete; independent local numeric custody/protocol/timing/PVT acceptance remains open."
   },
   "routing_fix_applied": false,
   "internal_tx_current_geometry_mm": {
@@ -134,7 +146,120 @@
   "limitations": [
     "Local differential cross-section scan, not a whole-link waveform/timing or PVT acceptance.",
     "Screenshot summary and individual flagged rows have different aggregation; no full normal-profile inference.",
-    "Native exports remain remote; archive transfer and independent local parsing pending. No transferred archive is claimed.",
+    "Native raw flagged CSV parsed remotely; original packet local retrieval/independent parsing still unverified.",
     "R30/R31/R32 remain10ohms and fixed in their current positions."
-  ]
+  ],
+  "remote_raw_parse": {
+    "status": "Native flagged CSV parsed remotely; parent operator observation, not independent local raw parsing.",
+    "flagged_record_count": 344,
+    "native_review_file": "fresh-z0-review-0620.json",
+    "native_review_sha256_full": "0d29a1f52f4064b044be65685f5ba9034cd41024865df08bf83c862800a1ecd5",
+    "observed_sha256_prefix": "0d29a1f5",
+    "original_packet_retrieved_locally": false,
+    "independent_local_raw_parse": false,
+    "subset_warning": "Ranges below include flagged records only, not the full normal impedance profile.",
+    "per_leg_flagged_ranges": [
+      {
+        "net": "ETH_TX_P",
+        "layer": "inner_layer2",
+        "records": 11,
+        "min_ohm": 66.3829,
+        "max_ohm": 75.0364
+      },
+      {
+        "net": "ETH_TX_N",
+        "layer": "inner_layer2",
+        "records": 11,
+        "min_ohm": 66.3829,
+        "max_ohm": 75.0364
+      },
+      {
+        "net": "ETH_TX_P",
+        "layer": "top_layer",
+        "records": 25,
+        "min_ohm": 50.2667,
+        "max_ohm": 235.192
+      },
+      {
+        "net": "ETH_TX_N",
+        "layer": "top_layer",
+        "records": 25,
+        "min_ohm": 50.2667,
+        "max_ohm": 235.192
+      },
+      {
+        "net": "ETH_RX_P",
+        "layer": "inner_layer2",
+        "records": 15,
+        "min_ohm": 66.3829,
+        "max_ohm": 75.5579
+      },
+      {
+        "net": "ETH_RX_N",
+        "layer": "inner_layer2",
+        "records": 15,
+        "min_ohm": 66.3829,
+        "max_ohm": 75.5579
+      },
+      {
+        "net": "ETH_RX_P",
+        "layer": "top_layer",
+        "records": 35,
+        "min_ohm": 50.2667,
+        "max_ohm": 234.643
+      },
+      {
+        "net": "ETH_RX_N",
+        "layer": "top_layer",
+        "records": 35,
+        "min_ohm": 50.2667,
+        "max_ohm": 234.643
+      },
+      {
+        "net": "KETH_TX_P",
+        "layer": "top_layer",
+        "records": 23,
+        "min_ohm": 114.585,
+        "max_ohm": 168.688
+      },
+      {
+        "net": "KETH_TX_N",
+        "layer": "top_layer",
+        "records": 23,
+        "min_ohm": 114.585,
+        "max_ohm": 168.688
+      },
+      {
+        "net": "KETH_RX_P",
+        "layer": "top_layer",
+        "records": 63,
+        "min_ohm": 112.633,
+        "max_ohm": 224.352
+      },
+      {
+        "net": "KETH_RX_N",
+        "layer": "top_layer",
+        "records": 63,
+        "min_ohm": 112.633,
+        "max_ohm": 224.352
+      }
+    ],
+    "confirmed_internal_tx_example": {
+      "net": "ETH_TX_P",
+      "layer": "inner_layer2",
+      "length_mm": 2.02836018,
+      "impedance_ohm": 66.3829,
+      "basis": "Actual native parser console; parent independently reported these precise values."
+    },
+    "hash_basis": "Full SHA visually checked in actual clean native console capture24; not independent local JSON bytes.",
+    "public_native_capture": "plots/d8g0620-native-z0-review-excerpt-2026-12-08.jpg",
+    "remote_archive": {
+      "filename": "d8g0620-native-z0.zip",
+      "bytes": 88939,
+      "sha256_native_observed": "617a3c87a03f7326a0d1ebc19766aac0dcdc0a6f3a8299be17eb51e81927b6b2",
+      "native_exists_confirmed_by_operator": true,
+      "retrieved_or_hashverified_locally": false
+    }
+  },
+  "revision_scope": "Tested06:20 export851a95ea… only. The later14:54 rerouted529,324-byte export is under separate review; these results do not qualify it."
 }

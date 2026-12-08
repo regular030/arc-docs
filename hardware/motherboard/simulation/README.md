@@ -1,6 +1,21 @@
 # Motherboard SIwave workflow
 
-## Current revision — 06:20 export checked; routing fix not applied
+> New 14:54 native scan completed — NOT READY. All four pairs have Top flags.
+> KETH_RX longest-flag summary 168.4 Ω / 18.406 mm; KETH_TX 169.0 Ω / 3.886 mm.
+> Individual KETH_RX sections reach 267.22 Ω over 3.45 mm. Length differences are
+> already below 0.25 mm; dedicated cable-side geometry review is still required.
+> [Actual new results/overlay](ethernet-1454-native-2026-12-08.html) ·
+> [Displayed observations](fresh1454-native-impedance-observations-2026-12-08.json).
+
+The versioned [14:54 original ODB++](input/odb++_pcb_2026-12-08-1454.tgz)
+has SHA-256 `b50942163033d2170fa0d12ab5defe53f017038c551d057f499974a3659ef474`.
+For SIwave, use the separate [simulation-only compatible archive](input/odb++_pcb_2026-12-08-1454.fill-net-qualified.ansys-compat.tgz)
+and its [qualification record](odb-1454-qualification-2026-12-08.json).
+The compatible archive is not a fabrication export. Its qualification record is
+an immutable archive-preparation checkpoint from before native import/solve;
+current completed native 14:54 results are on the [result page](ethernet-1454-native-2026-12-08.html).
+
+## Earlier tested revision — 06:20 export
 
 The [fresh source audit](fresh-source-change-audit-2026-12-08-d8g-0620-851a95eac5.json)
 confirms that all 26 Ethernet route, pad and via sets are unchanged in both
@@ -20,20 +35,28 @@ over 2.028 mm; the longest internal TX flagged section is 68.1 ohms / 3.589 mm.
 · [Byte-preserved screenshot catalog](fresh0620-native-screenshots-manifest-2026-12-08.json).
 The coordinate table's 235.192 ohm / 0.13 mm individual TX piece is distinct from
 the summary's 232.3 ohm / 0.652 mm aggregate. Raw native report/flag exports were
-saved remotely; archive transfer and independent local parsing are pending.
-No transferred archive is claimed.
+saved remotely. The native flagged CSV has now been parsed remotely(344 records),
+but original-packet local retrieval and independent local parsing remain unverified.
 The fresh exported digital model table in `r84a14b99fb9a5` passed the observed 208 defined /193 active /15 inactive
-CE proof (SHA 46712c28…); **fresh digital extraction/waveforms are not complete**.
+CE proof (SHA 46712c28…). Its digital network completed native qualification;
+the separate 800 ns/50 ps diagnostic subsequently completed and exported remote
+CSVs. Actual native typical-shape analysis and 15 plots are complete; the
+[historical 06:20 gallery](ethernet-fresh-0620-native-2026-12-08.html#baseline-waveforms)
+now contains the nine-receiver summary and five actual native graph captures.
+[Native outcomes and scope](baseline0620-waveform-observations-2026-12-08.json). These are 06:20 results,
+not validation of the rerouted 14:54 differential pairs.
 
-Chrome control detached after the local scan completed. The [native resume checkpoint](fresh0620-native-session-state-2026-12-08.txt)
+The earlier 07:19 checkpoint recorded a Chrome detachment and unfinished pin setup.
+The updated [native resume checkpoint](fresh0620-native-session-state-2026-12-08.txt)
 and [machine-readable state](fresh0620-native-session-state-2026-12-08.json)
-retain the exact models, saved exports and unfinished SIwizard pin setup.
+retain that history separately from the subsequent completed setup and diagnostic.
 
 The new pristine import `n88e66b1762e87` passed a native close/open and hash
 verification (SHA-256 `2d81b31ca507537e71096bdd306a5f42567e21c7bd113d480eef152574a9abcd`),
 with 199 imported RLC entries, including two additional CN4 model entries.
 The [fresh imported-board screenshot](plots/ethernet-d8g0620-imported-board-2026-12-08.png)
-shows layout only. No new nine-path waveform, full-link or board pass follows.
+shows layout only. The separate historical 06:20 nine-path diagnostic and native
+shape analysis completed; no protocol/timing/PVT, full-link or board pass follows.
 
 The 66.3829-ohm scan, calculator references and eleven-image d8f waveform
 gallery below are **earlier-revision evidence**. Their local raw-data checks
@@ -170,9 +193,9 @@ is not a controlled distance-decay comparison.
 conductivity **58 MS/m**; effective temperature adjustment and the actual final
 adaptive error/pass history remain **NOT_VERIFIED**. Completion does not imply
 a hardware or EMC pass. The retrieved archive and all 46 manifest entries were
-hash-verified. [Verified current field record](power-field-10mm-current-2026-12-07.json)
-· [Four-panel field map](plots/power-fields-10mm-current-2026-12-07.png)
-· [SVG map](plots/power-fields-10mm-current-2026-12-07.svg).
+hash-verified. [Verified current field record](power-field-10 mm-current-2026-12-07.json)
+· [Four-panel field map](plots/power-fields-10 mm-current-2026-12-07.png)
+· [SVG map](plots/power-fields-10 mm-current-2026-12-07.svg).
 
 ## Fresh 15:57 Ethernet results
 
@@ -1374,3 +1397,14 @@ export automatically. [Ansys SYZ results](https://ansyshelp.ansys.com/public/Vie
 - [SIwave setup/source interfaces](https://github.com/ansys/pyedb/blob/v0.88.0/src/pyedb/dotnet/database/siwave.py)
 - [Ansys SIwave import formats](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/SIwave/Content/ImportingProjects.htm)
 - [EasyEDA saved-history format](https://github.com/easyeda/easyeda-client-cli/blob/main/easyeda-format.md)
+
+Native 06:20 qualification manifest: `qualified-0620.json`, SHA-256 `91af1f3e43a2fe0e70392934c788e337890a269fab6c185af26ce7d414344e3f`.
+This is native-observed qualification; original manifest/network bytes are not independently verified locally.
+
+The earlier-source 06:20 800 ns diagnostic was opened and run_case invoked in AEDT at 15:14 (parent observation); no completed waveform result is available.
+
+Latest earlier-source diagnostic checkpoint: the 06:20 800 ns native run completed and exported actual CSVs remotely. Native extrema/crossing/sampled-shape analysis and plots are complete; current 14:54 MDI findings remain separate and NOT READY.
+
+New 14:54 native raw-reader review completed:202 flagged Top records.
+[Actual native reader and coordinate fixes](ethernet-1454-native-2026-12-08.html#native-raw-review).
+Ranges are flagged-only; original CSV/HTML/JSON local retrieval and complete normal-profile review remain unverified.

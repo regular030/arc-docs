@@ -1,0 +1,111 @@
+{
+  "schema": "arc.native-baseline-waveform-observations.v1",
+  "date": "2026-12-08",
+  "revision": "d8g-0620",
+  "native_project": "r84a14b99fb9a5",
+  "case": "d8g",
+  "source_raw_odb_sha256": "851a95eac50d6ab306f46425decf77a25b8af09b8cec050b2f2b4ba4423fcc36",
+  "status": "ACTUAL_NATIVE_TYPICAL_ANALYSIS_AND_PLOT_GENERATION_COMPLETED_NO_ACCEPTANCE",
+  "analysis_sha256_native_displayed": "dbc01daae542594124324d57ca65abcacb121707c38cbcacc76201ad517d2d3c",
+  "analysis_hash_basis": "Joined mechanically from eight native8hex blocks and visually checked against clean capture35; original analysisJSON bytes remain remote.",
+  "native_analysis_json_retrieved_locally": false,
+  "duration_ns": 800,
+  "maximum_timestep_ps": 50,
+  "ports": 18,
+  "signal_paths": 9,
+  "active_rlc_count": 193,
+  "physical_series_resistor_models_once": 9,
+  "extra_series_resistance_ohm": 0,
+  "model_scope": "Typical3.3V FS with pin-package RLCs; not protocol, clock-relative timing or PVT acceptance.",
+  "native_plots_generated_remotely": 15,
+  "native_original_pngs_retrieved_locally": false,
+  "public_actual_native_plot_jpeg_captures": 5,
+  "receiver_summary": [
+    {
+      "signal": "CRS_DV",
+      "min_V": -0.056821,
+      "max_V": 3.344046,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "sampled_settling_available_events": 39,
+      "sampled_settling_total_events": 39,
+      "max_available_sampled_settling_ns": 0.947995
+    },
+    {
+      "signal": "MDC",
+      "min_V": -0.008801,
+      "max_V": 3.31435,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "sampled_settling_available_events": 3,
+      "sampled_settling_total_events": 3,
+      "max_available_sampled_settling_ns": 1.814868
+    },
+    {
+      "signal": "MDIO_MAC_TO_PHY_ONLY",
+      "min_V": 0.041443,
+      "max_V": 3.387982,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 2,
+      "sampled_settling_available_events": 1,
+      "sampled_settling_total_events": 3,
+      "max_available_sampled_settling_ns": 2.441952
+    },
+    {
+      "signal": "REF_CLK",
+      "min_V": -0.032893,
+      "max_V": 3.244447,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "sampled_settling_available_events": 79,
+      "sampled_settling_total_events": 79,
+      "max_available_sampled_settling_ns": 3.047494
+    },
+    {
+      "signal": "RXD0",
+      "min_V": -0.088275,
+      "max_V": 3.361086,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "sampled_settling_available_events": 39,
+      "sampled_settling_total_events": 39,
+      "max_available_sampled_settling_ns": 0.901829
+    },
+    {
+      "signal": "RXD1",
+      "min_V": -0.081873,
+      "max_V": 3.357187,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "sampled_settling_available_events": 39,
+      "sampled_settling_total_events": 39,
+      "max_available_sampled_settling_ns": 0.948023
+    },
+    {
+      "signal": "TXD0",
+      "min_V": -0.308147,
+      "max_V": 3.392378,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "sampled_settling_available_events": 39,
+      "sampled_settling_total_events": 39,
+      "max_available_sampled_settling_ns": 1.032547
+    },
+    {
+      "signal": "TXD1",
+      "min_V": -0.253537,
+      "max_V": 3.377277,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "sampled_settling_available_events": 39,
+      "sampled_settling_total_events": 39,
+      "max_available_sampled_settling_ns": 0.998379
+    },
+    {
+      "signal": "TX_EN",
+      "min_V": -0.05143,
+      "max_V": 3.317697,
+      "receiver_events_with_repeated_nominal_threshold_crossings": 0,
+      "sampled_settling_available_events": 39,
+      "sampled_settling_total_events": 39,
+      "max_available_sampled_settling_ns": 0.958928
+    }
+  ],
+  "settling_scope": "Sampled±5% endpoint shape diagnostic. Available count is not a receiver logic pass; missing settling is not by itself a protocol failure.",
+  "current1454_scope": "Digital copper was source-audited unchanged in14:54, but these outputs use the earlier06:20 extracted model and are not results for the new differential MDI solve.",
+  "MDIO_scope": "MAC-to-PHY only; two receiver events have repeated nominal threshold crossings;1/3 sampled events have an available±5% settling estimate. Not an MDIO turnaround test.",
+  "full_link_timing_PVT_or_order_accepted": false,
+  "screenshot_manifest": "fresh0620-native-screenshots-manifest-2026-12-08.json"
+}

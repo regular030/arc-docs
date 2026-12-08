@@ -1,0 +1,338 @@
+{
+  "status": "CURRENT_SOURCE_GEOMETRY_MAPPING_OF_PARENT_OBSERVED_NATIVE_FLAGS",
+  "source_revision": "2026-12-08 14:54 export",
+  "raw_odb_sha256": "b50942163033d2170fa0d12ab5defe53f017038c551d057f499974a3659ef474",
+  "cad_sha256": "b73e738491929bbb5b592be469cc2012cbbc89b8d9f6ace1693b03f296691f2c",
+  "native_project": "runs/z8962fbd6880e1/p.siw",
+  "native_simulation": "d8h1454z",
+  "native_flag_provenance": "Parent operator manually observed native coordinates and values after the strict1454 reader passed. The native review SHA is recorded; native CSV/review bytes remain remote and were not independently retrieved here.",
+  "coordinate_mapping_method": "Nearest source straight segment containing both reported native endpoints within0.00001mm, or containment in a source rectangular pad. This descriptive coordinate threshold is not a routing or electrical tolerance.",
+  "flags": [
+    {
+      "net": "KETH_RX_P",
+      "operator_observed_impedance_ohm": 267.22,
+      "operator_observed_length_mm": 3.447656668,
+      "native_start_mm": [
+        36.1701386335,
+        -186.3182408495
+      ],
+      "native_end_mm": [
+        38.608,
+        -188.7561022161
+      ],
+      "source_segment_index": 8,
+      "source_layer": "top_layer",
+      "source_start_mm": [
+        35.423899004,
+        -185.57200122
+      ],
+      "source_end_mm": [
+        38.608,
+        -188.756102216
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 1.000159954855917e-10,
+      "own_negative_parallel_windows": [
+        {
+          "edge_gap_mm": 1.502514636483199,
+          "overlap_mm": 3.4476566076896953,
+          "layer": "top_layer",
+          "negative_segment_index": 1,
+          "negative_xy_mm": [
+            [
+              37.322379483,
+              -185.166
+            ],
+            [
+              41.260395483,
+              -189.104016
+            ]
+          ],
+          "negative_width_mm": 0.127
+        }
+      ]
+    },
+    {
+      "net": "KETH_TX_P",
+      "operator_observed_impedance_ohm": 167.134,
+      "operator_observed_length_mm": 3.419462095,
+      "native_start_mm": [
+        23.72614,
+        -186.6435551081
+      ],
+      "native_end_mm": [
+        27.145602095,
+        -186.6435551081
+      ],
+      "source_segment_index": 2,
+      "source_layer": "top_layer",
+      "source_start_mm": [
+        23.541448892,
+        -186.643551108
+      ],
+      "source_end_mm": [
+        27.145602095,
+        -186.643551108
+      ],
+      "source_width_mm": 0.127,
+      "native_endpoint_to_source_line_max_distance_mm": 4.000100005896456e-06,
+      "own_negative_parallel_windows": [
+        {
+          "edge_gap_mm": 0.2790012200000074,
+          "overlap_mm": 3.6041532030000027,
+          "layer": "top_layer",
+          "negative_segment_index": 2,
+          "negative_xy_mm": [
+            [
+              21.407450112,
+              -186.237549888
+            ],
+            [
+              32.853620104,
+              -186.237549888
+            ]
+          ],
+          "negative_width_mm": 0.127
+        }
+      ]
+    },
+    {
+      "label": "TX pad left half",
+      "net": "ETH_TX_P",
+      "operator_observed_impedance_ohm": 69.0933,
+      "coordinate_length_mm": 0.34999930000060075,
+      "native_start_mm": [
+        16.1167952999994,
+        -171.7081656
+      ],
+      "native_end_mm": [
+        16.4667946,
+        -171.7081656
+      ],
+      "source_feature_kind": "rectangular footprint pad",
+      "enclosed_by_source_pad": [
+        {
+          "pad": "U9.21",
+          "shape": "RECT",
+          "center_mm": [
+            16.4667946,
+            -171.7081656
+          ],
+          "dimensions_mm": [
+            0.6999986,
+            0.299974
+          ]
+        }
+      ],
+      "action": "Preserve the footprint pad dimensions. This is not a plain-track width measurement."
+    },
+    {
+      "label": "TX pad right half",
+      "net": "ETH_TX_P",
+      "operator_observed_impedance_ohm": 69.1005,
+      "coordinate_length_mm": 0.34999930000000035,
+      "native_start_mm": [
+        16.4667946,
+        -171.7081656
+      ],
+      "native_end_mm": [
+        16.8167939,
+        -171.7081656
+      ],
+      "source_feature_kind": "rectangular footprint pad",
+      "enclosed_by_source_pad": [
+        {
+          "pad": "U9.21",
+          "shape": "RECT",
+          "center_mm": [
+            16.4667946,
+            -171.7081656
+          ],
+          "dimensions_mm": [
+            0.6999986,
+            0.299974
+          ]
+        }
+      ],
+      "action": "Preserve the footprint pad dimensions. This is not a plain-track width measurement."
+    },
+    {
+      "label": "TX ESD pad",
+      "net": "ETH_TX_P",
+      "operator_observed_impedance_ohm": 50.2667,
+      "coordinate_length_mm": 0.3447948400000005,
+      "native_start_mm": [
+        12.2970925,
+        -172.272961
+      ],
+      "native_end_mm": [
+        12.64188734,
+        -172.272961
+      ],
+      "source_feature_kind": "rectangular footprint pad",
+      "enclosed_by_source_pad": [
+        {
+          "pad": "D4.4",
+          "shape": "RECT",
+          "center_mm": [
+            12.833096,
+            -172.27296
+          ],
+          "dimensions_mm": [
+            1.072007,
+            0.532003
+          ]
+        }
+      ],
+      "action": "Preserve the footprint pad dimensions. This is not a plain-track width measurement."
+    },
+    {
+      "label": "TX resistor approach",
+      "net": "ETH_TX_P",
+      "operator_observed_impedance_ohm": 81.7964,
+      "coordinate_length_mm": 2.5363009197711923,
+      "native_start_mm": [
+        12.5306150200002,
+        -169.53855602
+      ],
+      "native_end_mm": [
+        14.3240506,
+        -167.745120441
+      ],
+      "source_feature_kind": "Top routed track with resistor-pad termination",
+      "source_segment_index": 10,
+      "source_layer": "top_layer",
+      "source_start_mm": [
+        12.24113376,
+        -169.82803728
+      ],
+      "source_end_mm": [
+        14.43780704,
+        -167.631364
+      ],
+      "source_width_mm": 0.254,
+      "native_endpoint_to_source_line_max_distance_mm": 7.071219125804283e-10,
+      "action": "Review the routed approach using a Top-specific geometry model; the endpoint enters a resistor pad, so the entire flagged span is not one uniform track cross-section."
+    },
+    {
+      "label": "RX track 1",
+      "net": "ETH_RX_P",
+      "operator_observed_impedance_ohm": 74.6267,
+      "coordinate_length_mm": 0.654129040063574,
+      "native_start_mm": [
+        14.37600122,
+        -173.8425403
+      ],
+      "native_end_mm": [
+        14.8385403,
+        -173.38000122
+      ],
+      "source_feature_kind": "Top routed track",
+      "source_segment_index": 1,
+      "source_layer": "top_layer",
+      "source_start_mm": [
+        14.37600122,
+        -173.8425403
+      ],
+      "source_end_mm": [
+        14.8385403,
+        -173.38000122
+      ],
+      "source_width_mm": 0.254,
+      "native_endpoint_to_source_line_max_distance_mm": 0.0,
+      "action": "Review this actual0.254mm-wide Top track using its own layer-specific geometry and reference. Preserve nearby component footprint pads."
+    },
+    {
+      "label": "RX track 2",
+      "net": "ETH_RX_P",
+      "operator_observed_impedance_ohm": 74.6267,
+      "coordinate_length_mm": 0.6348592064789668,
+      "native_start_mm": [
+        15.45548217,
+        -173.26097047
+      ],
+      "native_end_mm": [
+        15.90439542,
+        -172.81205722
+      ],
+      "source_feature_kind": "Top routed track",
+      "source_segment_index": 5,
+      "source_layer": "top_layer",
+      "source_start_mm": [
+        15.33645142,
+        -173.38000122
+      ],
+      "source_end_mm": [
+        16.00854304,
+        -172.7079096
+      ],
+      "source_width_mm": 0.254,
+      "native_endpoint_to_source_line_max_distance_mm": 1.468057439260158e-14,
+      "action": "Review this actual0.254mm-wide Top track using its own layer-specific geometry and reference. Preserve nearby component footprint pads."
+    },
+    {
+      "label": "RX resistor approach",
+      "net": "ETH_RX_P",
+      "operator_observed_impedance_ohm": 82.1654,
+      "coordinate_length_mm": 1.293156881433959,
+      "native_start_mm": [
+        11.0236,
+        -168.545764
+      ],
+      "native_end_mm": [
+        11.938,
+        -167.631364
+      ],
+      "source_feature_kind": "Top routed track with resistor-pad termination",
+      "source_segment_index": 11,
+      "source_layer": "top_layer",
+      "source_start_mm": [
+        10.534904,
+        -169.03446
+      ],
+      "source_end_mm": [
+        11.938,
+        -167.631364
+      ],
+      "source_width_mm": 0.254,
+      "native_endpoint_to_source_line_max_distance_mm": 1.6485970816179637e-15,
+      "action": "Review the routed approach using a Top-specific geometry model; the endpoint enters a resistor pad, so the entire flagged span is not one uniform track cross-section."
+    }
+  ],
+  "review_items": [
+    {
+      "item": "KETH RX connector approach",
+      "finding": "The own P/N diagonals have1.50251463648mm physical edge separation and3.44765660769mm projected overlap. The native267.22ohm/3.447656668mm flag matches this overlap, not a tiny connector pad.",
+      "review_location": "KETH_RX_P diagonal from(35.423899004,-185.57200122) to(38.608,-188.756102216), opposite KETH_RX_N diagonal from(37.322379483,-185.166) to(41.260395483,-189.104016).",
+      "next_action": "Reroute the RX pair adjacent through its connector approach; keep only the final short split needed for RJ1 pins3 and6. Use separately validated cable-side geometry and check the rerouted export.",
+      "replacement_width_or_gap_selected": false
+    },
+    {
+      "item": "Both KETH long sections",
+      "finding": "Both traces are0.127mm wide with0.279001mm edge gap in their long coupled runs. This was an internal-layer candidate; the isolated Top cable-side geometry is different. The current native long flags are167\u2013169ohms, whereas earlier10mil/6mil routing had long flags116\u2013117ohms. These are different revisions, not a controlled width/gap sweep.",
+      "next_action": "Give KETH its own rule and validate its cable-side cross-section. Do not reuse the internal stripline rule or add blanket board GND under the isolation region.",
+      "replacement_width_or_gap_selected": false
+    },
+    {
+      "item": "PHY-side Top flags",
+      "finding": "The approximately69ohm TX pair-summary span is the two halves of U9.21, and the50.2667ohm TX span is inside D4.4. The74.6267ohm RX spans map to actual0.254mm-wide Top diagonal tracks. The81\u201382ohm spans are Top tracks approaching termination resistors, with endpoints inside resistor pads.",
+      "next_action": "Preserve footprint pads. Review the actual flagged Top routing with its own geometry/reference, particularly the two RX diagonals identified in the flag list.",
+      "replacement_width_or_gap_selected": false
+    }
+  ],
+  "source_connectivity_passed": true,
+  "source_cad_odb_geometry_matches": true,
+  "all_four_P_N_line_sum_differences_within_working_0_25mm_goal": true,
+  "native_raw_bytes_independently_verified_here": false,
+  "whole_link_accepted": false,
+  "board_pass": false,
+  "cad_changed": false,
+  "native_review_sha256_operator_observed": "9f615a312cb24373ca34bd4744d8d00a4eb6438e5191ae18ef14dcc71b509936",
+  "native_review_and_csv_bytes_verified_locally": false,
+  "preserve_footprint_pads": [
+    "U9.21",
+    "D4.4",
+    "R34.2",
+    "R36.2"
+  ]
+}
