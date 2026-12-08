@@ -22,6 +22,15 @@ native complex fields. It applies full supply/current AC phasors at 1 MHz on
 an observation cuboid outside the copper. It is not actual switching ripple,
 physical PCB-surface fields, an EMC test, or a pass/fail verdict.
 
+NEW: power-fields-10mm-current-2026-12-07.png / .svg and
+power-field-10mm-current-2026-12-07.json show the completed current-board
+10 mm, 1 MHz field diagnostic. The separate
+arc-motherboard-10mm-fields-addendum-2026-12-07.pdf explains its sampled
+E/H maxima. Five selected power nets use three ideal voltage sources and
+eighteen current sources at artificial full co-phasal amplitudes. Requested
+100 C is not independently verified adjusted conductivity; actual adaptive
+error is also unverified. This is not actual ripple or EMC acceptance.
+
 historical-3v3-3a-dcir-load-voltages-2026-12-07.png is an earlier isolated 3.3 V
 case. Its capacitor-ground source fixture differs from the combined-case
 regulator-PGND fixture. Do not merge the two datasets or infer a thermal fault.
@@ -34,12 +43,15 @@ Older planning categories were reused only after reconciling the entire net
 name set; old pin membership was not copied. No all-net simulation was run.
 
 source-provenance.json identifies every input by SHA256 and records artifact
-hashes, historical/current scope, convergence and limitations. DCIR values are
-recorded native GUI/console transcriptions; raw DCIR tables are not local.
-The bundle now includes actual fresh PB12 baseline/ideal33/47/68ohm transient
-diagnostics and the coupled eight-port MDI copper extraction. Nine current
-signal conductors have completed scoped diagnostics, plus two output-power
-net groups in the fresh 12 V DCIR case, not all-net or link
+hashes, historical/current scope, convergence and limitations. Historical DCIR
+values are recorded native GUI/console transcriptions; fresh 12 V results were
+parsed independently from retrieved native tables and logs.
+The bundle now includes actual fresh PB12 and PB13 baseline/ideal33/47/68ohm
+transient diagnostics and the coupled eight-port MDI copper extraction. Ten
+current signal conductors have completed scoped diagnostics. Two output-power
+nets have the fresh 12 V DCIR case, and five selected power nets have the
+separate current 10 mm field diagnostic; these power-net sets overlap.
+These are not all-net, operating-rail, input-power-delivery or link
 acceptance. Other RMII remains unrun. These resistor diagnostics do not select
 an approved hardware value or establish process/voltage/temperature acceptance.
 The actual battery connector/cable remains a power-budget limitation.

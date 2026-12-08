@@ -18,10 +18,40 @@ heat. The battery-input DCIR case remains `NOT_RUN`.
 [Verified fresh result](fresh-output12-dcir-2026-12-07.json)
 · [Fresh wide chart](plots/fresh-output12-dcir-2026-12-07.png).
 
+## Current 10 mm power-field result
+
+**The current-export 1 MHz near-field diagnostic completed** in
+`runs/n33734481fa45/p.siw`, simulation `n`. All **42,252** finite complex-vector
+samples match the exported cuboid, with all six faces verified **10 mm beyond
+the native design bounds**. These are sampled field magnitudes, not PCB-surface
+values or far-field emissions measurements.
+
+| Observation face | Maximum E (V/m) | Maximum H (A/m) |
+| --- | --- | --- |
+| Top | 108.962173 | 1.956081 |
+| Bottom | 440.443956 | 3.673303 |
+
+The case uses three ideal voltage sources and 18 fixed-current sinks, all
+co-phasal, with full supply/load amplitudes at 1 MHz and no fitted AC decouplers.
+It is **artificial AC stress, not actual converter ripple**. Native source-table
+readback confirms the three VRMs and the 5 A Jetson load; the other 17 current
+amplitudes remain verified creation arguments. The five selected power/GND nets
+are distinct from automatically included, unexcited `LV_OR_RAW`/`LV_RUN_RAW`
+geometry. Earlier 5 mm results used different copper and scope, so their ratio
+is not a controlled distance-decay comparison.
+
+**100°C was requested.** The actual native material-input table lists copper
+conductivity **58 MS/m**; effective temperature adjustment and the actual final
+adaptive error/pass history remain **NOT_VERIFIED**. Completion does not imply
+a hardware or EMC pass. The retrieved archive and all 46 manifest entries were
+hash-verified. [Verified current field record](power-field-10mm-current-2026-12-07.json)
+· [Four-panel field map](plots/power-fields-10mm-current-2026-12-07.png)
+· [SVG map](plots/power-fields-10mm-current-2026-12-07.svg).
+
 ## Fresh 15:57 Ethernet results
 
-**Both fresh PB12 waveform diagnostics and the shared eight-port MDI copper
-extraction completed.** The current source is the preserved
+**Fresh TXD0/PB12 and TXD1/PB13 waveform diagnostics and the shared eight-port
+MDI copper extraction completed.** The current source is the preserved
 `runs/n688a79830e79/p.siw` import, SHA-256
 `202ab97cb197e67f6575567d67aea4c8a000f2cea9d08466aa55e2f8c7a13314`.
 The [source audit](updated-ethernet-route-audit-2026-12-07-1557.json) confirms
@@ -47,6 +77,31 @@ PCB change is approved by this comparison. PVT and clock-relative timing remain
 open. [Fresh four-case plot](plots/siwizard-pb12-damping-sweep-2026-12-07.png)
 · [Original33ohm subset](siwizard-pb12-33ohm-comparison-2026-12-07.json)
 · [Fresh baseline versus old pin128](siwizard-pb12-baseline-2026-12-07.json).
+
+The independent [TXD1 four-case record](siwizard-pb13-damping-sweep-2026-12-07.json)
+uses the fresh `U1.74 / PB13 → U9.18` extraction in
+`runs/d1798068c5bb79/p.siw`, with each buffer's pin package included once.
+All four native transient cases completed with passive fits, a 50 ps maximum
+timestep and 8,123 receiver samples over 400 ns:
+
+| Ideal driver-series candidate | Sampled U9.18 minimum (V) | Sampled U9.18 maximum (V) |
+| --- | --- | --- |
+| No added resistor, p74b | -0.859708 | 3.998831 |
+| 33 ohm, p74r | -0.477466 | 3.556444 |
+| 47 ohm, p74s | -0.261200 | 3.431454 |
+| 68 ohm, p74t | -0.058431 | 3.319348 |
+
+The extracted `p74a.sp` used a 5 ns stimulus UI. Its original bytes and the
+fresh PCB S2P were preserved; new diagnostic netlists explicitly use a 20 ns
+UI and the `#10101010` pattern, giving a 40 ns alternating period. The
+hash-verified source/derived stimulus provenance is recorded separately from
+the PCB extraction. This stimulus change does not require another passive
+S-parameter solve. All cases retain the large-voltage-ratio warning.
+The 68 ohm case damps this typical diagnostic most strongly, but no hardware
+resistor, firmware slew or PCB change is selected. Clock-relative timing,
+PVT, continuous-time peaks and complete Ethernet operation remain unqualified.
+[TXD1 four-case plot](plots/siwizard-pb13-damping-sweep-2026-12-07.png)
+· [Vector plot](plots/siwizard-pb13-damping-sweep-2026-12-07.svg).
 
 The fresh `eth73` extraction in `runs/eth49c07c3daf27/p.siw` returned native
 solve/export code 0. The retrieved 680,321-byte S8P has SHA-256

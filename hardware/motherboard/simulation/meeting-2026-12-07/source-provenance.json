@@ -5,7 +5,7 @@
   "board_pass": false,
   "current_source_net_count": 209,
   "current_source_connectivity_audited_net_count": 11,
-  "result_source_kind": "RECORDED_NATIVE_TRANSCRIPTIONS_FOR_HISTORICAL_DCIR; PARSED_NATIVE_TABLES_AND_SIMLOG_FOR_FRESH_OUTPUT12; DOWNLOADED_NATIVE_COMPLEX_FIELD_DATA_FOR_POWER_PLOT; DOWNLOADED_FRESH_NATIVE_S8P_AND_PB12_WAVEFORM_EXPORTS",
+  "result_source_kind": "RECORDED_NATIVE_TRANSCRIPTIONS_FOR_HISTORICAL_DCIR; PARSED_NATIVE_TABLES_AND_SIMLOG_FOR_FRESH_OUTPUT12; DOWNLOADED_NATIVE_COMPLEX_FIELD_DATA_FOR_POWER_PLOT; DOWNLOADED_FRESH_NATIVE_S8P_AND_PB12_PB13_WAVEFORM_EXPORTS; CURRENT_10MM_NATIVE_NFD_COORDINATES_AND_COMPLETION_VERIFIED",
   "combined_dcir": {
     "project": "runs/c5e3200da9692/p.siw",
     "simulation_name": "c",
@@ -16,10 +16,24 @@
     "source_revision": "EARLIER_OUTPUT_COPPER_SNAPSHOT"
   },
   "whole_input_path_status": "STOPPED_BEFORE_DCIR_SOLVE_AFTER_MATERIAL_PREPARATION",
-  "current_1557_waveform_status": "FRESH_PB12_0_33_47_68_OHM_DIAGNOSTICS_COMPLETED",
+  "current_1557_waveform_status": "FRESH_PB12_PB13_0_33_47_68_OHM_DIAGNOSTICS_COMPLETED",
   "current_1557_mdi_status": "ACTUAL_COUPLED_8PORT_COPPER_EXTRACTION_COMPLETED",
-  "current_completed_signal_net_count": 9,
+  "current_completed_signal_net_count": 10,
   "current_completed_output_power_net_count": 2,
+  "current_completed_near_field_power_net_count": 5,
+  "current_10mm_near_field_status": "COMPLETED_CURRENT_10MM_NATIVE_EXPORTS_VERIFIED",
+  "current_10mm_actual_sigma": {
+    "status": "NOT_VERIFIED",
+    "value_s_per_m": null,
+    "temperature_c": null
+  },
+  "current_10mm_actual_adaptive_convergence": {
+    "status": "NOT_VERIFIED",
+    "actual_passes": null,
+    "actual_final_error_percent": null,
+    "requested_target_percent": 3.0
+  },
+  "current_10mm_full_numerical_validation": false,
   "fresh_output12_status": "COMPLETED_5A_JETSON_ONLY_COPPER_CHARACTERIZATION",
   "current_not_run_signal_nets_remain": true,
   "inputs": [
@@ -68,6 +82,18 @@
       "sha256": "9a3b93bf446a8712f729ee9c49d009bbcd4d8c521a64e1c5dbcd475de516eb4f"
     },
     {
+      "path": "hardware/motherboard/simulation/siwizard-pb13-damping-sweep-2026-12-07.json",
+      "sha256": "e03e6a1bfc2866a407efcd546cf87653c2e095ddb37753530c7c615680e39209"
+    },
+    {
+      "path": "hardware/motherboard/simulation/siwizard-txd0-txd1-wide-comparison-2026-12-07.json",
+      "sha256": "191f472ce36bd08eda9b3f5ecc80da3fdcf3dfdbf1c301f830c32a60876a0d7f"
+    },
+    {
+      "path": "hardware/motherboard/simulation/power-field-10mm-current-2026-12-07.json",
+      "sha256": "a5f86adccb2771e2dc7c26fc777233a304a5d4334e027b45e2d64a5514956bae"
+    },
+    {
       "path": "hardware/motherboard/simulation/fresh-output12-dcir-2026-12-07.json",
       "sha256": "a7d43fa268b5481dbeb4f1d282a09aacd5383ddd2d8ea59270028ee8f5de6c51"
     },
@@ -86,12 +112,20 @@
       "sha256": "2adebe8ed74741e242d9f9f021efb6a9b3e26225f6bf0478878372a8f02c4009"
     },
     {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/arc-motherboard-10mm-fields-addendum-2026-12-07.pdf",
+      "sha256": "7e92cfeb2197756512397a2c87e52598f267484c21cd4f40196c9b2647b21103"
+    },
+    {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/arc-motherboard-meeting-2026-12-07.pdf",
-      "sha256": "c6057ba5436a9fbe61f2e28042873cc5c74dd8671f5acb72813f72b417b3bd75"
+      "sha256": "7fcf0895188b6c2852f52e6ebefc5d1a9ab0571cd26106b1ca58b60c004f8022"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/build_bundle.py",
-      "sha256": "f680f155568a78ea75b845d2615f205c16d6b2fbb94663fe67ef8ed73dd129e3"
+      "sha256": "6941d456483514702c30ea34a9b8fd9cadf636e2f0d4bb6fc8ca41c94895317b"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/build_field_addendum.py",
+      "sha256": "4cf06fa446a121502b8909ed554857e8d11a4e8c58ed966c602000af0d23b116"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/build_field_reference_figure.py",
@@ -103,7 +137,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/completed-output-dcir-load-voltages.svg",
-      "sha256": "b5bbbb0e2bc97bd19466a0f5585313e2ac127ee3917fd93a23b1e982f1fa6d13"
+      "sha256": "1648d60cd746d313fb1a028747bee09f83a5c8b82bbf454107c89aa2f40b1f6d"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/current-12v-input-component-inventory.json",
@@ -116,6 +150,10 @@
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/ethernet-and-12v-actions.txt",
       "sha256": "53c834bffbedfbdea3c74f84f823eb45591ff88cae5a923cb387c47c8a80e88c"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/field-addendum-delivery.json",
+      "sha256": "32747e9b4fffd59e390ed85e80fc0d0cdc34ee88bac61e4f10505f00559881fe"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/field-loop-pickup-example-2026-12-07.png",
@@ -171,7 +209,7 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/google-slides-delivery.json",
-      "sha256": "4151956095bd5d09d7eb4760b2b40c053c53bf9182388f8a40cb22bf62bad15a"
+      "sha256": "e2285f8a626d50f3d2ff5d038ec506b3cb5d81fa6f89088b6b9d2653207020dc"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/historical-3v3-3a-dcir-load-voltages-2026-12-07.png",
@@ -183,15 +221,27 @@
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/net-stimulus-status.csv",
-      "sha256": "b1c6f9cac3300f9d6fc29d4f0e9e799c4abb63f5e8f344014fab60be7db11c1a"
+      "sha256": "ac2449e37fd31f4f3002b52ea5abeda108954b7dcee9f2e128def4156e7e6027"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/power-field-10mm-current-2026-12-07.json",
+      "sha256": "a5f86adccb2771e2dc7c26fc777233a304a5d4334e027b45e2d64a5514956bae"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/power-fields-10mm-current-2026-12-07.png",
+      "sha256": "e327f3f9a90422d0150159b862e452c6138578b116767cb85691911bdf64b1d4"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/power-fields-10mm-current-2026-12-07.svg",
+      "sha256": "4e61b8dd9682e2f37d7d06a95e3c326cae2b1d76c74e928e2b9dab588d5815c8"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/presenter-cheat-sheet.txt",
-      "sha256": "765637a905e6a79e85b959c67d9dd4c310305b2506fbe5deb32f6e9a6fbec2b8"
+      "sha256": "d3814853c54930342a9aeae9dd256d6ef8d776e0aa381e73011f003b954943f3"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/READ-ME.txt",
-      "sha256": "37e7db3d21064124a088948f2863322f9201a24567dc9eb4136c8ef2ceb92542"
+      "sha256": "9881886d57f7b052ddf69e51aab10d43aa489bcf7689b28419f227e796c363af"
     },
     {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/schematic-walkthrough-review-2026-12-07.json",
@@ -222,8 +272,32 @@
       "sha256": "598c0c6481fa77772607fe65b06cdb0b085685a64b724665d43b3ada5b336ae1"
     },
     {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb13-damping-sweep-2026-12-07.json",
+      "sha256": "e03e6a1bfc2866a407efcd546cf87653c2e095ddb37753530c7c615680e39209"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb13-damping-sweep-2026-12-07.png",
+      "sha256": "98cb5d6d5bae6e217910864d24f290c7e7741d71beca96481003f59cfa0e8c82"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-pb13-damping-sweep-2026-12-07.svg",
+      "sha256": "711991145bc3d8120652c3b5846216250bdc86e5a51364ea09e8cde165b40408"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-txd0-txd1-wide-comparison-2026-12-07.json",
+      "sha256": "191f472ce36bd08eda9b3f5ecc80da3fdcf3dfdbf1c301f830c32a60876a0d7f"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-txd0-txd1-wide-comparison-2026-12-07.png",
+      "sha256": "4286c99de6774c4d7037716d2782ef65cf21ae398eac17f6ad327c466e996135"
+    },
+    {
+      "path": "hardware/motherboard/simulation/meeting-2026-12-07/siwizard-txd0-txd1-wide-comparison-2026-12-07.svg",
+      "sha256": "8c46735f7d04d41121d0b492ce0e7d17b3644b9a1585008a0ed3a8b0d2b673bc"
+    },
+    {
       "path": "hardware/motherboard/simulation/meeting-2026-12-07/test_build_bundle.py",
-      "sha256": "12aca49ddea0776b3456ec1253bca8dd71ba3c14885a282d5116c554ae632f67"
+      "sha256": "3a19b390c401894925692651c8619ff8815e8463fa3c7481de605e004a930eb5"
     }
   ],
   "limits": [
@@ -235,6 +309,7 @@
     "Net classification reuses older planning labels only after exact 209-name reconciliation; old pin memberships are not copied.",
     "Source positive-contact graphs are separate from native topology checks and electrical performance.",
     "1 MHz fields use full supply/current phasor stress on an offset observation cuboid; no actual ripple or emissions pass.",
+    "Only five explicitly selected power nets are assigned the current 10 mm field diagnostic. Automatically coupled auxiliary input nets are not excited-input or power-delivery qualification. Actual adjusted conductivity and final adaptive error remain unverified unless the current field record says otherwise.",
     "Exact header vendor listings conflict2A/3A; actual mating cable, fuse coordination and full futureNX power delivery remain unqualified."
   ]
 }

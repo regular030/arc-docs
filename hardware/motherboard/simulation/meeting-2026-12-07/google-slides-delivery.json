@@ -5,7 +5,7 @@
   "presentation_title": "ARC Motherboard Design Review — 7 December 2026",
   "presentation_url": "https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8",
   "presentation_id": "1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8",
-  "verified_revision_id": "db9dBhDFwA6dzA",
+  "verified_revision_id": "-YbZLAEAWV70mQ",
   "slide_count": 14,
   "slides_with_native_speaker_notes_and_sources": 14,
   "audience": "ARC members without an electronics background",
@@ -22,11 +22,11 @@
       86,
       91,
       86,
-      89,
+      86,
       88,
       93,
       95,
-      87
+      89
     ],
     "intended_duration_each_seconds": "30–45 at a measured speaking pace",
     "available_in_native_google_speaker_notes": true,
@@ -58,7 +58,7 @@
   },
   "updates_after_conversion": [
     "Slide 7 (native ID p4) now shows the completed fresh current-export 12 V / 5 A Jetson-only output-copper result: 11.91641430959 V at the load, 83.58569041 mV drop (0.6965474%), six adaptive passes ending at 0.039069% change. Actual imposed copper temperature and conductivity were verified from the native log. The slide distinguishes this from earlier combined 3.3 V / 5 V results and does not qualify battery cable, input path or active converter behavior.",
-    "Slide 10 (native ID p6) compares actual fresh U1 pin 73 / PB12 receiver baseline (−0.8558 to 4.0076 V) with ideal 33 Ω (−0.4870 to 3.5650 V), 47 Ω (−0.2664 to 3.4362 V) and 68 Ω (−0.0606 to 3.3204 V) diagnostics. All four native runs completed. The cleaner 68 Ω result is one typical-model diagnostic, not a hardware value, D1 or timing approval.",
+    "Slide 10 (native ID p6) now shows side-by-side actual D0 U1.73/PB12 → U9.17 and independently extracted D1 U1.74/PB13 → U9.18 receiver transitions, with a native editable 5×3 table of full-run voltage ranges for 0 / 33 / 47 / 68 Ω. All eight typical-model native runs completed. The 68 Ω tests give the strongest damping among those candidates in the tested condition, without selecting a physical resistor or establishing clock-relative timing, operating-corner or complete-link acceptance.",
     "Slide 11 (native ID p7) shows actual fresh coupled eight-port MDI copper-network insertion and return loss across 1–200 MHz. Matched 100 Ω normalization is explicitly distinguished from measured trace impedance and link acceptance.",
     "Speaker/source notes retain the Megastar connector listing conflict, illustrative 3.70 A module-only input example, unchanged CN3 pinout and unqualified 15 A fuse coordination. These are retained evidence, not closing-slide action items.",
     "All remaining RMII, process/voltage/temperature corners, clock-relative timing and analog Ethernet link validation remain explicit open items.",
@@ -66,7 +66,8 @@
     "Preserved the original visual style and verified native Google rendering after edits.",
     "Added three editable beginner walkthrough slides from the supplied 7 December schematic: power flow, controller/Ethernet/sensors, and dedicated E-stop. A separate hypothetical loop-noise explanation brings the total to 14 slides. PDF source SHA256:38ce46ed9fb061cd352add9d6c7b6f16d352affa09019a7e408a665f440f77e1. This is separate from the15:57 simulated copper.",
     "The E-stop Boolean/polarity explanation received an independent visual second review. Physical button contact assignment, re-arm timing, controller firmware/braking and safety performance are not validated. MCU_RUN_OK is status sent into the STM32; existing labels are preserved.",
-    "Closing slide now highlights only 'Before ordering: finalize Ethernet', covering D0/D1 signal quality, clock timing and the complete cable link. No E/H or whole-board acceptance claim was added; field results remain a preliminary review."
+    "Closing slide now highlights only 'Before ordering: finalize Ethernet', covering D0/D1 signal quality, clock timing and the complete cable link. No E/H or whole-board acceptance claim was added; field results remain a preliminary review.",
+    "The D1 update retains 14 slides, all 14 presenter scripts with sources, and the closing 'Before ordering: finalize Ethernet'. The requested current 10 mm field result remains pending in this edition."
   ],
   "verification": {
     "native_full_readback": true,
@@ -77,18 +78,33 @@
     "final_fresh12_update": "Fresh12V result retained; 3.3V/5V remain earliercombinedtests. Newwalkthrough source is the supplied7DecPDF, not an updated copper solve.",
     "visual_result": "Readable plots and labels; no observed clipping, overlap or missing images.",
     "local_final_pdf": "arc-motherboard-meeting-2026-12-07.pdf",
-    "local_final_pdf_sha256": "c6057ba5436a9fbe61f2e28042873cc5c74dd8671f5acb72813f72b417b3bd75",
-    "local_checker_report": "google-conversion/.draft/google-ethernet-closing-issues.json",
+    "local_final_pdf_sha256": "7fcf0895188b6c2852f52e6ebefc5d1a9ab0571cd26106b1ca58b60c004f8022",
+    "local_checker_report": "google-conversion/.draft/google-d0-d1-final-issues.json",
     "new_schematic_and_field_explanation_slides_google_rendered_and_visually_checked": true,
     "all_fourteen_google_rendered_slides_visually_inspected": true,
-    "final_closing_edit": "Closing-only edit re-exported from Google, visually inspected and checked with zero reported issues; all14 scripts and source notes read back."
+    "final_closing_edit": "Closing body remains 'Before ordering: finalize Ethernet'. Speaker notes now acknowledge completed D0 and D1 diagnostics while retaining timing, link, input-power and preliminary field limitations.",
+    "d0_d1_edit": "Google-rendered slide 10 visually inspected after resolving table overlap; final layout is readable with no observed clipping or overlap. Official issue checker reports zero issues. All 14 scripts and source notes were read back; closing title and action are preserved."
   },
   "engineering_scope": "Meeting presentation of completed diagnostic results and remaining qualification work. Conversion and review did not run a solver, alter CAD, select hardware values or establish board acceptance.",
   "do_not_publish": "The google-conversion/.draft directory and connector export responses are private intermediates, not deliverables.",
   "pending_results_at_this_edition": [
-    "D1 receiver transient",
     "Current 10 mm near-field export"
   ],
   "schematic_review": "schematic-walkthrough-review-2026-12-07.json",
-  "eh_review_status": "PRELIMINARY_REVIEW_NOT_FIELD_ACCEPTANCE"
+  "eh_review_status": "PRELIMINARY_REVIEW_NOT_FIELD_ACCEPTANCE",
+  "d0_d1_comparison": {
+    "status": "ACTUAL_TYPICAL_DIAGNOSTICS_COMPLETE_NOT_HARDWARE_SELECTION",
+    "slide_id": "p6",
+    "physical_slide": 10,
+    "editable_table_rows": 5,
+    "editable_table_columns": 3,
+    "figure": "../plots/siwizard-txd0-txd1-wide-comparison-2026-12-07.png",
+    "figure_sha256": "4286c99de6774c4d7037716d2782ef65cf21ae398eac17f6ad327c466e996135",
+    "source_reports": [
+      "../siwizard-pb12-damping-sweep-2026-12-07.json",
+      "../siwizard-pb13-damping-sweep-2026-12-07.json"
+    ],
+    "no_physical_resistor_value_selected": true,
+    "no_clock_relative_timing_or_pvt_or_link_pass": true
+  }
 }

@@ -60,9 +60,27 @@ class MeetingEvidenceTests(unittest.TestCase):
             for row in rows
             if row["current_revision_simulation_status"].startswith("COMPLETED_")
         ]
-        self.assertEqual(len(completed), 11)
+        self.assertEqual(len(completed), 15)
         self.assertEqual(by_name["+12V"]["current_case_applied_total_load_current_a"], 5)
         self.assertEqual(by_name["ETH_TXD0"]["current_case_applied_total_load_current_a"], "TBD")
+        self.assertTrue(
+            by_name["ETH_TXD1"]["current_revision_simulation_status"].startswith(
+                "COMPLETED_FRESH_PIN74"
+            )
+        )
+        field_nets = {
+            row["net_name"]
+            for row in rows
+            if row["current_10mm_near_field_status"].startswith("COMPLETED_")
+        }
+        self.assertEqual(field_nets, bundle.FIELD_POWER_NETS)
+        for name in ("LV_OR_RAW", "LV_RUN_RAW", "ETH_TX_EN", "ETH_MDIO", "ETH_REF_CLK"):
+            self.assertTrue(
+                by_name[name]["current_revision_simulation_status"].startswith("NOT_RUN")
+            )
+            self.assertFalse(
+                by_name[name]["current_10mm_near_field_status"].startswith("COMPLETED_")
+            )
         self.assertTrue(
             by_name["ETH_TX_EN"]["current_revision_simulation_status"].startswith("NOT_RUN")
         )
@@ -77,6 +95,55 @@ class MeetingEvidenceTests(unittest.TestCase):
                 self.result,
                 mdi={"status": "NOT_RUN"},
             )
+
+    def test_uncompleted_or_wrong_stimulus_txd1_cannot_count_as_solved(self):
+        audit = bundle.read_json(bundle.SIM / "updated-ethernet-route-audit-2026-12-07-1557.json")
+        record = bundle.read_json(bundle.SIM / "siwizard-pb13-damping-sweep-2026-12-07.json")
+        for mutation in ("unfinished", "wrong_ui", "wrong_channel"):
+            changed = copy.deepcopy(record)
+            if mutation == "unfinished":
+                changed["status"] = "NOT_RUN"
+            elif mutation == "wrong_ui":
+                changed["cases"]["p74b"]["stimulus_derivation"]["derived_ui"] = "5ns"
+            else:
+                changed["cases"]["p74b"]["s2p_sha256"] = "old-txd0-network"
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "PB13"):
+                bundle.net_rows(
+                    bundle.SIM / "input/odb++_pcb_2026-12-07.tgz",
+                    bundle.SIM / "net-labels/all-net-simulation-coverage.csv",
+                    audit,
+                    self.result,
+                    pb13=changed,
+                )
+
+    def test_current_fields_are_not_promoted_to_sigma_convergence_or_emc_pass(self):
+        fields = bundle.read_json(bundle.SIM / bundle.CURRENT_FIELD_RECORD)
+        source = fields["source_raw_sha256"]
+        checked = bundle.validated_current_fields(fields, source)
+        self.assertFalse(checked["full_numerical_validation"])
+        self.assertEqual(checked["actual_sigma"]["status"], "NOT_VERIFIED")
+        self.assertEqual(checked["actual_adaptive_convergence"]["status"], "NOT_VERIFIED")
+        for key, value in (("status", "NOT_RUN"), ("board_pass", True), ("emissions_pass", True)):
+            changed = copy.deepcopy(fields)
+            changed[key] = value
+            with self.assertRaisesRegex(ValueError, "Current10mm"):
+                bundle.validated_current_fields(changed, source)
+
+    def test_explicit_allowlist_cannot_recurse_or_include_private_native_models(self):
+        self.assertEqual(
+            bundle.checked_public_allowlist(["safe.json", "notes.txt"]), ["safe.json", "notes.txt"]
+        )
+        for names in (
+            ["../secret.json"],
+            ["folder/private.json"],
+            ["folder\\private.json"],
+            ["model.ibs"],
+            ["native.siw"],
+            ["native.zip"],
+            ["x.json", "x.json"],
+        ):
+            with self.subTest(names=names), self.assertRaisesRegex(ValueError, "allowlist"):
+                bundle.checked_public_allowlist(names)
 
 
 if __name__ == "__main__":

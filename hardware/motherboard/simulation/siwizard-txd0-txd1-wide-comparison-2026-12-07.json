@@ -1,0 +1,812 @@
+{
+  "schema_version": 1,
+  "status": "ACTUAL_NATIVE_TXD0_TXD1_DIAGNOSTIC_COMPARISON",
+  "sampled_receiver_range_table": [
+    {
+      "ideal_series_resistance_ohm": 0,
+      "txd0": {
+        "sample_min_v": -0.855764612562671,
+        "sample_max_v": 4.0075615106965,
+        "formatted_range_v": "-0.8558 to 4.0076"
+      },
+      "txd1": {
+        "sample_min_v": -0.859708026560145,
+        "sample_max_v": 3.99883141311065,
+        "formatted_range_v": "-0.8597 to 3.9988"
+      }
+    },
+    {
+      "ideal_series_resistance_ohm": 33,
+      "txd0": {
+        "sample_min_v": -0.487034734649583,
+        "sample_max_v": 3.5649605262502,
+        "formatted_range_v": "-0.4870 to 3.5650"
+      },
+      "txd1": {
+        "sample_min_v": -0.47746588030991,
+        "sample_max_v": 3.55644429724296,
+        "formatted_range_v": "-0.4775 to 3.5564"
+      }
+    },
+    {
+      "ideal_series_resistance_ohm": 47,
+      "txd0": {
+        "sample_min_v": -0.266412234368958,
+        "sample_max_v": 3.43615221082343,
+        "formatted_range_v": "-0.2664 to 3.4362"
+      },
+      "txd1": {
+        "sample_min_v": -0.261199825329657,
+        "sample_max_v": 3.4314535178192,
+        "formatted_range_v": "-0.2612 to 3.4315"
+      }
+    },
+    {
+      "ideal_series_resistance_ohm": 68,
+      "txd0": {
+        "sample_min_v": -0.0605642399340931,
+        "sample_max_v": 3.32042962284176,
+        "formatted_range_v": "-0.0606 to 3.3204"
+      },
+      "txd1": {
+        "sample_min_v": -0.0584312497469292,
+        "sample_max_v": 3.31934812616152,
+        "formatted_range_v": "-0.0584 to 3.3193"
+      }
+    }
+  ],
+  "editable_table_columns": [
+    "Series R",
+    "TXD0 range (V)",
+    "TXD1 range (V)"
+  ],
+  "editable_table_rows": [
+    [
+      "0 ohm",
+      "-0.8558 to 4.0076",
+      "-0.8597 to 3.9988"
+    ],
+    [
+      "33 ohm",
+      "-0.4870 to 3.5650",
+      "-0.4775 to 3.5564"
+    ],
+    [
+      "47 ohm",
+      "-0.2664 to 3.4362",
+      "-0.2612 to 3.4315"
+    ],
+    [
+      "68 ohm",
+      "-0.0606 to 3.3204",
+      "-0.0584 to 3.3193"
+    ]
+  ],
+  "case_evidence": [
+    {
+      "route": "U1.73/PB12 to U9.17; fresh extraction, not relabeled pin128 data",
+      "cases": {
+        "p73b": {
+          "sources": [
+            {
+              "file": "p73b-run-summary.json",
+              "bytes": 1905,
+              "sha256": "b7ecacff88515e907c5bc07b9e31ce9f8435f8df236bef1881c0e36f8625f7e6"
+            },
+            {
+              "file": "p73b.sp",
+              "bytes": 1725,
+              "sha256": "bcb24aaeea0881813e88ecc4fd1e4bd1ba19f66e0ad9b15ab33a79c2581918bb"
+            },
+            {
+              "file": "p73a.sp",
+              "bytes": 1661,
+              "sha256": "2881a419fd55fc197d0b940d2d018fd4a94fc0ebdcd23bc77be961336c8d2f26"
+            },
+            {
+              "file": "p73a.s2p",
+              "bytes": 180903,
+              "sha256": "2bf642ceddfb940963134c9077156c3eef9f83d47cd00cc7807756084ed4eeab"
+            },
+            {
+              "file": "DV2_S0_V0.cir.log",
+              "bytes": 2725,
+              "sha256": "4b4b6714a01713e54ddbd4fbc62e4cda34a4595c4cdf5a6b4cf7e91e85c55b1c"
+            },
+            {
+              "file": "p73b-driver_pcb_pad.csv",
+              "bytes": 271910,
+              "sha256": "d93696d410d86d68be07f3618f40dcd483f1cce15f3bb44127125a83dbc21982"
+            },
+            {
+              "file": "p73b-driver_before_resistor.csv",
+              "bytes": 271890,
+              "sha256": "b51a2bb2d25919d948b89fa9bd620524170418e8aaaf42b20bfc775cf63f3d96"
+            },
+            {
+              "file": "p73b-receiver.csv",
+              "bytes": 272721,
+              "sha256": "776c583b587b7beb183f2a7a383537c635ef618d7bcb94fb0eefad3a978c8549"
+            }
+          ],
+          "s2p_sha256": "2bf642ceddfb940963134c9077156c3eef9f83d47cd00cc7807756084ed4eeab",
+          "original_netlist_sha256": "2881a419fd55fc197d0b940d2d018fd4a94fc0ebdcd23bc77be961336c8d2f26",
+          "native_solver": {
+            "simulation_succeeded": true,
+            "fit_passive": true,
+            "actual_maxstep_s": 5e-11,
+            "native_steps": 8122,
+            "fit_error_records": [
+              0.0048931
+            ],
+            "large_voltage_ratio_warning": true,
+            "netlist_thread_option_ignored": true,
+            "ibis_tab_warning": true
+          },
+          "verified_ibis_bindings": [
+            {
+              "model": "io8_ft_hs_3v3",
+              "comp_name": "stm32h723_730_733_lqfp144",
+              "pin_name": "73",
+              "buffer_mode": "__output__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            },
+            {
+              "model": "diosh8_pupd_3vo_3p3i",
+              "comp_name": "lan8742i",
+              "pin_name": "17",
+              "buffer_mode": "__input__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            }
+          ],
+          "actual_logic_excitation": {
+            "component": "EYE_SOURCE",
+            "ui": "20ns",
+            "phase_delay": "1E-09",
+            "vlow": "0",
+            "vhigh": "1",
+            "trise": "1E-12",
+            "tfall": "1E-12",
+            "repeat_count": "5",
+            "datalist": "#10101010"
+          }
+        },
+        "p73r": {
+          "sources": [
+            {
+              "file": "p73r-run-summary.json",
+              "bytes": 1906,
+              "sha256": "b7c8b95d40b31fbd47b6d79a7348f729c742779dc67c4cc428174dabab26314b"
+            },
+            {
+              "file": "p73r.sp",
+              "bytes": 1723,
+              "sha256": "ee1becb1e68da389637fdd47f82b6655e42015e1db9d70d2956e768a8f36e99d"
+            },
+            {
+              "file": "p73a.sp",
+              "bytes": 1661,
+              "sha256": "2881a419fd55fc197d0b940d2d018fd4a94fc0ebdcd23bc77be961336c8d2f26"
+            },
+            {
+              "file": "p73a.s2p",
+              "bytes": 180903,
+              "sha256": "2bf642ceddfb940963134c9077156c3eef9f83d47cd00cc7807756084ed4eeab"
+            },
+            {
+              "file": "DV2_S0_V0.cir.log",
+              "bytes": 2778,
+              "sha256": "c9b369d7df18c4a1eacf43ba4fa2de16645818709c8652e85acb1ad8b2ba4025"
+            },
+            {
+              "file": "p73r-driver_pcb_pad.csv",
+              "bytes": 275994,
+              "sha256": "8fd869ae2574a2ccafd4a847147d3e0d5180874fa3c46bf038f16106db1f7b09"
+            },
+            {
+              "file": "p73r-driver_before_resistor.csv",
+              "bytes": 275812,
+              "sha256": "678c665ce2c7f1832741b83726e467445bc49880cd2dd36c04fef2806cb3b9c6"
+            },
+            {
+              "file": "p73r-receiver.csv",
+              "bytes": 276648,
+              "sha256": "393cb04b15eef6234d9ce019c3fe793ea81c48616e63aac4b78375111fdf1017"
+            }
+          ],
+          "s2p_sha256": "2bf642ceddfb940963134c9077156c3eef9f83d47cd00cc7807756084ed4eeab",
+          "original_netlist_sha256": "2881a419fd55fc197d0b940d2d018fd4a94fc0ebdcd23bc77be961336c8d2f26",
+          "native_solver": {
+            "simulation_succeeded": true,
+            "fit_passive": true,
+            "actual_maxstep_s": 5e-11,
+            "native_steps": 8122,
+            "fit_error_records": [
+              0.0048931
+            ],
+            "large_voltage_ratio_warning": true,
+            "netlist_thread_option_ignored": true,
+            "ibis_tab_warning": true
+          },
+          "verified_ibis_bindings": [
+            {
+              "model": "io8_ft_hs_3v3",
+              "comp_name": "stm32h723_730_733_lqfp144",
+              "pin_name": "73",
+              "buffer_mode": "__output__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            },
+            {
+              "model": "diosh8_pupd_3vo_3p3i",
+              "comp_name": "lan8742i",
+              "pin_name": "17",
+              "buffer_mode": "__input__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            }
+          ],
+          "actual_logic_excitation": {
+            "component": "EYE_SOURCE",
+            "ui": "20ns",
+            "phase_delay": "1E-09",
+            "vlow": "0",
+            "vhigh": "1",
+            "trise": "1E-12",
+            "tfall": "1E-12",
+            "repeat_count": "5",
+            "datalist": "#10101010"
+          }
+        },
+        "p73s": {
+          "sources": [
+            {
+              "file": "p73s-run-summary.json",
+              "bytes": 1906,
+              "sha256": "0b04f5eac8401a12aad562083ca291c2a4ec0a94367e84fa5252a8d156100a9f"
+            },
+            {
+              "file": "p73s.sp",
+              "bytes": 1723,
+              "sha256": "bd8aa096c347bd404c3412240f2578e44d8f55cdfc1e1f7eb6f424f473555422"
+            },
+            {
+              "file": "p73a.sp",
+              "bytes": 1661,
+              "sha256": "2881a419fd55fc197d0b940d2d018fd4a94fc0ebdcd23bc77be961336c8d2f26"
+            },
+            {
+              "file": "p73a.s2p",
+              "bytes": 180903,
+              "sha256": "2bf642ceddfb940963134c9077156c3eef9f83d47cd00cc7807756084ed4eeab"
+            },
+            {
+              "file": "DV2_S0_V0.cir.log",
+              "bytes": 2778,
+              "sha256": "59249d2168be4033c3003934fc8aa5a3c60f6dac035321b472a88c9471e95b9a"
+            },
+            {
+              "file": "p73s-driver_pcb_pad.csv",
+              "bytes": 275997,
+              "sha256": "6bad3f05f5bda4bdd1796c0e5884ee875661e70bee49b7d63ce1304ef5733aa5"
+            },
+            {
+              "file": "p73s-driver_before_resistor.csv",
+              "bytes": 276210,
+              "sha256": "a833570a9816a3b11d26557c391693d19705405a730a965d1c42405e26006a7e"
+            },
+            {
+              "file": "p73s-receiver.csv",
+              "bytes": 276880,
+              "sha256": "ed1cf847f2c01c332340bc8fa59b21e3b43dd44669ed340e176423643e66aa1b"
+            }
+          ],
+          "s2p_sha256": "2bf642ceddfb940963134c9077156c3eef9f83d47cd00cc7807756084ed4eeab",
+          "original_netlist_sha256": "2881a419fd55fc197d0b940d2d018fd4a94fc0ebdcd23bc77be961336c8d2f26",
+          "native_solver": {
+            "simulation_succeeded": true,
+            "fit_passive": true,
+            "actual_maxstep_s": 5e-11,
+            "native_steps": 8122,
+            "fit_error_records": [
+              0.0048931
+            ],
+            "large_voltage_ratio_warning": true,
+            "netlist_thread_option_ignored": true,
+            "ibis_tab_warning": true
+          },
+          "verified_ibis_bindings": [
+            {
+              "model": "io8_ft_hs_3v3",
+              "comp_name": "stm32h723_730_733_lqfp144",
+              "pin_name": "73",
+              "buffer_mode": "__output__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            },
+            {
+              "model": "diosh8_pupd_3vo_3p3i",
+              "comp_name": "lan8742i",
+              "pin_name": "17",
+              "buffer_mode": "__input__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            }
+          ],
+          "actual_logic_excitation": {
+            "component": "EYE_SOURCE",
+            "ui": "20ns",
+            "phase_delay": "1E-09",
+            "vlow": "0",
+            "vhigh": "1",
+            "trise": "1E-12",
+            "tfall": "1E-12",
+            "repeat_count": "5",
+            "datalist": "#10101010"
+          }
+        },
+        "p73t": {
+          "sources": [
+            {
+              "file": "p73t-run-summary.json",
+              "bytes": 1906,
+              "sha256": "a5c66c8c82a9ff5360cf8d15b27ea70e655090e78a7b77bf8fb0f07b9fbe2813"
+            },
+            {
+              "file": "p73t.sp",
+              "bytes": 1723,
+              "sha256": "c392a1ab34a3cd60c3bb1a50f30adada00f9bb07895737673791c5a47570ecca"
+            },
+            {
+              "file": "p73a.sp",
+              "bytes": 1661,
+              "sha256": "2881a419fd55fc197d0b940d2d018fd4a94fc0ebdcd23bc77be961336c8d2f26"
+            },
+            {
+              "file": "p73a.s2p",
+              "bytes": 180903,
+              "sha256": "2bf642ceddfb940963134c9077156c3eef9f83d47cd00cc7807756084ed4eeab"
+            },
+            {
+              "file": "DV2_S0_V0.cir.log",
+              "bytes": 2778,
+              "sha256": "cd7b509b9303cb4035c195adbff52608695567ca706f033b794c2eab7f5999bd"
+            },
+            {
+              "file": "p73t-driver_pcb_pad.csv",
+              "bytes": 276027,
+              "sha256": "66de19f39b6c92375c24f795dc2566d2232b28bec11fc3e9c42c394f360c4c63"
+            },
+            {
+              "file": "p73t-driver_before_resistor.csv",
+              "bytes": 276113,
+              "sha256": "31360256b7bba0e07237768e52748395909b9a070f0f4556a095467d06e84721"
+            },
+            {
+              "file": "p73t-receiver.csv",
+              "bytes": 277057,
+              "sha256": "7f641eed81e53aa508a6e49c5561ac48c8c737dbe98f364734186f5a2005b6f9"
+            }
+          ],
+          "s2p_sha256": "2bf642ceddfb940963134c9077156c3eef9f83d47cd00cc7807756084ed4eeab",
+          "original_netlist_sha256": "2881a419fd55fc197d0b940d2d018fd4a94fc0ebdcd23bc77be961336c8d2f26",
+          "native_solver": {
+            "simulation_succeeded": true,
+            "fit_passive": true,
+            "actual_maxstep_s": 5e-11,
+            "native_steps": 8122,
+            "fit_error_records": [
+              0.0048931
+            ],
+            "large_voltage_ratio_warning": true,
+            "netlist_thread_option_ignored": true,
+            "ibis_tab_warning": true
+          },
+          "verified_ibis_bindings": [
+            {
+              "model": "io8_ft_hs_3v3",
+              "comp_name": "stm32h723_730_733_lqfp144",
+              "pin_name": "73",
+              "buffer_mode": "__output__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            },
+            {
+              "model": "diosh8_pupd_3vo_3p3i",
+              "comp_name": "lan8742i",
+              "pin_name": "17",
+              "buffer_mode": "__input__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            }
+          ],
+          "actual_logic_excitation": {
+            "component": "EYE_SOURCE",
+            "ui": "20ns",
+            "phase_delay": "1E-09",
+            "vlow": "0",
+            "vhigh": "1",
+            "trise": "1E-12",
+            "tfall": "1E-12",
+            "repeat_count": "5",
+            "datalist": "#10101010"
+          }
+        }
+      }
+    },
+    {
+      "route": "U1.74/PB13 to U9.18; fresh extraction, not reused TXD0 data",
+      "cases": {
+        "p74b": {
+          "sources": [
+            {
+              "file": "p74b-run-summary.json",
+              "bytes": 2321,
+              "sha256": "b92d52d2bb1d18e1079a2cf7d04c70059d93c9febedb13cbb5517386aba26104"
+            },
+            {
+              "file": "p74b.sp",
+              "bytes": 1724,
+              "sha256": "cf41553dab07065eaa77eed3259b0d15607783edbcb5122158a3e79125b1bd03"
+            },
+            {
+              "file": "p74a.sp",
+              "bytes": 1659,
+              "sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8"
+            },
+            {
+              "file": "p74a.s2p",
+              "bytes": 180696,
+              "sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8"
+            },
+            {
+              "file": "DV2_S0_V0.cir.log",
+              "bytes": 2753,
+              "sha256": "20c889c748a38aca0ab081ca8cd3b2472aad3da54dc4f5731fa6838ca0127813"
+            },
+            {
+              "file": "p74b-driver_pcb_pad.csv",
+              "bytes": 271799,
+              "sha256": "91ddf126cfe426aa3e23a654368bbcb26c810203e6b7dab9392f76c69e506f4b"
+            },
+            {
+              "file": "p74b-driver_before_resistor.csv",
+              "bytes": 271763,
+              "sha256": "7d0a52587a78912946a56441797cf25e0b75aa2ee3f68276af82b252d64e7df3"
+            },
+            {
+              "file": "p74b-receiver.csv",
+              "bytes": 272785,
+              "sha256": "2cad735594e79ffa705491ed536767cd293bd4de55bbf6099ef16ced5a3b170e"
+            }
+          ],
+          "s2p_sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8",
+          "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+          "native_solver": {
+            "simulation_succeeded": true,
+            "fit_passive": true,
+            "actual_maxstep_s": 5e-11,
+            "native_steps": 8122,
+            "fit_error_records": [
+              0.0047947
+            ],
+            "large_voltage_ratio_warning": true,
+            "netlist_thread_option_ignored": true,
+            "ibis_tab_warning": true
+          },
+          "verified_ibis_bindings": [
+            {
+              "model": "io8_ft_hs_3v3",
+              "comp_name": "stm32h723_730_733_lqfp144",
+              "pin_name": "74",
+              "buffer_mode": "__output__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            },
+            {
+              "model": "diosh8_pupd_3vo_3p3i",
+              "comp_name": "lan8742i",
+              "pin_name": "18",
+              "buffer_mode": "__input__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            }
+          ],
+          "actual_logic_excitation": {
+            "component": "EYE_SOURCE",
+            "ui": "20ns",
+            "phase_delay": "1E-09",
+            "vlow": "0",
+            "vhigh": "1",
+            "trise": "1E-12",
+            "tfall": "1E-12",
+            "repeat_count": "5",
+            "datalist": "#10101010"
+          }
+        },
+        "p74r": {
+          "sources": [
+            {
+              "file": "p74r-run-summary.json",
+              "bytes": 2322,
+              "sha256": "d609f0163296c4259b9491859cdc33a2fe93b9b9aae03f1a7c9a349d94dbbe3f"
+            },
+            {
+              "file": "p74r.sp",
+              "bytes": 1722,
+              "sha256": "31f1fe4e43230dbccba26e87998fb271a4b329b05da4788ae79161b416098808"
+            },
+            {
+              "file": "p74a.sp",
+              "bytes": 1659,
+              "sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8"
+            },
+            {
+              "file": "p74a.s2p",
+              "bytes": 180696,
+              "sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8"
+            },
+            {
+              "file": "DV2_S0_V0.cir.log",
+              "bytes": 2806,
+              "sha256": "b62019905acfbb74ba774e14cff6bf209628b631109f355d0ed9f3399f6384f0"
+            },
+            {
+              "file": "p74r-driver_pcb_pad.csv",
+              "bytes": 275765,
+              "sha256": "a2fd22fe13556126cd82f9130e587db90af96744121cd8992245240d755b9d57"
+            },
+            {
+              "file": "p74r-driver_before_resistor.csv",
+              "bytes": 275430,
+              "sha256": "beddcca2af65445535bddbe4effc2e0ace4ff6ae5954655d03245a0e53803f89"
+            },
+            {
+              "file": "p74r-receiver.csv",
+              "bytes": 276870,
+              "sha256": "556435edff98306c8c69ff8e233841edddd58457c4d3558f089f5a38536af6e3"
+            }
+          ],
+          "s2p_sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8",
+          "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+          "native_solver": {
+            "simulation_succeeded": true,
+            "fit_passive": true,
+            "actual_maxstep_s": 5e-11,
+            "native_steps": 8122,
+            "fit_error_records": [
+              0.0047947
+            ],
+            "large_voltage_ratio_warning": true,
+            "netlist_thread_option_ignored": true,
+            "ibis_tab_warning": true
+          },
+          "verified_ibis_bindings": [
+            {
+              "model": "io8_ft_hs_3v3",
+              "comp_name": "stm32h723_730_733_lqfp144",
+              "pin_name": "74",
+              "buffer_mode": "__output__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            },
+            {
+              "model": "diosh8_pupd_3vo_3p3i",
+              "comp_name": "lan8742i",
+              "pin_name": "18",
+              "buffer_mode": "__input__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            }
+          ],
+          "actual_logic_excitation": {
+            "component": "EYE_SOURCE",
+            "ui": "20ns",
+            "phase_delay": "1E-09",
+            "vlow": "0",
+            "vhigh": "1",
+            "trise": "1E-12",
+            "tfall": "1E-12",
+            "repeat_count": "5",
+            "datalist": "#10101010"
+          }
+        },
+        "p74s": {
+          "sources": [
+            {
+              "file": "p74s-run-summary.json",
+              "bytes": 2322,
+              "sha256": "c577522a9bd86616549f015e8cfcaee46bfd01e93f33a143563852364ca500ba"
+            },
+            {
+              "file": "p74s.sp",
+              "bytes": 1722,
+              "sha256": "ec84375f0c491977cc5fb61796fc5c03f8023dd5da3e9dc91e96315b4bea0fbb"
+            },
+            {
+              "file": "p74a.sp",
+              "bytes": 1659,
+              "sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8"
+            },
+            {
+              "file": "p74a.s2p",
+              "bytes": 180696,
+              "sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8"
+            },
+            {
+              "file": "DV2_S0_V0.cir.log",
+              "bytes": 2805,
+              "sha256": "8b2a990c04457dbc8ed3951134065f2741fc31beffc2914cee65fd9de081a452"
+            },
+            {
+              "file": "p74s-driver_pcb_pad.csv",
+              "bytes": 275905,
+              "sha256": "a6b8b6c718b3d6f17afe94b92cc162356c5fd74dc5643e7dd9c85743ecc7bf7d"
+            },
+            {
+              "file": "p74s-driver_before_resistor.csv",
+              "bytes": 276043,
+              "sha256": "63154813a33ff38fb015a7f12d54c941d70fd512026fe28dc35dac7289998d13"
+            },
+            {
+              "file": "p74s-receiver.csv",
+              "bytes": 277143,
+              "sha256": "7a764d746bb70656fb672699481976ca7ff228eba8279491567daf76e1a72e70"
+            }
+          ],
+          "s2p_sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8",
+          "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+          "native_solver": {
+            "simulation_succeeded": true,
+            "fit_passive": true,
+            "actual_maxstep_s": 5e-11,
+            "native_steps": 8122,
+            "fit_error_records": [
+              0.0047947
+            ],
+            "large_voltage_ratio_warning": true,
+            "netlist_thread_option_ignored": true,
+            "ibis_tab_warning": true
+          },
+          "verified_ibis_bindings": [
+            {
+              "model": "io8_ft_hs_3v3",
+              "comp_name": "stm32h723_730_733_lqfp144",
+              "pin_name": "74",
+              "buffer_mode": "__output__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            },
+            {
+              "model": "diosh8_pupd_3vo_3p3i",
+              "comp_name": "lan8742i",
+              "pin_name": "18",
+              "buffer_mode": "__input__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            }
+          ],
+          "actual_logic_excitation": {
+            "component": "EYE_SOURCE",
+            "ui": "20ns",
+            "phase_delay": "1E-09",
+            "vlow": "0",
+            "vhigh": "1",
+            "trise": "1E-12",
+            "tfall": "1E-12",
+            "repeat_count": "5",
+            "datalist": "#10101010"
+          }
+        },
+        "p74t": {
+          "sources": [
+            {
+              "file": "p74t-run-summary.json",
+              "bytes": 2322,
+              "sha256": "6a4f7c011e9a1973e65b74ba243047650ae37f6964296c7bc7a0d19c6e60e21e"
+            },
+            {
+              "file": "p74t.sp",
+              "bytes": 1722,
+              "sha256": "699444784cc5cb043c5549047155ea40adf3eaf0c2c02d7ce3614fe11f58cbde"
+            },
+            {
+              "file": "p74a.sp",
+              "bytes": 1659,
+              "sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8"
+            },
+            {
+              "file": "p74a.s2p",
+              "bytes": 180696,
+              "sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8"
+            },
+            {
+              "file": "DV2_S0_V0.cir.log",
+              "bytes": 2806,
+              "sha256": "722fa59d42e7be2e8953c30250353f7ffc5819b3cd272a1f180e1b15c59a4fef"
+            },
+            {
+              "file": "p74t-driver_pcb_pad.csv",
+              "bytes": 275927,
+              "sha256": "e4ee8c7903ee83dcda873640df4e8cab44ef439c74f694c440c0e540ff363600"
+            },
+            {
+              "file": "p74t-driver_before_resistor.csv",
+              "bytes": 275859,
+              "sha256": "339c186ebfcfffa0137fdd30c6e4377b6ab7a408ce68892e3db7e8087ce4f435"
+            },
+            {
+              "file": "p74t-receiver.csv",
+              "bytes": 277379,
+              "sha256": "e2b64227e37cf28525d2f3e9b98484ea56cfb0135ae8ca918bed8bf80b8aa768"
+            }
+          ],
+          "s2p_sha256": "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8",
+          "original_netlist_sha256": "73dcdee3be6b696f7ff8493f7a2c4b81cf742b826890c9aa7abec0e0ae0dcaa8",
+          "native_solver": {
+            "simulation_succeeded": true,
+            "fit_passive": true,
+            "actual_maxstep_s": 5e-11,
+            "native_steps": 8122,
+            "fit_error_records": [
+              0.0047947
+            ],
+            "large_voltage_ratio_warning": true,
+            "netlist_thread_option_ignored": true,
+            "ibis_tab_warning": true
+          },
+          "verified_ibis_bindings": [
+            {
+              "model": "io8_ft_hs_3v3",
+              "comp_name": "stm32h723_730_733_lqfp144",
+              "pin_name": "74",
+              "buffer_mode": "__output__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            },
+            {
+              "model": "diosh8_pupd_3vo_3p3i",
+              "comp_name": "lan8742i",
+              "pin_name": "18",
+              "buffer_mode": "__input__",
+              "pkg_selector": "2",
+              "typ": "typ"
+            }
+          ],
+          "actual_logic_excitation": {
+            "component": "EYE_SOURCE",
+            "ui": "20ns",
+            "phase_delay": "1E-09",
+            "vlow": "0",
+            "vhigh": "1",
+            "trise": "1E-12",
+            "tfall": "1E-12",
+            "repeat_count": "5",
+            "datalist": "#10101010"
+          }
+        }
+      }
+    }
+  ],
+  "plot": "plots/siwizard-txd0-txd1-wide-comparison-2026-12-07.png",
+  "plot_sha256": "4286c99de6774c4d7037716d2782ef65cf21ae398eac17f6ad327c466e996135",
+  "display_window_ns": [
+    20,
+    50
+  ],
+  "common_display_voltage_range_v": [
+    -1,
+    4.25
+  ],
+  "display_limits_are_acceptance_limits": false,
+  "board_pass": false,
+  "limitations": [
+    "Separate typical-buffer diagnostic cases, not coupled simultaneous frame traffic.",
+    "20 ns UI in all derived cases; TXD1 original 5 ns source and S2P preserved.",
+    "Candidate resistors are ideal circuit elements, not selected PCB values.",
+    "Preliminary Dk/DF0, ideal supplies and omitted physical mask remain limits.",
+    "No clock-relative timing, PVT, continuous-time peak or complete-link approval."
+  ]
+}

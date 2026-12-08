@@ -18,6 +18,8 @@ HERE = Path(__file__).resolve().parent
 SIM = HERE.parent
 ROOT = SIM.parents[2]
 os.environ.setdefault("MPLCONFIGDIR", str(SIM / "runs/matplotlib-cache"))
+CURRENT_FIELD_RECORD = "power-field-10mm-current-2026-12-07.json"
+FIELD_POWER_NETS = {"+12V", "GND", "LOGIC_3V3", "LOGIC_5V", "ETH_3V3A"}
 
 
 def read_json(path):
@@ -37,6 +39,40 @@ def write_csv(path, rows):
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+
+
+def checked_public_allowlist(names):
+    """Keep the archive flat and limited to explicit public deliverable types."""
+    suffixes = {".py", ".txt", ".csv", ".json", ".png", ".svg", ".pdf"}
+    if len(names) != len(set(names)) or any(
+        Path(name).name != name
+        or "/" in name
+        or "\\" in name
+        or ":" in name
+        or Path(name).suffix.lower() not in suffixes
+        for name in names
+    ):
+        raise ValueError("Public bundle allowlist must contain unique flat safe filenames")
+    return names
+
+
+def validated_current_fields(fields, source_hash):
+    if (
+        fields.get("status") != "COMPLETED_CURRENT_10MM_NATIVE_EXPORTS_VERIFIED"
+        or fields.get("source_raw_sha256") != source_hash
+        or fields.get("source_preserved_at_preparation") is not True
+        or fields.get("solver_completion_verified") is not True
+        or fields.get("board_pass") is not False
+        or fields.get("emissions_pass") is not False
+        or fields.get("actual_ripple_or_device_load_claim") is not False
+        or fields.get("frequency_hz") != 1000000
+        or fields.get("observation_geometry", {}).get("all_six_offsets_verified_mm") != [10] * 6
+        or fields.get("native_source_count") != {"voltage": 3, "current": 18}
+        or not isinstance(fields.get("field_metrics", {}).get("row_count"), int)
+        or fields["field_metrics"]["row_count"] <= 0
+    ):
+        raise ValueError("Current10mm native completion/source/geometry evidence differs")
+    return fields
 
 
 def validated_results(result, config):
@@ -192,7 +228,7 @@ def plot_voltages(rows, result):
     plt.close(fig)
 
 
-def net_rows(raw, coverage_path, audit, result, mdi=None, pb12=None):
+def net_rows(raw, coverage_path, audit, result, mdi=None, pb12=None, pb13=None, nf10=None):
     with tarfile.open(raw) as archive:
         text = archive.extractfile("job/steps/pcb/eda/data").read().decode("utf-8")
     names = [line[4:].strip() for line in text.splitlines() if line.startswith("NET ")]
@@ -206,6 +242,11 @@ def net_rows(raw, coverage_path, audit, result, mdi=None, pb12=None):
         mdi = read_json(SIM / "fresh-mdi-eight-port-results-2026-12-07-1703.json")
     if pb12 is None:
         pb12 = read_json(SIM / "siwizard-pb12-damping-sweep-2026-12-07.json")
+    if pb13 is None:
+        pb13 = read_json(SIM / "siwizard-pb13-damping-sweep-2026-12-07.json")
+    if nf10 is None:
+        nf10 = read_json(SIM / CURRENT_FIELD_RECORD)
+    validated_current_fields(nf10, audit["sources"]["current_odb"]["sha256"])
     if (
         mdi.get("status") != "NUMERIC_COPPER_NETWORK_ANALYZED_NOT_ELECTRICAL_ACCEPTANCE"
         or mdi.get("source_odb_sha256") != audit["sources"]["current_odb"]["sha256"]
@@ -224,6 +265,26 @@ def net_rows(raw, coverage_path, audit, result, mdi=None, pb12=None):
         )
     ):
         raise ValueError("Fresh PB12 completion/route evidence differs")
+    if (
+        pb13.get("status") != "ACTUAL_FRESH_PIN74_TRANSIENT_CHARACTERIZATION"
+        or not pb13.get("route", "").startswith("U1.74/PB13 to U9.18")
+        or pb13.get("board_pass") is not False
+        or pb13.get("source_raw_odb_sha256") != audit["sources"]["current_odb"]["sha256"]
+        or set(pb13.get("cases", {})) != {"p74b", "p74r", "p74s", "p74t"}
+        or not all(
+            pb13["cases"][case]["native_solver"]["simulation_succeeded"] is True
+            and pb13["cases"][case]["native_solver"]["fit_passive"] is True
+            and pb13["cases"][case]["native_solver"]["actual_maxstep_s"] == 5e-11
+            and pb13["cases"][case]["stimulus_derivation"]["original_ui"] == "5ns"
+            and pb13["cases"][case]["stimulus_derivation"]["derived_ui"] == "20ns"
+            and pb13["cases"][case]["stimulus_derivation"]["ui_changed_in_new_netlist_only"]
+            is True
+            and pb13["cases"][case]["s2p_sha256"]
+            == "df820817643d4d50c93705c5ad74fb667620f5370f0f43bc85a58d199f27b2f8"
+            for case in ("p74b", "p74r", "p74s", "p74t")
+        )
+    ):
+        raise ValueError("Fresh PB13 completion/route/stimulus evidence differs")
     mdi_nets = {
         endpoint[polarity]["net"]
         for endpoint in mdi["port_order"]
@@ -293,6 +354,15 @@ def net_rows(raw, coverage_path, audit, result, mdi=None, pb12=None):
             voltage = 3.3
             model = "FRESH_PB12_TYPICAL_STM32_LAN8742_IBIS_ALTERNATING_20NS_UI"
             scope = "ACTUAL_P73B_P73R_P73S_P73T_DIAGNOSTICS_NO_PVT_TIMING_OR_IO_PASS"
+        elif name == "ETH_TXD1":
+            status = "COMPLETED_FRESH_PIN74_0_33_47_68_OHM_NATIVE_TRANSIENT_DIAGNOSTICS"
+            voltage = 3.3
+            model = "FRESH_PB13_TYPICAL_STM32_LAN8742_IBIS_DERIVED_20NS_UI_ORIGINAL_5NS_PRESERVED"
+            scope = "ACTUAL_P74B_P74R_P74S_P74T_DIAGNOSTICS_NO_PVT_TIMING_OR_IO_PASS"
+        elif name in FIELD_POWER_NETS:
+            status = "COMPLETED_CURRENT_10MM_POWER_FIELD_DIAGNOSTIC_NOT_DCIR_OR_EMC_ACCEPTANCE"
+            model = "CURRENT_THREE_VRMS_18_CURRENTS_FULL_COPHASAL_1MHZ_DIAGNOSTIC"
+            scope = "SELECTED_POWER_NETWORK_FIELD_ONLY_NO_REAL_RIPPLE_OR_OPERATING_RAIL_PASS"
         output.append(
             {
                 "current_odb_net_id": net_id,
@@ -310,7 +380,12 @@ def net_rows(raw, coverage_path, audit, result, mdi=None, pb12=None):
                 "current_revision_simulation_status": status,
                 "historical_evidence": historical,
                 "stimulus_scope": scope,
-                "source": "CURRENT_1557_ODB_ROUTE_AUDIT_FRESH_MDI_PB12_AND_HISTORICAL_POWER",
+                "current_10mm_near_field_status": (
+                    "COMPLETED_ARTIFICIAL_PHASOR_FIELD_DIAGNOSTIC_NO_EMC_ACCEPTANCE"
+                    if name in FIELD_POWER_NETS
+                    else "NOT_SELECTED_FOR_THIS_FIELD_DIAGNOSTIC"
+                ),
+                "source": "CURRENT_1557_ODB_FRESH_MDI_PB12_PB13_NF10_AND_HISTORICAL_POWER",
                 "missing_inputs": baseline[name]["missing_inputs"] or "TBD",
             }
         )
@@ -322,6 +397,7 @@ def main():
     config_path = SIM / "combined-output-dcir-case.json"
     audit_path = SIM / "updated-ethernet-route-audit-2026-12-07-1557.json"
     field_path = SIM / "power-field-stress-2026-12-07.json"
+    nf10_path = SIM / CURRENT_FIELD_RECORD
     coverage_path = SIM / "net-labels/all-net-simulation-coverage.csv"
     raw = SIM / "input/odb++_pcb_2026-12-07.tgz"
     audit = read_json(audit_path)
@@ -331,6 +407,9 @@ def main():
         "combined_output_shared_ground_dcir"
     ]
     config = read_json(config_path)
+    current_fields = validated_current_fields(
+        read_json(nf10_path), audit["sources"]["current_odb"]["sha256"]
+    )
     rows = load_rows(result, config)
     write_csv(HERE / "dcir-load-voltages.csv", rows)
     plot_voltages(rows, result)
@@ -351,6 +430,9 @@ def main():
         "siwizard-pb12-baseline-2026-12-07.json",
         "siwizard-pb12-33ohm-comparison-2026-12-07.json",
         "siwizard-pb12-damping-sweep-2026-12-07.json",
+        "siwizard-pb13-damping-sweep-2026-12-07.json",
+        "siwizard-txd0-txd1-wide-comparison-2026-12-07.json",
+        CURRENT_FIELD_RECORD,
         "fresh-output12-dcir-2026-12-07.json",
         "field-reference-examples-2026-12-07.json",
     ]
@@ -362,6 +444,12 @@ def main():
         "siwizard-pb12-baseline-vs-pin128-2026-12-07.png",
         "siwizard-pb12-33ohm-comparison-2026-12-07.png",
         "siwizard-pb12-damping-sweep-2026-12-07.png",
+        "siwizard-pb13-damping-sweep-2026-12-07.png",
+        "siwizard-pb13-damping-sweep-2026-12-07.svg",
+        "siwizard-txd0-txd1-wide-comparison-2026-12-07.png",
+        "siwizard-txd0-txd1-wide-comparison-2026-12-07.svg",
+        "power-fields-10mm-current-2026-12-07.png",
+        "power-fields-10mm-current-2026-12-07.svg",
         "fresh-output12-dcir-2026-12-07.png",
         "fresh-output12-dcir-2026-12-07.svg",
         "field-loop-pickup-example-2026-12-07.png",
@@ -392,12 +480,16 @@ def main():
             "field-reference-presenter-notes.txt",
             "build_field_reference_figure.py",
             "arc-motherboard-meeting-2026-12-07.pdf",
+            "arc-motherboard-10mm-fields-addendum-2026-12-07.pdf",
+            "field-addendum-delivery.json",
+            "build_field_addendum.py",
         ]
         + fresh_files
         + fresh_plots
         + ["historical-" + name for name in copies]
     )
-    if len(allowlist) != len(set(allowlist)) or not all((HERE / n).is_file() for n in allowlist):
+    checked_public_allowlist(allowlist)
+    if not all((HERE / n).is_file() for n in allowlist):
         raise ValueError("Missing or duplicate public bundle deliverable")
     inputs = [result_path, config_path, audit_path, field_path, coverage_path, raw]
     inputs += [SIM / name for name in fresh_files]
@@ -414,7 +506,8 @@ def main():
             "RECORDED_NATIVE_TRANSCRIPTIONS_FOR_HISTORICAL_DCIR; "
             "PARSED_NATIVE_TABLES_AND_SIMLOG_FOR_FRESH_OUTPUT12; "
             "DOWNLOADED_NATIVE_COMPLEX_FIELD_DATA_FOR_POWER_PLOT; "
-            "DOWNLOADED_FRESH_NATIVE_S8P_AND_PB12_WAVEFORM_EXPORTS"
+            "DOWNLOADED_FRESH_NATIVE_S8P_AND_PB12_PB13_WAVEFORM_EXPORTS; "
+            "CURRENT_10MM_NATIVE_NFD_COORDINATES_AND_COMPLETION_VERIFIED"
         ),
         "combined_dcir": {
             "project": result["project"],
@@ -426,10 +519,15 @@ def main():
             "source_revision": "EARLIER_OUTPUT_COPPER_SNAPSHOT",
         },
         "whole_input_path_status": "STOPPED_BEFORE_DCIR_SOLVE_AFTER_MATERIAL_PREPARATION",
-        "current_1557_waveform_status": "FRESH_PB12_0_33_47_68_OHM_DIAGNOSTICS_COMPLETED",
+        "current_1557_waveform_status": "FRESH_PB12_PB13_0_33_47_68_OHM_DIAGNOSTICS_COMPLETED",
         "current_1557_mdi_status": "ACTUAL_COUPLED_8PORT_COPPER_EXTRACTION_COMPLETED",
-        "current_completed_signal_net_count": 9,
+        "current_completed_signal_net_count": 10,
         "current_completed_output_power_net_count": 2,
+        "current_completed_near_field_power_net_count": 5,
+        "current_10mm_near_field_status": current_fields["status"],
+        "current_10mm_actual_sigma": current_fields["actual_sigma"],
+        "current_10mm_actual_adaptive_convergence": current_fields["actual_adaptive_convergence"],
+        "current_10mm_full_numerical_validation": current_fields["full_numerical_validation"],
         "fresh_output12_status": "COMPLETED_5A_JETSON_ONLY_COPPER_CHARACTERIZATION",
         "current_not_run_signal_nets_remain": True,
         "inputs": [{"path": rel(path), "sha256": digest(path)} for path in inputs],
@@ -452,6 +550,10 @@ def main():
             "and electrical performance.",
             "1 MHz fields use full supply/current phasor stress on an offset observation "
             "cuboid; no actual ripple or emissions pass.",
+            "Only five explicitly selected power nets are assigned the current 10 mm field "
+            "diagnostic. Automatically coupled auxiliary input nets are not excited-input "
+            "or power-delivery qualification. Actual adjusted conductivity and final "
+            "adaptive error remain unverified unless the current field record says otherwise.",
             "Exact header vendor listings conflict2A/3A; actual mating cable, fuse coordination "
             "and full futureNX power delivery remain unqualified.",
         ],

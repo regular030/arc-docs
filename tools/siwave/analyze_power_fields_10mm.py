@@ -13,6 +13,7 @@ import hashlib
 import json
 import math
 import re
+import zipfile
 from pathlib import Path
 
 import plot_power_nearfields as common
@@ -255,6 +256,137 @@ def native_validation(log):
     return conductivity, convergence
 
 
+def auxiliary_native_evidence(directory):
+    """Read observed source tables/material inputs without implying effective temperature."""
+    evidence, used = {}, []
+    expected = {row[0]: row for row in setup.VRMS + setup.LOADS}
+    verified = {}
+    for name in ("nf10-current-sources.ce", "nf10-voltage-sources.ce"):
+        path = directory / name
+        if not path.is_file():
+            continue
+        used.append(path)
+        section = None
+        for raw in path.read_text(encoding="utf-8-sig").splitlines():
+            if raw.strip() in ("Current Sources", "Voltage Sources"):
+                section = raw.strip()
+                continue
+            if raw and not raw[0].isspace():
+                section = None
+            if not section or not raw.strip():
+                continue
+            cells = [value.strip() for value in raw.split("\t") if value.strip()]
+            if not cells or cells[0] == "Active":
+                continue
+            require(
+                len(cells) == 9 and cells[0] == "YES" and cells[1] in expected,
+                "Unexpected native source-parameter table row",
+            )
+            require(
+                (cells[1] in {r[0] for r in setup.VRMS}) == (section == "Voltage Sources"),
+                "Native source category differs",
+            )
+            row = expected[cells[1]]
+            require(
+                abs(finite(cells[2]) - row[6]) <= 1e-13
+                and finite(cells[3]) == 0.0
+                and finite(cells[4]) == (0.0 if section == "Voltage Sources" else 50e6)
+                and cells[5:7] == [row[1], "GND"]
+                and cells[7:9] == [row[3] + "(" + row[2] + ")", row[5] + "(" + row[4] + ")"],
+                "Native source-parameter values/terminals differ",
+            )
+            value = {
+                "type": section,
+                "magnitude": finite(cells[2]),
+                "phase_degrees": finite(cells[3]),
+                "source_resistance_ohm": finite(cells[4]),
+                "positive_net": cells[5],
+                "negative_net": cells[6],
+                "positive_terminal": cells[7],
+                "negative_terminal": cells[8],
+            }
+            require(
+                cells[1] not in verified or verified[cells[1]] == value,
+                "Conflicting native source parameter exports",
+            )
+            verified[cells[1]] = value
+    evidence["source_parameter_readback"] = {
+        "verified_native_records": verified,
+        "verified_record_count": len(verified),
+        "complete_all_21_source_readback": set(verified) == set(expected),
+        "remaining_creation_arguments_only": sorted(set(expected) - set(verified)),
+        "limit": "Filtered CE tables verify visible rows; absent rows are not inactive.",
+    }
+    material = directory / "0000_n.tmat"
+    if material.is_file():
+        used.append(material)
+        rows = re.findall(
+            r"^\s*C copper\s+(" + NUMBER + r")\s+(" + NUMBER + r")\s*$", material.read_text(), re.M
+        )
+        require(
+            len(rows) == 1 and finite(rows[0][0]) > 0 and finite(rows[0][1]) > 0,
+            "Native copper input material row differs",
+        )
+        evidence["copper_input_material"] = {
+            "status": "VERIFIED_FROM_NATIVE_SOLVER_INPUT_TMAT",
+            "relative_permeability": finite(rows[0][0]),
+            "input_conductivity_s_per_m": finite(rows[0][1]),
+            "requested_uniform_temperature_c": 100,
+            "effective_temperature_adjusted_conductivity_verified": False,
+            "limit": "Input conductivity is not proof that a 100 C thermal modifier was applied.",
+        }
+    profile = directory / "0000_n.prof"
+    if profile.is_file():
+        used.append(profile)
+        mesh = []
+        for raw in profile.read_text().splitlines():
+            cells = [value.strip() for value in raw.split("|")]
+            if len(cells) == 7 and cells[1] in ("geomproc", "bsm_adapt", "Radiation", "SIwave"):
+                count = re.fullmatch(r"(\d+)\s+(triangle|triangles|elements|matrix)", cells[5])
+                if count:
+                    mesh.append({"command": cells[1], "count": int(count[1]), "kind": count[2]})
+        evidence["native_profile_mesh_records"] = mesh
+        evidence["mesh_record_limit"] = "Processing counts are not adaptive passes or final error."
+    return evidence, used
+
+
+def verify_bundle(path, directory):
+    require(path.stat().st_size < 100000000, "Unexpected archive size")
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        require(
+            len(names) == len(set(name.lower() for name in names)) <= 200
+            and all(
+                Path(name).name == name and "/" not in name and "\\" not in name for name in names
+            )
+            and sum(info.file_size for info in archive.infolist()) < 50000000,
+            "Unsafe/ambiguous native result archive",
+        )
+        manifest = json.loads(archive.read("native-export-manifest.json"))
+        require(
+            len(manifest) == len(names) - 1
+            and {entry["file"] for entry in manifest}
+            == set(names) - {"native-export-manifest.json"},
+            "Native manifest membership differs",
+        )
+        for entry in manifest:
+            content = archive.read(entry["file"])
+            require(
+                len(content) == entry["bytes"]
+                and hashlib.sha256(content).hexdigest() == entry["sha256"]
+                and (directory / entry["file"]).is_file()
+                and sha256(directory / entry["file"]) == entry["sha256"],
+                "Native bundle/extracted member differs: " + entry["file"],
+            )
+    return {
+        "file": path.name,
+        "size_bytes": path.stat().st_size,
+        "sha256": sha256(path),
+        "manifest_entries_verified": len(manifest),
+        "flat_members": len(names),
+    }
+
+
 def analyze(directory, require_full=False):
     bounds_paths = [
         directory / name
@@ -316,6 +448,11 @@ def analyze(directory, require_full=False):
     )
     box = verify_box(prepared, json.loads(bounds_paths[0].read_text()), cfg, descriptor, rows)
     conductivity, convergence = native_validation(log)
+    auxiliary, auxiliary_paths = auxiliary_native_evidence(directory)
+    for path in auxiliary_paths:
+        paths[path.name] = path
+    included = re.findall(r"information 0051 ([^:\r\n]+):", log)
+    require(len(included) == len(set(included)), "Duplicate native included-net records")
     verified = (
         conductivity["status"].startswith("VERIFIED")
         and convergence["status"].startswith("VERIFIED")
@@ -346,9 +483,16 @@ def analyze(directory, require_full=False):
         "actual_sigma": conductivity,
         "actual_adaptive_convergence": convergence,
         "full_numerical_validation": verified,
-        "source_amplitudes_provenance": "Verified exact preparation creation arguments; "
-        "native acinfo independently verifies identities, not numerical amplitudes.",
-        "native_amplitudes_independently_verified": False,
+        "source_amplitudes_provenance": "Exact creation arguments checked for all sources; "
+        "native acinfo verifies identities and filtered CE tables "
+        "confirm only their visible rows.",
+        "native_amplitudes_independently_verified": auxiliary["source_parameter_readback"][
+            "complete_all_21_source_readback"
+        ],
+        "auxiliary_native_evidence": auxiliary,
+        "native_included_geometry_nets": included,
+        "extra_included_geometry_is_not_an_excited_input_path": True,
+        "requested_uniform_temperature_c": 100,
         "source_voltage_amplitudes_v": {r[0]: r[6] for r in setup.VRMS},
         "source_current_amplitudes_a": {r[0]: r[6] for r in setup.LOADS},
         "phase_degrees": 0.0,
@@ -365,7 +509,8 @@ def analyze(directory, require_full=False):
             "No fitted AC decouplers, active converter, external cable/harness or input source.",
             "The 0.045 ohm bead is a static DCR reference, not its 1 MHz complex impedance.",
             "3 A allocated equally to 14 sensor connectors; MCU/PHY demand unallocated.",
-            "100 C is imposed conductor stress, not an electrothermal temperature prediction.",
+            "100 C requested; effective temperature correction unverified; "
+            "no electrothermal prediction.",
             "Requested adaptive settings are not actual final error unless separately verified.",
             "Old 5 mm case has earlier copper and different included geometry: qualitative only.",
             "Near-field V/m and A/m at 10 mm do not establish far-field EMC compliance.",
@@ -374,7 +519,7 @@ def analyze(directory, require_full=False):
     }, rows
 
 
-def plot(rows, archive, output):
+def plot(rows, archive, output, result=None):
     require(sha256(archive) == setup.COMPAT_SHA256, "Wrong current copper context archive")
     outline, tracks = common.context_geometry(archive)
     import matplotlib
@@ -409,6 +554,7 @@ def plot(rows, archive, output):
             shading="gouraud",
             cmap="magma",
             norm=LogNorm(vmin, vmax),
+            rasterized=True,
         )
         ax.add_collection(LineCollection(tracks, colors="white", linewidths=0.18, alpha=0.28))
         ox, oy = zip(*outline)
@@ -425,6 +571,11 @@ def plot(rows, archive, output):
         bar = fig.colorbar(art, ax=ax, orientation="horizontal", pad=0.05, fraction=0.035)
         bar.set_label("|%s| (%s), logarithmic" % (field, "V/m" if field == "E" else "A/m"))
     axes[0].set_ylabel("Y (mm)")
+    material = (result or {}).get("auxiliary_native_evidence", {}).get("copper_input_material", {})
+    sigma = material.get("input_conductivity_s_per_m")
+    sigma_label = (
+        "native input sigma %.3g MS/m" % (sigma / 1e6) if sigma else "input sigma unverified"
+    )
     fig.suptitle("Current-board native E/H fields: 1 MHz, 10 mm observation offset", fontsize=17)
     fig.text(
         0.5,
@@ -442,6 +593,7 @@ def plot(rows, archive, output):
         "Cyan: outline and sampled maxima; white: top trace centrelines.\n"
         "Box faces are 10 mm beyond native design bounds; not PCB-surface fields. "
         "RMS/peak convention is not inferred.\n"
+        "100 C requested; " + sigma_label + "; effective adjustment/convergence unverified.\n"
         "Old 5 mm run uses different copper/scope. No EMC or hardware pass.",
         ha="center",
         fontsize=10,
@@ -459,6 +611,7 @@ def main():
     parser.add_argument("--plot", type=Path, required=True)
     parser.add_argument("--geometry-archive", type=Path, required=True)
     parser.add_argument("--require-full-verification", action="store_true")
+    parser.add_argument("--native-bundle", type=Path)
     args = parser.parse_args()
     require(
         not args.output.exists()
@@ -467,9 +620,11 @@ def main():
         "Refuse existing public outputs",
     )
     result, rows = analyze(args.raw_dir, args.require_full_verification)
+    if args.native_bundle is not None:
+        result["downloaded_bundle"] = verify_bundle(args.native_bundle, args.raw_dir)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.plot.parent.mkdir(parents=True, exist_ok=True)
-    plot(rows, args.geometry_archive, args.plot)
+    plot(rows, args.geometry_archive, args.plot, result)
     result["plot"] = args.plot.name
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(

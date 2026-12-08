@@ -6,6 +6,7 @@ import itertools
 import json
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -134,9 +135,7 @@ class CurrentFieldEvidenceTests(unittest.TestCase):
         old = self.directory / "native-bounds.json"
         bounds = json.loads(old.read_text())
         observed = {key: bounds[key] for key in ("project", "source_sha256", "units")}
-        observed.update(
-            native_return_code=1, bounds=[str(v) for v in bounds["bounding_box_mm"]]
-        )
+        observed.update(native_return_code=1, bounds=[str(v) for v in bounds["bounding_box_mm"]])
         old.unlink()
         self.write("design-bounds.json", json.dumps(observed))
         result, _ = analysis.analyze(self.directory)
@@ -162,6 +161,73 @@ class CurrentFieldEvidenceTests(unittest.TestCase):
         self.write("power-field-10mm-preparation.json", json.dumps(self.prepared))
         with self.assertRaisesRegex(ValueError, "amplitude/phase"):
             analysis.analyze(self.directory)
+
+    def test_native_input_sigma_and_filtered_source_readback_are_separate_from_effective_sigma(
+        self,
+    ):
+        self.write("0000_n.tmat", "B_MATERIALS\n C copper 1.000000 58000000.000000\nE_MATERIALS\n")
+        rows = ["Voltage Sources"]
+        for row in setup.VRMS:
+            values = [
+                "YES",
+                row[0],
+                row[6],
+                0,
+                0,
+                row[1],
+                "GND",
+                row[3] + "(" + row[2] + ")",
+                row[5] + "(" + row[4] + ")",
+            ]
+            rows.append("\t" + "\t".join(str(v) for v in values))
+        rows += [
+            "",
+            "Current Sources",
+            "\tYES\tARC_C_JETSON\t5\t0\t5E+07\t+12V\tGND\t1(DC1)\t2(DC1)\t",
+        ]
+        self.write("nf10-voltage-sources.ce", "\n".join(rows))
+        self.write(
+            "0000_n.prof", "| bsm_adapt | 00:00:06 | 00:00:06 | 754980K | 112552 triangles |\n"
+        )
+        result, _ = analysis.analyze(self.directory)
+        aux = result["auxiliary_native_evidence"]
+        self.assertEqual(aux["copper_input_material"]["input_conductivity_s_per_m"], 58e6)
+        self.assertEqual(aux["source_parameter_readback"]["verified_record_count"], 4)
+        self.assertEqual(
+            len(aux["source_parameter_readback"]["remaining_creation_arguments_only"]), 17
+        )
+        self.assertEqual(aux["native_profile_mesh_records"][0]["count"], 112552)
+        self.assertFalse(result["native_amplitudes_independently_verified"])
+        self.assertEqual(result["actual_sigma"]["status"], "NOT_VERIFIED")
+        self.assertEqual(result["actual_adaptive_convergence"]["status"], "NOT_VERIFIED")
+        self.write(
+            "nf10-voltage-sources.ce", "\n".join(rows).replace("5\t0\t5E+07", "5\t1\t5E+07")
+        )
+        with self.assertRaisesRegex(ValueError, "values/terminals differ"):
+            analysis.analyze(self.directory)
+
+    def test_native_bundle_manifest_matches_archive_and_extracted_files(self):
+        import hashlib
+
+        content = b"native sample data"
+        self.write("example.dat", content.decode())
+        manifest = [
+            {
+                "file": "example.dat",
+                "bytes": len(content),
+                "sha256": hashlib.sha256(content).hexdigest(),
+            }
+        ]
+        path = self.directory / "native.zip"
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr("example.dat", content)
+            archive.writestr("native-export-manifest.json", json.dumps(manifest))
+        result = analysis.verify_bundle(path, self.directory)
+        self.assertEqual(result["flat_members"], 2)
+        self.assertEqual(result["manifest_entries_verified"], 1)
+        self.write("example.dat", "changed")
+        with self.assertRaisesRegex(ValueError, "member differs"):
+            analysis.verify_bundle(path, self.directory)
 
     def test_non_surface_observation_and_wrong_plane_offsets_are_rejected(self):
         path = self.directory / "n_0.nfd"

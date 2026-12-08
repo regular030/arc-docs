@@ -51,10 +51,10 @@ https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-
 
 A field number alone does not tell us how much noise reaches a circuit. Here both loops see the same one-megahertz magnetic field. The larger loop has one hundred times the area, so this simple example predicts one hundred times the induced voltage. That is why routing a signal close to its return path can matter so much. These are teaching examples, not measured noise in our board. We still need the actual loop geometry and the receiving circuit’s noise allowance before calling a field acceptable.
 
-SLIDE 10: Resistor tests reduce the signal’s voltage bounces
+SLIDE 10: Both data lines show less voltage bouncing
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p6
 
-A digital signal should switch between zero and one, then settle. Ringing means the voltage bounces after that switch, rather like a ball that keeps bouncing. The blue line shows those bounces without an added resistor. We tested thirty-three, forty-seven and sixty-eight ohms on the same fresh D0 trace. Sixty-eight ohms gave the cleanest shape in this one typical simulation, but it also slows the transition. We still need timing and operating-corner checks, and D1 has not been tested. These results do not select a resistor for both signals.
+A digital signal should switch between zero and one, then settle. Ringing means the voltage keeps bouncing after that switch. We now tested both data lines, D0 and D1, with no added resistance and with thirty-three, forty-seven and sixty-eight ohms. The two graphs show the same pattern: more resistance reduces the bounces. Sixty-eight ohms gave the cleanest shape in these typical-model tests, but it also slows the transition. We still need clock timing, operating-corner checks and a complete Ethernet link test before selecting the hardware values.
 
 SLIDE 11: Ethernet traces: signal loss and reflections
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p7
@@ -74,6 +74,6 @@ We have an inventory of two hundred and nine net labels. A net is a named electr
 SLIDE 14: Before ordering: finalize Ethernet
 https://docs.google.com/presentation/d/1mqUHwh_yGrJqAhVcHqFZY9GCR3bb05JjbwEewXr-fu8/edit#slide=id.p10
 
-The next step highlighted here is to finalize Ethernet. The D0 experiments show how a small series resistor changes the signal shape, but that comparison is only one part of the job. We still need to review both data lines, the timing against the clock, and the behavior of the complete connection through the Ethernet chip, transformers and cable. The resistor choice should come from those combined results. This closing slide focuses on Ethernet; the detailed simulation assumptions and remaining engineering limits stay in the source notes.
+The next step highlighted here is to finalize Ethernet. The D0 and D1 experiments show how a small series resistor changes the signal shape, but that comparison is only one part of the job. We still need to review both data lines, the timing against the clock, and the behavior of the complete connection through the Ethernet chip, transformers and cable. The resistor choice should come from those combined results. This closing slide focuses on Ethernet; the detailed simulation assumptions and remaining engineering limits stay in the source notes.
 
 

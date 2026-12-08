@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "COMPLETED_CURRENT_10MM_NATIVE_EXPORTS_VERIFIED",
+  "native_project": "runs/n33734481fa45/p.siw",
+  "simulation_name": "n",
+  "solver_completion_verified": true,
+  "board_pass": false,
+  "emissions_pass": false,
+  "actual_ripple_or_device_load_claim": false,
+  "source_native_sha256": "202ab97cb197e67f6575567d67aea4c8a000f2cea9d08466aa55e2f8c7a13314",
+  "source_raw_sha256": "0e2dc43c90338ca04d2399c10538eb9e6928f913ef61ae4a39ded27dca2ee208",
+  "source_cad_sha256": "b54efa126e952547669603cf462e88872a193ddbae7a431e7a5a1c1caeecf7aa",
+  "source_compat_sha256": "b4de2fb1299f578cfbc070ba3f7ce140d15c6cffde51159fdc22792603a0cc7e",
+  "source_preserved_at_preparation": true,
+  "frequency_hz": 1000000,
+  "observation_geometry": {
+    "native_design_bounds_mm": [
+      0.256539999999998,
+      -199.74345878,
+      0.0,
+      49.74345906,
+      -0.25654,
+      1.538351
+    ],
+    "actual_observation_bounds_mm": [
+      -9.743460000000002,
+      -209.74345878,
+      -10.0,
+      59.74345906000001,
+      9.74346,
+      11.538351
+    ],
+    "all_six_offsets_verified_mm": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "coordinate_comparison_tolerance_mm": 5e-05
+  },
+  "actual_sigma": {
+    "status": "NOT_VERIFIED",
+    "value_s_per_m": null,
+    "temperature_c": null
+  },
+  "actual_adaptive_convergence": {
+    "status": "NOT_VERIFIED",
+    "actual_passes": null,
+    "actual_final_error_percent": null,
+    "requested_target_percent": 3.0
+  },
+  "full_numerical_validation": false,
+  "source_amplitudes_provenance": "Exact creation arguments checked for all sources; native acinfo verifies identities and filtered CE tables confirm only their visible rows.",
+  "native_amplitudes_independently_verified": false,
+  "auxiliary_native_evidence": {
+    "source_parameter_readback": {
+      "verified_native_records": {
+        "ARC_C_JETSON": {
+          "type": "Current Sources",
+          "magnitude": 5.0,
+          "phase_degrees": 0.0,
+          "source_resistance_ohm": 50000000.0,
+          "positive_net": "+12V",
+          "negative_net": "GND",
+          "positive_terminal": "1(DC1)",
+          "negative_terminal": "2(DC1)"
+        },
+        "ARC_C_V5": {
+          "type": "Voltage Sources",
+          "magnitude": 5.0,
+          "phase_degrees": 0.0,
+          "source_resistance_ohm": 0.0,
+          "positive_net": "LOGIC_5V",
+          "negative_net": "GND",
+          "positive_terminal": "2(L2)",
+          "negative_terminal": "2(R41)"
+        },
+        "ARC_C_V12": {
+          "type": "Voltage Sources",
+          "magnitude": 12.0,
+          "phase_degrees": 0.0,
+          "source_resistance_ohm": 0.0,
+          "positive_net": "+12V",
+          "negative_net": "GND",
+          "positive_terminal": "5(QH2)",
+          "negative_terminal": "1(U7)"
+        },
+        "ARC_C_V33": {
+          "type": "Voltage Sources",
+          "magnitude": 3.3,
+          "phase_degrees": 0.0,
+          "source_resistance_ohm": 0.0,
+          "positive_net": "LOGIC_3V3",
+          "negative_net": "GND",
+          "positive_terminal": "3(U29)",
+          "negative_terminal": "4(U29)"
+        }
+      },
+      "verified_record_count": 4,
+      "complete_all_21_source_readback": false,
+      "remaining_creation_arguments_only": [
+        "ARC_C_5V_L01",
+        "ARC_C_5V_L02",
+        "ARC_C_U29_IN",
+        "ARC_RAIL_L01",
+        "ARC_RAIL_L02",
+        "ARC_RAIL_L03",
+        "ARC_RAIL_L04",
+        "ARC_RAIL_L05",
+        "ARC_RAIL_L06",
+        "ARC_RAIL_L07",
+        "ARC_RAIL_L08",
+        "ARC_RAIL_L09",
+        "ARC_RAIL_L10",
+        "ARC_RAIL_L11",
+        "ARC_RAIL_L12",
+        "ARC_RAIL_L13",
+        "ARC_RAIL_L14"
+      ],
+      "limit": "Filtered CE tables verify visible rows; absent rows are not inactive."
+    },
+    "copper_input_material": {
+      "status": "VERIFIED_FROM_NATIVE_SOLVER_INPUT_TMAT",
+      "relative_permeability": 1.0,
+      "input_conductivity_s_per_m": 58000000.0,
+      "requested_uniform_temperature_c": 100,
+      "effective_temperature_adjusted_conductivity_verified": false,
+      "limit": "Input conductivity is not proof that a 100 C thermal modifier was applied."
+    },
+    "native_profile_mesh_records": [
+      {
+        "command": "geomproc",
+        "count": 29020,
+        "kind": "triangle"
+      },
+      {
+        "command": "geomproc",
+        "count": 53046,
+        "kind": "triangle"
+      },
+      {
+        "command": "bsm_adapt",
+        "count": 112552,
+        "kind": "triangles"
+      },
+      {
+        "command": "Radiation",
+        "count": 120778,
+        "kind": "elements"
+      },
+      {
+        "command": "SIwave",
+        "count": 167135,
+        "kind": "matrix"
+      }
+    ],
+    "mesh_record_limit": "Processing counts are not adaptive passes or final error."
+  },
+  "native_included_geometry_nets": [
+    "+12V",
+    "ETH_3V3A",
+    "GND",
+    "LOGIC_3V3",
+    "LOGIC_5V",
+    "LV_OR_RAW",
+    "LV_RUN_RAW"
+  ],
+  "extra_included_geometry_is_not_an_excited_input_path": true,
+  "requested_uniform_temperature_c": 100,
+  "source_voltage_amplitudes_v": {
+    "ARC_C_V12": 12.0,
+    "ARC_C_V33": 3.3,
+    "ARC_C_V5": 5.0
+  },
+  "source_current_amplitudes_a": {
+    "ARC_RAIL_L01": 0.21428571428571427,
+    "ARC_RAIL_L02": 0.21428571428571427,
+    "ARC_RAIL_L03": 0.21428571428571427,
+    "ARC_RAIL_L04": 0.21428571428571427,
+    "ARC_RAIL_L05": 0.21428571428571427,
+    "ARC_RAIL_L06": 0.21428571428571427,
+    "ARC_RAIL_L07": 0.21428571428571427,
+    "ARC_RAIL_L08": 0.21428571428571427,
+    "ARC_RAIL_L09": 0.21428571428571427,
+    "ARC_RAIL_L10": 0.21428571428571427,
+    "ARC_RAIL_L11": 0.21428571428571427,
+    "ARC_RAIL_L12": 0.21428571428571427,
+    "ARC_RAIL_L13": 0.21428571428571427,
+    "ARC_RAIL_L14": 0.21428571428571427,
+    "ARC_C_JETSON": 5.0,
+    "ARC_C_U29_IN": 0.9166666666666666,
+    "ARC_C_5V_L01": 0.002295684113865932,
+    "ARC_C_5V_L02": 0.00040404040404040404
+  },
+  "phase_degrees": 0.0,
+  "native_source_count": {
+    "voltage": 3,
+    "current": 18
+  },
+  "field_metrics": {
+    "row_count": 42252,
+    "global": {
+      "row_count": 42252,
+      "E": {
+        "maximum": 440.4439560879555,
+        "minimum": 3.724869431576672,
+        "units": "V/m",
+        "maximum_sample_index": 28425,
+        "maximum_coordinate_mm": [
+          39.38721466064453,
+          -46.325382232666016,
+          -10.0
+        ]
+      },
+      "H": {
+        "maximum": 3.6733027632946076,
+        "minimum": 0.0010004232749782427,
+        "units": "A/m",
+        "maximum_sample_index": 37246,
+        "maximum_coordinate_mm": [
+          36.94306564331055,
+          -46.84300994873047,
+          -10.0
+        ]
+      }
+    },
+    "top": {
+      "row_count": 19816,
+      "z_mm": 11.538351058959961,
+      "E": {
+        "maximum": 108.96217250064565,
+        "minimum": 3.724869431576672,
+        "units": "V/m",
+        "maximum_sample_index": 22987,
+        "maximum_coordinate_mm": [
+          13.05693531036377,
+          -65.05044555664062,
+          11.538351058959961
+        ]
+      },
+      "H": {
+        "maximum": 1.956080702124897,
+        "minimum": 0.002031708072197091,
+        "units": "A/m",
+        "maximum_sample_index": 34379,
+        "maximum_coordinate_mm": [
+          15.771267890930176,
+          -58.67472839355469,
+          11.538351058959961
+        ]
+      }
+    },
+    "bottom": {
+      "row_count": 14505,
+      "z_mm": -10.0,
+      "E": {
+        "maximum": 440.4439560879555,
+        "minimum": 7.882684478157601,
+        "units": "V/m",
+        "maximum_sample_index": 28425,
+        "maximum_coordinate_mm": [
+          39.38721466064453,
+          -46.325382232666016,
+          -10.0
+        ]
+      },
+      "H": {
+        "maximum": 3.6733027632946076,
+        "minimum": 0.0017130284737647942,
+        "units": "A/m",
+        "maximum_sample_index": 37246,
+        "maximum_coordinate_mm": [
+          36.94306564331055,
+          -46.84300994873047,
+          -10.0
+        ]
+      }
+    }
+  },
+  "magnitude_definition": "sqrt(sum(real^2+imag^2) over three Cartesian components)",
+  "rms_or_peak_convention": "NOT_INFERRED",
+  "raw_evidence": [
+    {
+      "file": "power-field-10mm-preparation.json",
+      "size_bytes": 26260,
+      "sha256": "3520aed502a196bd5bb8dfe12c54f8657544fc918059d1ef655c95b381661a5b"
+    },
+    {
+      "file": "n.and",
+      "size_bytes": 439,
+      "sha256": "9790be9c7a06fcff26204a6b015361a4bba5f249b397d78f119d0f01f2766fe4"
+    },
+    {
+      "file": "n_0.nfd",
+      "size_bytes": 10960165,
+      "sha256": "fce35d00033f25c19a2b1087ba82285a1df25f836714e79619cb20623a265fc7"
+    },
+    {
+      "file": "solver-cfg",
+      "size_bytes": 853,
+      "sha256": "49fe69e7318a84ba00d06c8aca4b993581d4bf560f507d9b686bd27a02fd020b"
+    },
+    {
+      "file": "solver-acinfo",
+      "size_bytes": 635,
+      "sha256": "72efc3f51197e339caf19736a9a1fd6ca3de66c6832030dcf861f869ac7dfb64"
+    },
+    {
+      "file": "solver-simlog",
+      "size_bytes": 12984,
+      "sha256": "c7a9bfd1e3ed4db4ed836460f47acd67a60adcc92fd5b5c241541bf236414d56"
+    },
+    {
+      "file": "design-bounds.json",
+      "size_bytes": 329,
+      "sha256": "1d14e9c3e66d976e6f63e67c95bdf405b33686c2120b011ab2a070a88c1d5063"
+    },
+    {
+      "file": "nf10-current-sources.ce",
+      "size_bytes": 14369,
+      "sha256": "5306833c122fd206e965254ea33a688fac2d4d81d5490ab4a0d95225da7c08d5"
+    },
+    {
+      "file": "nf10-voltage-sources.ce",
+      "size_bytes": 14369,
+      "sha256": "5306833c122fd206e965254ea33a688fac2d4d81d5490ab4a0d95225da7c08d5"
+    },
+    {
+      "file": "0000_n.tmat",
+      "size_bytes": 1116,
+      "sha256": "5076433328ebc1b2d1b49d7e6230b3d9f8b8bebfe2a63df55b54b89293a9318e"
+    },
+    {
+      "file": "0000_n.prof",
+      "size_bytes": 1747,
+      "sha256": "a8f79c63383968f3a64a44bb61c3a447366adf556a5c4c62a10264bee18acc51"
+    }
+  ],
+  "limitations": [
+    "Full supply/load amplitudes at 1 MHz, all phases zero: artificial AC stress.",
+    "No fitted AC decouplers, active converter, external cable/harness or input source.",
+    "The 0.045 ohm bead is a static DCR reference, not its 1 MHz complex impedance.",
+    "3 A allocated equally to 14 sensor connectors; MCU/PHY demand unallocated.",
+    "100 C requested; effective temperature correction unverified; no electrothermal prediction.",
+    "Requested adaptive settings are not actual final error unless separately verified.",
+    "Old 5 mm case has earlier copper and different included geometry: qualitative only.",
+    "Near-field V/m and A/m at 10 mm do not establish far-field EMC compliance.",
+    "Complex norm/irregular sampling can miss an unsampled spatial maximum."
+  ],
+  "downloaded_bundle": {
+    "file": "arc-power10mm-2026-12-07-1842.zip",
+    "size_bytes": 3443473,
+    "sha256": "2e43d8221299afd8cc985eb912a2a3fd17e4c34ac25d1bdaf6203dc73ce712ce",
+    "manifest_entries_verified": 46,
+    "flat_members": 47
+  },
+  "plot": "plots/power-fields-10mm-current-2026-12-07.png"
+}

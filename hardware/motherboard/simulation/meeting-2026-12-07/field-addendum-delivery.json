@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-07",
+  "status": "PDF_RENDERED_AND_BOTH_PAGES_VISUALLY_VERIFIED",
+  "file": "arc-motherboard-10mm-fields-addendum-2026-12-07.pdf",
+  "sha256": "7e92cfeb2197756512397a2c87e52598f267484c21cd4f40196c9b2647b21103",
+  "page_count": 2,
+  "page_format": "A3 landscape, presentation-friendly typography",
+  "source_json": "../power-field-10mm-current-2026-12-07.json",
+  "source_json_sha256": "a5f86adccb2771e2dc7c26fc777233a304a5d4334e027b45e2d64a5514956bae",
+  "final_source_metadata_note": "Source limitation wording was corrected to requested 100 C with effective temperature correction unverified. The addendum already uses that wording; no plotted value, figure or PDF byte changed.",
+  "source_figure": "../plots/power-fields-10mm-current-2026-12-07.png",
+  "source_figure_sha256": "e327f3f9a90422d0150159b862e452c6138578b116767cb85691911bdf64b1d4",
+  "native_case": "runs/n33734481fa45/p.siw/n",
+  "sample_count": 42252,
+  "global_e_v_per_m": 440.4439560879555,
+  "global_h_a_per_m": 3.6733027632946076,
+  "visual_review_verified": true,
+  "visual_review": {
+    "renderer": "Poppler pdftoppm, 1500 px maximum dimension",
+    "pages_checked": [1, 2],
+    "result": "Both final pages are readable, with no observed clipping, overlap, missing image or broken glyphs. The scientific figure was preserved and the page-2 heading overlap was resolved before final delivery.",
+    "text_extraction_page_count": 2,
+    "final_pdf_hash_matches_inspected_pdf": true
+  },
+  "separate_from_google_main_pdf": true,
+  "google_presentation_updated": false,
+  "main_google_pdf_changed": false,
+  "no_solver_or_cad_change_from_this_document_build": true,
+  "no_board_or_emissions_or_actual_ripple_pass": true,
+  "source_amplitude_scope": "Three voltage sources and the 5 A Jetson source independently read back from native tables; the other 17 currents use recorded creation arguments. No claim that all 21 amplitudes were independently read back.",
+  "speaker_script": "The new field calculation has finished. We sampled a box ten millimetres outside the board. The largest electric-field sample was 440.44 volts per metre, and the largest magnetic-field sample was 3.6733 amps per metre. The bright areas tell us where this particular model concentrates the fields. We deliberately drove full voltage and current amplitudes at one megahertz, so this is not the actual regulator ripple. These maps help us understand possible coupling, but do not by themselves prove an emissions or hardware pass. The main presentation still closes with finalizing Ethernet."
+}
