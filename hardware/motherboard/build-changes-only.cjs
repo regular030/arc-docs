@@ -58,6 +58,11 @@ Object.assign(D,require('./page-04-one-button-diagrams.cjs')({txt,line,box,svg})
 Object.assign(D,require('./changes-1652-diagrams.cjs')({txt,line,box,svg}));
 D['one-stop-connect']+=D['one-stop-latch'];
 D['usb-port']+=D['usb-cc-power'];
+D['logic-5v-output']=svg('Add a two-pin regulated 5 V power output',1080,260,
+txt(25,32,'J_5V_OUT · 2-pin JST-XH · 2.50 mm pitch','bold')+
+txt(25,92,'GND','bold')+line(25,110,680,110)+box(680,82,350,58,'Pin 1 · GND')+
+txt(25,177,'LOGIC_5V · after L2','bold')+line(25,195,680,195)+box(680,167,350,58,'Pin 2 · +5 V output')+
+txt(25,247,'Connect to the output rail shared with C21 / C38 / C39 / C40.'));
 const actualRefs={U401:'U33',U402:'U34',U403:'U32',U404:'U31',U405:'U30',U406:'U35',U407:'U37'};
 const currentRefs=s=>s.replace(/\bU40[1-7]\b/g,m=>actualRefs[m]);
 for(const k of Object.keys(D))D[k]=currentRefs(D[k]);
@@ -88,6 +93,7 @@ if(t.id==='04-mcu-interface')out+=table(['Physical path','Parts'],[['U1 PG9/124 
 if(t.id==='07-analog')out+=table(['Pin / part','Connection'],[['VDDA 33 + VREF+ 32',code('LOGIC_3V3')+' on their common analog node'],['VSSA 31',code('GND')],['1 µF '+cp('C15849')+' + 100 nF '+cp('C14663'),'One shared parallel pair from the common VDDA/VREF+ node to GND, close to the pins']])+'<p class="small">ST DS13313 figure 39 common-rail arrangement. Leave the internal VREFBUF output disabled when VREF+ is externally supplied.</p>';
 if(t.id==='08-feed')out+=partRows(feed)+'<p class="small">Add only these two bulk capacitors; the selected bead is already wired. JLC capacitor stock snapshot, 3 December: '+feed[0].available.toLocaleString()+'.</p>';
 if(t.id==='02-jetson-terminal')out+=partRows(jetsonTerminal)+'<p class="small">2 positions, 5.08 mm pitch. Mark pin 2 +12V and pin 1 GND on the board/harness. JLC snapshot: '+jetsonTerminal[0].available.toLocaleString()+' available. Converter and cable current ratings still require verification.</p>';
+if(t.id==='02-5v-output')out+=table(['Place','JLC code','Qty','EasyEDA selection'],[['JST B2B-XH-A(LF)(SN)',cp('C158012'),1,'Search C158012 in the JLC/LCSC component library; use its matching 2-pin through-hole, 2.50 mm pitch device and footprint.']])+table(['Header pin','Net'],[['1',code('GND')],['2',code('LOGIC_5V')]])+'<p><a href="https://jlcpcb.com/partdetail/JST-B2B_XH_A_LF_SN/C158012">JLC listing and library footprint</a> · <a href="https://www.lcsc.com/product-detail/C158012.html">LCSC loose parts</a>. Mating housing: JST XHP-2 with compatible XH contacts and cable.</p><p class="small">Listing and footprint availability checked 8 December; live assembly inventory was not exposed, so stock is not claimed. Power the lighting module or its current-limited driver from this output. The header is catalog-rated 3 A under specified mating/wire conditions; this does not establish the PCB or converter output rating. Use the existing regulated output copper and a short, wide power route with a GND return. The historical audit describes the board before this addition.</p>';
 if(t.id==='04-mcu')out+=table(['Net','STM32','Connection'],stop.mcu.map(m=>[code(m.net),m.gpio+' / '+m.pad,E(m.connection)]));
 if(t.id==='07-power')out+=detail('Every supply and VCAP pin',mcuPower);
 if(t.id==='07-support')out+=table(['Existing net','MCU pin','Other endpoint'],[['PWR_I2C_SDA','PF0 / 10','U38 INA226 pin 4'],['PWR_I2C_SCL','PF1 / 11','U38 INA226 pin 5']]);

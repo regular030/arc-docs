@@ -50,6 +50,9 @@ directly from `+12V`. [Verified connectivity](logic-5v-load-audit-2026-12-08.txt
 The [systems plan](../../../systems/adr/0014-ground-speed-event-camera.md)
 still requires 5 V ground-speed illumination. That planned load is not wired
 on this board; the audit does not select a replacement supply or remove it.
+The owner subsequently requested a 5 V output connector. Its
+[new wiring card](../changes-only.html#change-02-5v-output) specifies pin 1 GND
+and pin 2 `LOGIC_5V`; this is still an instruction to apply in CAD.
 
 ## Historical Ethernet finishing proposal — 7 December, routing superseded
 

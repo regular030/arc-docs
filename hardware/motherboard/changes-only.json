@@ -84,6 +84,12 @@
       "title": "Verify converter output and thermal ratings",
       "tasks": [
         {
+          "id": "02-5v-output",
+          "kind": "wire",
+          "text": "8 December addition: add a two-pin 5 V output header J_5V_OUT. Pin 1 goes to GND; pin 2 goes to LOGIC_5V, on the regulated output side of L2 shared with C21/C38/C39/C40. Keep the existing net names. Place it near the board edge and label the PCB 5V OUT / GND / +5V.",
+          "diagram": "logic-5v-output"
+        },
+        {
           "id": "02-rating-review",
           "kind": "verify",
           "text": "Verify effective 12 V output capacitance, compensation, startup/load transients and FET/inductor/current/thermal ratings for the selected Jetson load. The current drawing has five 4.7 µF output capacitors; no replacement values have been released."
