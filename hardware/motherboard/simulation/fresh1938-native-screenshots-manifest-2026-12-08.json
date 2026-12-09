@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-08",
+  "scan": "d8k1938z",
+  "source_odb_sha256": "cd73f682666310f2df43b7b59de829ce6d69aae1db3aca648875528fc7bcf9d7",
+  "capture": "Actual native SIwave 2026 R1 UI through Chrome RDWeb",
+  "processing": "Pixel crops to exclude unrelated private host/account paths; no annotation, recolouring or numerical edits. Originals retained privately.",
+  "scope": "Summary aggregates and first viewport of flagged table, plus mixed SE/differential native overlay; not a full normal profile or board approval.",
+  "files": [
+    {
+      "source_private_basename": "13-native-four-pair-summary-full-private.jpg",
+      "source_dimensions_px": [
+        1920,
+        945
+      ],
+      "source_sha256": "2358ce8aaa9e767847d74f8c4cfd9c57a9a0df34c8b9c2518fc1a314a5f95087",
+      "crop_box_px": [
+        20,
+        252,
+        1815,
+        432
+      ],
+      "output": "plots/fresh1938-native-summary-2026-12-08.png",
+      "output_sha256": "016b944fb3005133accee46980602311dccdcec159b22ee91add5efa6ef1a460"
+    },
+    {
+      "source_private_basename": "14-native-flagged-sections-full-private.jpg",
+      "source_dimensions_px": [
+        1920,
+        945
+      ],
+      "source_sha256": "8ec2f8c853d9979fc6bf0228c6e04b13855461c0be3b8b5de8dd0c3922896a73",
+      "crop_box_px": [
+        329,
+        132,
+        1591,
+        798
+      ],
+      "output": "plots/fresh1938-native-flagged-sections-2026-12-08.png",
+      "output_sha256": "178fcb4681f2d92cc81a58a5f45d4f3e82903827faceadcc3655950b82b9ab4c"
+    },
+    {
+      "source_private_basename": "18-native-current-pcb-impedance-overlay-full-private.jpg",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "source_sha256": "5afb56fc794441a9b6d0ca36e768f9ef90dd11e0291d3598808fee944371ded3",
+      "crop_box_px": [
+        254,
+        210,
+        1640,
+        622
+      ],
+      "output": "plots/fresh1938-native-mixed-overlay-2026-12-08.png",
+      "output_sha256": "7035683775b3b78616daeea16d7900b1d23a1e44d9750753e8b73c175db59d46"
+    },
+    {
+      "source_private_basename": "19-current-readable-accepted-statistics-full-private.jpg",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "source_sha256": "03be7cfb85162127c82ce850d772ab1a15885bc24421ada4971890f9fc62cc42",
+      "crop_box_px": [
+        59,
+        99,
+        1245,
+        589
+      ],
+      "output": "plots/fresh1938-accepted-flagged-statistics-2026-12-08.png",
+      "output_sha256": "46dc0db9e04668ad68f30700289e08f6837a1d51132a6520b5aa6a9d24180614",
+      "note": "Read-only viewer of the existing accepted native review, rendering flagged-only DP/DN-matched records. No new calculation or review write. Crop excludes the native HTML host header."
+    }
+  ]
+}

@@ -363,26 +363,22 @@
   },
   "simulationUpdate": {
     "date": "2026-12-08",
-    "title": "Ethernet next routing settings: cable pair 0.254 /0.100 mm",
-    "status": "The 19:38 source has KETH width 0.127 mm/gap about 0.100 mm; the solved 0.254/0.100 mm target has not been applied. Both PHY Inner2 pairs changed to 0.127/about 0.100 mm and await native validation. No 19:38 import completion or electrical/order pass is claimed.",
-    "nextChange": "Change actual KETH copper to 0.254 mm width /0.100 mm gap /0.354 mm center pitch; editing the routing rule alone leaves existing tracks unchanged. Select finished tracks and change Line Width, or reroute both legs. Keep cable plane clearance and pads. Finish Top PHY TX 0.127/0.127 mm candidate and the wide trace outside D4.6. Changed Inner2 routes need native checking; no further internal rule is selected.",
-    "scope": "Reposition the cable traces instead of widening at old centers. No board GND plane is added under KETH. Apply the changes, export a new ODB++ and recheck all four pairs; no full-link, fabrication or PCB-order approval. The 16 schematic cards and sheet 08 remain unchanged.",
+    "title": "19:38 Ethernet scan completed — three routing changes",
+    "status": "Actual native scan: long KETH_RX 121.9 ohms /19.729 mm and KETH_TX 121.6 ohms /9.944 mm; current Inner2 flagged rows 84.718–89.1251 ohms. All four Top pair rows have violations. 162 flagged leg records were accepted; this is not a complete normal profile.",
+    "nextChange": "1) Actual KETH copper 0.254 mm width /0.100 mm gap /0.354 mm pitch, including a paired RJ approach. 2) Inner2 candidate 0.127 mm width /0.2794 mm gap /0.4064 mm pitch from an earlier calculator model; rerun both pairs. 3) Review local RX fanout/GND hole near U10.6/8 and finish Top TX pairing. Keep pads/cable clearance. Rule changes alone do not resize old tracks.",
+    "scope": "The separate 102.95-ohm Q2D width trial is not this actual-board result. Original native files remain remote; no full-link/PVT/fabrication/order pass. The 16 schematic cards and sheet 08 are unchanged.",
     "links": [
       {
-        "label": "19:38 source-only changes and remaining actions",
-        "href": "simulation/fresh1938-independent-source-peer-2026-12-08.txt"
+        "label": "Actual current results and native screenshots",
+        "href": "simulation/ethernet-1938-native-2026-12-08.html"
       },
       {
-        "label": "Exact routing settings and native trial proof",
+        "label": "Exact routing settings and diagram",
         "href": "simulation/ethernet-routing-settings-2026-12-08.html"
       },
       {
-        "label": "Source-correlated locations on the17:34 board",
-        "href": "simulation/fresh1734-native-flags-source-map-2026-12-08.txt"
-      },
-      {
-        "label": "Remaining Ethernet changes",
-        "href": "simulation/ethernet-changes-only-2026-12-08.html"
+        "label": "Native flag/source locations",
+        "href": "simulation/fresh1938-selected-native-source-correlation-2026-12-08.txt"
       }
     ]
   }

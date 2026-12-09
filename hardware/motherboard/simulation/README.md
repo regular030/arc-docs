@@ -1,26 +1,28 @@
 # Motherboard SIwave workflow
 
-<!-- Q2D_SETTINGS_START -->
-[19:38 independent source-only findings](fresh1938-independent-source-peer-2026-12-08.txt) · [Saved CAD/ODB audit](fresh-source-change-audit-2026-12-08-d8k-1938-cd73f68266.txt).
+<!-- CURRENT1938_START -->
+> **19:38 native board scan completed; three routing changes remain.**
+> KETH_RX longest summary 121.9 Ω /19.729 mm; KETH_TX 121.6 Ω /9.944 mm.
+> Current Inner2 flagged rows are 84.718–89.1251 Ω. All four Top rows have violations.
+> [Actual current results and screenshots](ethernet-1938-native-2026-12-08.html) ·
+> [Current flag/source locations](fresh1938-selected-native-source-correlation-2026-12-08.txt).
 
-**19:38 source check: KETH gap is now 0.100 mm, but width remains 0.127 mm; the 0.254/0.100 mm solved geometry is not applied.** Actual board validation is pending.
-> **Next Ethernet routing settings: native uniform trial converged at 102.95 Ω.**
-> KETH_TX and KETH_RX: each trace **0.254 mm**, clear edge gap **0.100 mm**,
-> center pitch **0.354 mm**. Keep all cable-side plane clearance.
-> [Exact rules, native trial and convergence](ethernet-routing-settings-2026-12-08.html).
+1. KETH: change actual tracks to 0.254 mm width /0.100 mm edge gap /0.354 mm pitch.
+   Keep the RJ approach paired instead of a P-only serpentine; preserve plane clearance.
+2. PHY Inner2: next candidate 0.127 mm width /0.2794 mm gap /0.4064 mm pitch.
+   This uses an earlier internal TX 100.626 Ω calculator example; current reference
+   copper changed, so rerun both actual pairs after applying it.
+3. PHY-side fanout/reference: inspect the local RX hole near U10.6/U10.8 and finish
+   the Top TX 0.127/0.127 mm candidate. Preserve pads and legal antipads; do not
+   blanket-fill cable isolation. The 69 Ω TX interval is U9 pad geometry, not D4.
 
-Reroute both cable legs together; do not widen at the old centers. Top PHY TX
-uses the prior grounded 0.127 mm width /0.127 mm gap candidate≈102.912 Ω.
-Correct the 0.254 mm ETH_TX_N trace remnant outside D4.6 to 0.127 mm; preserve
-footprint pads and the repaired RX connector approach. Both PHY Inner2 pairs
-changed to 0.127 mm width /about 0.100 mm gap in the 19:38 source and await
-native checking; no further internal rule is selected.
-The candidate has not been simulated in the rerouted board. Apply it, export a
-new ODB++ and repeat the four-pair check. No PCB-order acceptance is claimed.
-
-Editing a routing rule alone leaves existing copper unchanged: select finished
-tracks and change Line Width, or reroute them. No 19:38 native result is claimed.
-<!-- Q2D_SETTINGS_END -->
+Editing a routing rule alone leaves existing tracks unchanged: select them and
+change Line Width, or reroute. Keep existing length matching. See the
+[routing diagram and separate native uniform trial](ethernet-routing-settings-2026-12-08.html).
+The strict native review accepted 162 flagged leg records, not a full normal
+profile. Original native files remain remote. No full-link, timing/PVT,
+manufacturing-tolerance or board-order acceptance is claimed.
+<!-- CURRENT1938_END -->
 
 <details>
 <summary>17:34 exported-board findings before the width changes</summary>

@@ -1,0 +1,275 @@
+{
+  "schema": "arc.observed-native-local-impedance1938.v1",
+  "date": "2026-12-08",
+  "revision": "d8k-1938",
+  "status": "COMPLETED_NATIVE_SCAN_ALL_FOUR_TOP_PAIRS_FLAGGED_NOT_ORDER_READY",
+  "source": {
+    "raw_ODB_sha256": "cd73f682666310f2df43b7b59de829ce6d69aae1db3aca648875528fc7bcf9d7",
+    "raw_ODB_bytes": 528557,
+    "CAD_snapshot_sha256": "b6455bc37424a7ca0a217b5c4c39319f62aeab4a0edde423ddb84754bf34e18a",
+    "simulation_compatible_sha256": "c63dc1e3f42c0b80dd75356469917ebf1a137518d0febb9800a47c12004ffea4"
+  },
+  "native": {
+    "source_project": "runs/n87f5eb1b85d62/p.siw",
+    "source_project_sha256": "531c6fc98f9e7a9dfe3316f1eda9be9694cbd64fad94e16611799ea202f18626",
+    "import_readiness_sha256": "5ba02b83a2a3a6fbc19ad68be5105003e05a5a004fe18de5987b31df1ac933ed",
+    "derivative_project": "runs/z859b41c85a741/p.siw",
+    "preparation_sha256": "d80ee23894701ff5a2b2251fc08d2f450906ad2d90c5db4908e142d1a7efa292",
+    "simulation": "d8k1938z",
+    "proper_close_reopen_completed": true,
+    "all_eight_non_disjoint_flags_false": true,
+    "original_RLC_models_preserved": 199,
+    "completed_at_Toronto": "2026-12-08 20:30:07",
+    "native_original_packet_retrieved_locally": false
+  },
+  "scan_settings_observed": {
+    "differential_pairs": 4,
+    "target_ohm": 100,
+    "warning_percent": 10,
+    "violation_percent": 20,
+    "frequency_MHz": 100,
+    "minimum_trace_length_mm": 0.1,
+    "single_ended_targets": 0,
+    "selected_physical_nets": 213,
+    "CPUs": 4,
+    "memory_limit_percent": 75
+  },
+  "summary_scope": "Actual native GUI summary independently opened locally; all four entries Diff/top_layer/ViolationYes. Summary aggregates are distinct from individual selected spans and raw flag ranges.",
+  "summary_rows": [
+    {
+      "pair": "ETH_RX",
+      "layer": "top_layer",
+      "target_ohm": 100,
+      "violation": true,
+      "Z_at_max_deviation_ohm": 291.2,
+      "max_deviation_section_mm": 0.525,
+      "Z_at_longest_flagged_summary_ohm": 120.1,
+      "longest_flagged_summary_mm": 1.73,
+      "pairing_ratio_percent": 53.7
+    },
+    {
+      "pair": "ETH_TX",
+      "layer": "top_layer",
+      "target_ohm": 100,
+      "violation": true,
+      "Z_at_max_deviation_ohm": 69.1,
+      "max_deviation_section_mm": 0.7,
+      "Z_at_longest_flagged_summary_ohm": 69.1,
+      "longest_flagged_summary_mm": 0.7,
+      "pairing_ratio_percent": 60.1
+    },
+    {
+      "pair": "KETH_RX",
+      "layer": "top_layer",
+      "target_ohm": 100,
+      "violation": true,
+      "Z_at_max_deviation_ohm": 121.9,
+      "max_deviation_section_mm": 19.729,
+      "Z_at_longest_flagged_summary_ohm": 121.9,
+      "longest_flagged_summary_mm": 19.729,
+      "pairing_ratio_percent": 75.8
+    },
+    {
+      "pair": "KETH_TX",
+      "layer": "top_layer",
+      "target_ohm": 100,
+      "violation": true,
+      "Z_at_max_deviation_ohm": 161.5,
+      "max_deviation_section_mm": 0.474,
+      "Z_at_longest_flagged_summary_ohm": 121.6,
+      "longest_flagged_summary_mm": 9.944,
+      "pairing_ratio_percent": 75.6
+    }
+  ],
+  "strict_native_flag_review": {
+    "reader_sha256": "6d78c2310f363cb2c7eda54d74d2f3a5ac80cd9e947ee5762c089c44c65511d3",
+    "actual_reader_pass_observed_by_operator": true,
+    "all_records_DPDN_tagged_observed": true,
+    "complete_normal_profile_verified": false,
+    "original_native_packet_retrieved_or_independently_parsed_locally": false,
+    "matched_flagged_records": 162,
+    "all_leg_flagged_ranges": [
+      {
+        "net": "ETH_RX_P",
+        "records": 35,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "ETH_RX_N",
+        "records": 35,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "ETH_TX_P",
+        "records": 30,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "ETH_TX_N",
+        "records": 30,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "KETH_RX_P",
+        "records": 9,
+        "minimum_flagged_ohm": 121.368,
+        "maximum_flagged_ohm": 121.9
+      },
+      {
+        "net": "KETH_RX_N",
+        "records": 9,
+        "minimum_flagged_ohm": 121.368,
+        "maximum_flagged_ohm": 121.9
+      },
+      {
+        "net": "KETH_TX_P",
+        "records": 7,
+        "minimum_flagged_ohm": 121.368,
+        "maximum_flagged_ohm": 161.482
+      },
+      {
+        "net": "KETH_TX_N",
+        "records": 7,
+        "minimum_flagged_ohm": 121.368,
+        "maximum_flagged_ohm": 161.482
+      }
+    ],
+    "per_leg_layer_flagged_ranges": [
+      {
+        "net": "ETH_TX_P",
+        "layer": "inner_layer2",
+        "records": 23,
+        "minimum_flagged_ohm": 84.718,
+        "maximum_flagged_ohm": 89.1251
+      },
+      {
+        "net": "ETH_TX_N",
+        "layer": "inner_layer2",
+        "records": 23,
+        "minimum_flagged_ohm": 84.718,
+        "maximum_flagged_ohm": 89.1251
+      },
+      {
+        "net": "ETH_TX_P",
+        "layer": "top_layer",
+        "records": 7,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "ETH_TX_N",
+        "layer": "top_layer",
+        "records": 7,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "ETH_RX_P",
+        "layer": "inner_layer2",
+        "records": 10,
+        "minimum_flagged_ohm": 84.718,
+        "maximum_flagged_ohm": 84.718
+      },
+      {
+        "net": "ETH_RX_N",
+        "layer": "inner_layer2",
+        "records": 10,
+        "minimum_flagged_ohm": 84.718,
+        "maximum_flagged_ohm": 84.718
+      },
+      {
+        "net": "ETH_RX_P",
+        "layer": "top_layer",
+        "records": 25,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "ETH_RX_N",
+        "layer": "top_layer",
+        "records": 25,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "KETH_TX_P",
+        "layer": "top_layer",
+        "records": 7,
+        "minimum_flagged_ohm": 121.368,
+        "maximum_flagged_ohm": 161.482
+      },
+      {
+        "net": "KETH_TX_N",
+        "layer": "top_layer",
+        "records": 7,
+        "minimum_flagged_ohm": 121.368,
+        "maximum_flagged_ohm": 161.482
+      },
+      {
+        "net": "KETH_RX_P",
+        "layer": "top_layer",
+        "records": 9,
+        "minimum_flagged_ohm": 121.368,
+        "maximum_flagged_ohm": 121.9
+      },
+      {
+        "net": "KETH_RX_N",
+        "layer": "top_layer",
+        "records": 9,
+        "minimum_flagged_ohm": 121.368,
+        "maximum_flagged_ohm": 121.9
+      }
+    ],
+    "readable_review_independently_opened_locally": true,
+    "native_review_file_sha256_not_observed": null,
+    "native_CSV_sha256_not_observed": null,
+    "scope": "All162 actual DP/DN-tagged flagged records accepted by the strict native reader. Counts/ranges independently read in screenshot19. Flagged-only, not a complete normal profile; native originals not locally retrieved or parsed."
+  },
+  "preliminary_internal_observation": {
+    "source_geometry_width_mm": 0.127,
+    "source_geometry_gap_mm": 0.1,
+    "native_flagged_inner2_range_observed_ohm": [
+      84.718,
+      89.1251
+    ],
+    "scope": "Current accepted native review confirms23flaggedInner2TX rows perleg at84.718–89.1251ohm and10flaggedInner2RX rows perleg at84.718ohm."
+  },
+  "next_candidates": {
+    "KETH": {
+      "width_mm": 0.254,
+      "edge_gap_mm": 0.1,
+      "center_pitch_mm": 0.354,
+      "basis": "Separate calibrated/converged native uniformQ2D trial102.948731ohm; not applied in this1938 actual board"
+    },
+    "PHY_Top_TX": {
+      "width_mm": 0.127,
+      "edge_gap_mm": 0.127,
+      "center_pitch_mm": 0.254,
+      "basis": "Prior grounded native-calculator candidate approximately102.912ohm; actual route not yet qualified"
+    },
+    "PHY_Inner2": {
+      "width_mm": 0.127,
+      "edge_gap_mm": 0.2794,
+      "center_pitch_mm": 0.4064,
+      "basis": "Earlier internalTX native-calculator candidate100.626ohm, before current reference-copper changes; next candidate for both pairs requires new routed validation, not current measured result"
+    }
+  },
+  "source_flags_map": {
+    "file": "fresh1938-selected-native-source-correlation-2026-12-08.json",
+    "sha256": "6fdccba13601339b823459ec0200a4bb3997118b1b19a435d76e3cbddbdeed0b",
+    "scope": "Selected native/source correlations and current readable flagged statistics; not independent local parse of original native packet"
+  },
+  "screenshots_manifest": "fresh1938-native-screenshots-manifest-2026-12-08.json",
+  "full_link_timing_PVT_or_fabrication_acceptance": false,
+  "board_order_approval": false,
+  "source_correlated_action_limits": [
+    "69.0933–69.1005ohm TX intervals are U9.20/U9.21 footprint pads; preserve them, do not blame D4 remnant",
+    "291.205ohm RX interval includes U10.6/U10.8 oval tips and mostly ordinary fanout above a local hole in both mainGND surfaces; inspect localreference/legalantipads, no blanketcablefill",
+    "161.482ohm KETH_TX connectorapproach is ordinarytrace with0.25411218mm partnergap/P-onlymeander, outsideRJpads; keep approachpaired",
+    "Separate0.254mm-wide D4N trace remnant remains sourceasymmetry; change actualtrackoutsidepad, notpadgeometry"
+  ]
+}

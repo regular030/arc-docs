@@ -1,0 +1,15 @@
+COMPLETED 19:38 ETHERNET: SELECTED NATIVE FLAGS AND SOURCE LOCATIONS
+
+This note correlates selected actual GUI results to the pinned 19:38 ODB. The reviewer has not received/reparsed the original native ZIP locally. It is not a complete profile or ordering approval.
+
+1. KETH long routes: RX 121.9 ohm over 19.729 mm; TX 121.6 ohm over 9.944 mm. These are ordinary 0.127 mm traces at approximately 0.100 mm gap. The separate wider candidate remains 0.254 mm width / 0.100 mm gap / 0.354 mm pitch, followed by an actual-board rerun.
+
+2. KETH_TX 161.482 ohm over approximately 0.474487 mm is ordinary connector-approach routing, outside RJ1 pads. N is horizontal at Y-189.738 mm; the matching P meander runs at Y-190.11911218 mm, leaving a 0.25411218 mm gap. Keep the pair adjacent until the required connector split; review the P-only length meander.
+
+3. PHY TX 69.0933 to 69.1005 ohm occurs on U9.20/U9.21 footprint pads. Preserve those pads. These are not R35/R36 pads, and this value is not located on the separate D4 0.254 mm-wide N route remnant.
+
+4. PHY RX 291.205 ohm over approximately 0.525 mm spans U10.6/U10.8 oval tips and mostly ordinary approach trace above the pad tip at Y-178.8740644 mm. Both main GND surfaces have a local hole beneath the reported span. GND does exist at the U10 pad centers and farther into its PHY side; this is not the whole magnetics isolation clearout. Review the local via/fanout reference, preserve U10 pads and legal antipads, and keep ordinary unreferenced approach short. Do not blanket-fill the cable-side region or connect a signal via to GND.
+
+5. The final readable strict viewer confirms 162 flagged leg records. ETH_TX P/N each have 23 Inner2 flags at 84.718 to 89.1251 ohm, plus 7 Top flags at 69.0933 to 119.713 ohm. ETH_RX P/N each have 10 Inner2 flags at 84.718 ohm, plus 25 Top flags at 50.2667 to 291.205 ohm. KETH_RX has 9 Top flags per leg at 121.368 to 121.9 ohm; KETH_TX has 7 per leg at 121.368 to 161.482 ohm. These are flagged sections, not a complete normal profile. The current Inner2 0.127 mm width / approximately 0.100 mm gap is not the historical 0.127 / 0.2794 mm calculator candidate; that remains only a next candidate.
+
+Source coordinate/surface checks are geometry evidence, not a current-return or whole-link proof. See JSON for precise source bounds, evidence hashes and limits. No CAD edits, solver calls or ordering approval by this reviewer.
