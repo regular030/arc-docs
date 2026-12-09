@@ -1,0 +1,11 @@
+# Isolated Ethernet width study
+
+The 8 December 2026 native Q2D study observed **131.203 − j3.125 Ω** for the existing 0.127/0.127 mm cross-section and **102.949 − j2.238 Ω** for a 0.254 mm width / 0.100 mm gap trial, both at 100 MHz. The baseline agrees with the source-correlated SIwave KETH_RX route within 0.6%. Both trial CG and RL solutions completed ten adaptive passes, with their final two passes below the 1% criteria.
+
+These are isolated cross-section results. The routed motherboard has not been changed or simulated with the trial dimensions. Pad, bend and via transitions, fabrication variation, real soldermask, common mode and complete Ethernet operation remain outside this result. The [observation and provenance record](../../../hardware/motherboard/simulation/q2d-cps-width-study-2026-12-08.json) distinguishes screenshots from native files that remain on the remote computer.
+
+In full Ansys Electronics Desktop 2026 R1, use **Tools → Run Script** and open `A_CPS_10x4_Run.py` from this checkout. It creates a separate project and a new folder under `hardware/motherboard/simulation/runs/`; it does not import or edit motherboard CAD. If running a copied script outside the checkout, set its `SIMULATION_RUNS` variable to an existing output folder first. The native `Physical_Loop_Matrix` table, CSV, CG/RL convergence exports and result JSON stay with that new project.
+
+The physical N strip supplies the current return. It is not a ground plane added below the pair. `Original` matrix `Z0(sigP,sigP)` is the loop voltage divided by loop current, so no factor of two is applied. The model retains the source stack, finite board edge and copper thickness; dielectric loss and imported soldermask thickness are zero.
+
+`builder.py` and `runner.py` preserve the exact reviewed helper bytes embedded in the executed script, including their historical draft headers. The public entry point differs from the executed private entry point only in portable output-path handling and documentation; the record stores both identities. It verifies the embedded helper hashes before building or solving. `runner.read_completed_loop` can read a completed project without another solve and requests imaginary data only for the complex impedance quantity.

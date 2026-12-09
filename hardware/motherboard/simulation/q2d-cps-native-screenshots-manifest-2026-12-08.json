@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-08",
+  "capture": "Native Ansys UI through Chrome remote desktop",
+  "processing": "Unannotated pixel crops; private original frames retained. No values or pixels edited within the crop. Matrix source is already a clipped native screenshot. CG/RL crops exclude unrelated account paths.",
+  "files": [
+    {
+      "source_private_basename": "03-native-W254-G100-full-private.jpg",
+      "source_sha256": "96e55f4d93eb9b4822a1423b3460daa729d5e1d000913c888bc2b8a9024ae471",
+      "source_dimensions_px": [
+        1660,
+        150
+      ],
+      "crop_box_px": [
+        0,
+        0,
+        1660,
+        150
+      ],
+      "output": "plots/q2d-cps-W254-G100-native-matrix-2026-12-08.png",
+      "output_sha256": "1de06d792bb51da24b99d94fb87f84ce989d1bd5105fdbe61e7f423ea56b3805"
+    },
+    {
+      "source_private_basename": "04-native-W254-G100-CG-full-private.jpg",
+      "source_sha256": "17dc3723f66b9cd9af70a702b8c227afdef3ae514ed685da9926c78b9fcb8ba0",
+      "source_dimensions_px": [
+        1920,
+        945
+      ],
+      "crop_box_px": [
+        628,
+        196,
+        1293,
+        742
+      ],
+      "output": "plots/q2d-cps-W254-G100-native-CG-2026-12-08.png",
+      "output_sha256": "21426e4f468c3bbd604981951ac735b4abb5fbb12d0c4a851e15af291a906e09"
+    },
+    {
+      "source_private_basename": "05-native-W254-G100-RL-full-private.jpg",
+      "source_sha256": "5d627b2676060be887be0dd6c25f99a254833717f626f63a402698e85808dae8",
+      "source_dimensions_px": [
+        1920,
+        945
+      ],
+      "crop_box_px": [
+        628,
+        196,
+        1293,
+        742
+      ],
+      "output": "plots/q2d-cps-W254-G100-native-RL-2026-12-08.png",
+      "output_sha256": "156154cb6cb95b0d9a86343ebc698f63530315d34d47dfe3b644e5dcd8dd3d1d"
+    }
+  ]
+}

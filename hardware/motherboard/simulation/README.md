@@ -1,5 +1,23 @@
 # Motherboard SIwave workflow
 
+<!-- Q2D_SETTINGS_START -->
+**19:38 source check: KETH gap is now 0.100 mm, but width remains 0.127 mm; the 0.254/0.100 mm solved geometry is not applied.** Actual board validation is pending.
+> **Next Ethernet routing settings: native uniform trial converged at 102.95 Ω.**
+> KETH_TX and KETH_RX: each trace **0.254 mm**, clear edge gap **0.100 mm**,
+> center pitch **0.354 mm**. Keep all cable-side plane clearance.
+> [Exact rules, native trial and convergence](ethernet-routing-settings-2026-12-08.html).
+
+Reroute both cable legs together; do not widen at the old centers. Top PHY TX
+uses the prior grounded 0.127 mm width /0.127 mm gap candidate≈102.912 Ω.
+Correct the 0.254 mm ETH_TX_N trace remnant outside D4.6 to 0.127 mm; preserve
+footprint pads, the current internal routing and repaired RX connector approach.
+The candidate has not been simulated in the rerouted board. Apply it, export a
+new ODB++ and repeat the four-pair check. No PCB-order acceptance is claimed.
+<!-- Q2D_SETTINGS_END -->
+
+<details>
+<summary>17:34 exported-board findings before the width changes</summary>
+
 <!-- CURRENT1734_START -->
 > **Current 17:34 scan completed — NOT READY.** Long cable sections remain above 100 Ω:
 > KETH_TX 121.4 Ω /9.681 mm and KETH_RX 131.6 Ω /20.193 mm in the native longest-flag summaries.
@@ -21,6 +39,8 @@ files remain remote. Eighteen digital/control traces are unchanged but GND/coppe
 context changed; historical digital waveforms do not qualify this 17:34 export.
 No timing/PVT, full-link or PCB-order acceptance is claimed.
 <!-- CURRENT1734_END -->
+
+</details>
 
 <details>
 <summary>Historical 16:54 comparison — proposals for that revision only</summary>

@@ -1,0 +1,220 @@
+{
+  "adaptive_controls": {
+    "CG_and_RL_included": true,
+    "max_passes": 20,
+    "mesh_refinement_percent": 30,
+    "minimum_converged_passes": 2,
+    "minimum_passes": 2,
+    "target_percent": 1
+  },
+  "baseline": {
+    "CG": {
+      "completed_passes": 11,
+      "last_two_passes": [
+        {
+          "delta_energy_percent": 0.25809,
+          "energy_error_percent": 0.64149,
+          "pass": 10
+        },
+        {
+          "delta_energy_percent": 0.25662,
+          "energy_error_percent": 0.49706,
+          "pass": 11
+        }
+      ]
+    },
+    "C_report": {
+      "unit_as_displayed": "pF",
+      "value": 39.4153906628461
+    },
+    "L_report": {
+      "unit_as_displayed": "nH",
+      "value": 678.125072032666
+    },
+    "RL": {
+      "completed_passes": 9,
+      "last_two_passes": [
+        {
+          "delta_energy_percent": 0.30147,
+          "energy_error_percent": 0.73805,
+          "pass": 8
+        },
+        {
+          "delta_energy_percent": 0.15032,
+          "energy_error_percent": 0.28925,
+          "pass": 9
+        }
+      ]
+    },
+    "Z0_ohm": {
+      "imag": -3.12522947413845,
+      "real": 131.203440312534
+    },
+    "correlation_scope": "uniform source-correlated KETH_RX route only",
+    "gap_mm": 0.127,
+    "native_design": "ARC_Open_CPS_KRX1734",
+    "native_full_board_KETH_RX_long_route_real_ohm_range": [
+      131.357,
+      131.966
+    ],
+    "relative_difference_from_full_board_range_percent": [
+      0.11690255370173339,
+      0.5778455719397381
+    ],
+    "sqrt_L_over_C_ohm_crosscheck": 131.16621398278878,
+    "width_mm": 0.127
+  },
+  "date": "2026-12-08",
+  "evidence_basis": {
+    "baseline_convergence": "independently visually checked convergence export screenshot",
+    "baseline_result": "root observed native CSV remotely; original has not been retrieved or parsed locally",
+    "native_projects_csv_convergence_json": "remain on remote university computer; originals not retrieved or hashed locally",
+    "trial_convergence": "independently visually checked native CG/RL convergence screens",
+    "trial_result": "manually transcribed and independently visually checked from native matrix screenshot"
+  },
+  "full_board_order_pass": false,
+  "historical_corrections": [
+    "Initial two-SignalLine Open design did not solve because no ReferenceGround was defined.",
+    "Corrected model uses existing physical N strip as return, without adding a plane.",
+    "Successful baseline exports preceded an output-getter exception caused by requesting imaginary data for real C; baseline was read without rerunning.",
+    "Reproduction runner requests imaginary values only for actual complex Z0."
+  ],
+  "limits": [
+    "Uniform isolated cross-section; routed board has not been changed or rerun with trial geometry.",
+    "No pad, bend, via, transformer or RJ45 transition validation.",
+    "No common-mode, crosstalk or signal-waveform pass follows from this two-conductor loop model.",
+    "Nearby lateral copper, real soldermask, etch shape and actual dielectric loss are not validated.",
+    "The public report stores screenshot observations, not locally parsed original native solver outputs.",
+    "103ohm nominal cross-section does not establish fabrication tolerance or complete Ethernet/order readiness."
+  ],
+  "model": {
+    "added_ground_plane": false,
+    "dielectric_constants": {
+      "2116": 4.16,
+      "3313": 4.1,
+      "core": 4.41
+    },
+    "dielectric_loss_tangent": 0,
+    "finite_transverse_board_width_mm": 199.99999878,
+    "frequency_hz": 100000000,
+    "impedance_definition": "[V(TraceP)-V(TraceN)]/I_loop",
+    "impedance_multiplier": 1,
+    "matrix": "Original",
+    "quantity": "Z0(sigP,sigP)",
+    "reference": "actual TraceN strip",
+    "signal": "actual TraceP strip",
+    "soldermask": "zero thickness in imported model",
+    "solution_type": "Open",
+    "solver": "Ansys Electronics Desktop 2026 R1 / 2D Extractor",
+    "source_transverse_center_y_mm": -185.293,
+    "substrate_between_outer_copper_mm": 1.4683486,
+    "top_copper_thickness_mm": 0.0350012
+  },
+  "private_evidence_originals": {
+    "01-native-baseline-convergence.jpg": {
+      "bytes": 107232,
+      "original_retained_locally": true,
+      "public_original": false,
+      "sha256": "da202d591f3d30f879ad2c1e3b7766a6e8d8b67d61799f68b6b762b36cc933a3"
+    },
+    "03-native-W254-G100-full-private.jpg": {
+      "bytes": 24789,
+      "original_retained_locally": true,
+      "public_original": false,
+      "sha256": "96e55f4d93eb9b4822a1423b3460daa729d5e1d000913c888bc2b8a9024ae471"
+    },
+    "04-native-W254-G100-CG-full-private.jpg": {
+      "bytes": 233988,
+      "original_retained_locally": true,
+      "public_original": false,
+      "sha256": "17dc3723f66b9cd9af70a702b8c227afdef3ae514ed685da9926c78b9fcb8ba0"
+    },
+    "05-native-W254-G100-RL-full-private.jpg": {
+      "bytes": 235002,
+      "original_retained_locally": true,
+      "public_original": false,
+      "sha256": "5d627b2676060be887be0dd6c25f99a254833717f626f63a402698e85808dae8"
+    }
+  },
+  "record_type": "observed_native_isolated_width_study",
+  "reproduction_files": {
+    "A_CPS_10x4_Run.py": {
+      "bytes": 19970,
+      "differences": [
+        "output-path resolution and portable documentation only; embedded builder and runner payload bytes unchanged"
+      ],
+      "executed_private_entry_sha256": "5620edf3f77dfe5ba3eb73149ab19db259bcddc5e4df207eeedfe39aad1c3007",
+      "relation_to_executed_entry": "portable_reproduction_not_the_executed_private_entry",
+      "sha256": "e1aaa3e72a7c7da8089882259e928efefae57a0a4b31f8507c37388484f0ffb9"
+    },
+    "builder.py": {
+      "bytes": 6515,
+      "relation_to_executed_helper": "byte_identical",
+      "sha256": "b8999b806ce62c5bfb4ef3f692d8e2afbd7c217dcff22651c8dfe3f037752f3e"
+    },
+    "runner.py": {
+      "bytes": 6032,
+      "relation_to_executed_helper": "byte_identical",
+      "sha256": "9e44c3e5d80d633ca9241a11daa5f0e043face8d5a99f2c93102b82aa56f4f50"
+    }
+  },
+  "source_board": {
+    "compat_odb_sha256": "8d90ed29cc8020d3a5521e374787fd1d44a6a12ce53a6f313f39ffdc46b0cce8",
+    "easyeda_cad_sha256": "5a61c0d8e7b2bfbbfffa7f5cd130355fdc670900336e58f0431b568e1ce8e2f4",
+    "full_board_scan": "d8j1734z",
+    "raw_odb_sha256": "fe22f72aa5873ef2729d7850c0dd1f76416e1b063a135a6692d15fc987d470d5",
+    "source_geometry_was_not_modified": true
+  },
+  "status": "completed_native_cross_section_trials_not_full_board_release",
+  "trial": {
+    "CG": {
+      "completed_passes": 10,
+      "last_two_passes": [
+        {
+          "delta_energy_percent": 0.33914,
+          "energy_error_percent": 0.67074,
+          "pass": 9
+        },
+        {
+          "delta_energy_percent": 0.20375,
+          "energy_error_percent": 0.43257,
+          "pass": 10
+        }
+      ]
+    },
+    "C_report": {
+      "unit_as_displayed": "pF",
+      "value": 50.526738
+    },
+    "L_report": {
+      "unit_as_displayed": "nH",
+      "value": 535.251546
+    },
+    "RL": {
+      "completed_passes": 10,
+      "last_two_passes": [
+        {
+          "delta_energy_percent": 0.097019,
+          "energy_error_percent": 0.26997,
+          "pass": 9
+        },
+        {
+          "delta_energy_percent": 0.052926,
+          "energy_error_percent": 0.14851,
+          "pass": 10
+        }
+      ]
+    },
+    "Z0_ohm": {
+      "imag": -2.238229,
+      "precision": "six decimal places as displayed in native matrix screenshot",
+      "real": 102.948731
+    },
+    "gap_mm": 0.1,
+    "native_CG_RL_convergence_observed": true,
+    "native_design": "ARC_Open_CPS_W254G100",
+    "real_deviation_from_100_ohm_percent": 2.948731,
+    "sqrt_L_over_C_ohm_crosscheck": 102.92439778734045,
+    "width_mm": 0.254
+  }
+}

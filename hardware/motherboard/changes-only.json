@@ -363,26 +363,22 @@
   },
   "simulationUpdate": {
     "date": "2026-12-08",
-    "title": "Current 17:34 scan completed — long cable sections still NOT READY",
-    "status": "KETH_TX improved to 121.4 ohms /9.681 mm in the native longest-flag summary; KETH_RX remains 131.6 ohms /20.193 mm against 100 ohms. All four Top differential-pair rows are flagged. These are actual 17:34 results, not reused 16:54 values.",
-    "nextChange": "Three areas: KETH_TX main run plus diagonal, KETH_RX main run, and the plain Top ETH_TX 116.88 ohm /1.375230 mm approach. Keep the cable isolation, repaired RX connector approach, all footprint pads and internal ETH routing. Smaller Top remnants and mixed bias-resistor approaches need local review only. Top 0.127 mm width /0.127 mm edge gap is a prior same-ground TEST candidate, not applied/fabrication-qualified or a KETH recipe. No exact groundless replacement dimensions are selected.",
-    "scope": "The strict reader matched 104 DP/DN-tagged flagged Top rows, not complete profiles. Tiny launch/pad flags are separate from long-route issues. Original native raw CSV/HTML/JSON remain remote. The 16 schematic cards and sheet 08 remain unchanged; no full-link or PCB-order acceptance.",
+    "title": "Ethernet next routing settings: cable pair 0.254 /0.100 mm",
+    "status": "The 19:38 export fixed the cable gap to 0.100 mm but kept KETH traces 0.127 mm wide. Increase each leg to 0.254 mm while retaining 0.100 mm gap and 0.354 mm center pitch. That uniform geometry converged at 102.948731 ohms; the actual new board is not yet electrically qualified.",
+    "nextChange": "Reroute BOTH KETH_TX and KETH_RX legs with 0.254 mm width /0.100 mm edge gap /0.354 mm center pitch; keep cable-side plane clearance. Top PHY ETH_TX uses0.127 mm width /0.127 mm gap, a prior grounded calculator candidate around102.912 ohms. Correct the 0.254 mm ETH_TX_N trace remnant outside D4.6 to 0.127 mm. Keep footprint pads, internal ETH routing and the repaired RX approach.",
+    "scope": "Reposition the cable traces instead of widening at old centers. No board GND plane is added under KETH. Apply the changes, export a new ODB++ and recheck all four pairs; no full-link, fabrication or PCB-order approval. The 16 schematic cards and sheet 08 remain unchanged.",
     "links": [
       {
-        "label": "Three routing areas to change",
-        "href": "simulation/plots/fresh1734-ethernet-three-focus-areas-source-2026-12-08.png"
+        "label": "Exact routing settings and native trial proof",
+        "href": "simulation/ethernet-routing-settings-2026-12-08.html"
       },
       {
-        "href": "simulation/ethernet-1734-native-2026-12-08.html",
-        "label": "Actual 17:34 results and screenshots"
+        "label": "Source-correlated locations on the17:34 board",
+        "href": "simulation/fresh1734-native-flags-source-map-2026-12-08.txt"
       },
       {
-        "href": "simulation/fresh1734-native-flags-source-map-2026-12-08.txt",
-        "label": "Current source-correlated fix locations"
-      },
-      {
-        "href": "simulation/ethernet-changes-only-2026-12-08.html",
-        "label": "Remaining changes and historical reference"
+        "label": "Remaining Ethernet changes",
+        "href": "simulation/ethernet-changes-only-2026-12-08.html"
       }
     ]
   }

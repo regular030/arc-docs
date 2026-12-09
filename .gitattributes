@@ -25,3 +25,7 @@ hardware/motherboard/simulation/plots/*1734* -text whitespace=cr-at-eol
 # Generated from systems/icd/ by tools/gen-interfaces.sh: collapsed in diffs
 firmware/sync-mcu/app/generated/** linguist-generated=true
 ros/src/arc_backend_car/include/arc_mavlink/** linguist-generated=true
+
+# Preserve byte-pinned Q2D reproduction helpers and observation provenance.
+tools/siwave/q2d_cps_width_study/*.py -text whitespace=cr-at-eol
+hardware/motherboard/simulation/q2d-cps-*.json -text whitespace=cr-at-eol
