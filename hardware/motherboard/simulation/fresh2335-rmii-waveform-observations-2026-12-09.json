@@ -1,0 +1,212 @@
+{
+  "schema": "arc.observed-native-rmii-waveforms.v1",
+  "status": "ACTUAL_CURRENT2335_800NS_50PS_BASELINE_REVIEWED_SMALL_TXD0_OPERATING_REFERENCE_EXCURSION_25PS_COMPARISON_PENDING",
+  "source_revision": "2026-12-08 23:35 export",
+  "observations_recorded_date_Toronto": "2026-12-09",
+  "source_raw_sha256": "90703f0861414438069a86f55e4001fb39133045c52bc1e280afee838948077d",
+  "source_saved_CAD_sha256": "04010be6681afb733beba003975fae3b3c3ddd8acba1d09c7656d10e2bd41d3b",
+  "source_compatible_sha256": "76198ba3c4dea31a681e3578b3cd39bad95ca03bcb5fef913aa86b2dfbdd3814",
+  "native_source": "n879a2ec86ed30/p.siw",
+  "native_source_sha256": "0fec6171694110d416051d62ba05886f23ad439d922e7b5c5baa4b396c70c0ae",
+  "native_readiness_sha256": "5e32a164808facfbeb0a5a3777f57fe624e167aef06f89389dcf1e5bad1666ad",
+  "native_RMII_derivative": "r8f3f298f39176",
+  "native_RMII_preparation_sha256": "9aa86a3d800a225e432fc215dba54741f379da37be04af687131cb69fdfaac2b",
+  "native_model_proof_sha256": "02729a6db922c4605b6b3746e84b34e1b819a2a56218e9cb6b64e37d7f13e47c",
+  "native_final_numeric_CE_sha256": "46712c289a2915f558ebef1028bab1343e3f3962744988ce55bd3c94b31a9208",
+  "native_case": "d8n",
+  "settings": {
+    "duration_ns": 800,
+    "requested_maximum_internal_step_ps": 50,
+    "maximum_internal_step_is_asserted_CSV_sample_spacing": false,
+    "coupled_network_ports": 18,
+    "logical_paths": 9,
+    "corner": "Typical",
+    "nominal_model_voltage_V": "3.3",
+    "passivity_enforcement_requested": true,
+    "native_fit_passive_observed": true,
+    "native_fit_error_record_observed": "0.0045475999999999997",
+    "fit_error_unit_or_direct_voltage_error_bound_established": false,
+    "extra_AEDT_series_resistance_ohm": 0,
+    "existing_physical_series_resistors_embedded_once": true,
+    "source_stimuli": "Independent logical controls; not coherent RMII or SMI protocol traffic",
+    "management_direction": "MAC_TO_PHY_ONLY"
+  },
+  "model_definitions": {
+    "U1": {
+      "component": "stm32h723_730_733_lqfp144",
+      "buffer": "io8_ft_fs_3v3",
+      "corner": "Typical",
+      "package_RLC_included": true
+    },
+    "U9": {
+      "component": "lan8742i",
+      "buffer": "diosh8_pupd_3vo_3p3i",
+      "corner": "Typical",
+      "package_RLC_included": true
+    },
+    "actual_firmware_slew_VOS_compensation_load_and_PVT_confirmed": false
+  },
+  "existing_physical_series_resistors_ohm": {
+    "R21": 33,
+    "R30": 10,
+    "R31": 10,
+    "R32": 10,
+    "R82": 68,
+    "R91": 68,
+    "R92": 68,
+    "R93": 68,
+    "R94": 47
+  },
+  "display_precision": "Receiver extrema below are six-decimal strings transcribed directly from primary54, not invented CSV full precision. Durations and clock figures preserve primary54/55 displayed precision.",
+  "receiver_pad_extrema_V": [
+    {
+      "signal": "CRS_DV",
+      "sample_min_observed": "-0.058088",
+      "sample_max_observed": "3.341551"
+    },
+    {
+      "signal": "MDC",
+      "sample_min_observed": "-0.009267",
+      "sample_max_observed": "3.311818"
+    },
+    {
+      "signal": "MDIO_MAC_TO_PHY_ONLY",
+      "sample_min_observed": "0.041646",
+      "sample_max_observed": "3.386651"
+    },
+    {
+      "signal": "REF_CLK",
+      "sample_min_observed": "-0.033282",
+      "sample_max_observed": "3.320725"
+    },
+    {
+      "signal": "RXD0",
+      "sample_min_observed": "-0.086157",
+      "sample_max_observed": "3.358348"
+    },
+    {
+      "signal": "RXD1",
+      "sample_min_observed": "-0.080490",
+      "sample_max_observed": "3.354543"
+    },
+    {
+      "signal": "TXD0",
+      "sample_min_observed": "-0.310803",
+      "sample_max_observed": "3.393990"
+    },
+    {
+      "signal": "TXD1",
+      "sample_min_observed": "-0.253722",
+      "sample_max_observed": "3.374656"
+    },
+    {
+      "signal": "TX_EN",
+      "sample_min_observed": "-0.052216",
+      "sample_max_observed": "3.316408"
+    }
+  ],
+  "TXD0_below_minus_0p3_V_operating_reference": {
+    "interval_count_observed": 20,
+    "total_linearly_interpolated_duration_ps_observed": "2365.349",
+    "longest_linearly_interpolated_interval_ps_observed": "118.787",
+    "minimum_minus_reference_V_derived_from_displayed_values": "-0.010803",
+    "initialization_included": true,
+    "all_events_asserted_to_be_initialization_only": false,
+    "reported_durations_are_sample_based_linear_interpolation_not_physical_error_bounds": true,
+    "reference_is_logic_switching_threshold": false,
+    "absolute_stress_lower_reference_V": "-0.5",
+    "sampled_minimum_above_absolute_stress_lower_reference": true,
+    "absolute_stress_headroom_implies_functional_or_reliability_pass": false,
+    "interpretation": "A small model-dependent operating-input-range excursion; comparison with a same-model 25 ps refinement is pending before any resistor or copper change is selected."
+  },
+  "MCU_reference_clock_receiver_50pct_diagnostics": {
+    "period_min_ns_observed": "19.932890",
+    "period_max_ns_observed": "20.067177",
+    "duty_min_percent_observed": "47.7635",
+    "duty_max_percent_observed": "48.0658",
+    "complete_cycles_observed": 38,
+    "oscillator_jitter_certification": false
+  },
+  "observed_artifact_identities": {
+    "qualification_manifest_sha256": "a6c4f8c9d5fe6e92d2b41e4c35a0cc1b584eb2ddc69c0db80de37f8940cfa00f",
+    "network_sha256": "4e2416143f89a8acf76bbf82e88a312cd54f2a41797b32b7cc7d31b338b29585",
+    "original_SP_sha256": "0c2204879931e5d0d164861c26a8cfaf4e74359a57612b31182bbc675a91a1f3",
+    "derived_SP_sha256": "423a366fc04979aa7c127d0fb741ef114f2186404d6ff574afe76384f68e663d",
+    "run_summary_sha256": "966e9fdfc7f98a20f3ea3a5faeff849dae2a25da74815d5d834d10c928d09cbc",
+    "analysis_sha256": "c5520b36c0142bc6317792a2f0adc98c3e2c72e3cc9c1d4c9ed879a2ada04722",
+    "receiver_diagnostics_sha256": "1a9155ea6435dd81853c22a58d5a3b1cf75e27fe02e1cf939eb4dfc4f5315e84",
+    "native_plot_manifest_sha256": "dc4e58c0263d8d326f2f6b67e269cb1368636f68e380ddd75aa3069c1b8513f8",
+    "native_all_pads_CSV_bytes_observed": 6595017,
+    "native_all_pads_CSV_sha256": "162d93d7afbb93911ff6e0696f39ea72c97505b17de1770ec2a421da14354f7a",
+    "native_logic_controls_CSV_bytes_observed": 1675811,
+    "native_logic_controls_CSV_sha256": "897bcc6549516407313e11dcdb1cf7a9fd16ef432e76f788c4003f89a8487f81",
+    "identities_independently_transcribed_from_primary_screenshots": true,
+    "CSV_bytes_locally_received_or_reparsed_for_this_record": false
+  },
+  "scope": {
+    "sampled_receiver_waveform_diagnostics": true,
+    "pad_50pct_crossings_are_physical_flight_time_or_internal_tCO": false,
+    "coherent_clock_relative_setup_hold_proven": false,
+    "internal_MAC_PHY_tCO_modelled": false,
+    "MDIO_read_turnaround_modelled": false,
+    "PVT_or_fabrication_tolerance_qualified": false,
+    "actual_full_PHY_magnetics_ESD_connector_cable_link_qualified": false,
+    "numerical_timestep_convergence_completed": false,
+    "25ps_same_model_comparison_status": "NUMERICAL_COMPARISON_PENDING",
+    "receiver_logic_pass": false,
+    "timing_pass": false,
+    "full_link_pass": false,
+    "board_pass": false,
+    "board_order_approval": false,
+    "new_R_or_CAD_change_selected_from_this_record": false
+  },
+  "primary_evidence": [
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/53-actual-800ns-completed-custody-private.jpg",
+      "sha256": "aecf55596c36e31d14cf475420a5636f8dc9c2b406f04d0a33a91e67026583df",
+      "private_original_not_published": true
+    },
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/53-hashes-enlarged-private.png",
+      "sha256": "7619f1e896b97279042a0ab4d64c36563b8165750034fc792aaa541a6154e7c0",
+      "private_original_not_published": true
+    },
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/53-csv-hashes-enlarged-private.png",
+      "sha256": "b20760bfd6221452a29fc030f0f1e409e4ed7d51ae17feff3b3e3545ce3133d1",
+      "private_original_not_published": true
+    },
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/54-fresh-receiver-extrema-and-excursions-private.jpg",
+      "sha256": "2ff4d865ccd567c189372c72fd332a347e87f13439586792174bbf00c84ba9d1",
+      "private_original_not_published": true
+    },
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/55-fresh-clock-and-analysis-identities-private.jpg",
+      "sha256": "c06b80fab49a7108db7f69b9962dddd655b437d2e390b974ce9a2c9cd69d0c44",
+      "private_original_not_published": true
+    },
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/54-refclk-primary-enlarged-private.png",
+      "sha256": "6257f03ff5f08b62caf885dcac51e128e8152141119e5e166e099c3021c74200",
+      "private_original_not_published": true
+    }
+  ],
+  "reference_sources": [
+    {
+      "title": "LAN8742A/LAN8742Ai datasheet DS00001989A",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf",
+      "printed_pages": [
+        103,
+        107
+      ],
+      "scope": "Absolute negative input stress limit and operating Schmitt-input range are different; neither alone establishes a full waveform/timing pass."
+    }
+  ],
+  "transcription_correction": {
+    "field": "receiver_pad_extrema_V[REF_CLK].sample_min_observed",
+    "previous_incorrect_transcription": "-0.032828",
+    "correct_observed_value": "-0.033282",
+    "reason": "Digit transposition corrected by independently reading the enlarged primary54 crop; no time-window, CSV, source, model or solver change."
+  }
+}

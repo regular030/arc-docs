@@ -1,0 +1,633 @@
+{
+  "schema": "arc.observed-native-rmii-timestep-comparison.v1",
+  "status": "ACTUAL_SAME_CURRENT2335_CHANNEL_50PS25PS_COMPARISON_REVIEWED_NO_TIMING_OR_BOARD_ACCEPTANCE",
+  "source_revision": "2026-12-08 23:35 export",
+  "source_raw_sha256": "90703f0861414438069a86f55e4001fb39133045c52bc1e280afee838948077d",
+  "source_saved_CAD_sha256": "04010be6681afb733beba003975fae3b3c3ddd8acba1d09c7656d10e2bd41d3b",
+  "source_compatible_sha256": "76198ba3c4dea31a681e3578b3cd39bad95ca03bcb5fef913aa86b2dfbdd3814",
+  "native_source_sha256": "0fec6171694110d416051d62ba05886f23ad439d922e7b5c5baa4b396c70c0ae",
+  "native_RMII_derivative": "r8f3f298f39176",
+  "native_case50": "d8n",
+  "native_case25": "d8n25",
+  "baseline_observation_record": "fresh2335-rmii-waveform-observations-2026-12-09.json",
+  "baseline_observation_record_sha256": "db252c4adbaf5aaf20495735c1fbd440fc67812c0ebe5e49aa68dbebb69dfa9b",
+  "baseline_record_is_prior_50ps_checkpoint": true,
+  "comparison_controls": {
+    "duration_ns": 800,
+    "requested_maximum_internal_step_ps": [
+      50,
+      25
+    ],
+    "only_SP_byte_difference": "One .option maxstep=5E-11 becomes .option maxstep=2.5E-11; inverse change exactly restores the baseline SP.",
+    "same_S18P_models_physical_resistors_sources_duration_package_and_passivity_request": true,
+    "coupled_network_ports": 18,
+    "logical_paths": 9,
+    "extra_AEDT_series_resistance_ohm": 0,
+    "fit_passive_observed_both": true,
+    "fit_error_record_observed_25ps": "0.0045475999999999997",
+    "maximum_internal_step_is_asserted_CSV_sample_spacing": false,
+    "initialization_included": true,
+    "model_or_CAD_change_selected": false
+  },
+  "observed_identities": {
+    "network_sha256": "4e2416143f89a8acf76bbf82e88a312cd54f2a41797b32b7cc7d31b338b29585",
+    "SP50_sha256": "423a366fc04979aa7c127d0fb741ef114f2186404d6ff574afe76384f68e663d",
+    "SP25_sha256": "acb46968a82c5ba105f152609760fb198b298db2bb4c764394e18663550186fb",
+    "summary25_sha256": "ec2d95b0d01a6df51599167b3d7ee5201e6ef70094abe1de3956d62dc251c23e",
+    "analysis50_sha256": "c5520b36c0142bc6317792a2f0adc98c3e2c72e3cc9c1d4c9ed879a2ada04722",
+    "diagnostic50_sha256": "1a9155ea6435dd81853c22a58d5a3b1cf75e27fe02e1cf939eb4dfc4f5315e84",
+    "comparison_native_JSON_sha256": "0b7eac090b1a854e1336fcbe0b4dbe3a7bebae2df502219fe93bd2ea5c011307",
+    "CSV25_all_pads_bytes_observed": 12906585,
+    "CSV25_all_pads_sha256": "f64a3b7043378f4d9ba1938b21bcec1eb61473ba1a39881d60515447902aad56",
+    "CSV25_logic_controls_bytes_observed": 3281931,
+    "CSV25_logic_controls_sha256": "2524ab2523b1d066087e87501a0ec83533764cb6a675dd02242befd47532b74c",
+    "native_bound_comparison_reader_sha256": "dc9fb3c473cab494c83f6b12cac098c27960d96a92173c0587edc2cf9606a868",
+    "CSV_bytes_locally_received_or_reparsed_for_this_record": false
+  },
+  "display_precision": "All voltage extrema, differences, pad-crossing ranges and budgets are strings preserving primary62/63/64/65 displayed precision. No undisplayed CSV full precision is asserted.",
+  "per_path_observed": [
+    {
+      "signal": "CRS_DV",
+      "receiver_min_V_50ps": "-0.058088",
+      "receiver_min_V_25ps": "-0.058640",
+      "receiver_max_V_50ps": "3.341551",
+      "receiver_max_V_25ps": "3.343081",
+      "displayed_min25_minus_min50_mV": "-0.5521",
+      "driver_min_V_50ps": "-0.023802",
+      "driver_min_V_25ps": "-0.024694",
+      "driver_max_V_50ps": "3.321328",
+      "driver_max_V_25ps": "3.321246",
+      "rising_pad50pct_shift_ns_50ps": [
+        "0.0882",
+        "0.0947"
+      ],
+      "rising_pad50pct_shift_ns_25ps": [
+        "0.0887",
+        "0.0953"
+      ],
+      "falling_pad50pct_shift_ns_50ps": [
+        "0.0134",
+        "0.0153"
+      ],
+      "falling_pad50pct_shift_ns_25ps": [
+        "0.0113",
+        "0.0133"
+      ],
+      "rising_unambiguous_events50_and25_observed": 19,
+      "rising_total_events50_and25_observed": 19,
+      "falling_unambiguous_events50_and25_observed": 20,
+      "falling_total_events50_and25_observed": 20,
+      "threshold_counts_observed": [
+        {
+          "threshold_V": "0.99",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        },
+        {
+          "threshold_V": "2.31",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        }
+      ]
+    },
+    {
+      "signal": "MDC",
+      "receiver_min_V_50ps": "-0.009267",
+      "receiver_min_V_25ps": "-0.009208",
+      "receiver_max_V_50ps": "3.311818",
+      "receiver_max_V_25ps": "3.311964",
+      "displayed_min25_minus_min50_mV": "0.0588",
+      "driver_min_V_50ps": "-0.036396",
+      "driver_min_V_25ps": "-0.040123",
+      "driver_max_V_50ps": "3.319601",
+      "driver_max_V_25ps": "3.319836",
+      "rising_pad50pct_shift_ns_50ps": [
+        "0.7233",
+        "0.7233"
+      ],
+      "rising_pad50pct_shift_ns_25ps": [
+        "0.7236",
+        "0.7236"
+      ],
+      "falling_pad50pct_shift_ns_50ps": [
+        "0.6221",
+        "0.6221"
+      ],
+      "falling_pad50pct_shift_ns_25ps": [
+        "0.6212",
+        "0.6212"
+      ],
+      "rising_unambiguous_events50_and25_observed": 1,
+      "rising_total_events50_and25_observed": 1,
+      "falling_unambiguous_events50_and25_observed": 2,
+      "falling_total_events50_and25_observed": 2,
+      "threshold_counts_observed": [
+        {
+          "threshold_V": "0.64",
+          "rising_count50": 1,
+          "falling_count50": 2,
+          "rising_count25": 1,
+          "falling_count25": 2
+        },
+        {
+          "threshold_V": "1.90",
+          "rising_count50": 1,
+          "falling_count50": 2,
+          "rising_count25": 1,
+          "falling_count25": 2
+        }
+      ],
+      "below_minus0p3_V_interval_count50_and25_observed": 0
+    },
+    {
+      "signal": "MDIO_MAC_TO_PHY_ONLY",
+      "receiver_min_V_50ps": "0.041646",
+      "receiver_min_V_25ps": "0.041623",
+      "receiver_max_V_50ps": "3.386651",
+      "receiver_max_V_25ps": "3.387205",
+      "displayed_min25_minus_min50_mV": "-0.0227",
+      "driver_min_V_50ps": "-0.045957",
+      "driver_min_V_25ps": "-0.047101",
+      "driver_max_V_50ps": "3.327584",
+      "driver_max_V_25ps": "3.328234",
+      "rising_pad50pct_shift_ns_50ps": [
+        "0.9123",
+        "0.9123"
+      ],
+      "rising_pad50pct_shift_ns_25ps": [
+        "0.9117",
+        "0.9117"
+      ],
+      "falling_pad50pct_shift_ns_50ps": [
+        "0.9499",
+        "0.9499"
+      ],
+      "falling_pad50pct_shift_ns_25ps": [
+        "0.9490",
+        "0.9490"
+      ],
+      "rising_unambiguous_events50_and25_observed": 1,
+      "rising_total_events50_and25_observed": 1,
+      "falling_unambiguous_events50_and25_observed": 2,
+      "falling_total_events50_and25_observed": 2,
+      "threshold_counts_observed": [
+        {
+          "threshold_V": "0.64",
+          "rising_count50": 1,
+          "falling_count50": 2,
+          "rising_count25": 1,
+          "falling_count25": 2
+        },
+        {
+          "threshold_V": "1.90",
+          "rising_count50": 1,
+          "falling_count50": 2,
+          "rising_count25": 1,
+          "falling_count25": 2
+        }
+      ],
+      "below_minus0p3_V_interval_count50_and25_observed": 0
+    },
+    {
+      "signal": "REF_CLK",
+      "receiver_min_V_50ps": "-0.033282",
+      "receiver_min_V_25ps": "-0.033210",
+      "receiver_max_V_50ps": "3.320725",
+      "receiver_max_V_25ps": "3.320902",
+      "displayed_min25_minus_min50_mV": "0.0720",
+      "driver_min_V_50ps": "-0.008649",
+      "driver_min_V_25ps": "-0.008761",
+      "driver_max_V_50ps": "3.325716",
+      "driver_max_V_25ps": "3.325803",
+      "rising_pad50pct_shift_ns_50ps": [
+        "0.7463",
+        "0.7814"
+      ],
+      "rising_pad50pct_shift_ns_25ps": [
+        "0.7461",
+        "0.7806"
+      ],
+      "falling_pad50pct_shift_ns_50ps": [
+        "0.8420",
+        "0.8443"
+      ],
+      "falling_pad50pct_shift_ns_25ps": [
+        "0.8417",
+        "0.8438"
+      ],
+      "rising_unambiguous_events50_and25_observed": 39,
+      "rising_total_events50_and25_observed": 39,
+      "falling_unambiguous_events50_and25_observed": 40,
+      "falling_total_events50_and25_observed": 40,
+      "threshold_counts_observed": [
+        {
+          "threshold_V": "0.99",
+          "rising_count50": 39,
+          "falling_count50": 40,
+          "rising_count25": 39,
+          "falling_count25": 40
+        },
+        {
+          "threshold_V": "2.31",
+          "rising_count50": 39,
+          "falling_count50": 40,
+          "rising_count25": 39,
+          "falling_count25": 40
+        }
+      ]
+    },
+    {
+      "signal": "RXD0",
+      "receiver_min_V_50ps": "-0.086157",
+      "receiver_min_V_25ps": "-0.086837",
+      "receiver_max_V_50ps": "3.358348",
+      "receiver_max_V_25ps": "3.360167",
+      "displayed_min25_minus_min50_mV": "-0.6795",
+      "driver_min_V_50ps": "-0.030323",
+      "driver_min_V_25ps": "-0.030514",
+      "driver_max_V_50ps": "3.326326",
+      "driver_max_V_25ps": "3.327113",
+      "rising_pad50pct_shift_ns_50ps": [
+        "0.0861",
+        "0.0878"
+      ],
+      "rising_pad50pct_shift_ns_25ps": [
+        "0.0865",
+        "0.0881"
+      ],
+      "falling_pad50pct_shift_ns_50ps": [
+        "0.0198",
+        "0.0203"
+      ],
+      "falling_pad50pct_shift_ns_25ps": [
+        "0.0171",
+        "0.0176"
+      ],
+      "rising_unambiguous_events50_and25_observed": 19,
+      "rising_total_events50_and25_observed": 19,
+      "falling_unambiguous_events50_and25_observed": 20,
+      "falling_total_events50_and25_observed": 20,
+      "threshold_counts_observed": [
+        {
+          "threshold_V": "0.99",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        },
+        {
+          "threshold_V": "2.31",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        }
+      ]
+    },
+    {
+      "signal": "RXD1",
+      "receiver_min_V_50ps": "-0.080490",
+      "receiver_min_V_25ps": "-0.081730",
+      "receiver_max_V_50ps": "3.354543",
+      "receiver_max_V_25ps": "3.356351",
+      "displayed_min25_minus_min50_mV": "-1.2398",
+      "driver_min_V_50ps": "-0.029667",
+      "driver_min_V_25ps": "-0.029843",
+      "driver_max_V_50ps": "3.325245",
+      "driver_max_V_25ps": "3.325978",
+      "rising_pad50pct_shift_ns_50ps": [
+        "0.0834",
+        "0.0842"
+      ],
+      "rising_pad50pct_shift_ns_25ps": [
+        "0.0837",
+        "0.0844"
+      ],
+      "falling_pad50pct_shift_ns_50ps": [
+        "0.0133",
+        "0.0148"
+      ],
+      "falling_pad50pct_shift_ns_25ps": [
+        "0.0110",
+        "0.0126"
+      ],
+      "rising_unambiguous_events50_and25_observed": 19,
+      "rising_total_events50_and25_observed": 19,
+      "falling_unambiguous_events50_and25_observed": 20,
+      "falling_total_events50_and25_observed": 20,
+      "threshold_counts_observed": [
+        {
+          "threshold_V": "0.99",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        },
+        {
+          "threshold_V": "2.31",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        }
+      ]
+    },
+    {
+      "signal": "TXD0",
+      "receiver_min_V_50ps": "-0.310803",
+      "receiver_min_V_25ps": "-0.311417",
+      "receiver_max_V_50ps": "3.393990",
+      "receiver_max_V_25ps": "3.394568",
+      "displayed_min25_minus_min50_mV": "-0.6134",
+      "driver_min_V_50ps": "-0.331075",
+      "driver_min_V_25ps": "-0.331008",
+      "driver_max_V_50ps": "3.397790",
+      "driver_max_V_25ps": "3.398182",
+      "rising_pad50pct_shift_ns_50ps": [
+        "0.2411",
+        "0.2421"
+      ],
+      "rising_pad50pct_shift_ns_25ps": [
+        "0.2410",
+        "0.2420"
+      ],
+      "falling_pad50pct_shift_ns_50ps": [
+        "0.2391",
+        "0.2391"
+      ],
+      "falling_pad50pct_shift_ns_25ps": [
+        "0.2388",
+        "0.2389"
+      ],
+      "rising_unambiguous_events50_and25_observed": 19,
+      "rising_total_events50_and25_observed": 19,
+      "falling_unambiguous_events50_and25_observed": 20,
+      "falling_total_events50_and25_observed": 20,
+      "threshold_counts_observed": [
+        {
+          "threshold_V": "0.64",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        },
+        {
+          "threshold_V": "1.90",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        }
+      ]
+    },
+    {
+      "signal": "TXD1",
+      "receiver_min_V_50ps": "-0.253722",
+      "receiver_min_V_25ps": "-0.254323",
+      "receiver_max_V_50ps": "3.374656",
+      "receiver_max_V_25ps": "3.374742",
+      "displayed_min25_minus_min50_mV": "-0.6009",
+      "driver_min_V_50ps": "-0.280193",
+      "driver_min_V_25ps": "-0.280661",
+      "driver_max_V_50ps": "3.377204",
+      "driver_max_V_25ps": "3.377573",
+      "rising_pad50pct_shift_ns_50ps": [
+        "0.2448",
+        "0.2451"
+      ],
+      "rising_pad50pct_shift_ns_25ps": [
+        "0.2446",
+        "0.2449"
+      ],
+      "falling_pad50pct_shift_ns_50ps": [
+        "0.2394",
+        "0.2397"
+      ],
+      "falling_pad50pct_shift_ns_25ps": [
+        "0.2392",
+        "0.2394"
+      ],
+      "rising_unambiguous_events50_and25_observed": 19,
+      "rising_total_events50_and25_observed": 19,
+      "falling_unambiguous_events50_and25_observed": 20,
+      "falling_total_events50_and25_observed": 20,
+      "threshold_counts_observed": [
+        {
+          "threshold_V": "0.64",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        },
+        {
+          "threshold_V": "1.90",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        }
+      ],
+      "below_minus0p3_V_interval_count50_and25_observed": 0
+    },
+    {
+      "signal": "TX_EN",
+      "receiver_min_V_50ps": "-0.052216",
+      "receiver_min_V_25ps": "-0.054882",
+      "receiver_max_V_50ps": "3.316408",
+      "receiver_max_V_25ps": "3.316694",
+      "displayed_min25_minus_min50_mV": "-2.6655",
+      "driver_min_V_50ps": "-0.075589",
+      "driver_min_V_25ps": "-0.075759",
+      "driver_max_V_50ps": "3.320154",
+      "driver_max_V_25ps": "3.320599",
+      "rising_pad50pct_shift_ns_50ps": [
+        "0.3861",
+        "0.3868"
+      ],
+      "rising_pad50pct_shift_ns_25ps": [
+        "0.3862",
+        "0.3868"
+      ],
+      "falling_pad50pct_shift_ns_50ps": [
+        "0.3797",
+        "0.3800"
+      ],
+      "falling_pad50pct_shift_ns_25ps": [
+        "0.3799",
+        "0.3802"
+      ],
+      "rising_unambiguous_events50_and25_observed": 19,
+      "rising_total_events50_and25_observed": 19,
+      "falling_unambiguous_events50_and25_observed": 20,
+      "falling_total_events50_and25_observed": 20,
+      "threshold_counts_observed": [
+        {
+          "threshold_V": "0.64",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        },
+        {
+          "threshold_V": "1.90",
+          "rising_count50": 19,
+          "falling_count50": 20,
+          "rising_count25": 19,
+          "falling_count25": 20
+        }
+      ],
+      "below_minus0p3_V_interval_count50_and25_observed": 0
+    }
+  ],
+  "TXD0_below_minus_0p3_V_operating_reference": {
+    "interval_count50_observed": 20,
+    "interval_count25_observed": 20,
+    "total_duration50_ps_observed": "2365.349",
+    "total_duration25_ps_observed": "2479.154",
+    "longest_interval50_ps_observed": "118.787",
+    "longest_interval25_ps_observed": "124.524",
+    "interpretation": "The same small negative operating-range excursion remains after halving maxstep. Count is unchanged; minimum changes by about0.6mV and longest interpolated duration by about5.7ps. This is not a zero-excursion result or a physical damage prediction.",
+    "absolute_stress_lower_reference_V": "-0.5",
+    "sampled_minimum_crosses_absolute_stress_lower_reference": false,
+    "absolute_stress_headroom_proves_functional_or_reliability_pass": false,
+    "duration_is_linear_interpolation_of_exported_samples": true
+  },
+  "clock_receiver_50pct_observed": {
+    "period50_ns": [
+      "19.932890",
+      "20.067177"
+    ],
+    "period25_ns": [
+      "19.932758",
+      "20.067071"
+    ],
+    "duty50_percent": [
+      "47.7635",
+      "48.0658"
+    ],
+    "duty25_percent": [
+      "47.7610",
+      "48.0636"
+    ],
+    "complete_cycles50_observed": 38,
+    "complete_cycles25_not_displayed_in_selected_screenshot": true,
+    "oscillator_jitter_certification": false
+  },
+  "conditional_vendor_pin_budget_before_uncertainty": {
+    "scope": "Illustrative vendor-pin arithmetic using Typical external-pad50% shifts. These are not measured coherent setup/hold slacks or guaranteed margins.",
+    "conditions": "LAN REF_CLK OUT; nominal20nsperiod; STOSPEED10/FS naming,CL20pF,VOS1,compensationenabled,0.5VDD; actualfirmware/load/PVTnotconfirmed. InitialasynchronousCRSassertionexcluded.",
+    "sources": [
+      {
+        "title": "STM32H723 datasheet DS13313 Rev5 Table117",
+        "url": "https://www.st.com/resource/en/datasheet/stm32h723zg.pdf"
+      },
+      {
+        "title": "LAN8742A/Ai datasheet DS00001989A Table5-12",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf"
+      }
+    ],
+    "paths": [
+      {
+        "signal": "CRS_DV",
+        "setup_residual50_ns_observed": "12.1516",
+        "setup_residual25_ns_observed": "12.1509",
+        "hold_residual50_ns_observed": "0.7320",
+        "hold_residual25_ns_observed": "0.7307"
+      },
+      {
+        "signal": "RXD0",
+        "setup_residual50_ns_observed": "11.6584",
+        "setup_residual25_ns_observed": "11.6580",
+        "hold_residual50_ns_observed": "0.2384",
+        "hold_residual25_ns_observed": "0.2365"
+      },
+      {
+        "signal": "RXD1",
+        "setup_residual50_ns_observed": "11.6621",
+        "setup_residual25_ns_observed": "11.6617",
+        "hold_residual50_ns_observed": "0.2319",
+        "hold_residual25_ns_observed": "0.2304"
+      },
+      {
+        "signal": "TXD0",
+        "setup_residual50_ns_observed": "1.9765",
+        "setup_residual25_ns_observed": "1.9774",
+        "hold_residual50_ns_observed": "5.9854",
+        "hold_residual25_ns_observed": "5.9850"
+      },
+      {
+        "signal": "TXD1",
+        "setup_residual50_ns_observed": "1.9735",
+        "setup_residual25_ns_observed": "1.9745",
+        "hold_residual50_ns_observed": "5.9857",
+        "hold_residual25_ns_observed": "5.9853"
+      },
+      {
+        "signal": "TX_EN",
+        "setup_residual50_ns_observed": "0.8318",
+        "setup_residual25_ns_observed": "0.8326",
+        "hold_residual50_ns_observed": "7.1260",
+        "hold_residual25_ns_observed": "7.1260"
+      }
+    ],
+    "minimum_conditional_hold25_ns_observed": "0.2304",
+    "minimum_conditional_setup25_ns_observed": "0.8326",
+    "positive_values_prove_robust_PVT_jitter_timing": false,
+    "interpretation": "The illustrative RXhold budget is tight before uncertainty. Positive values support a prototype timing plan but cannot sign off robust clock-relative operation."
+  },
+  "scope_and_followup": {
+    "two_step_sensitivity_comparison_completed": true,
+    "formal_numerical_convergence_or_full_PVT_qualified": false,
+    "no_extra_conservative_threshold_crossings_observed_between_the_two_steps": true,
+    "crossing_counts_include_startup_and_do_not_prove_protocol_correctness": true,
+    "pad50pct_shifts_are_physical_flighttime_or_internal_tCO": false,
+    "coherent_RMII_setup_hold_measured": false,
+    "MDIO_read_turnaround_modelled": false,
+    "actual_full_PHY_magnetics_ESD_connector_cable_link_qualified": false,
+    "firmware_configuration_implemented_or_verified": false,
+    "timing_pass": false,
+    "receiver_pass": false,
+    "full_link_pass": false,
+    "board_pass": false,
+    "board_order_approval": false,
+    "practical_followup": [
+      "Verify RMII AF/50MHzclockdirection and intendedGPIOspeed/VOS/compensation in firmware.",
+      "ScopeTXD0 at thePHYreceiverpad with a low-loadingprobe under intended supply/load; check repeatedundershoot and settling.",
+      "Run sustained bidirectionalEthernet, inspecterrorcounters andcyclelink on theprototype.",
+      "Treat the tight conditionalRXhold budget as an item for coherent timing/bench verification, not a guaranteed margin."
+    ],
+    "further_speculative_copper_or_resistor_change_established_by_this_comparison": false
+  },
+  "REF_CLK_baseline_transcription_correction": "Correct50psminimumis−0.033282V; earlier−0.032828was a digit-transposition error, not a different sample window. Both primary54crop and63 agree.",
+  "primary_evidence": [
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/62-actual-25ps-completed-identities-private.jpg",
+      "sha256": "25fd77898812ca76283b356ec69d990ae73211a94867838033f1ec09c1a41919",
+      "private_original_not_published": true
+    },
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/63-fresh-50-to-25ps-comparison-top-private.jpg",
+      "sha256": "9a25d62d06cbe0fdbd5765c6c98865e7e7b1287e4f3684149a5715a482608f97",
+      "private_original_not_published": true
+    },
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/64-fresh-50-to-25ps-rx-and-txd0-private.jpg",
+      "sha256": "c4e2f1c2e07190c931b66eda93c1d4450d7ca64f6d889f32410a056718d93041",
+      "private_original_not_published": true
+    },
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/65-fresh-25ps-clock-and-conditional-budgets-private.jpg",
+      "sha256": "6d66ef0582bbe57b58f1841ae2a2bd07a5a6576c390f23afa5206b47f49c8261",
+      "private_original_not_published": true
+    },
+    {
+      "file_relative_to_simulation": "runs/d8n-2335-source-90703f0861/screenshots/54-refclk-primary-enlarged-private.png",
+      "sha256": "6257f03ff5f08b62caf885dcac51e128e8152141119e5e166e099c3021c74200",
+      "private_original_not_published": true
+    }
+  ]
+}

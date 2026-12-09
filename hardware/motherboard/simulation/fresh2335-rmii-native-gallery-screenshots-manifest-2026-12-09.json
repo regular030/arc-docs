@@ -1,0 +1,145 @@
+{
+  "actual_transient_run_date_local": "2026-12-09",
+  "analysis_sha256": "c5520b36c0142bc6317792a2f0adc98c3e2c72e3cc9c1d4c9ed879a2ada04722",
+  "board_pass": false,
+  "case": "d8n",
+  "custody_note": "Published pixels are crops of local screenshots of the read-only gallery, not the original remote PNG files. The original remote PNGs and numeric CSVs remain remote; local raw-file receipt is unverified.",
+  "derived_netlist_sha256": "423a366fc04979aa7c127d0fb741ef114f2186404d6ff574afe76384f68e663d",
+  "images": [
+    {
+      "crop_box_ltrb_pixels": [
+        420,
+        175,
+        1500,
+        782
+      ],
+      "crop_right_bottom_exclusive": true,
+      "native_original_png_received_locally": false,
+      "pixel_operation": "Crop only; no resizing, annotation, curve recreation or numerical editing",
+      "public_bytes": 186450,
+      "public_dimensions": [
+        1080,
+        607
+      ],
+      "public_file": "plots/fresh2335-rmii-txd0-rising-2026-12-09.png",
+      "public_sha256": "68fe6f398d8e529d3e3974f66aced2625478405f54e65aaaf877d459411c1484",
+      "signal": "TXD0",
+      "source_capture_basename": "57-native-txd0-rising-private.jpg",
+      "source_capture_bytes": 107952,
+      "source_capture_dimensions": [
+        1920,
+        889
+      ],
+      "source_capture_sha256": "0de6eca6ad98d22be9e05cfaaef8d0043657f9f81c64e0359a60eacb5df0f0c9",
+      "source_kind": "Local screenshot of read-only gallery displaying an existing remote native Circuit PNG",
+      "view": "rising",
+      "visually_inspected_privacy_and_readability": true
+    },
+    {
+      "crop_box_ltrb_pixels": [
+        420,
+        175,
+        1500,
+        782
+      ],
+      "crop_right_bottom_exclusive": true,
+      "native_original_png_received_locally": false,
+      "pixel_operation": "Crop only; no resizing, annotation, curve recreation or numerical editing",
+      "public_bytes": 183019,
+      "public_dimensions": [
+        1080,
+        607
+      ],
+      "public_file": "plots/fresh2335-rmii-txd1-rising-2026-12-09.png",
+      "public_sha256": "9bc8c3946d038526b72305625dd36b02c8d9690df5d57b84cee3c7276cce3cf8",
+      "signal": "TXD1",
+      "source_capture_basename": "58-native-txd1-rising-private.jpg",
+      "source_capture_bytes": 107812,
+      "source_capture_dimensions": [
+        1920,
+        889
+      ],
+      "source_capture_sha256": "24ce2098814132ca42153558cff11cb50e98ce77d341fbc9a03171e242cc46de",
+      "source_kind": "Local screenshot of read-only gallery displaying an existing remote native Circuit PNG",
+      "view": "rising",
+      "visually_inspected_privacy_and_readability": true
+    },
+    {
+      "crop_box_ltrb_pixels": [
+        420,
+        175,
+        1500,
+        782
+      ],
+      "crop_right_bottom_exclusive": true,
+      "native_original_png_received_locally": false,
+      "pixel_operation": "Crop only; no resizing, annotation, curve recreation or numerical editing",
+      "public_bytes": 318845,
+      "public_dimensions": [
+        1080,
+        607
+      ],
+      "public_file": "plots/fresh2335-rmii-reference-clock-2026-12-09.png",
+      "public_sha256": "a6761f7da9d892b5332cb1b0e2acd60d1c953427bbc5da8cceb629daf4f7b24f",
+      "signal": "REF_CLK",
+      "source_capture_basename": "59-native-reference-clock-private.jpg",
+      "source_capture_bytes": 126108,
+      "source_capture_dimensions": [
+        1920,
+        889
+      ],
+      "source_capture_sha256": "473cd41eac47cb1c5f3579d8bbf80fd8939321d80b59ee40a0a24c1ca928bea9",
+      "source_kind": "Local screenshot of read-only gallery displaying an existing remote native Circuit PNG",
+      "view": "rising",
+      "visually_inspected_privacy_and_readability": true
+    },
+    {
+      "crop_box_ltrb_pixels": [
+        420,
+        175,
+        1500,
+        782
+      ],
+      "crop_right_bottom_exclusive": true,
+      "native_original_png_received_locally": false,
+      "pixel_operation": "Crop only; no resizing, annotation, curve recreation or numerical editing",
+      "public_bytes": 207185,
+      "public_dimensions": [
+        1080,
+        607
+      ],
+      "public_file": "plots/fresh2335-rmii-txd0-falling-2026-12-09.png",
+      "public_sha256": "acd450ef7f5faf822909b1b7fd07cc8b038bab4ea819907719044302f9b51398",
+      "signal": "TXD0",
+      "source_capture_basename": "60-native-txd0-falling-private.jpg",
+      "source_capture_bytes": 109464,
+      "source_capture_dimensions": [
+        1920,
+        889
+      ],
+      "source_capture_sha256": "5dc0ee97b5887345e5113dacaeaa3cbe2143e4afc6d245ed83ee6490bf8cde6b",
+      "source_kind": "Local screenshot of read-only gallery displaying an existing remote native Circuit PNG",
+      "view": "falling",
+      "visually_inspected_privacy_and_readability": true
+    }
+  ],
+  "limitations": [
+    "Gallery screenshots may include display scaling and a captured pointer; native axes, legends and curves are not altered.",
+    "The four displayed views do not independently establish all 15 plot views or all nine receiver waveforms.",
+    "No internal MAC/PHY tCO, coherent clock-relative setup/hold, protocol, PVT, full analog-link or board-order acceptance is inferred."
+  ],
+  "native_plot_views_captured_locally": 4,
+  "native_plots_exported_remotely": 15,
+  "network_sha256": "4e2416143f89a8acf76bbf82e88a312cd54f2a41797b32b7cc7d31b338b29585",
+  "original_native_png_files_retrieved_locally": false,
+  "original_numeric_csv_files_retrieved_locally": false,
+  "raw_odb_sha256": "90703f0861414438069a86f55e4001fb39133045c52bc1e280afee838948077d",
+  "remote_native_plot_manifest_sha256": "dc4e58c0263d8d326f2f6b67e269cb1368636f68e380ddd75aa3069c1b8513f8",
+  "run_scope": "Existing current2335 800 ns transient; 50 ps maximum integration step; typical independent stimuli; 18 coupled ports; nine physical series resistors embedded once",
+  "schema_version": 1,
+  "source_revision": "2026-12-08 23:35 export",
+  "timezone": "America/Toronto",
+  "timing_pass": false,
+  "visual_inspection_completed": true,
+  "visual_inspection_scope": "All four public crops opened and inspected for readable axes/legends/curves and absence of account paths, hostnames, browser chrome and desktop controls; this is evidence-image review, not electrical or timing acceptance."
+}

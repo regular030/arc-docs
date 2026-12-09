@@ -363,21 +363,21 @@
   },
   "simulationUpdate": {
     "date": "2026-12-09",
-    "title": "Fresh copper reflections measured; digital timing in progress",
-    "status": "The 23:35 8December export completed an actual native copper extraction on9December. Worst displayed return loss21.9769678 dB (~7.96% wave amplitude /0.63% power reflected); maximum copper insertion loss0.0654721061 dB under matched 100-ohm port assumptions.",
-    "nextChange": "Keep the corrected differential routes and U10 launch/required antipads. No further resize or blanket fill is established by the copper result. Finish the separate fresh RMII waveform and clock-relative timing checks; no fresh digital timing pass is claimed yet.",
-    "scope": "Copper: completed. RMII: in progress. Real PHY/protection/magnetics/cable analog link: not qualified. 100ohm is normalization, not trace impedance. Original raw receipt remains unverified; plots are genuine native screenshots. No full-link/PVT/fabrication/order pass. The 16 cards and sheet 08 are unchanged.",
+    "title": "Fresh Ethernet diagnostics complete; prototype bench follow-ups",
+    "status": "The updated 23:35 export completed fresh copper and all nine digital paths for800ns, plus a same-model50-to-25ps maximum-step comparison. Copper worst return loss21.9769678dB / maximum insertion loss0.0654721061dB under matched100-ohm ports.",
+    "nextChange": "Keep current differential routing, U10 clearances and series-resistor footprints. No additional reroute or untested resistor replacement is established. TXD0 reaches-0.3114V briefly; conditional RX hold leaves~0.23ns before uncertainty. Scope TXD0/RX timing and tune existing resistor values only if bench measurements justify it.",
+    "scope": "Ethernet supports a prototype order with those follow-ups. Typical independent-stimulus diagnostics and conditional budgets are not coherent RMII/PVT/full analog-link qualification or whole-board approval. 100ohm is port normalization, not measured trace impedance. Original remote data receipt remains unverified locally; four public figures are genuine native-plot gallery screenshot crops. All16cards and sheet08 stay unchanged.",
     "links": [
       {
-        "label": "Actual native plots and per-channel measurements",
+        "label": "Actual waveforms,25ps comparison and timing budget",
+        "href": "simulation/ethernet-2335-digital-channel-2026-12-09.html"
+      },
+      {
+        "label": "Copper reflections and transmission",
         "href": "simulation/ethernet-2335-copper-channel-2026-12-09.html"
       },
       {
-        "label": "Fresh23:35 source changes",
-        "href": "simulation/fresh2335-source-change-summary-2026-12-08.txt"
-      },
-      {
-        "label": "Applied differential dimensions and supporting history",
+        "label": "Applied routing dimensions and history",
         "href": "simulation/ethernet-routing-settings-2026-12-08.html"
       }
     ]

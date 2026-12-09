@@ -1,22 +1,23 @@
 # Motherboard SIwave workflow
 
 <!-- CURRENT2335_START -->
-> **Fresh 23:35 copper-channel extraction completed; digital timing is separate.**
-> Source:8 December 2026. Native solve: 9 December 2026,00:04:44–00:18:13 Toronto.
-> Worst displayed return loss **21.9769678 dB**; maximum copper insertion loss
-> **0.0654721061 dB**, over 1–200 MHz with 100 Ω matched balanced ports.
-> [Actual native plots and per-channel table](ethernet-2335-copper-channel-2026-12-09.html).
-
-Keep the corrected differential routes and required U10 launch clearances. This
-copper diagnostic does not establish a need for another resize or blanket fill.
-About7.96% wave amplitude /0.63% power is reflected in the worst matched-port case.
-
-Three scopes remain separate: copper reflections/transmission are completed;
-fresh RMII waveform and clock-relative timing work is in progress; the actual
-PHY/protection/magnetics/cable analog link is not qualified by these four copper
-segments. 100 Ω is normalization, not a measured trace impedance. No TDR, full-link
-or board-order acceptance. Original files remain remote; local raw receipt is
-unverified, so the published curves are genuine native screenshots.
+> **Fresh Ethernet copper and Typical digital diagnostics are complete.**
+> The 23:35 8 December export ran an eight-port copper extraction and all nine
+> digital paths for 800 ns, with a same-model 50→25 ps maximum-step comparison.
+> Keep the current differential routing and series-resistor footprints.
+>
+> TXD0 reaches −0.3114 V in the finer case; the longest sample-interpolated
+> excursion below −0.3 V is 0.125 ns. Conditional RX hold leaves approximately
+> 0.23 ns before uncertainty. These are prototype receiver-pad bench follow-ups.
+>
+> [Actual waveforms, comparison and conditional timing budget](ethernet-2335-digital-channel-2026-12-09.html).
+> [Copper reflection/transmission measurements](ethernet-2335-copper-channel-2026-12-09.html).
+>
+> Ethernet supports a prototype order with those follow-ups. This is not coherent
+> RMII/PVT/full analog-link qualification or whole-motherboard approval. The
+> copper ports use 100 Ω normalization; trace impedance was not measured by that.
+> Original remote CSV/native-PNG receipt remains unverified locally; the public
+> figures are genuine native-plot gallery screenshot crops with provenance.
 <!-- CURRENT2335_END -->
 
 <details>
