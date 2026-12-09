@@ -29,3 +29,8 @@ ros/src/arc_backend_car/include/arc_mavlink/** linguist-generated=true
 # Preserve byte-pinned Q2D reproduction helpers and observation provenance.
 tools/siwave/q2d_cps_width_study/*.py -text whitespace=cr-at-eol
 hardware/motherboard/simulation/q2d-cps-*.json -text whitespace=cr-at-eol
+
+# Preserve the versioned19:38 source evidence and native guards.
+tools/siwave/*1938*.py -text whitespace=cr-at-eol
+hardware/motherboard/simulation/*1938* -text whitespace=cr-at-eol
+hardware/motherboard/simulation/input/*1938* -text whitespace=cr-at-eol

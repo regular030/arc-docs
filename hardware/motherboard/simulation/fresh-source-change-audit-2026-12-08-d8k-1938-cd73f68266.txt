@@ -1,0 +1,16 @@
+19:38 source audit; no native import or solve performed by this audit.
+Raw SHA256 cd73f682666310f2df43b7b59de829ce6d69aae1db3aca648875528fc7bcf9d7
+CAD SHA256 b6455bc37424a7ca0a217b5c4c39319f62aeab4a0edde423ddb84754bf34e18a
+All26CAD/ODB geometry matches: True
+All26terminal pad sets source-connected: True
+Original conservative positive-contact flags all true: False
+Additional exact positive annulus witnesses: RJ1.2, RJ1.3. Original false predicates retained.
+Changed MDI sets: ETH_TX_P, ETH_TX_N, ETH_RX_P, ETH_RX_N, KETH_TX_P, KETH_TX_N, KETH_RX_P, KETH_RX_N
+No source CAD/ODB modification, 100ohm measurement, native non-disjoint pass, or board-order approval.
+
+ETH_TX: P 27.525995647mm / N 27.419925780mm; mismatch 0.106069868mm
+ETH_RX: P 27.441142647mm / N 27.199492693mm; mismatch 0.241649954mm
+KETH_TX: P 19.534802591mm / N 19.641126897mm; mismatch 0.106324305mm
+KETH_RX: P 32.077167918mm / N 32.209301464mm; mismatch 0.132133546mm
+KETH_TX_N RJ1.2 witness['36.913984', '-189.526'] inner/outer full-width disk clearances 0.0775140624492205967219480503/0.1002859375507794032780519497 mm
+KETH_RX_P RJ1.3 witness['38.90049878', '-191.044016'] inner/outer full-width disk clearances 0.1467994653941592483857934530/0.0310005346058407516142065470 mm

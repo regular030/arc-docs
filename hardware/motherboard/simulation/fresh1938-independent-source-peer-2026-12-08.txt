@@ -1,0 +1,18 @@
+19:38 SOURCE-ONLY INDEPENDENT ETHERNET REVIEW
+
+Raw ODB SHA256: cd73f682666310f2df43b7b59de829ce6d69aae1db3aca648875528fc7bcf9d7
+CAD snapshot SHA256: b6455bc37424a7ca0a217b5c4c39319f62aeab4a0edde423ddb84754bf34e18a
+
+The solved KETH dimensions are not yet present. All four KETH traces remain 0.127 mm wide. Their new long straights and diagonals have approximately 0.100 mm gaps. The separate 102.948731 - j2.238229 ohm coupon used 0.254 mm widths and a 0.100 mm gap; it is not the result of this board export.
+
+Next changes:
+1. Route both KETH pairs at 0.254 mm width / 0.100 mm edge gap / 0.354 mm center pitch. Preserve plane clearance and component pads. Move the centerlines; simply widening the current tracks would overlap.
+2. Review the PHY Top TX spread and its unchanged 1.166216 mm-long, 0.254 mm-wide N remnant. Preserve the footprint pads.
+3. Both PHY Inner2 routes changed to 0.127 mm width / approximately 0.100 mm gap. They need current-source native verification. No replacement internal rule is selected here.
+4. Export the finished board again for actual-board verification.
+
+Contacts: independently confirmed constructive full-width annular contact at KETH_TX_N / RJ1.2 and KETH_RX_P / RJ1.3. The conservative false endpoint predicates remain disclosed. This is not a native topology or impedance pass.
+
+All eight MDI copper groups changed from 17:34. Top TX P is unchanged on Top; Top TX N has a separate via-approach change at X20.32 to X20.066 mm. Only its stated spread/bias approach and wide remnant are unchanged.
+
+No current 19:38 native impedance result, CAD edit, solver run or ordering approval is claimed. See the JSON for coordinates, numerical witness clearances and the referenced full 26-net audit.

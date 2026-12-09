@@ -364,10 +364,14 @@
   "simulationUpdate": {
     "date": "2026-12-08",
     "title": "Ethernet next routing settings: cable pair 0.254 /0.100 mm",
-    "status": "The 19:38 export fixed the cable gap to 0.100 mm but kept KETH traces 0.127 mm wide. Increase each leg to 0.254 mm while retaining 0.100 mm gap and 0.354 mm center pitch. That uniform geometry converged at 102.948731 ohms; the actual new board is not yet electrically qualified.",
-    "nextChange": "Reroute BOTH KETH_TX and KETH_RX legs with 0.254 mm width /0.100 mm edge gap /0.354 mm center pitch; keep cable-side plane clearance. Top PHY ETH_TX uses0.127 mm width /0.127 mm gap, a prior grounded calculator candidate around102.912 ohms. Correct the 0.254 mm ETH_TX_N trace remnant outside D4.6 to 0.127 mm. Keep footprint pads, internal ETH routing and the repaired RX approach.",
+    "status": "The 19:38 source has KETH width 0.127 mm/gap about 0.100 mm; the solved 0.254/0.100 mm target has not been applied. Both PHY Inner2 pairs changed to 0.127/about 0.100 mm and await native validation. No 19:38 import completion or electrical/order pass is claimed.",
+    "nextChange": "Change actual KETH copper to 0.254 mm width /0.100 mm gap /0.354 mm center pitch; editing the routing rule alone leaves existing tracks unchanged. Select finished tracks and change Line Width, or reroute both legs. Keep cable plane clearance and pads. Finish Top PHY TX 0.127/0.127 mm candidate and the wide trace outside D4.6. Changed Inner2 routes need native checking; no further internal rule is selected.",
     "scope": "Reposition the cable traces instead of widening at old centers. No board GND plane is added under KETH. Apply the changes, export a new ODB++ and recheck all four pairs; no full-link, fabrication or PCB-order approval. The 16 schematic cards and sheet 08 remain unchanged.",
     "links": [
+      {
+        "label": "19:38 source-only changes and remaining actions",
+        "href": "simulation/fresh1938-independent-source-peer-2026-12-08.txt"
+      },
       {
         "label": "Exact routing settings and native trial proof",
         "href": "simulation/ethernet-routing-settings-2026-12-08.html"

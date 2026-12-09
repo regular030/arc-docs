@@ -1,0 +1,35 @@
+19:38 vs17:34 all-copper/source-reference record comparison
+New raw: cd73f682666310f2df43b7b59de829ce6d69aae1db3aca648875528fc7bcf9d7
+All P/L/A/S copper records supported: True
+Main GND reference polygons identical: {'inner_layer1': False, 'inner_layer3': False}
+Canonical copper unchanged by layer: {'top_layer': False, 'inner_layer1': False, 'inner_layer2': False, 'inner_layer3': False, 'inner_layer4': False, 'bottom_layer': False}
+
+Changed layer/net groups:
+bottom_layer ETH_3V3A: removed 1 /added 1; count 9 -> 9
+bottom_layer ETH_TX_N: removed 1 /added 1; count 2 -> 2
+bottom_layer GND: removed 1 /added 1; count 211 -> 211
+inner_layer1 ETH_3V3A: removed 1 /added 1; count 9 -> 9
+inner_layer1 ETH_TX_N: removed 1 /added 1; count 2 -> 2
+inner_layer1 GND: removed 14 /added 12; count 1578 -> 1576
+inner_layer2 ETH_3V3A: removed 1 /added 1; count 9 -> 9
+inner_layer2 ETH_RX_N: removed 9 /added 9; count 11 -> 11
+inner_layer2 ETH_RX_P: removed 11 /added 5; count 13 -> 7
+inner_layer2 ETH_TX_N: removed 20 /added 21; count 21 -> 22
+inner_layer2 ETH_TX_P: removed 11 /added 9; count 13 -> 11
+inner_layer2 GND: removed 1 /added 1; count 209 -> 209
+inner_layer3 ETH_3V3A: removed 1 /added 1; count 9 -> 9
+inner_layer3 ETH_TX_N: removed 1 /added 1; count 2 -> 2
+inner_layer3 GND: removed 14 /added 12; count 1578 -> 1576
+inner_layer4 ETH_3V3A: removed 10 /added 10; count 54 -> 54
+inner_layer4 ETH_TX_N: removed 1 /added 1; count 2 -> 2
+inner_layer4 GND: removed 1 /added 1; count 209 -> 209
+inner_layer4 LOGIC_3V3: removed 5 /added 4; count 1569 -> 1568
+top_layer ETH_3V3A: removed 2 /added 3; count 62 -> 63
+top_layer ETH_TX_N: removed 2 /added 3; count 15 -> 16
+top_layer GND: removed 3 /added 3; count 640 -> 640
+top_layer KETH_RX_N: removed 8 /added 9; count 10 -> 11
+top_layer KETH_RX_P: removed 10 /added 10; count 12 -> 12
+top_layer KETH_TX_N: removed 5 /added 6; count 7 -> 8
+top_layer KETH_TX_P: removed 14 /added 13; count 16 -> 15
+
+No solver, CAD modification or electrical/DRC acceptance. Full contour records and net ownership compared; not a Boolean union audit.

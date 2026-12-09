@@ -1,6 +1,8 @@
 # Motherboard SIwave workflow
 
 <!-- Q2D_SETTINGS_START -->
+[19:38 independent source-only findings](fresh1938-independent-source-peer-2026-12-08.txt) · [Saved CAD/ODB audit](fresh-source-change-audit-2026-12-08-d8k-1938-cd73f68266.txt).
+
 **19:38 source check: KETH gap is now 0.100 mm, but width remains 0.127 mm; the 0.254/0.100 mm solved geometry is not applied.** Actual board validation is pending.
 > **Next Ethernet routing settings: native uniform trial converged at 102.95 Ω.**
 > KETH_TX and KETH_RX: each trace **0.254 mm**, clear edge gap **0.100 mm**,
@@ -10,9 +12,14 @@
 Reroute both cable legs together; do not widen at the old centers. Top PHY TX
 uses the prior grounded 0.127 mm width /0.127 mm gap candidate≈102.912 Ω.
 Correct the 0.254 mm ETH_TX_N trace remnant outside D4.6 to 0.127 mm; preserve
-footprint pads, the current internal routing and repaired RX connector approach.
+footprint pads and the repaired RX connector approach. Both PHY Inner2 pairs
+changed to 0.127 mm width /about 0.100 mm gap in the 19:38 source and await
+native checking; no further internal rule is selected.
 The candidate has not been simulated in the rerouted board. Apply it, export a
 new ODB++ and repeat the four-pair check. No PCB-order acceptance is claimed.
+
+Editing a routing rule alone leaves existing copper unchanged: select finished
+tracks and change Line Width, or reroute them. No 19:38 native result is claimed.
 <!-- Q2D_SETTINGS_END -->
 
 <details>

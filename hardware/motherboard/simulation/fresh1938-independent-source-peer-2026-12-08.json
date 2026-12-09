@@ -1,0 +1,569 @@
+{
+  "schema": "arc.source-only-independent-ethernet-peer.v1",
+  "revision": "d8k-1938",
+  "date": "2026-12-08",
+  "status": "NEW_SOURCE_GEOMETRY_REVIEW_ONLY_NO_CURRENT_NATIVE_SOLVE_RESULT",
+  "raw_ODB_sha256": "cd73f682666310f2df43b7b59de829ce6d69aae1db3aca648875528fc7bcf9d7",
+  "CAD_snapshot_sha256": "b6455bc37424a7ca0a217b5c4c39319f62aeab4a0edde423ddb84754bf34e18a",
+  "raw_ODB_bytes": 528557,
+  "CAD_snapshot_bytes": 16457728,
+  "independent_scope": "Pinned ODB geometry for8MDI nets, comparison to1734,2constructive annulus witnesses; sourceCAD snapshot hash. No independent full26CAD reparse or native solver run.",
+  "pairs": [
+    {
+      "pair": "ETH_TX",
+      "all_copper_group_changed_vs1734": {
+        "P": true,
+        "N": true
+      },
+      "trace_widths_mm": {
+        "P": [
+          0.127
+        ],
+        "N": [
+          0.127,
+          0.254
+        ]
+      },
+      "line_sum_lengths_mm": {
+        "P": 27.525995647333616,
+        "N": 27.41992577975794
+      },
+      "absolute_line_sum_difference_mm": 0.10606986757567682,
+      "line_sum_is_not_unique_through_path_on_branched_PHY_nets": true,
+      "longest_parallel_intervals": [
+        {
+          "edge_gap_mm": 0.09999980013011295,
+          "overlap_mm": 6.028910472116262,
+          "layer": "inner_layer2",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            14.216114161,
+            -171.4364999
+          ],
+          "positive_end_mm": [
+            18.479197639,
+            -175.699583378
+          ],
+          "negative_start_mm": [
+            14.310140557,
+            -171.2095001
+          ],
+          "negative_end_mm": [
+            18.706197439,
+            -175.605556982
+          ]
+        },
+        {
+          "edge_gap_mm": 0.09999980000000153,
+          "overlap_mm": 2.952219183000011,
+          "layer": "inner_layer2",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            18.479197639,
+            -178.745828957
+          ],
+          "positive_end_mm": [
+            18.479197639,
+            -175.699583378
+          ],
+          "negative_start_mm": [
+            18.706197439,
+            -178.651802561
+          ],
+          "negative_end_mm": [
+            18.706197439,
+            -175.605556982
+          ]
+        },
+        {
+          "edge_gap_mm": 0.6769556331875006,
+          "overlap_mm": 2.912483849390051,
+          "layer": "top_layer",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            12.24113376,
+            -169.82803728
+          ],
+          "positive_end_mm": [
+            14.43780704,
+            -167.631364
+          ],
+          "negative_start_mm": [
+            12.833096,
+            -170.37304
+          ],
+          "negative_end_mm": [
+            14.89253308,
+            -168.31360292
+          ]
+        }
+      ],
+      "current_source_native_impedance_ohm": null
+    },
+    {
+      "pair": "ETH_RX",
+      "all_copper_group_changed_vs1734": {
+        "P": true,
+        "N": true
+      },
+      "trace_widths_mm": {
+        "P": [
+          0.127
+        ],
+        "N": [
+          0.127
+        ]
+      },
+      "line_sum_lengths_mm": {
+        "P": 27.441142646729148,
+        "N": 27.199492692648562
+      },
+      "absolute_line_sum_difference_mm": 0.24164995408058587,
+      "line_sum_is_not_unique_through_path_on_branched_PHY_nets": true,
+      "longest_parallel_intervals": [
+        {
+          "edge_gap_mm": 0.09999980013011456,
+          "overlap_mm": 5.906493317730132,
+          "layer": "inner_layer2",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            9.525,
+            -171.360052322
+          ],
+          "positive_end_mm": [
+            15.3534999,
+            -177.188552222
+          ],
+          "negative_start_mm": [
+            10.949978622,
+            -173.10605714
+          ],
+          "negative_end_mm": [
+            15.1265001,
+            -177.282578618
+          ]
+        },
+        {
+          "edge_gap_mm": 0.7710256121069103,
+          "overlap_mm": 1.7297122761962673,
+          "layer": "top_layer",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            10.534904,
+            -169.03446
+          ],
+          "positive_end_mm": [
+            11.938,
+            -167.631364
+          ],
+          "negative_start_mm": [
+            11.34990872,
+            -169.48945528
+          ],
+          "negative_end_mm": [
+            13.208,
+            -167.631364
+          ]
+        },
+        {
+          "edge_gap_mm": 0.19069367368114593,
+          "overlap_mm": 1.6203405192598792,
+          "layer": "top_layer",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            13.208,
+            -174.244
+          ],
+          "positive_end_mm": [
+            14.605,
+            -172.847
+          ],
+          "negative_start_mm": [
+            13.23460288,
+            -173.768110418
+          ],
+          "negative_end_mm": [
+            14.409713298,
+            -172.593
+          ]
+        }
+      ],
+      "current_source_native_impedance_ohm": null
+    },
+    {
+      "pair": "KETH_TX",
+      "all_copper_group_changed_vs1734": {
+        "P": true,
+        "N": true
+      },
+      "trace_widths_mm": {
+        "P": [
+          0.127
+        ],
+        "N": [
+          0.127
+        ]
+      },
+      "line_sum_lengths_mm": {
+        "P": 19.534802591498625,
+        "N": 19.64112689685533
+      },
+      "absolute_line_sum_difference_mm": 0.10632430535670423,
+      "line_sum_is_not_unique_through_path_on_branched_PHY_nets": false,
+      "longest_parallel_intervals": [
+        {
+          "edge_gap_mm": 0.09999980000001574,
+          "overlap_mm": 9.944470501999998,
+          "layer": "top_layer",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            23.0140002,
+            -186.7899998
+          ],
+          "positive_end_mm": [
+            32.958470702,
+            -186.7899998
+          ],
+          "negative_start_mm": [
+            21.59,
+            -186.563
+          ],
+          "negative_end_mm": [
+            33.052497098,
+            -186.563
+          ]
+        },
+        {
+          "edge_gap_mm": 0.09999980013013579,
+          "overlap_mm": 4.396101664848716,
+          "layer": "top_layer",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            32.958470702,
+            -186.7899998
+          ],
+          "positive_end_mm": [
+            36.068,
+            -189.899529098
+          ],
+          "negative_start_mm": [
+            33.052497098,
+            -186.563
+          ],
+          "negative_end_mm": [
+            36.227497098,
+            -189.738
+          ]
+        },
+        {
+          "edge_gap_mm": 0.654112180000008,
+          "overlap_mm": 0.47448690200000243,
+          "layer": "top_layer",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            36.157802561,
+            -190.51911218
+          ],
+          "positive_end_mm": [
+            36.994197439,
+            -190.51911218
+          ],
+          "negative_start_mm": [
+            36.227497098,
+            -189.738
+          ],
+          "negative_end_mm": [
+            36.701984,
+            -189.738
+          ]
+        }
+      ],
+      "current_source_native_impedance_ohm": null
+    },
+    {
+      "pair": "KETH_RX",
+      "all_copper_group_changed_vs1734": {
+        "P": true,
+        "N": true
+      },
+      "trace_widths_mm": {
+        "P": [
+          0.127
+        ],
+        "N": [
+          0.127
+        ]
+      },
+      "line_sum_lengths_mm": {
+        "P": 32.07716791797404,
+        "N": 32.20930146443004
+      },
+      "absolute_line_sum_difference_mm": 0.13213354645600361,
+      "line_sum_is_not_unique_through_path_on_branched_PHY_nets": false,
+      "longest_parallel_intervals": [
+        {
+          "edge_gap_mm": 0.09999979999998732,
+          "overlap_mm": 19.729353287,
+          "layer": "top_layer",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            17.526,
+            -185.42
+          ],
+          "positive_end_mm": [
+            37.255353287,
+            -185.42
+          ],
+          "negative_start_mm": [
+            17.431973604,
+            -185.1930002
+          ],
+          "negative_end_mm": [
+            37.349379683,
+            -185.1930002
+          ]
+        },
+        {
+          "edge_gap_mm": 0.09999980013011545,
+          "overlap_mm": 2.3265870682775733,
+          "layer": "top_layer",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            37.255353287,
+            -185.42
+          ],
+          "positive_end_mm": [
+            38.90049878,
+            -187.065145493
+          ],
+          "negative_start_mm": [
+            37.349379683,
+            -185.1930002
+          ],
+          "negative_end_mm": [
+            41.260395483,
+            -189.104016
+          ]
+        },
+        {
+          "edge_gap_mm": 0.09999980000001574,
+          "overlap_mm": 1.6290334039999994,
+          "layer": "top_layer",
+          "positive_width_mm": 0.127,
+          "negative_width_mm": 0.127,
+          "positive_start_mm": [
+            15.443302461,
+            -185.779637739
+          ],
+          "positive_end_mm": [
+            17.166362261,
+            -185.779637739
+          ],
+          "negative_start_mm": [
+            15.349276065,
+            -185.552637939
+          ],
+          "negative_end_mm": [
+            17.072335865,
+            -185.552637939
+          ]
+        }
+      ],
+      "current_source_native_impedance_ohm": null
+    }
+  ],
+  "PHY_Top_TX_lines_identical_to1734": {
+    "P": true,
+    "N": false
+  },
+  "PHY_Top_TX_spread_gap_mm": 0.373126,
+  "PHY_Top_TX_bias_approach_gap_mm": 0.6769556331875006,
+  "PHY_Top_RX_bias_approach_gap_mm": 0.7710256121069103,
+  "PHY_Top_TX_remaining_wide_N_trace": [
+    {
+      "layer": "top_layer",
+      "start_mm": [
+        12.833096,
+        -170.37304
+      ],
+      "end_mm": [
+        13.9993116,
+        -170.37304
+      ],
+      "width_mm": 0.254,
+      "length_mm": 1.166215600000001
+    }
+  ],
+  "KETH_solved254_100_candidate_applied": false,
+  "actual_all4_KETH_trace_width_mm": 0.127,
+  "KETH_actual_main_and_diagonal_gap_nominal_mm": 0.1,
+  "reference_previous_uniform_coupon_only": {
+    "width_mm": 0.254,
+    "gap_mm": 0.1,
+    "pitch_mm": 0.354,
+    "native_Z0_ohm_real": 102.948731,
+    "native_Z0_ohm_imag": -2.238229,
+    "current1938_board_geometry_equivalent": false
+  },
+  "independent_positive_annular_contact_witnesses": [
+    {
+      "net": "KETH_TX_N",
+      "pad": "RJ1.2",
+      "source_segment_index": 0,
+      "point_mm": [
+        36.913984,
+        -189.526
+      ],
+      "segment_parameter": 0.3338582677165267,
+      "point_to_segment_distance_mm": 0.0,
+      "inner_annulus_disk_clearance_mm": 0.07751406244922815,
+      "outer_annulus_disk_clearance_mm": 0.10028593755077186,
+      "strict_positive_full_half_width_disk_inside_actual_annulus": true
+    },
+    {
+      "net": "KETH_RX_P",
+      "pad": "RJ1.3",
+      "source_segment_index": 8,
+      "point_mm": [
+        38.90049878,
+        -191.044016
+      ],
+      "segment_parameter": 0.0717392796483432,
+      "point_to_segment_distance_mm": 0.0,
+      "inner_annulus_disk_clearance_mm": 0.14679946539415528,
+      "outer_annulus_disk_clearance_mm": 0.031000534605844732,
+      "strict_positive_full_half_width_disk_inside_actual_annulus": true
+    }
+  ],
+  "original_conservative_false_predicates_preserved": true,
+  "referenced_full_audit": {
+    "file": "fresh-source-change-audit-2026-12-08-d8k-1938-cd73f68266.json",
+    "sha256": "55b8f0e708c7169112e40046216b7a26dff2c1bd2085a700e0547cfbc5db5568",
+    "owner_reported_all26_CAD_ODB_matches": true,
+    "owner_reported_all26_terminal_graphs_connected": true,
+    "interpretation": "This peer independently verified only the2constructive witnesses above; retain full audit provenance for all26."
+  },
+  "actions": [
+    {
+      "priority": 1,
+      "action": "Apply the solved next candidate to all four KETH signal traces: width 0.254 mm, edge gap 0.100 mm, center pitch 0.354 mm. The current export still uses 0.127 mm widths. Move the centerlines; widening on the current 0.227 mm pitch would overlap copper."
+    },
+    {
+      "priority": 2,
+      "action": "Retain cable-side plane clearance and component pads. Review the unchanged PHY Top TX 0.254 mm N route remnant and spread approach. The prior 0.127/0.127 mm Top rule remains a candidate requiring current-board verification."
+    },
+    {
+      "priority": 3,
+      "action": "Both PHY Inner2 pairs changed to 0.127 mm width and approximately 0.100 mm gap. They need a current-source native review. The prior internal-route result cannot be reused, and no new internal recipe is selected here."
+    },
+    {
+      "priority": 4,
+      "action": "Export the finished board again for actual-board verification. This source-only review establishes no current 19:38 impedance value or ordering clearance."
+    }
+  ],
+  "solver_called": false,
+  "live_CAD_modified": false,
+  "current_source_native_impedance_available": false,
+  "board_order_approval": false,
+  "PHY_Top_TX_unchanged_spread_source": {
+    "positive_start_mm": [
+      14.55844688,
+      -171.7081656
+    ],
+    "positive_end_mm": [
+      16.4667946,
+      -171.7081656
+    ],
+    "negative_start_mm": [
+      14.4900396,
+      -171.2080396
+    ],
+    "negative_end_mm": [
+      16.4667946,
+      -171.2080396
+    ],
+    "width_mm": 0.127,
+    "edge_gap_mm": 0.3731259999999945,
+    "parallel_overlap_mm": 1.90834772
+  },
+  "PHY_Top_TX_N_separate_via_approach_change": {
+    "old_vertical": [
+      [
+        20.32,
+        -179.947062
+      ],
+      [
+        20.32,
+        -178.435
+      ]
+    ],
+    "new_diagonal": [
+      [
+        20.066,
+        -179.693062
+      ],
+      [
+        20.32,
+        -179.947062
+      ]
+    ],
+    "new_vertical": [
+      [
+        20.066,
+        -179.693062
+      ],
+      [
+        20.066,
+        -178.435
+      ]
+    ],
+    "all_widths_mm": 0.127,
+    "note": "The entire TopN copper is not unchanged; only the stated spread/bias approach and wide remnant are unchanged."
+  },
+  "independent_KETH_centerline_main_GND_surface_sampling": {
+    "KETH_TX_P": {
+      "inner_layer1": {
+        "not_on_main_gnd_surface": 205
+      },
+      "inner_layer3": {
+        "not_on_main_gnd_surface": 205
+      }
+    },
+    "KETH_TX_N": {
+      "inner_layer1": {
+        "not_on_main_gnd_surface": 199
+      },
+      "inner_layer3": {
+        "not_on_main_gnd_surface": 199
+      }
+    },
+    "KETH_RX_P": {
+      "inner_layer1": {
+        "not_on_main_gnd_surface": 328
+      },
+      "inner_layer3": {
+        "not_on_main_gnd_surface": 328
+      }
+    },
+    "KETH_RX_N": {
+      "inner_layer1": {
+        "not_on_main_gnd_surface": 329
+      },
+      "inner_layer3": {
+        "not_on_main_gnd_surface": 329
+      }
+    }
+  },
+  "reference_sampling_limits": "0.1mm trace-centerline samples against main net-owned GND surfaces only; not full conductor union, current-return proof or field simulation."
+}
