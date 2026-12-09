@@ -1,0 +1,133 @@
+{
+  "schema": "arc.observed-native-copper-channel-sparameters.v1",
+  "status": "ACTUAL_NATIVE_COPPER_EXTRACTION_COMPLETED_AND_STRICT_REMOTE_REVIEW_ACCEPTED",
+  "source_revision": "2026-12-08 23:35 export",
+  "source_raw_sha256": "90703f0861414438069a86f55e4001fb39133045c52bc1e280afee838948077d",
+  "source_saved_CAD_sha256": "04010be6681afb733beba003975fae3b3c3ddd8acba1d09c7656d10e2bd41d3b",
+  "source_compatible_sha256": "76198ba3c4dea31a681e3578b3cd39bad95ca03bcb5fef913aa86b2dfbdd3814",
+  "native_source": "n879a2ec86ed30/p.siw",
+  "native_source_sha256": "0fec6171694110d416051d62ba05886f23ad439d922e7b5c5baa4b396c70c0ae",
+  "native_readiness_sha256": "5e32a164808facfbeb0a5a3777f57fe624e167aef06f89389dcf1e5bad1666ad",
+  "native_derivative": "eth1f4ea53aeeab/p.siw",
+  "native_preparation_sha256": "740c67b13ec4b98cc3d934f2f107c9fd1726d2d27f988a4a4dc1ebb416dde932",
+  "native_simulation": "ethn2335",
+  "native_started_at_Toronto": "2026-12-09 00:04:44",
+  "native_completed_at_Toronto": "2026-12-09 00:18:13",
+  "source_guards": {
+    "components": 263,
+    "nets_including_DUMMY": 214,
+    "original_RLC": 199,
+    "proper_source_close_reopen": true,
+    "all8_MDI_non_disjoint_flags_false": true
+  },
+  "model_scope": {
+    "separate_copper_channels": 4,
+    "balanced_ports": 8,
+    "balanced_reference_ohm": 100,
+    "normalization_is_measured_trace_impedance": false,
+    "source_RLC_preserved": 199,
+    "imported_RLC_disabled_only_in_copper_derivative": 199,
+    "full_common_mode_or_mode_conversion_qualified": false,
+    "actual_PHY_magnetics_ESD_connector_cable_or_link_partner_models_included": false
+  },
+  "actual_native_settings": {
+    "frequency_hz": {
+      "start": 1000000.0,
+      "stop": 200000000.0,
+      "step": 1000000.0,
+      "points": 200
+    },
+    "discrete_sweep": true,
+    "passivity_enforcement": true,
+    "Q3D_HFSS_regions": false,
+    "local_CPUs_observed": 4,
+    "memory_percent_requested_by_script": 75,
+    "actual_memory_limit_readback_verified": false
+  },
+  "per_case_native_displayed_statistics": [
+    {
+      "case": "ethernet_phy_tx",
+      "label": "PHY-side TX",
+      "RL_S11_dB": 23.2449193,
+      "RL_S22_dB": 23.3092897,
+      "IL_S21_dB": 0.0654721061,
+      "IL_S12_dB": 0.0654721061,
+      "delay_min_ps": 188.156256,
+      "delay_max_ps": 207.481161
+    },
+    {
+      "case": "ethernet_phy_rx",
+      "label": "PHY-side RX",
+      "RL_S11_dB": 25.2852864,
+      "RL_S22_dB": 25.1194719,
+      "IL_S21_dB": 0.0557529279,
+      "IL_S12_dB": 0.0557529279,
+      "delay_min_ps": 182.226719,
+      "delay_max_ps": 201.11372
+    },
+    {
+      "case": "ethernet_cable_tx",
+      "label": "Cable-side TX",
+      "RL_S11_dB": 25.5457522,
+      "RL_S22_dB": 25.5205083,
+      "IL_S21_dB": 0.0341891986,
+      "IL_S12_dB": 0.0341891986,
+      "delay_min_ps": 117.357192,
+      "delay_max_ps": 128.536711
+    },
+    {
+      "case": "ethernet_cable_rx",
+      "label": "Cable-side RX",
+      "RL_S11_dB": 21.9983107,
+      "RL_S22_dB": 21.9769678,
+      "IL_S21_dB": 0.0637271358,
+      "IL_S12_dB": 0.0637271358,
+      "delay_min_ps": 186.832706,
+      "delay_max_ps": 205.579976
+    }
+  ],
+  "display_precision": "Up to9significant digits transcribed from actual accepted native review; original full-precision raw files remain remote.",
+  "lowest_displayed_return_loss_dB": 21.9769678,
+  "reflected_amplitude_percent_derived": 7.964373341253237,
+  "reflected_power_percent_derived": 0.6343124271886527,
+  "maximum_displayed_insertion_loss_dB": 0.0654721061,
+  "highest_displayed_cross_channel_magnitude": 0.000462058463,
+  "highest_displayed_cross_channel_frequency_hz": 200000000.0,
+  "accepted_review_reader_sha256": "04cca0128dd68c6417b23679f1e601bafbcaf968ea99059fe71837f15e7d5756",
+  "accepted_review_directory_basename": "review2335_d9bbc72d45f2",
+  "current_native_S8P_bytes": 681094,
+  "current_native_S8P_sha256": "6f4f803761357c995bf0c4ea745385833c4ddee90261d1f8423fa33a28efc28c",
+  "reader_recovered_existing_current_export": true,
+  "previous_export_return_not_reconstructed": true,
+  "native_original_raw_files_retrieved_locally": false,
+  "optional_native_packet_transfer": {
+    "attempted": true,
+    "filename": "ARC-MDI2335-e9699e1fd3a2.zip",
+    "bytes": 325225,
+    "sha256": "18af8c8a890e17a3937f0e8c8039cb365caafff3d05e5b1cfc14227818a91c5e",
+    "native_File_Copy_returned": true,
+    "browser_confirmation_accepted": true,
+    "download_event_wait_seconds": 20,
+    "download_event_timed_out": true,
+    "local_receipt_verified": false
+  },
+  "three_separate_scopes": {
+    "copper_reflection_transmission": "COMPLETED_NATIVE_SOURCE_BOUND_DIAGNOSTIC",
+    "fresh_RMII_waveform_and_clock_relative_timing": "IN_PROGRESS_NO_CURRENT_RESULT_CLAIM",
+    "real_PHY_magnetics_cable_full_analog_channel": "NOT_QUALIFIED_MISSING_VALIDATED_MODEL_CHAIN"
+  },
+  "TDR_run": false,
+  "ideal_transformer_mathematical_closure_run_locally": false,
+  "independent_local_full_curves_generated": false,
+  "screenshots_manifest": "fresh2335-native-screenshots-manifest-2026-12-09.json",
+  "board_order_approval": false,
+  "limits": [
+    "S11/S22 are copper-port reflections with all other balanced ports matched at100ohm, not local trace impedance.",
+    "S21/S12 are transmission between each copper segment endpoints; no ideal wire connects the PHY side across U10 to RJ1.",
+    "No actual PHY analog driver/receiver, transformer/protection/cable model or standards acceptance.",
+    "Passive-copper phase-slope delay is not RMII setup/hold.",
+    "Preliminary dielectric constants, zero dielectric loss and omitted zero-thickness soldermask remain limits.",
+    "Native screenshots are genuine; partially overlaid native legends are retained. Exact extrema come from accepted native numerical review, not visual estimates.",
+    "No independent full-curve rendering or ideal closure is claimed without verified original packet receipt."
+  ]
+}

@@ -1,5 +1,27 @@
 # Motherboard SIwave workflow
 
+<!-- CURRENT2335_START -->
+> **Fresh 23:35 copper-channel extraction completed; digital timing is separate.**
+> Source:8 December 2026. Native solve: 9 December 2026,00:04:44–00:18:13 Toronto.
+> Worst displayed return loss **21.9769678 dB**; maximum copper insertion loss
+> **0.0654721061 dB**, over 1–200 MHz with 100 Ω matched balanced ports.
+> [Actual native plots and per-channel table](ethernet-2335-copper-channel-2026-12-09.html).
+
+Keep the corrected differential routes and required U10 launch clearances. This
+copper diagnostic does not establish a need for another resize or blanket fill.
+About7.96% wave amplitude /0.63% power is reflected in the worst matched-port case.
+
+Three scopes remain separate: copper reflections/transmission are completed;
+fresh RMII waveform and clock-relative timing work is in progress; the actual
+PHY/protection/magnetics/cable analog link is not qualified by these four copper
+segments. 100 Ω is normalization, not a measured trace impedance. No TDR, full-link
+or board-order acceptance. Original files remain remote; local raw receipt is
+unverified, so the published curves are genuine native screenshots.
+<!-- CURRENT2335_END -->
+
+<details>
+<summary>Historical22:13 local impedance/source-launch guidance</summary>
+
 <!-- CURRENT2213_START -->
 > **22:13 actual-board scan: long KETH routes now close to 100 Ω.**
 > KETH_TX **102.2 Ω /10.920 mm**; KETH_RX **102.6 Ω /19.996 mm**.
@@ -31,6 +53,8 @@ summary and good long runs. No exact Inner2 normal-profile value
 is claimed. Native originals remain remote; no ZIP generation or receipt was
 attempted for this run. Full-link, PVT, fabrication and order checks are separate.
 <!-- CURRENT2213_END -->
+
+</details>
 
 <details>
 <summary>Historical21:19 comparison before the corrections</summary>

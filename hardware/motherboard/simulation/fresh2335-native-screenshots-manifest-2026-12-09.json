@@ -1,0 +1,72 @@
+{
+  "source_revision": "2026-12-08 23:35 export",
+  "native_solve_date": "2026-12-09",
+  "native_simulation": "ethn2335",
+  "source_ODB_sha256": "90703f0861414438069a86f55e4001fb39133045c52bc1e280afee838948077d",
+  "method": "Unannotated exact pixel crops only; no numbers, curve colors or plotted data altered. Original host/account paths excluded.",
+  "screenshots": [
+    {
+      "source_private_basename": "18-native-transmission-curves-private.jpg",
+      "source_sha256": "ddd8c7c7c2880a0a2b4e6af239ce81fbbff4ebab87c8c530bc7eedf211f74497",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "crop_box_px": [
+        200,
+        248,
+        1200,
+        840
+      ],
+      "output": "plots/fresh2335-native-transmission-2026-12-09.png",
+      "output_sha256": "b51d2474ae9416aff4937ff8d7f800765af5e4ef7afef2018b423883fb175d34",
+      "output_dimensions_px": [
+        1000,
+        592
+      ],
+      "note": "Actual native selected through-parameter curves; one direction per copper segment, other ports matched. Native legend partly overlays curve endpoints; use accepted statistics for exact extrema."
+    },
+    {
+      "source_private_basename": "19-native-reflection-curves-private.jpg",
+      "source_sha256": "c66636323392085b42850b884dd24634ce033f61cfb571f589a6f35603f1242f",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "crop_box_px": [
+        200,
+        248,
+        1200,
+        840
+      ],
+      "output": "plots/fresh2335-native-reflection-2026-12-09.png",
+      "output_sha256": "fa5cade7c06ac61691987a86e5749d5f699c5fa541f070eddca0bd2404015a86",
+      "output_dimensions_px": [
+        1000,
+        592
+      ],
+      "note": "Actual native eight self-reflection curves, with the original logarithmic frequency axis and dB magnitude. Native legend partly overlays curve endpoints; no full analog link model."
+    },
+    {
+      "source_private_basename": "20-accepted-native-reflection-values-private.jpg",
+      "source_sha256": "fc09760c9b6077f4137eafbbc22b0c8adc5d4a847c902ba0b69b7cdadb539bba",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "crop_box_px": [
+        190,
+        188,
+        1465,
+        840
+      ],
+      "output": "plots/fresh2335-accepted-native-statistics-2026-12-09.png",
+      "output_sha256": "eac43a06188787cdd8ca53df40811fa9bd52b0a43539ad946944bee9bd70e6a5",
+      "output_dimensions_px": [
+        1275,
+        652
+      ],
+      "note": "Actual source-bound native reader accepted200-point S8P and exact displayed per-case reflection/transmission/delay summaries. Full raw values remain remote; displayed statistics use up to9significant digits."
+    }
+  ]
+}

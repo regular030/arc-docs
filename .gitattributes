@@ -49,3 +49,9 @@ hardware/motherboard/simulation/plots/*2213* -text whitespace=cr-at-eol
 
 # Preserve the current U10 source illustration and its provenance.
 hardware/motherboard/simulation/plots/eth-rx-u10-* -text whitespace=cr-at-eol
+
+# Preserve the23:35 source, native extraction helpers and observed result identities.
+tools/siwave/*2335*.py -text whitespace=cr-at-eol
+hardware/motherboard/simulation/*2335* -text whitespace=cr-at-eol
+hardware/motherboard/simulation/input/*2335* -text whitespace=cr-at-eol
+hardware/motherboard/simulation/plots/*2335* -text whitespace=cr-at-eol

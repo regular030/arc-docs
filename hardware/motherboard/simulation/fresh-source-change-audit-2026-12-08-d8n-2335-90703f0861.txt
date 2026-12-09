@@ -1,0 +1,9 @@
+23:35 source audit, compared with the frozen 22:13 board
+Raw SHA256: 90703f0861414438069a86f55e4001fb39133045c52bc1e280afee838948077d
+Saved CAD SHA256: 04010be6681afb733beba003975fae3b3c3ddd8acba1d09c7656d10e2bd41d3b
+All 26 Ethernet CAD/ODB copper sets match and all terminal graphs connect. All 26 Ethernet route primitive sets are unchanged from 22:13.
+Inventory remains 263 components / 213 named nets plus NONE; no component part or pin-net change.
+Only ETH_3V3A and GND geometry changed: one .127 mm move of each nearby via plus their attached Top segments and associated plane geometry.
+The two conservative False RJ1 contact predicates remain unchanged; source-reloaded positive-area annulus witnesses support actual copper overlap with >.025399999 mm full-halfwidth disk clearance.
+Main-GND surfaces changed, so the earlier numerical native result is not relabeled for this source. Surface-only absence is not a complete copper-union result: positive GND boundary arcs must be included.
+No CAD modification, native solve, DRC, channel/reflection validation or order approval.

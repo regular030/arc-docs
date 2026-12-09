@@ -1,0 +1,9 @@
+23:35 source update: Ethernet tracks unchanged; two nearby vias moved
+ETH_3V3A via: (15.24,-178.612552949) -> (15.24,-178.485552949), +.127 mm Y. Its .254 mm Top connection extends by .127 mm.
+GND via: (16.51,-177.546) -> (16.637,-177.546), +.127 mm X. Its .127 mm Top connection extends by .127 mm.
+All six copper-layer via pads and associated ETH_3V3A/GND plane shapes were compared. Twelve layer/net groups differ, covering only those two nets.
+All 26 Ethernet route/pad/via primitive sets are unchanged, and all 26 match the new saved CAD. Terminal graphs connect.
+263 components / 213 named nets plus NONE; no part or pin-net changes.
+The main GND surfaces AND positive GND boundary arcs changed locally. Keep the composite-copper interpretation; a surface contour is not the actual void boundary by itself.
+Fresh native extraction is needed for the updated reference context. No prior native result is relabeled as a new solve.
+No CAD edits, new native results, DRC, channel/reflection or order approval.

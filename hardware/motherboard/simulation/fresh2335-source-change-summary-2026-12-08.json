@@ -1,0 +1,68 @@
+{
+  "revision": "d8n-2335-90703f0861",
+  "source_raw_sha256": "90703f0861414438069a86f55e4001fb39133045c52bc1e280afee838948077d",
+  "source_cad_sha256": "04010be6681afb733beba003975fae3b3c3ddd8acba1d09c7656d10e2bd41d3b",
+  "comparison_revision": "d8m-2213-bb565a1ef1",
+  "all_26_CAD_ODB_matches": true,
+  "all_26_terminal_graphs_connected": true,
+  "all_26_ethernet_route_primitive_sets_unchanged": true,
+  "saved_CAD_components": 263,
+  "saved_CAD_named_nets": 213,
+  "raw_nets_including_NONE": 214,
+  "expected_RLC_count_unchanged_not_native_measured": 199,
+  "component_parts_and_pin_nets_unchanged": true,
+  "changed_nets": [
+    "ETH_3V3A",
+    "GND"
+  ],
+  "changed_layer_net_groups": 12,
+  "exact_changes": [
+    {
+      "net": "ETH_3V3A",
+      "type": "through_via_moved_and_attached_Top_trace_extended",
+      "before_xy_mm": [
+        15.24,
+        -178.612552949
+      ],
+      "after_xy_mm": [
+        15.24,
+        -178.485552949
+      ],
+      "delta_xy_mm": [
+        0,
+        0.127
+      ],
+      "Top_track_width_mm": 0.254
+    },
+    {
+      "net": "GND",
+      "type": "through_via_moved_and_attached_Top_trace_extended",
+      "before_xy_mm": [
+        16.51,
+        -177.546
+      ],
+      "after_xy_mm": [
+        16.637,
+        -177.546
+      ],
+      "delta_xy_mm": [
+        0.127,
+        0
+      ],
+      "Top_track_width_mm": 0.127
+    }
+  ],
+  "both_main_reference_GND_surfaces_changed": true,
+  "positive_GND_boundary_arcs_also_changed": true,
+  "reference_surface_only_absence_not_complete_GND_union": true,
+  "composite_reference_context_prior_record": "fresh2213-phy-rx-via-antipad-source-audit-2026-12-08.json",
+  "KETH_actual_width_mm": 0.254,
+  "KETH_main_edge_gap_mm": 0.0999998,
+  "PHY_actual_routes_and_vias_unchanged": true,
+  "native_2213_results_reassigned_to_current_source": false,
+  "native_new_source_solved": false,
+  "CAD_modified": false,
+  "DRC_validated": false,
+  "whole_channel_validated": false,
+  "board_pass": false
+}

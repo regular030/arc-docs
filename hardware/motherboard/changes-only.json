@@ -362,31 +362,23 @@
     "source": "page-04-one-button-connections.json"
   },
   "simulationUpdate": {
-    "date": "2026-12-08",
-    "title": "22:13 Ethernet scan: long cable pairs now close to 100 ohms",
-    "status": "Actual routed-board results: KETH_TX 102.2 ohms /10.920 mm and KETH_RX 102.6 ohms /19.996 mm; both native summaries green. No Inner2 flags remain. Keep the applied cable dimensions and current internal routing.",
-    "nextChange": "Keep the existing U10.6/U10.8 RX launch: 0.127 mm traces, pads, nearby vias and required GND antipads. Positive GND boundary strokes reduce the effective round void radius to about0.56154 mm; part of the local interval already has ground beneath it. No mandatory reroute, blanket fill or arbitrary clearance change is justified by the291-ohm local fragment. Use whole-channel/reflection context for short launches; preserve the corrected KETH and internal routing.",
-    "scope": "66 accepted P/N fragments are flagged-only, not 66 faults or a full normal profile. Native originals remain remote; no ZIP was attempted for this run. Local geometry results are separate from full-link/PVT/fabrication/order checks. The 16 cards and sheet 08 are unchanged.",
+    "date": "2026-12-09",
+    "title": "Fresh copper reflections measured; digital timing in progress",
+    "status": "The 23:35 8December export completed an actual native copper extraction on9December. Worst displayed return loss21.9769678 dB (~7.96% wave amplitude /0.63% power reflected); maximum copper insertion loss0.0654721061 dB under matched 100-ohm port assumptions.",
+    "nextChange": "Keep the corrected differential routes and U10 launch/required antipads. No further resize or blanket fill is established by the copper result. Finish the separate fresh RMII waveform and clock-relative timing checks; no fresh digital timing pass is claimed yet.",
+    "scope": "Copper: completed. RMII: in progress. Real PHY/protection/magnetics/cable analog link: not qualified. 100ohm is normalization, not trace impedance. Original raw receipt remains unverified; plots are genuine native screenshots. No full-link/PVT/fabrication/order pass. The 16 cards and sheet 08 are unchanged.",
     "links": [
       {
-        "label": "Fresh native results and screenshots",
-        "href": "simulation/ethernet-2213-native-2026-12-08.html"
+        "label": "Actual native plots and per-channel measurements",
+        "href": "simulation/ethernet-2335-copper-channel-2026-12-09.html"
       },
       {
-        "label": "U10 RX closeup and corrected GND audit",
-        "href": "simulation/fresh2213-phy-rx-via-antipad-source-audit-2026-12-08.txt"
+        "label": "Fresh23:35 source changes",
+        "href": "simulation/fresh2335-source-change-summary-2026-12-08.txt"
       },
       {
-        "label": "Remaining local flag/source locations",
-        "href": "simulation/fresh2213-selected-native-source-correlation-2026-12-08.txt"
-      },
-      {
-        "label": "Applied dimensions and supporting study",
+        "label": "Applied differential dimensions and supporting history",
         "href": "simulation/ethernet-routing-settings-2026-12-08.html"
-      },
-      {
-        "label": "22:13 source changes",
-        "href": "simulation/fresh2213-source-change-summary-2026-12-08.txt"
       }
     ]
   }
