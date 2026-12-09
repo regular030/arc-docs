@@ -216,10 +216,10 @@
       "Top ETH_TX69.0933 ohm interval is U9.20/U9.21 pad geometry; keep pads."
     ],
     "actionable_ordinary_track_or_reference_flags": [
-      "Unchanged Top RX transformer fanout includes ordinary trace above U10.6/U10.8 tips over a local reference hole; review locally.",
-      "Top TX ordinary partner spread and separate wide D4.6 exit trace remain local review items."
+      "No mandatory U10 RX reroute or blanket GND fill is justified by the local peak. The composite positive GND arc strokes must be included in the launch interpretation.",
+      "Keep footprint pads and required via antipads; inspect ordinary transitions with whole-channel/reflection context if further validation is needed."
     ],
-    "remaining_geometry_changes": "Only source-correlated PHY Top fanout/reference work and selected short approach review; do not repeat completed KETH width or Inner2 gap changes.",
+    "remaining_geometry_changes": "No further main-pair resizing or mandatory U10 RX geometry change follows from this local diagnostic. Keep the existing traces, pads, vias and required clearances.",
     "require_zero_native_flags": false
   },
   "screenshots_manifest": "fresh2213-native-screenshots-manifest-2026-12-08.json",
@@ -236,5 +236,19 @@
     "No new ZIP generation, transfer or receipt attempted for this run.",
     "Preliminary100MHz local impedance model; mask0 and omitted dielectric loss remain model limits.",
     "No full-link waveform, PVT, fabrication tolerance or board-order approval."
-  ]
+  ],
+  "followup_composite_GND_interpretation": {
+    "audit_json": "fresh2213-phy-rx-via-antipad-source-audit-2026-12-08.json",
+    "audit_txt": "fresh2213-phy-rx-via-antipad-source-audit-2026-12-08.txt",
+    "source_unchanged": true,
+    "native_scan_values_unchanged": true,
+    "earlier_surface_only_absence_interpretation_overstated": true,
+    "positive_GND_boundary_stroke_width_mm": 0.2032,
+    "surface_contour_radius_mm": 0.66314,
+    "effective_round_void_radius_mm": 0.56154,
+    "via_pad_clearance_mm": 0.25654,
+    "part_of_local_native_interval_has_positive_GND_beneath": true,
+    "mandatory_reroute_or_blanket_fill_justified": false,
+    "preserve_existing_traces_pads_vias_and_required_antipads": true
+  }
 }

@@ -11,10 +11,19 @@ Keep the applied KETH 0.254 mm width /0.100 mm edge gap /0.354 mm pitch and
 cable-side plane clearance. The old KETH-width and internal-gap tasks are complete
 in this diagnostic. No further main-pair resizing is requested.
 
-Only local PHY Top review remains: the RX fanout above U10.6/U10.8 crosses a local
-reference hole; review ordinary TX approaches and the separate wide N trace outside
-D4.6. Keep legal antipads and every valid footprint pad. The69 Ω TX interval is
-U9 pad geometry, not the wide D4 trace.
+Keep the current U10.6/U10.8 RX launch: 0.127 mm traces, pads, existing vias and
+required GND antipads. The source has positive 0.2032 mm GND boundary strokes;
+the effective round void radius is about 0.56154 mm, with about 0.25654 mm
+via-pad clearance. Part of the local 0.525 mm interval already has GND below it.
+The earlier surface-only interpretation overstated the copper absence. No
+mandatory reroute, hole deletion or arbitrary clearance reduction is justified.
+[Current source closeup](plots/eth-rx-u10-current-launch-2026-12-08.png) ·
+SVG and provenance are linked in the [current report](ethernet-2213-native-2026-12-08.html) ·
+[Composite-GND source audit](fresh2213-phy-rx-via-antipad-source-audit-2026-12-08.txt).
+
+Keep valid footprint pads. A short pad/via launch needs whole-channel/reflection
+context; do not force every local fragment to 100 ohms. The 69 ohm TX interval
+is U9 pad geometry, separate from the ordinary spread and wide D4 exit trace.
 
 The strict reader accepted 66 flagged P/N fragments, all Top. KETH_TX has zero;
 KETH_RX has one per leg at 260.574 Ω over 0.02649 mm, separate from the green

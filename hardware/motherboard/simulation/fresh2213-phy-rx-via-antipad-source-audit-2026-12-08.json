@@ -1,0 +1,893 @@
+{
+  "schema": "arc.phy-rx-via-antipad-source-audit.v1",
+  "date": "2026-12-08",
+  "revision": "d8m-2213",
+  "source_raw_sha256": "bb565a1ef12116f1621335b2ec3eb72968599c6fcf2d1b23c0dd990f42008d7b",
+  "saved_CAD_sha256": "7f1180ef4af6cd2405e5c5e4941874780e9996a7d7195bb179036cd0786ec04d",
+  "status": "SOURCE_ONLY_COMPOSITE_GND_CORRECTION_NO_MANDATORY_REROUTE_OR_NEW_NATIVE_SOLVE",
+  "exact_current_anchors": {
+    "ETH_RX_P": {
+      "transformer_pad": "U10.6",
+      "pad_center_mm": [
+        16.51,
+        -179.947062
+      ],
+      "pad_size_mm": [
+        0.6720078,
+        2.1459952
+      ],
+      "upper_oval_tip_y_mm": -178.8740644,
+      "Top_trace_full_segment": [
+        "top_layer",
+        [
+          "16.51",
+          "-179.947062"
+        ],
+        [
+          "16.51",
+          "-178.435"
+        ],
+        "0.127"
+      ],
+      "near_transformer_via": [
+        "16.51",
+        "-178.435",
+        "0.61000132",
+        "0.30499812"
+      ],
+      "ordinary_trace_beyond_pad_tip_mm": 0.4390644,
+      "pad_tip_to_nearest_via_copper_edge_mm": 0.13406374000000004
+    },
+    "ETH_RX_N": {
+      "transformer_pad": "U10.8",
+      "pad_center_mm": [
+        13.97,
+        -179.947062
+      ],
+      "pad_size_mm": [
+        0.6720078,
+        2.1459952
+      ],
+      "upper_oval_tip_y_mm": -178.8740644,
+      "Top_trace_full_segment": [
+        "top_layer",
+        [
+          "13.97",
+          "-179.947062"
+        ],
+        [
+          "13.97",
+          "-178.308"
+        ],
+        "0.127"
+      ],
+      "near_transformer_via": [
+        "13.97",
+        "-178.308",
+        "0.61000132",
+        "0.30499812"
+      ],
+      "ordinary_trace_beyond_pad_tip_mm": 0.5660644,
+      "pad_tip_to_nearest_via_copper_edge_mm": 0.26106374000000004
+    }
+  },
+  "actual_hole_cause": "Union of clearance lobes around five non-GND plated through vias, with positive GND outline arcs. Not a removable local copper PROHIBIT region.",
+  "lobe_via_centers_mm": [
+    {
+      "net": "ETH_RX_N",
+      "xy": [
+        13.97,
+        -178.308
+      ]
+    },
+    {
+      "net": "ETH_RX_P",
+      "xy": [
+        16.51,
+        -178.435
+      ]
+    },
+    {
+      "net": "ETH_3V3A",
+      "xy": [
+        15.24,
+        -178.612552949
+      ]
+    },
+    {
+      "net": "ETH_REF_CLK",
+      "xy": [
+        13.2799836,
+        -177.92038076
+      ]
+    },
+    {
+      "net": "$9N685",
+      "xy": [
+        12.58727226,
+        -177.48167196
+      ]
+    }
+  ],
+  "surface_only_vs_actual_GND_union": {
+    "surface_hole_radius_mm": 0.6631406602277699,
+    "positive_boundary_stroke_width_mm": 0.2032,
+    "actual_void_local_radius_mm": 0.5615406602277698,
+    "signal_via_pad_radius_mm": 0.30500066,
+    "effective_local_GND_to_via_copper_clearance_mm": 0.25654000022776985,
+    "effective_clearance_mil": 10.100000008967317,
+    "interpretation": "The positive 8 mil GND stroke extends inward from the surface contour. Subtract its 4 mil half-width before interpreting the actual void or clearance. These are local circular-lobe radii; merged lobe intersections are not a single circle.",
+    "earlier_surface_only_absence_was_not_complete_copper_absence": true
+  },
+  "positive_GND_boundary_arcs_for_plot": [
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 501,
+      "start_mm": [
+        14.631936098,
+        -178.347951691
+      ],
+      "end_mm": [
+        13.885611612,
+        -177.650250705
+      ],
+      "center_mm": [
+        13.97,
+        -178.308
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.663140660380002,
+      "source_raw_record": "A 14.631936098 -178.347951691 13.885611612 -177.650250705 13.97 -178.308 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 502,
+      "start_mm": [
+        13.885611612,
+        -177.650250705
+      ],
+      "end_mm": [
+        13.212507383,
+        -177.260681969
+      ],
+      "center_mm": [
+        13.2799836,
+        -177.92038076
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406604434544,
+      "source_raw_record": "A 13.885611612 -177.650250705 13.212507383 -177.260681969 13.2799836 -177.92038076 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 503,
+      "start_mm": [
+        13.212507383,
+        -177.260681969
+      ],
+      "end_mm": [
+        12.027035316,
+        -177.126862008
+      ],
+      "center_mm": [
+        12.58727226,
+        -177.48167196
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406601581666,
+      "source_raw_record": "A 13.212507383 -177.260681969 12.027035316 -177.126862008 12.58727226 -177.48167196 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 504,
+      "start_mm": [
+        12.027035316,
+        -177.126862008
+      ],
+      "end_mm": [
+        12.654748477,
+        -178.141370751
+      ],
+      "center_mm": [
+        12.58727226,
+        -177.48167196
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406603886619,
+      "source_raw_record": "A 12.027035316 -177.126862008 12.654748477 -178.141370751 12.58727226 -177.48167196 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 505,
+      "start_mm": [
+        12.654748477,
+        -178.141370751
+      ],
+      "end_mm": [
+        13.364371988,
+        -178.578130055
+      ],
+      "center_mm": [
+        13.2799836,
+        -177.92038076
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406601581666,
+      "source_raw_record": "A 12.654748477 -178.141370751 13.364371988 -178.578130055 13.2799836 -177.92038076 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 506,
+      "start_mm": [
+        13.364371988,
+        -178.578130055
+      ],
+      "end_mm": [
+        14.578063902,
+        -178.572601258
+      ],
+      "center_mm": [
+        13.97,
+        -178.308
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406604434544,
+      "source_raw_record": "A 13.364371988 -178.578130055 14.578063902 -178.572601258 13.97 -178.308 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 507,
+      "start_mm": [
+        14.578063902,
+        -178.572601258
+      ],
+      "end_mm": [
+        15.180571279,
+        -179.273025327
+      ],
+      "center_mm": [
+        15.24,
+        -178.612552949
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.663140660380002,
+      "source_raw_record": "A 14.578063902 -178.572601258 15.180571279 -179.273025327 15.24 -178.612552949 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 508,
+      "start_mm": [
+        15.180571279,
+        -179.273025327
+      ],
+      "end_mm": [
+        15.898435685,
+        -178.691407144
+      ],
+      "center_mm": [
+        15.24,
+        -178.612552949
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406600267262,
+      "source_raw_record": "A 15.180571279 -179.273025327 15.898435685 -178.691407144 15.24 -178.612552949 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 509,
+      "start_mm": [
+        15.898435685,
+        -178.691407144
+      ],
+      "end_mm": [
+        17.16675341,
+        -178.34318228
+      ],
+      "center_mm": [
+        16.51,
+        -178.435
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406599475415,
+      "source_raw_record": "A 15.898435685 -178.691407144 17.16675341 -178.34318228 16.51 -178.435 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 510,
+      "start_mm": [
+        17.16675341,
+        -178.34318228
+      ],
+      "end_mm": [
+        15.851564315,
+        -178.356145805
+      ],
+      "center_mm": [
+        16.51,
+        -178.435
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.663140660231765,
+      "source_raw_record": "A 17.16675341 -178.34318228 15.851564315 -178.356145805 16.51 -178.435 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "feature_id": 511,
+      "start_mm": [
+        15.851564315,
+        -178.356145805
+      ],
+      "end_mm": [
+        14.631936098,
+        -178.347951691
+      ],
+      "center_mm": [
+        15.24,
+        -178.612552949
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406599475288,
+      "source_raw_record": "A 15.851564315 -178.356145805 14.631936098 -178.347951691 15.24 -178.612552949 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 501,
+      "start_mm": [
+        14.631936098,
+        -178.347951691
+      ],
+      "end_mm": [
+        13.885611612,
+        -177.650250705
+      ],
+      "center_mm": [
+        13.97,
+        -178.308
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.663140660380002,
+      "source_raw_record": "A 14.631936098 -178.347951691 13.885611612 -177.650250705 13.97 -178.308 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 502,
+      "start_mm": [
+        13.885611612,
+        -177.650250705
+      ],
+      "end_mm": [
+        13.212507383,
+        -177.260681969
+      ],
+      "center_mm": [
+        13.2799836,
+        -177.92038076
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406604434544,
+      "source_raw_record": "A 13.885611612 -177.650250705 13.212507383 -177.260681969 13.2799836 -177.92038076 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 503,
+      "start_mm": [
+        13.212507383,
+        -177.260681969
+      ],
+      "end_mm": [
+        12.027035316,
+        -177.126862008
+      ],
+      "center_mm": [
+        12.58727226,
+        -177.48167196
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406601581666,
+      "source_raw_record": "A 13.212507383 -177.260681969 12.027035316 -177.126862008 12.58727226 -177.48167196 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 504,
+      "start_mm": [
+        12.027035316,
+        -177.126862008
+      ],
+      "end_mm": [
+        12.654748477,
+        -178.141370751
+      ],
+      "center_mm": [
+        12.58727226,
+        -177.48167196
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406603886619,
+      "source_raw_record": "A 12.027035316 -177.126862008 12.654748477 -178.141370751 12.58727226 -177.48167196 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 505,
+      "start_mm": [
+        12.654748477,
+        -178.141370751
+      ],
+      "end_mm": [
+        13.364371988,
+        -178.578130055
+      ],
+      "center_mm": [
+        13.2799836,
+        -177.92038076
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406601581666,
+      "source_raw_record": "A 12.654748477 -178.141370751 13.364371988 -178.578130055 13.2799836 -177.92038076 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 506,
+      "start_mm": [
+        13.364371988,
+        -178.578130055
+      ],
+      "end_mm": [
+        14.578063902,
+        -178.572601258
+      ],
+      "center_mm": [
+        13.97,
+        -178.308
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406604434544,
+      "source_raw_record": "A 13.364371988 -178.578130055 14.578063902 -178.572601258 13.97 -178.308 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 507,
+      "start_mm": [
+        14.578063902,
+        -178.572601258
+      ],
+      "end_mm": [
+        15.180571279,
+        -179.273025327
+      ],
+      "center_mm": [
+        15.24,
+        -178.612552949
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.663140660380002,
+      "source_raw_record": "A 14.578063902 -178.572601258 15.180571279 -179.273025327 15.24 -178.612552949 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 508,
+      "start_mm": [
+        15.180571279,
+        -179.273025327
+      ],
+      "end_mm": [
+        15.898435685,
+        -178.691407144
+      ],
+      "center_mm": [
+        15.24,
+        -178.612552949
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406600267262,
+      "source_raw_record": "A 15.180571279 -179.273025327 15.898435685 -178.691407144 15.24 -178.612552949 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 509,
+      "start_mm": [
+        15.898435685,
+        -178.691407144
+      ],
+      "end_mm": [
+        17.16675341,
+        -178.34318228
+      ],
+      "center_mm": [
+        16.51,
+        -178.435
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406599475415,
+      "source_raw_record": "A 15.898435685 -178.691407144 17.16675341 -178.34318228 16.51 -178.435 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 510,
+      "start_mm": [
+        17.16675341,
+        -178.34318228
+      ],
+      "end_mm": [
+        15.851564315,
+        -178.356145805
+      ],
+      "center_mm": [
+        16.51,
+        -178.435
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.663140660231765,
+      "source_raw_record": "A 17.16675341 -178.34318228 15.851564315 -178.356145805 16.51 -178.435 0 P 2 N"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "feature_id": 511,
+      "start_mm": [
+        15.851564315,
+        -178.356145805
+      ],
+      "end_mm": [
+        14.631936098,
+        -178.347951691
+      ],
+      "center_mm": [
+        15.24,
+        -178.612552949
+      ],
+      "clockwise": false,
+      "symbol": "r203.2",
+      "stroke_width_mm": 0.2032,
+      "centerline_radius_mm": 0.6631406599475288,
+      "source_raw_record": "A 15.851564315 -178.356145805 14.631936098 -178.347951691 15.24 -178.612552949 0 P 2 N"
+    }
+  ],
+  "all_GND_owned_feature_type_census": {
+    "inner_layer1": {
+      "S": 1,
+      "A": 1074,
+      "L": 292,
+      "P": 209
+    },
+    "inner_layer3": {
+      "S": 1,
+      "A": 1074,
+      "L": 292,
+      "P": 209
+    }
+  },
+  "nonround_GND_pad_exclusion_checks": [
+    {
+      "layer": "inner_layer1",
+      "nonround_pad_count": 20,
+      "minimum_conservative_exclusion_margin_mm": 26.87820788204088
+    },
+    {
+      "layer": "inner_layer3",
+      "nonround_pad_count": 20,
+      "minimum_conservative_exclusion_margin_mm": 26.87820788204088
+    }
+  ],
+  "sampled_actual_composite_GND_coverage": [
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        13.97,
+        -178.95
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [
+        {
+          "feature_id": 506,
+          "kind": "A",
+          "symbol": "r203.2",
+          "positive_boundary_margin_mm": 0.08045933955654147
+        }
+      ],
+      "full_GND_union_covers_sample": true
+    },
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        13.97,
+        -178.9
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [
+        {
+          "feature_id": 506,
+          "kind": "A",
+          "symbol": "r203.2",
+          "positive_boundary_margin_mm": 0.030459339556558523
+        }
+      ],
+      "full_GND_union_covers_sample": true
+    },
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        13.97,
+        -178.85
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        13.97,
+        -178.7
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        13.97,
+        -178.5
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        16.51,
+        -178.95
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        16.51,
+        -178.9
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        16.51,
+        -178.85
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        16.51,
+        -178.7
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer1",
+      "xy_mm": [
+        16.51,
+        -178.5
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        13.97,
+        -178.95
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [
+        {
+          "feature_id": 506,
+          "kind": "A",
+          "symbol": "r203.2",
+          "positive_boundary_margin_mm": 0.08045933955654147
+        }
+      ],
+      "full_GND_union_covers_sample": true
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        13.97,
+        -178.9
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [
+        {
+          "feature_id": 506,
+          "kind": "A",
+          "symbol": "r203.2",
+          "positive_boundary_margin_mm": 0.030459339556558523
+        }
+      ],
+      "full_GND_union_covers_sample": true
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        13.97,
+        -178.85
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        13.97,
+        -178.7
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        13.97,
+        -178.5
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        16.51,
+        -178.95
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        16.51,
+        -178.9
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        16.51,
+        -178.85
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        16.51,
+        -178.7
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    },
+    {
+      "layer": "inner_layer3",
+      "xy_mm": [
+        16.51,
+        -178.5
+      ],
+      "surface_only_status": "not_on_main_gnd_surface",
+      "positive_PLA_hits": [],
+      "full_GND_union_covers_sample": false
+    }
+  ],
+  "saved_CAD_configuration_observations": {
+    "GND_pour_layers": [
+      15,
+      17
+    ],
+    "both_pours_have_no_explicit_local_spacing_field": true,
+    "GND_and_ETH_RX_net_selectors_have_empty_copperValue_and_innerPlaneValue": true,
+    "local_vias_unusedInnerLayers": [],
+    "sole_COPPER_PLANE_PROHIBIT_region_is_on_cable_side_away_from_RX_launch": true,
+    "upstream_UI_rule_responsible_for_exact_effective_spacing_not_confirmed": true
+  },
+  "minimal_supported_instruction": [
+    "Retain current U10.6/U10.8 pad geometry, legal signal-via antipads and cable-side isolation region.",
+    "Do not blanket-fill the via holes or force a closer via that overlaps an unfilled solderable pad. Current ordinary top approaches are already short.",
+    "No exact mandatory route or clearance change follows from this roughly 0.5 mm local 2D flag. The remaining transition should be assessed in channel/reflection context.",
+    "A localized clearance adjustment is only a future candidate after checking the actual active copper-zone rule and fabrication limits; no new numeric clearance is selected here."
+  ],
+  "scope_limits": [
+    "Composite source coverage is checked at explicitly listed points, not a full polygon Boolean DRC.",
+    "All net-owned P/L/A types were checked; nonround pads were conservatively excluded by circumcircles at least 26.8 mm away. Net-owned surfaces include their holes.",
+    "This source audit does not establish return-current quality, legal clearance, time-domain channel behavior or whole-board order approval.",
+    "Native 291.205 ohm report remains an actual observation; this audit corrects its source-ground interpretation without changing any native result."
+  ],
+  "source_preserved": true,
+  "CAD_modified": false,
+  "native_solver_called": false,
+  "DRC_validated": false,
+  "whole_channel_validated": false,
+  "board_pass": false
+}

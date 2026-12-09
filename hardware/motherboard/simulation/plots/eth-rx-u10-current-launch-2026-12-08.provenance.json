@@ -1,0 +1,61 @@
+{
+  "source_ODB_sha256": "bb565a1ef12116f1621335b2ec3eb72968599c6fcf2d1b23c0dd990f42008d7b",
+  "source": "input/odb++_pcb_2026-12-08-2213.tgz",
+  "status": "CURRENT_SOURCE_ILLUSTRATION_NOT_PROPOSED_SIMULATION",
+  "source_reference_layer": "inner_layer1",
+  "window_mm": [
+    11.7,
+    17.7,
+    -181.25,
+    -176.45
+  ],
+  "reference_holes": [
+    {
+      "bounds_mm": [
+        11.92446842251086,
+        -179.27563741358287,
+        17.17279884377284,
+        -176.8192760790437
+      ],
+      "point_count": 213
+    },
+    {
+      "bounds_mm": [
+        11.52885934,
+        -182.2721681070933,
+        12.85514066,
+        -180.94783189290672
+      ],
+      "point_count": 59
+    }
+  ],
+  "positive_GND_boundary_primitives_shown": 14,
+  "selected_native_interval_mm": [
+    [
+      13.97,
+      -178.959687816
+    ],
+    [
+      13.97,
+      -178.435
+    ]
+  ],
+  "actual_native_impedance_ohm": 291.205,
+  "limitations": [
+    "Selected local positive GND P/L/A plus surface outlines drawn; not a new solver run or fabrication DRC.",
+    "Only RX signal nets and three other via pads shown.",
+    "Gold annotation is reported local interval, not whole-route impedance."
+  ],
+  "artifacts": [
+    {
+      "file": "plots/eth-rx-u10-current-launch-2026-12-08.png",
+      "sha256": "07fd87ffc438c203e616afe4540a54127d93a9ee50990d4cd87140843086fd13",
+      "bytes": 126416
+    },
+    {
+      "file": "plots/eth-rx-u10-current-launch-2026-12-08.svg",
+      "sha256": "9c4cb3f01379b15582d4df20272225b946eba6a9c434b5c6f084a90b1cc7d9b6",
+      "bytes": 69838
+    }
+  ]
+}

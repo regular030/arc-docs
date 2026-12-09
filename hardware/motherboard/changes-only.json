@@ -365,12 +365,16 @@
     "date": "2026-12-08",
     "title": "22:13 Ethernet scan: long cable pairs now close to 100 ohms",
     "status": "Actual routed-board results: KETH_TX 102.2 ohms /10.920 mm and KETH_RX 102.6 ohms /19.996 mm; both native summaries green. No Inner2 flags remain. Keep the applied cable dimensions and current internal routing.",
-    "nextChange": "Review only the remaining local PHY Top fanout/reference areas: RX ordinary approach above U10.6/U10.8 over a local GND hole, TX partner spread and separate wide N trace outside D4.6. Preserve footprint pads and cable isolation. Do not repeat completed KETH-width or internal-gap changes. One tiny KETH_RX 260.574-ohm /0.02649 mm flag per leg remains separate from the green summary.",
+    "nextChange": "Keep the existing U10.6/U10.8 RX launch: 0.127 mm traces, pads, nearby vias and required GND antipads. Positive GND boundary strokes reduce the effective round void radius to about0.56154 mm; part of the local interval already has ground beneath it. No mandatory reroute, blanket fill or arbitrary clearance change is justified by the291-ohm local fragment. Use whole-channel/reflection context for short launches; preserve the corrected KETH and internal routing.",
     "scope": "66 accepted P/N fragments are flagged-only, not 66 faults or a full normal profile. Native originals remain remote; no ZIP was attempted for this run. Local geometry results are separate from full-link/PVT/fabrication/order checks. The 16 cards and sheet 08 are unchanged.",
     "links": [
       {
         "label": "Fresh native results and screenshots",
         "href": "simulation/ethernet-2213-native-2026-12-08.html"
+      },
+      {
+        "label": "U10 RX closeup and corrected GND audit",
+        "href": "simulation/fresh2213-phy-rx-via-antipad-source-audit-2026-12-08.txt"
       },
       {
         "label": "Remaining local flag/source locations",

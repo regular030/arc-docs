@@ -1,0 +1,11 @@
+PHY RX via-launch source correction — 22:13 board
+
+The RX plane opening is a union of five non-GND via-clearance lobes, not an independent keepout to delete. The source GND surface has ~0.663140660 mm-radius contours, but also positive GND arcs 0.2032 mm wide. The actual inner copper boundary is therefore near radius 0.561540660 mm; with a 0.305000660 mm via-pad radius, effective clearance is ~0.256540000 mm (10.1 mil), not 0.35814 mm.
+
+This changes the earlier surface-only interpretation: both GND layers contain positive arc copper at N (13.97,-178.95) and (13.97,-178.90). They do not cover N at Y -178.85/-178.70/-178.50 or P at the five listed Y samples. The full roughly .525 mm native interval is not uniformly groundless.
+
+Current anchors: ETH_RX_N = U10.8, Top X13.97 to via (13.97,-178.308); ETH_RX_P = U10.6, Top X16.51 to via (16.51,-178.435). Both .127 mm tracks, vias .61000132 mm OD/.30499812 mm drill. Oval pad upper tip Y -178.8740644. Ordinary trace beyond the tip is .5660644 mm N/.4390644 mm P; copper-edge gap to the via is only .26106374 mm N/.13406374 mm P.
+
+Retain pads, vias and mandatory antipads; keep the separate cable-side isolation region. Do not fill through signal vias or force an unfilled via into a solderable pad. No exact mandatory reroute or new clearance is established by this short local 2D flag. A local spacing change requires the actual active rule and fabrication limits to be checked; assess channel/reflection behavior rather than requiring every via-launch fragment to be exactly 100 ohms.
+
+Raw and saved-CAD hashes remain pinned and unchanged. Source coverage was checked at explicit samples against net-owned surfaces and all positive P/L/A features. No source edit, native solve, DRC, channel validation or board-order approval.
