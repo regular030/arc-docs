@@ -1,0 +1,312 @@
+{
+  "schema": "arc.observed-current-native-local-impedance.v1",
+  "revision": "d8l-2119",
+  "status": "COMPLETED_CURRENT2119_NATIVE_SCAN_FLAGGED_NOT_ORDER_READY",
+  "source": {
+    "raw_odb_sha256": "5b3e05ab701d9463ffd323d624515240ca883209dbdf49831f0404e838f6a773",
+    "raw_odb_bytes": 528383,
+    "saved_cad_snapshot_sha256": "ea6f95de8f994c62a6e3f3cfe36a2379c793295e50bef498c5bb3c53129160ad",
+    "simulation_compat_sha256": "98b3142df5dd5aed1e4f71f08ec47a842cc0f3fdf3196f6905866ec42ffc18c7",
+    "CAD_geometry_matches_all26": true,
+    "source_terminal_graphs_connected_all26": true,
+    "MDI_copper_groups_changed": 8,
+    "digital_control_groups_unchanged": 18
+  },
+  "source_only_geometry": {
+    "KETH_width_mm": 0.127,
+    "KETH_main_gap_mm_approx": 0.1,
+    "KETH_TX_main_paired_overlap_mm": 10.960470502,
+    "KETH_RX_main_paired_overlap_mm": 22.171688565,
+    "KETH_previous_P_only_meander_simplified": true,
+    "PHY_Inner2_width_mm": 0.127,
+    "PHY_Inner2_gap_mm_approx": 0.1,
+    "PHY_Inner2_shape_changed": true,
+    "PHY_Top_all4_primitive_sets_unchanged_vs1938": true,
+    "main_GND_contours_changed": true,
+    "old_RX_reference_hole_sample_positions_still_uncovered": true,
+    "electrical_improvement_inferred": false
+  },
+  "native_import": {
+    "translating_ODB_into_EDB_observed_by_root": true,
+    "all214_nets_accepted_observed_by_root": true,
+    "SetupPorts_unchecked_observed_by_root": true,
+    "import_progress_model_counts_observed_by_root": {
+      "capacitors": 93,
+      "inductors": 11,
+      "resistors": 95
+    },
+    "completed": true,
+    "source_project": "n89a94ee637c7b/p.siw",
+    "source_project_sha256": "c22cacd0ab6324551dd3051cf6db0d957489242df6f7a98947e17dade9da409f",
+    "readiness_sha256": "1d0790fe1e20fccdd74259b790f539e8f264b1abc9a4940265382a56196c1a6a",
+    "proper_close_reopen_observed": true
+  },
+  "native_preparation": {
+    "derivative": "z85f2da399a17e/p.siw",
+    "record_sha256": "9bf91bccf10dce59acd90fc73fb02ed93c89407f11c5be365601dd712d0f18db",
+    "completed": true,
+    "all8_non_disjoint_flags_false": true,
+    "199_RLC_preserved": true
+  },
+  "scan": {
+    "run": "d8l2119z",
+    "launched": true,
+    "completed": true,
+    "settings_observed": {
+      "differential_pairs": 4,
+      "target_ohm": 100,
+      "warning_percent": 10,
+      "violation_percent": 20,
+      "frequency_MHz": 100,
+      "minimum_trace_mm": 0.1,
+      "single_ended_targets": 0,
+      "physical_net_selection": "Use current net selection",
+      "physical_net_count_verified_by_strict_helper": 213,
+      "CPUs": 4,
+      "memory_limit_percent": 75,
+      "distribution": "Workgroup"
+    },
+    "summary_rows": [
+      {
+        "pair": "ETH_RX",
+        "type": "Diff",
+        "layer": "top_layer",
+        "target_ohm": 100,
+        "violation": true,
+        "Z_at_max_deviation_ohm": 291.2,
+        "max_deviation_section_mm": 0.525,
+        "Z_at_longest_flagged_summary_ohm": 120.1,
+        "longest_flagged_summary_mm": 1.73,
+        "pairing_ratio_percent": 52.8
+      },
+      {
+        "pair": "ETH_TX",
+        "type": "Diff",
+        "layer": "top_layer",
+        "target_ohm": 100,
+        "violation": true,
+        "Z_at_max_deviation_ohm": 69.1,
+        "max_deviation_section_mm": 0.7,
+        "Z_at_longest_flagged_summary_ohm": 69.1,
+        "longest_flagged_summary_mm": 0.7,
+        "pairing_ratio_percent": 59.5
+      },
+      {
+        "pair": "KETH_RX",
+        "type": "Diff",
+        "layer": "top_layer",
+        "target_ohm": 100,
+        "violation": true,
+        "Z_at_max_deviation_ohm": 121.4,
+        "max_deviation_section_mm": 2.361,
+        "Z_at_longest_flagged_summary_ohm": 121.1,
+        "longest_flagged_summary_mm": 22.172,
+        "pairing_ratio_percent": 80.0
+      },
+      {
+        "pair": "KETH_TX",
+        "type": "Diff",
+        "layer": "top_layer",
+        "target_ohm": 100,
+        "violation": true,
+        "Z_at_max_deviation_ohm": 136.7,
+        "max_deviation_section_mm": 0.218,
+        "Z_at_longest_flagged_summary_ohm": 120.9,
+        "longest_flagged_summary_mm": 10.96,
+        "pairing_ratio_percent": 80.6
+      }
+    ],
+    "strict_reader_sha256": "d27ebbddb874eb40d8704ef47f46e8fa3aece5b13a3208efff554c3853fac8ba",
+    "matched_flagged_records": 178,
+    "per_leg_layer_flagged_ranges": [
+      {
+        "net": "ETH_TX_P",
+        "layer": "inner_layer2",
+        "records": 22,
+        "minimum_flagged_ohm": 84.718,
+        "maximum_flagged_ohm": 89.1251
+      },
+      {
+        "net": "ETH_TX_N",
+        "layer": "inner_layer2",
+        "records": 22,
+        "minimum_flagged_ohm": 84.718,
+        "maximum_flagged_ohm": 89.1251
+      },
+      {
+        "net": "ETH_TX_P",
+        "layer": "top_layer",
+        "records": 7,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "ETH_TX_N",
+        "layer": "top_layer",
+        "records": 7,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "ETH_RX_P",
+        "layer": "inner_layer2",
+        "records": 10,
+        "minimum_flagged_ohm": 84.718,
+        "maximum_flagged_ohm": 89.2497
+      },
+      {
+        "net": "ETH_RX_N",
+        "layer": "inner_layer2",
+        "records": 10,
+        "minimum_flagged_ohm": 84.718,
+        "maximum_flagged_ohm": 89.2497
+      },
+      {
+        "net": "ETH_RX_P",
+        "layer": "top_layer",
+        "records": 25,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "ETH_RX_N",
+        "layer": "top_layer",
+        "records": 25,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "KETH_TX_P",
+        "layer": "top_layer",
+        "records": 10,
+        "minimum_flagged_ohm": 119.784,
+        "maximum_flagged_ohm": 193.047
+      },
+      {
+        "net": "KETH_TX_N",
+        "layer": "top_layer",
+        "records": 10,
+        "minimum_flagged_ohm": 119.784,
+        "maximum_flagged_ohm": 193.047
+      },
+      {
+        "net": "KETH_RX_P",
+        "layer": "top_layer",
+        "records": 15,
+        "minimum_flagged_ohm": 120.806,
+        "maximum_flagged_ohm": 121.727
+      },
+      {
+        "net": "KETH_RX_N",
+        "layer": "top_layer",
+        "records": 15,
+        "minimum_flagged_ohm": 120.806,
+        "maximum_flagged_ohm": 121.727
+      }
+    ],
+    "complete_normal_profile_verified": false,
+    "launched_at_Toronto": "2026-12-08 21:37",
+    "warnings_observed": [
+      "Top and bottom soldermask0 thickness ignored",
+      "DUMMY-only warning observed; no numerical error inferred"
+    ],
+    "completed_at_Toronto": "2026-12-08 21:47:40",
+    "all_leg_flagged_ranges": [
+      {
+        "net": "ETH_RX_P",
+        "records": 35,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "ETH_RX_N",
+        "records": 35,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "ETH_TX_P",
+        "records": 29,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "ETH_TX_N",
+        "records": 29,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "KETH_RX_P",
+        "records": 15,
+        "minimum_flagged_ohm": 120.806,
+        "maximum_flagged_ohm": 121.727
+      },
+      {
+        "net": "KETH_RX_N",
+        "records": 15,
+        "minimum_flagged_ohm": 120.806,
+        "maximum_flagged_ohm": 121.727
+      },
+      {
+        "net": "KETH_TX_P",
+        "records": 10,
+        "minimum_flagged_ohm": 119.784,
+        "maximum_flagged_ohm": 193.047
+      },
+      {
+        "net": "KETH_TX_N",
+        "records": 10,
+        "minimum_flagged_ohm": 119.784,
+        "maximum_flagged_ohm": 193.047
+      }
+    ],
+    "accepted_native_review_independently_seen_in_capture32": true,
+    "scope": "Flagged-only DP/DN-matched native records, not complete normal profiles. Displayed GUI statistics independently read by root/results/docs peers. No original native packet retrieved locally yet.",
+    "native_review_sha256_not_yet_observed": null,
+    "summary_vs_raw_KETH_TX_caveat": {
+      "summary_Z_ohm": 136.7,
+      "summary_section_mm": 0.218,
+      "flagged_raw_max_ohm": 193.047,
+      "flagged_raw_short_section_mm_approx": 0.06,
+      "scope": "Different filtered/aggregated scopes; do not call136.7 the overall raw maximum or claim simple maximum improvement versus1938.",
+      "discrepancy_reason_verified": false
+    }
+  },
+  "screenshots_manifest": "fresh2119-native-screenshots-manifest-2026-12-08.json",
+  "selected_native_source_map": {
+    "file": "fresh2119-selected-native-source-correlation-2026-12-08.json",
+    "sha256": "57caa335d375aaf4a79892bd559d79b089038ee5b0902341686af303e7660c46",
+    "scope": "178 GUI-observed flagged-row statistics and selected exact source geometry; no original native packet locally reparsed"
+  },
+  "native_original_files_retrieved_locally": false,
+  "full_link_timing_PVT_fabrication_or_order_approval": false,
+  "binding_basis": "Actual native custody popup independently transcribed by root, results and source peers; native original project/readiness/preparation files not claimed retrieved locally.",
+  "next_candidates": {
+    "KETH": {
+      "width_mm": 0.254,
+      "edge_gap_mm": 0.1,
+      "center_pitch_mm": 0.354,
+      "basis": "Separate calibrated native uniformQ2D102.948731ohm trial, not geometry applied here"
+    },
+    "PHY_Inner2": {
+      "width_mm": 0.127,
+      "edge_gap_mm": 0.2794,
+      "center_pitch_mm": 0.4064,
+      "basis": "Earlier internalTX native-calculator100.626ohm candidate, not current2119 cross-section validation"
+    },
+    "PHY_Top_TX": {
+      "width_mm": 0.127,
+      "edge_gap_mm": 0.127,
+      "center_pitch_mm": 0.254,
+      "basis": "Earlier grounded native-calculator102.912ohm candidate, not current routed-board validation"
+    }
+  },
+  "native_export_transfer_observation": {
+    "remote_ZIP_bytes_operator_observed": 609085,
+    "remote_ZIP_SHA256_operator_observed": "e112b318de9cfd077aa7e702ded26ace0beafbe41c41be8f110a2f9fc375b428",
+    "File_Copy_returned_and_RDWeb_confirmation_accepted": true,
+    "local_download_receipt_verified": false,
+    "scope": "Remote packager readback and transfer attempt only; no original output bytes locally received/verified"
+  }
+}

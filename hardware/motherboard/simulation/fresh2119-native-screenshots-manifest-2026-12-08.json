@@ -1,0 +1,77 @@
+{
+  "revision": "d8l-2119",
+  "scan_name": "d8l2119z",
+  "source_ODB_sha256": "5b3e05ab701d9463ffd323d624515240ca883209dbdf49831f0404e838f6a773",
+  "date": "2026-12-08",
+  "method": "Unannotated pixel crops only; no numerical editing, recoloring or image recreation. Account paths/host header excluded.",
+  "screenshots": [
+    {
+      "source_sha256": "3d34cd64556b1d8fa07ece4f6de10d189b85ab4865cfc8d5749a6c5a00ed7137",
+      "output": "plots/fresh2119-native-summary-2026-12-08.png",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "crop_box_px": [
+        20,
+        230,
+        1815,
+        406
+      ],
+      "output_sha256": "8d6cb7885ebf64c8e34ad2cdcc3b8d1ecd7a456fe778cf071ee2d4aacd9ef76c",
+      "note": "Actual native four-pair summary. Aggregate sections differ from all individual flagged rows.",
+      "source_private_basename": "29-native-four-pair-summary-full-private.jpg"
+    },
+    {
+      "source_sha256": "0224d08c91e0e6b39a8f419099a4c1ce1e0ee4678b8e1e8b738da47d0a69cbe8",
+      "output": "plots/fresh2119-native-flagged-sections-2026-12-08.png",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "crop_box_px": [
+        330,
+        106,
+        1591,
+        776
+      ],
+      "output_sha256": "38ac752ee5e5bf66b42ce8b9d758c106407ce28965d31fb1f0ccc857acae79e2",
+      "note": "Actual first viewport of native flagged-section table; Show All, zero display-length filter. Not all178 rows are visible.",
+      "source_private_basename": "30-native-flagged-sections-full-private.jpg"
+    },
+    {
+      "source_sha256": "21b2ba36361055cce558588f8dffb005b3f0288973f0c9c350d16ad3a4b09ebf",
+      "output": "plots/fresh2119-accepted-flagged-statistics-2026-12-08.png",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "crop_box_px": [
+        112,
+        140,
+        1295,
+        626
+      ],
+      "output_sha256": "fb03b6ab4242056d6b4e46f2dc4c6b6f601d285e26bb7a53905632c4459c21fd",
+      "note": "Readable source-bound strict review of accepted native exports;178 DP/DN-matched flagged leg records. Not a complete normal profile.",
+      "source_private_basename": "32-current-accepted-native-statistics-full-private.jpg"
+    },
+    {
+      "output": "plots/fresh2119-native-mixed-overlay-2026-12-08.png",
+      "output_sha256": "709502fea517929249966d60157e476c0e944bac2cab7b11f0e04ef5ed6fa796",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "note": "Actual current native Trace Z0 overlay, partial PCB viewport including the Ethernet area. Native24.9–291.2ohm mixed SE/differential legend is not a whole-pair impedance range or a full normal profile.",
+      "crop_box_px": [
+        254,
+        210,
+        1638,
+        815
+      ],
+      "source_sha256": "16a3d2e98adbaa7e10b61b4744d56a56226eeba1cf451857a1d649de327f824b",
+      "source_private_basename": "36-current-pcb-overlay-full-private.jpg"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+COMPLETED 21:19 ETHERNET - SELECTED NATIVE FLAGS AND SOURCE LOCATIONS
+
+The strict GUI viewer shows 178 flagged leg records. These are flagged sections, not a complete normal profile. Original native outputs were not reparsed locally by this reviewer.
+
+KETH_TX has two distinct reported maxima: the HTML summary shows 136.7 ohm over 0.218 mm, while the strict matched flagged rows reach 193.047 ohm over approximately 0.06 mm. KETH_RX summary121.4 also differs from its raw flagged maximum121.727. The reason is unverified; do not infer filtering or a global improvement from the summary alone.
+
+The new193.047-ohm KETH_TX location is ordinary transformer-side dogleg/offset routing, not a footprint pad. P is horizontal at Y-187.033802561 mm while N is at Y-186.436 mm, a 0.470802561 mm edge gap. The short136.694-ohm location is a nearby45-degree approach with a0.142407684 mm gap. Review this P-only dogleg and preserve U10 pads.
+
+Long ordinary KETH routes remain approximately120.9 ohm over10.960 mm(TX) and121.1 ohm over22.172 mm(RX), at actual0.127 mm widths/approximately0.100 mm gaps. The next wider coupon candidate is still0.254/0.100 mm with0.354 mm pitch, followed by actual-board verification. The RX2.361 mm approach remains ordinary paired diagonal routing.
+
+All four PHY Top route sets are unchanged. The69-ohm TX flags remain U9.20/U9.21 footprint pads; preserve them. The291-ohm RX region still mixes U10 oval tips and ordinary approach over a local GND hole; preserve pads/legal antipads and review the local reference/fanout. Keep cable-side plane clearance.
+
+Layer statistics: ETH_TX has22 Inner2 flags per leg at84.718-89.1251 ohm and7 Top flags per leg at69.0933-119.713. ETH_RX has10 Inner2 flags per leg at84.718-89.2497 and25 Top flags at50.2667-291.205. KETH_RX has15 Top flags per leg at120.806-121.727; KETH_TX has10 Top flags per leg at119.784-193.047. Inner2's historical0.127/0.2794 mm calculator rule is only a next candidate, not a current-board pass.
+
+Native GUI coordinates for the new short KETH flags are rounded; see JSON for the exact source segments and evidence hashes. No CAD edit, solver call, full-profile validation or ordering approval by this reviewer.

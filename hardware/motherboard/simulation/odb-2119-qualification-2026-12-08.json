@@ -1,0 +1,46 @@
+{
+  "all_copper_feature_and_stack_matrix_bytes_unchanged": true,
+  "board_pass": false,
+  "compatible": {
+    "bytes": 522765,
+    "file": "input/odb++_pcb_2026-12-08-2119.fill-net-qualified.ansys-compat.tgz",
+    "sha256": "98b3142df5dd5aed1e4f71f08ec47a842cc0f3fdf3196f6905866ec42ffc18c7"
+  },
+  "copper_unit_changed_members": [
+    "job/steps/pcb/layers/bottom_layer/attrlist",
+    "job/steps/pcb/layers/inner_layer1/attrlist",
+    "job/steps/pcb/layers/inner_layer2/attrlist",
+    "job/steps/pcb/layers/inner_layer3/attrlist",
+    "job/steps/pcb/layers/inner_layer4/attrlist",
+    "job/steps/pcb/layers/top_layer/attrlist"
+  ],
+  "dependencies": {
+    "normalize_odb_for_ansys.py": "ff68bd5ed6e6e6500c50d42da1aabef9e91cae7714799795b0ac9da92f031ec4",
+    "qualify_odb_20261208_0215.py": "3095866e7c427ace2f5bbef4ad8d00e9705c049ca1741c075dc4fac8d10e73ca",
+    "restore_odb_fill_net_membership.py": "31e223e203816154238a61c64a7d9e8a2bf946bc510b3310e7426c81f818fd4d"
+  },
+  "fabrication_export": false,
+  "fill_ownership_changed_members": [
+    "job/steps/pcb/eda/data"
+  ],
+  "native_import_completed": false,
+  "qualified": {
+    "bytes": 522770,
+    "file": "input/odb++_pcb_2026-12-08-2119.fill-net-qualified.tgz",
+    "sha256": "9c0c9e33aba22f3d17098eb3b5dd4476a9c17e8b06be5024f73ba04e570e195a"
+  },
+  "raw_snapshot": {
+    "bytes": 528383,
+    "sha256": "5b3e05ab701d9463ffd323d624515240ca883209dbdf49831f0404e838f6a773"
+  },
+  "recorded_on": "2026-12-08",
+  "saved_cad_snapshot": {
+    "bytes": 16842752,
+    "sha256": "ea6f95de8f994c62a6e3f3cfe36a2379c793295e50bef498c5bb3c53129160ad"
+  },
+  "schema_version": 1,
+  "scope": "Only three exact saved-CAD-matched TOP fill net assignments and six reviewed copper-unit attributes; no copper, plane, trace, pad, via, component, or stack geometry change.",
+  "solver_started": false,
+  "source_files_preserved": true,
+  "status": "FRESH_2119_SIMULATION_ONLY_ARCHIVE_QUALIFIED_NO_NATIVE_IMPORT_OR_SOLVE"
+}

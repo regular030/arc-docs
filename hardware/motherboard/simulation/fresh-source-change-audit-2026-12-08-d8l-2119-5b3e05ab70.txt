@@ -1,0 +1,15 @@
+21:19 SOURCE-ONLY ETHERNET AUDIT
+
+Raw SHA256: 5b3e05ab701d9463ffd323d624515240ca883209dbdf49831f0404e838f6a773
+Saved CAD SHA256: ea6f95de8f994c62a6e3f3cfe36a2379c793295e50bef498c5bb3c53129160ad
+
+All26 Ethernet CAD/ODB copper sets match; all terminal graphs are connected. Inventory remains263 components and213 named nets plus NONE. No component parts/pin-net changes. All8MDI copper groups changed;18digital groups unchanged.
+
+All four KETH lines remain0.127mm wide at approximately0.100mm gap on their long coupled spans. The separate0.254/0.100mm native coupon candidate is not applied. PHY Inner2 likewise remains0.127/approximately0.100mm. No current-source impedance is inferred.
+
+Three original conservative endpoint/annulus checks remain False: RJ1.1, RJ1.2, RJ1.3. Explicit source-segment witnesses demonstrate strictly positive physical annular contact for each, with entire trace half-width disks inside copper. Native topology checks are still required.
+KETH_TX_P RJ1.1: inner/outer witness clearance 0.08889999999999999999999999999999999999999999999695/0.08890000000000000000000000000000000000000000000305mm
+KETH_TX_N RJ1.2: inner/outer witness clearance 0.08889999999999999999999999999999999999999999999807/0.08890000000000000000000000000000000000000000000193mm
+KETH_RX_P RJ1.3: inner/outer witness clearance 0.08889999999999999999999999999999999999999999999639/0.08890000000000000000000000000000000000000000000361mm
+
+No CAD changes, native import, solver run, full unrelated-net DRC,100ohm qualification or ordering approval by this audit.

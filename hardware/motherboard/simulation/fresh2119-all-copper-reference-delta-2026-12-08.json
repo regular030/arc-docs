@@ -1,0 +1,210 @@
+{
+  "status": "QUALIFIED_SOURCE_CANONICAL_COPPER_RECORD_COMPARISON_NOT_ELECTRICAL_ACCEPTANCE",
+  "revision": "d8l-2119-5b3e05ab70",
+  "raw_sha256": "5b3e05ab701d9463ffd323d624515240ca883209dbdf49831f0404e838f6a773",
+  "qualified_new_sha256": "9c0c9e33aba22f3d17098eb3b5dd4476a9c17e8b06be5024f73ba04e570e195a",
+  "qualified_old_sha256": "8653a7bf2d610f190553c7647b8d957f78a88726af91e4ef143163e1364227aa",
+  "old_revision": "d8k-1938-cd73f68266",
+  "comparison_method": "P/L/A symbol references resolved; numeric geometry tokens normalized with Decimal; complete S contour records preserved. Legacy photoplotter D-codes, feature indices/order and non-geometric attribute IDs omitted; EDA net ownership retained. Duplicate counts retained.",
+  "all_copper_record_types_supported": true,
+  "unsupported_new": [],
+  "unsupported_old": [],
+  "new_record_type_census": {
+    "top_layer S": 3,
+    "top_layer P": 1511,
+    "top_layer L": 1669,
+    "inner_layer1 S": 1,
+    "inner_layer1 A": 1074,
+    "inner_layer1 L": 292,
+    "inner_layer1 P": 661,
+    "inner_layer2 P": 661,
+    "inner_layer2 L": 1045,
+    "inner_layer2 A": 1,
+    "inner_layer3 S": 1,
+    "inner_layer3 A": 1074,
+    "inner_layer3 L": 292,
+    "inner_layer3 P": 661,
+    "inner_layer4 S": 6,
+    "inner_layer4 A": 1273,
+    "inner_layer4 L": 424,
+    "inner_layer4 P": 661,
+    "bottom_layer P": 666,
+    "bottom_layer L": 455
+  },
+  "old_record_type_census": {
+    "top_layer S": 3,
+    "top_layer P": 1511,
+    "top_layer L": 1674,
+    "inner_layer1 S": 1,
+    "inner_layer1 A": 1074,
+    "inner_layer1 L": 292,
+    "inner_layer1 P": 661,
+    "inner_layer2 P": 661,
+    "inner_layer2 L": 1052,
+    "inner_layer2 A": 1,
+    "inner_layer3 S": 1,
+    "inner_layer3 A": 1074,
+    "inner_layer3 L": 292,
+    "inner_layer3 P": 661,
+    "inner_layer4 S": 6,
+    "inner_layer4 A": 1273,
+    "inner_layer4 L": 424,
+    "inner_layer4 P": 661,
+    "bottom_layer P": 666,
+    "bottom_layer L": 455
+  },
+  "changed_layer_net_groups": [
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "old_feature_count": 1576,
+      "new_feature_count": 1576,
+      "removed_geometry_records": 7,
+      "added_geometry_records": 7,
+      "old_canonical_sha256": "36e20709a5c713e69343cfbbfac6c09b1d2da1b88385e4d2d51f79b3f9707162",
+      "new_canonical_sha256": "076ab66376512b702ee86275d01ff20a74dbea067fcfa760f228b1d647e64dde"
+    },
+    {
+      "layer": "inner_layer2",
+      "net": "ETH_RX_N",
+      "old_feature_count": 11,
+      "new_feature_count": 7,
+      "removed_geometry_records": 9,
+      "added_geometry_records": 5,
+      "old_canonical_sha256": "375c002067b832fcf2917e2855d128030dc6d2512a9751068aacc1d761a895d5",
+      "new_canonical_sha256": "64245745fba313be1d9e4cf5d58a3b6a202d621b14e4ebcd9f469752fba72d3d"
+    },
+    {
+      "layer": "inner_layer2",
+      "net": "ETH_RX_P",
+      "old_feature_count": 7,
+      "new_feature_count": 6,
+      "removed_geometry_records": 3,
+      "added_geometry_records": 2,
+      "old_canonical_sha256": "c665590502fb287049d9822b633cf3e2902329229c3d7c8c2a8b69d372a1eca9",
+      "new_canonical_sha256": "75026e3976af57f3c91daf2809b8863e1458b1a388840fbd927083591956a864"
+    },
+    {
+      "layer": "inner_layer2",
+      "net": "ETH_TX_N",
+      "old_feature_count": 22,
+      "new_feature_count": 20,
+      "removed_geometry_records": 20,
+      "added_geometry_records": 18,
+      "old_canonical_sha256": "4879912cd722bb1d6745000e1b03b6854dcb57c439733f0b376c9b496edeaab4",
+      "new_canonical_sha256": "26406275a795efa3b9228c67216db34bd1208be7b915e766034dd1a62115ab60"
+    },
+    {
+      "layer": "inner_layer2",
+      "net": "ETH_TX_P",
+      "old_feature_count": 11,
+      "new_feature_count": 11,
+      "removed_geometry_records": 4,
+      "added_geometry_records": 4,
+      "old_canonical_sha256": "56798284b02a51c0f1e93c42ae4fc67a0abfcfeb5c25cf4ea278263f14a0bad9",
+      "new_canonical_sha256": "dd2e94953ebeeecdd47851a6ed0920d49232fc96b01ac57cf9fd93433182a0d9"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "old_feature_count": 1576,
+      "new_feature_count": 1576,
+      "removed_geometry_records": 7,
+      "added_geometry_records": 7,
+      "old_canonical_sha256": "36e20709a5c713e69343cfbbfac6c09b1d2da1b88385e4d2d51f79b3f9707162",
+      "new_canonical_sha256": "076ab66376512b702ee86275d01ff20a74dbea067fcfa760f228b1d647e64dde"
+    },
+    {
+      "layer": "inner_layer4",
+      "net": "LOGIC_3V3",
+      "old_feature_count": 1568,
+      "new_feature_count": 1568,
+      "removed_geometry_records": 7,
+      "added_geometry_records": 7,
+      "old_canonical_sha256": "668bf095b06b703d02ed70e084d9ae6c6822d4a5a53e89b450b22e241b14fea8",
+      "new_canonical_sha256": "94e0d39c63cd0c53afc42574053a19b744643826de1faa310b4c4f06c707c5cd"
+    },
+    {
+      "layer": "top_layer",
+      "net": "KETH_RX_N",
+      "old_feature_count": 11,
+      "new_feature_count": 9,
+      "removed_geometry_records": 7,
+      "added_geometry_records": 5,
+      "old_canonical_sha256": "2dd501f06c3a993684ba8caeddb86f92fc3f202164dd912b6ea481763e5dd1fc",
+      "new_canonical_sha256": "d28c76415d69075e084183dce9e0c728605ed90a08defc0119711c59bdfebc1f"
+    },
+    {
+      "layer": "top_layer",
+      "net": "KETH_RX_P",
+      "old_feature_count": 12,
+      "new_feature_count": 12,
+      "removed_geometry_records": 10,
+      "added_geometry_records": 10,
+      "old_canonical_sha256": "df855456cb25f5705babd59fd0739c7ba60e5e4590cdfacd8e4265b27af4ae7f",
+      "new_canonical_sha256": "0a37d581158966dcd2472eb5e2845a088f94f7f697b4a6de772ceb372a379f95"
+    },
+    {
+      "layer": "top_layer",
+      "net": "KETH_TX_N",
+      "old_feature_count": 8,
+      "new_feature_count": 8,
+      "removed_geometry_records": 5,
+      "added_geometry_records": 5,
+      "old_canonical_sha256": "69c326cbb30d992e6d3eedc237f1d1cd5825250b96937c65b1c4a11dc90db76e",
+      "new_canonical_sha256": "288add53730f37b420fed99bffa3a1cb43f32246b3e43a12adb5dd1073b7b703"
+    },
+    {
+      "layer": "top_layer",
+      "net": "KETH_TX_P",
+      "old_feature_count": 15,
+      "new_feature_count": 12,
+      "removed_geometry_records": 13,
+      "added_geometry_records": 10,
+      "old_canonical_sha256": "7dc3812c7ea4436884ae241d759ed8baaef23bda0dd7308e27a10e360e1d2c33",
+      "new_canonical_sha256": "73348e09ea4b9df247f98bfb942e55d9637237ed712af7564e5b4d150728ba33"
+    }
+  ],
+  "all_six_layers_canonical_copper_identical": {
+    "top_layer": false,
+    "inner_layer1": false,
+    "inner_layer2": false,
+    "inner_layer3": false,
+    "inner_layer4": false,
+    "bottom_layer": true
+  },
+  "ground_net_changed_layer_groups": [
+    {
+      "layer": "inner_layer1",
+      "net": "GND",
+      "old_feature_count": 1576,
+      "new_feature_count": 1576,
+      "removed_geometry_records": 7,
+      "added_geometry_records": 7,
+      "old_canonical_sha256": "36e20709a5c713e69343cfbbfac6c09b1d2da1b88385e4d2d51f79b3f9707162",
+      "new_canonical_sha256": "076ab66376512b702ee86275d01ff20a74dbea067fcfa760f228b1d647e64dde"
+    },
+    {
+      "layer": "inner_layer3",
+      "net": "GND",
+      "old_feature_count": 1576,
+      "new_feature_count": 1576,
+      "removed_geometry_records": 7,
+      "added_geometry_records": 7,
+      "old_canonical_sha256": "36e20709a5c713e69343cfbbfac6c09b1d2da1b88385e4d2d51f79b3f9707162",
+      "new_canonical_sha256": "076ab66376512b702ee86275d01ff20a74dbea067fcfa760f228b1d647e64dde"
+    }
+  ],
+  "inner_reference_main_ground_surface_contours_identical": {
+    "inner_layer1": false,
+    "inner_layer3": false
+  },
+  "limits": [
+    "This is a source-record inventory, not full Boolean copper union, short/cross-net audit or DRC.",
+    "Main reference surface comparison omits same-net pads/trace/via additions; their changes are separately listed.",
+    "New native extraction is required for changed Ethernet geometry; no old numerical results are relabeled."
+  ],
+  "solver_ran": false,
+  "cad_modified": false,
+  "board_pass": false
+}

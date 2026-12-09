@@ -1,5 +1,32 @@
 # Motherboard SIwave workflow
 
+<!-- CURRENT2119_START -->
+> **21:19 actual-board scan completed: long cable routes remain about 121 Ω.**
+> KETH_RX 121.1 Ω /22.172 mm; KETH_TX 120.9 Ω /10.960 mm in native longest-flag summaries.
+> Current internal flagged rows span 84.718–89.2497 Ω; 178 P/N segment rows matched.
+> [Fresh native screenshots and exact observations](ethernet-2119-native-2026-12-08.html) ·
+> [Selected current flag/source locations](fresh2119-selected-native-source-correlation-2026-12-08.txt).
+
+1. KETH: actual tracks 0.254 mm wide with 0.100 mm edge gap, 0.354 mm center pitch.
+   Reroute both legs; old 0.227 mm centers cannot support that width unchanged.
+   Keep the transformer-side fanout coupled. New raw 193.047 Ω /about 0.06 mm and
+   summary 136.7 Ω /0.218 mm are separate ordinary-track scopes, not pad causes.
+2. Inner2: next candidate 0.127 mm width /0.2794 mm gap /0.4064 mm pitch from an
+   earlier 100.626 Ω calculator example. Validate both actual pairs in current copper.
+3. PHY-side fanout/reference: inspect the local U10 RX hole and keep legal antipads;
+   finish Top TX 0.127/0.127 mm candidate. Preserve U9/U10/D4/RJ/resistor pads and
+   cable-side plane clearance. Do not attribute the 69 Ω PHY pad flag to the D4 trace.
+
+Editing a routing rule alone does not resize existing copper. Change finished
+track Line Width or reroute. 178 flagged rows are not 178 distinct design faults
+or complete normal profiles. Native original-file custody is still unverified
+locally; no full-link/PVT/fabrication/order pass. See the
+[routing diagram and separate Q2D trial](ethernet-routing-settings-2026-12-08.html).
+<!-- CURRENT2119_END -->
+
+<details>
+<summary>Historical19:38 native checkpoint</summary>
+
 <!-- CURRENT1938_START -->
 > **19:38 native board scan completed; three routing changes remain.**
 > KETH_RX longest summary 121.9 Ω /19.729 mm; KETH_TX 121.6 Ω /9.944 mm.
@@ -23,6 +50,8 @@ The strict native review accepted 162 flagged leg records, not a full normal
 profile. Original native files remain remote. No full-link, timing/PVT,
 manufacturing-tolerance or board-order acceptance is claimed.
 <!-- CURRENT1938_END -->
+
+</details>
 
 <details>
 <summary>17:34 exported-board findings before the width changes</summary>

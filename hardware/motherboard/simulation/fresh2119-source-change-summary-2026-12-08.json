@@ -1,0 +1,117 @@
+{
+  "status": "SOURCE_ONLY_2119_CHANGES_NO_NATIVE_RESULT",
+  "revision": "d8l-2119",
+  "raw_ODB_sha256": "5b3e05ab701d9463ffd323d624515240ca883209dbdf49831f0404e838f6a773",
+  "saved_CAD_sha256": "ea6f95de8f994c62a6e3f3cfe36a2379c793295e50bef498c5bb3c53129160ad",
+  "prior_revision": "d8k-1938",
+  "prior_raw_sha256": "cd73f682666310f2df43b7b59de829ce6d69aae1db3aca648875528fc7bcf9d7",
+  "all26_CAD_ODB_match": true,
+  "all26_terminal_graphs_connected": true,
+  "original_conservative_RJ1_false_predicates_retained": 3,
+  "all3_positive_annulus_witnesses_supported": true,
+  "source_inventory": {
+    "components": 263,
+    "named_nets": 213,
+    "nets_including_NONE": 214,
+    "component_or_pin_net_changes": false
+  },
+  "changed_Ethernet_nets": [
+    "ETH_TX_P",
+    "ETH_TX_N",
+    "ETH_RX_P",
+    "ETH_RX_N",
+    "KETH_TX_P",
+    "KETH_TX_N",
+    "KETH_RX_P",
+    "KETH_RX_N"
+  ],
+  "unchanged_digital_Ethernet_net_count": 18,
+  "prioritized_source_facts": [
+    {
+      "priority": 1,
+      "fact": "All four KETH widths remain0.127mm at approximately0.100mm long-section/diagonal gap. The separately solved0.254/0.100mm candidate has not been applied."
+    },
+    {
+      "priority": 2,
+      "fact": "KETH_TX P-only meander is simplified. Main parallel overlap is10.960470502mm (was9.944470502); KETH_RX overlap is22.171688565mm (was19.729353287). No electrical improvement is inferred."
+    },
+    {
+      "priority": 3,
+      "fact": "All four PHY-side Top route primitive sets are identical to19:38. U9 pad geometry, wideD4 ETH_TX_N remnant, spread TopTX approach and both U10 RX approaches are unchanged."
+    },
+    {
+      "priority": 4,
+      "fact": "Both PHY Inner2 routes changed shape/length but retain0.127mm width/approximately0.100mm main gap. The prior0.127/0.2794mm calculator candidate is not applied."
+    },
+    {
+      "priority": 5,
+      "fact": "Both main GND contours changed, but the old291ohm-location samples remain inside local ground holes. KETH samples remain outside both GND surfaces. New source must receive a fresh native check; old numerical results are not reused."
+    }
+  ],
+  "source_reference_samples": {
+    "KETH_TX_P": {
+      "samples": 204,
+      "off_both_main_GND_surfaces": 204
+    },
+    "KETH_TX_N": {
+      "samples": 203,
+      "off_both_main_GND_surfaces": 203
+    },
+    "KETH_RX_P": {
+      "samples": 327,
+      "off_both_main_GND_surfaces": 327
+    },
+    "KETH_RX_N": {
+      "samples": 324,
+      "off_both_main_GND_surfaces": 324
+    },
+    "prior_RX291_location_each_leg": {
+      "samples": 6,
+      "off_both_main_GND_surfaces": 6,
+      "x_mm": [
+        13.97,
+        16.51
+      ],
+      "y_samples_mm": [
+        -178.96,
+        -178.86,
+        -178.76,
+        -178.66,
+        -178.56,
+        -178.46
+      ]
+    },
+    "scope": "Trace-centerline sampling against main net-owned GND surfaces, not a full conductor union or field/current-return proof."
+  },
+  "all_copper_change_summary": {
+    "layer_net_groups_changed": 11,
+    "nets_changed": [
+      "ETH_RX_N",
+      "ETH_RX_P",
+      "ETH_TX_N",
+      "ETH_TX_P",
+      "GND",
+      "KETH_RX_N",
+      "KETH_RX_P",
+      "KETH_TX_N",
+      "KETH_TX_P",
+      "LOGIC_3V3"
+    ],
+    "all_record_types_supported": true,
+    "main_GND_contours_identical_to1938": {
+      "inner_layer1": false,
+      "inner_layer3": false
+    }
+  },
+  "evidence_files": [
+    "fresh-source-change-audit-2026-12-08-d8l-2119-5b3e05ab70.json",
+    "fresh2119-ethernet-width-gap-detail-2026-12-08.json",
+    "fresh2119-all-copper-reference-delta-2026-12-08.json",
+    "odb-2119-qualification-2026-12-08.json"
+  ],
+  "qualification": "Existing pinned adapters only:3exact CAD-matched LV_RUN_RAW EDA memberships and6copper unit attributes; copper feature and stack bytes preserved. Simulation derivatives only.",
+  "native_199_RLC_expectation": "Parts/pin nets unchanged; native must independently measure199 and all8non-disjoint after proper reload.",
+  "solver_ran": false,
+  "CAD_modified": false,
+  "board_pass": false
+}

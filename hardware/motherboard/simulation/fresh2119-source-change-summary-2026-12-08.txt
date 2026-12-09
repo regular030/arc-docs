@@ -1,0 +1,13 @@
+21:19 SOURCE CHANGES - NO NEW NATIVE RESULT
+
+All 26 Ethernet CAD/ODB copper sets match, and all terminal graphs connect. The inventory remains 263 components and 213 named nets plus NONE. No parts or pin-net assignments changed. All eight MDI routes changed; the 18 digital Ethernet routes did not.
+
+1. KETH widths are still 0.127 mm, with approximately 0.100 mm gaps on long straights and diagonals. The separately solved 0.254 / 0.100 mm candidate is not applied.
+2. The KETH_TX P-only meander is simplified. Main paired overlap increased to 10.9605 mm for TX and 22.1717 mm for RX. This is geometry evidence, not a measured electrical improvement.
+3. All four PHY Top route primitive sets are unchanged from 19:38. The U9 pads, wide D4 N remnant, spread TX approach and U10 RX approaches remain.
+4. PHY Inner2 routing changed shape and length while retaining 0.127 / approximately 0.100 mm. The prior 0.127 / 0.2794 mm calculator candidate is not applied.
+5. Both main GND contours changed. However, samples at the previous high-RX-impedance location still lack main GND coverage; KETH remains clear of both main GND surfaces. Fresh native analysis is required.
+
+The three original conservative RJ1 endpoint checks remain False. Constructive annulus witnesses support positive physical contact without relaxing those predicates. Native all-eight topology and 199-RLC checks remain mandatory.
+
+No live CAD edits, native solver result, fabrication DRC or ordering approval is claimed. Qualified archives are simulation-only derivatives with original copper and stack bytes preserved. See the JSON and full source audit for source identities, exact geometry and limitations.

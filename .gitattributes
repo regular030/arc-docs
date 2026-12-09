@@ -34,3 +34,9 @@ hardware/motherboard/simulation/q2d-cps-*.json -text whitespace=cr-at-eol
 tools/siwave/*1938*.py -text whitespace=cr-at-eol
 hardware/motherboard/simulation/*1938* -text whitespace=cr-at-eol
 hardware/motherboard/simulation/input/*1938* -text whitespace=cr-at-eol
+
+# Preserve the21:19 source evidence, native helpers and review identities.
+tools/siwave/*2119*.py -text whitespace=cr-at-eol
+hardware/motherboard/simulation/*2119* -text whitespace=cr-at-eol
+hardware/motherboard/simulation/input/*2119* -text whitespace=cr-at-eol
+hardware/motherboard/simulation/plots/*2119* -text whitespace=cr-at-eol
