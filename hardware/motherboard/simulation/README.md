@@ -1,5 +1,31 @@
 # Motherboard SIwave workflow
 
+<!-- CURRENT2213_START -->
+> **22:13 actual-board scan: long KETH routes now close to 100 Ω.**
+> KETH_TX **102.2 Ω /10.920 mm**; KETH_RX **102.6 Ω /19.996 mm**.
+> Both native summaries are green. No Inner2 flagged rows remain.
+> [Current native screenshots and exact scope](ethernet-2213-native-2026-12-08.html) ·
+> [Selected local flag/source locations](fresh2213-selected-native-source-correlation-2026-12-08.txt).
+
+Keep the applied KETH 0.254 mm width /0.100 mm edge gap /0.354 mm pitch and
+cable-side plane clearance. The old KETH-width and internal-gap tasks are complete
+in this diagnostic. No further main-pair resizing is requested.
+
+Only local PHY Top review remains: the RX fanout above U10.6/U10.8 crosses a local
+reference hole; review ordinary TX approaches and the separate wide N trace outside
+D4.6. Keep legal antipads and every valid footprint pad. The69 Ω TX interval is
+U9 pad geometry, not the wide D4 trace.
+
+The strict reader accepted 66 flagged P/N fragments, all Top. KETH_TX has zero;
+KETH_RX has one per leg at 260.574 Ω over 0.02649 mm, separate from the green
+summary and good long runs. No exact Inner2 normal-profile value
+is claimed. Native originals remain remote; no ZIP generation or receipt was
+attempted for this run. Full-link, PVT, fabrication and order checks are separate.
+<!-- CURRENT2213_END -->
+
+<details>
+<summary>Historical21:19 comparison before the corrections</summary>
+
 <!-- CURRENT2119_START -->
 > **21:19 actual-board scan completed: long cable routes remain about 121 Ω.**
 > KETH_RX 121.1 Ω /22.172 mm; KETH_TX 120.9 Ω /10.960 mm in native longest-flag summaries.
@@ -23,6 +49,8 @@ or complete normal profiles. Native original-file custody is still unverified
 locally; no full-link/PVT/fabrication/order pass. See the
 [routing diagram and separate Q2D trial](ethernet-routing-settings-2026-12-08.html).
 <!-- CURRENT2119_END -->
+
+</details>
 
 <details>
 <summary>Historical19:38 native checkpoint</summary>

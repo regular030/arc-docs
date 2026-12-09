@@ -1,0 +1,17 @@
+22:13 vs21:19 all-copper/source-reference record comparison
+New raw: bb565a1ef12116f1621335b2ec3eb72968599c6fcf2d1b23c0dd990f42008d7b
+All P/L/A/S copper records supported: True
+Main GND reference polygons identical: {'inner_layer1': True, 'inner_layer3': True}
+Canonical copper unchanged by layer: {'top_layer': False, 'inner_layer1': True, 'inner_layer2': False, 'inner_layer3': True, 'inner_layer4': True, 'bottom_layer': True}
+
+Changed layer/net groups:
+inner_layer2 ETH_RX_N: removed 3 /added 3; count 7 -> 7
+inner_layer2 ETH_RX_P: removed 3 /added 2; count 6 -> 5
+inner_layer2 ETH_TX_N: removed 6 /added 6; count 20 -> 20
+inner_layer2 ETH_TX_P: removed 9 /added 8; count 11 -> 10
+top_layer KETH_RX_N: removed 7 /added 6; count 9 -> 8
+top_layer KETH_RX_P: removed 10 /added 16; count 12 -> 18
+top_layer KETH_TX_N: removed 6 /added 6; count 8 -> 8
+top_layer KETH_TX_P: removed 10 /added 10; count 12 -> 12
+
+No solver, CAD modification or electrical/DRC acceptance. Full contour records and net ownership compared; not a Boolean union audit.

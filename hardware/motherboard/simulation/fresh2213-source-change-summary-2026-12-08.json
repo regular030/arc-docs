@@ -1,0 +1,58 @@
+{
+  "revision": "d8m-2213-bb565a1ef1",
+  "source_raw_sha256": "bb565a1ef12116f1621335b2ec3eb72968599c6fcf2d1b23c0dd990f42008d7b",
+  "source_cad_sha256": "7f1180ef4af6cd2405e5c5e4941874780e9996a7d7195bb179036cd0786ec04d",
+  "comparison_revision": "d8l-2119-5b3e05ab70",
+  "all_26_cad_odb_matches": true,
+  "all_26_terminal_graphs_connected": true,
+  "contacts_supported_by_retained_engine_plus_supplemental_witnesses": true,
+  "inventory": {
+    "components": 263,
+    "named_nets": 213,
+    "raw_nets_including_NONE": 214,
+    "component_parts_or_pin_nets_changed": false,
+    "expected_RLC_count_unchanged_not_native_measured": 199
+  },
+  "changed_ethernet_nets": [
+    "ETH_TX_P",
+    "ETH_TX_N",
+    "ETH_RX_P",
+    "ETH_RX_N",
+    "KETH_TX_P",
+    "KETH_TX_N",
+    "KETH_RX_P",
+    "KETH_RX_N"
+  ],
+  "only_eight_MDI_layer_net_copper_groups_changed": true,
+  "all_ground_copper_records_identical_to2119": true,
+  "both_main_reference_GND_contours_identical_to2119": true,
+  "KETH_uniform_candidate_now_applied": {
+    "both_pairs_both_legs_width_mm": 0.254,
+    "main_edge_gap_mm": 0.0999998,
+    "main_center_pitch_mm": 0.3539998,
+    "uniform_coupon_result_is_not_current_board_result": true
+  },
+  "PHY_Inner2_changed_source_gaps_mm": {
+    "ETH_TX_main_parallel_windows": [
+      0.2269998,
+      0.14240768363207623,
+      0.164197439,
+      0.1898023613408128
+    ],
+    "ETH_RX_main_parallel_window": 0.20601029669785353
+  },
+  "PHY_Top_route_primitive_sets_unchanged": true,
+  "PHY_Top_TX_N_254um_remnant_mm": 1.1662156,
+  "cable_side_ground_clearance_retained": true,
+  "source_audit_file": "fresh-source-change-audit-2026-12-08-d8m-2213-bb565a1ef1.json",
+  "geometry_detail_file": "fresh2213-ethernet-width-gap-detail-2026-12-08.json",
+  "all_copper_delta_file": "fresh2213-all-copper-reference-delta-2026-12-08.json",
+  "native_simulation_completed": false,
+  "CAD_modified": false,
+  "board_pass": false,
+  "limits": [
+    "Nearest parallel source windows are descriptive, not field-solver impedances. Corners, fanout, pads and coupling between separate pairs require current native geometry solve.",
+    "Source current spacing is nonuniform; historical Inner2 .127/.2794 calculator candidate has not been uniformly applied.",
+    "No old native numerical result is assigned to this source."
+  ]
+}

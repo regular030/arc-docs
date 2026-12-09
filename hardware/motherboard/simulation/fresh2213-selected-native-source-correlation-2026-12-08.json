@@ -1,0 +1,300 @@
+{
+  "schema": "arc.native-selected-flags-source-correlation.v1",
+  "revision": "d8m-2213",
+  "date": "2026-12-08",
+  "simulation": "d8m2213z",
+  "status": "SELECTED_ACTUAL_NATIVE_GUI_OBSERVATIONS_CORRELATED_WITH_PINNED_SOURCE_NOT_LOCAL_RAW_REPARSE",
+  "raw_ODB_sha256": "bb565a1ef12116f1621335b2ec3eb72968599c6fcf2d1b23c0dd990f42008d7b",
+  "saved_CAD_sha256": "7f1180ef4af6cd2405e5c5e4941874780e9996a7d7195bb179036cd0786ec04d",
+  "source_native_sha256": "355299ac7258b64b49d49c5492e12bc272eac7adf571f680ce55f69010c626d2",
+  "import_readiness_sha256": "34117380989de75131e23c6bd4b81b12c2cf891eafa5ccc6b9f8a2505e706d9b",
+  "native_preparation_sha256": "1bcf81f4fdfda51acb22d43a26ede82ab8b2df37aad3700e47cc5ede07c6305e",
+  "strict_GUI_statistics": {
+    "total_flagged_leg_records": 66,
+    "complete_normal_profile": false,
+    "all8_legs": [
+      {
+        "net": "ETH_RX_N",
+        "flagged_count": 25,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "ETH_RX_P",
+        "flagged_count": 25,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205
+      },
+      {
+        "net": "ETH_TX_N",
+        "flagged_count": 7,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "ETH_TX_P",
+        "flagged_count": 7,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713
+      },
+      {
+        "net": "KETH_RX_N",
+        "flagged_count": 1,
+        "minimum_flagged_ohm": 260.574,
+        "maximum_flagged_ohm": 260.574
+      },
+      {
+        "net": "KETH_RX_P",
+        "flagged_count": 1,
+        "minimum_flagged_ohm": 260.574,
+        "maximum_flagged_ohm": 260.574
+      },
+      {
+        "net": "KETH_TX_N",
+        "flagged_count": 0,
+        "minimum_flagged_ohm": null,
+        "maximum_flagged_ohm": null
+      },
+      {
+        "net": "KETH_TX_P",
+        "flagged_count": 0,
+        "minimum_flagged_ohm": null,
+        "maximum_flagged_ohm": null
+      }
+    ],
+    "per_layer": [
+      {
+        "net": "ETH_RX_N",
+        "flagged_count": 25,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205,
+        "layer": "top_layer"
+      },
+      {
+        "net": "ETH_RX_P",
+        "flagged_count": 25,
+        "minimum_flagged_ohm": 50.2667,
+        "maximum_flagged_ohm": 291.205,
+        "layer": "top_layer"
+      },
+      {
+        "net": "ETH_TX_N",
+        "flagged_count": 7,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713,
+        "layer": "top_layer"
+      },
+      {
+        "net": "ETH_TX_P",
+        "flagged_count": 7,
+        "minimum_flagged_ohm": 69.0933,
+        "maximum_flagged_ohm": 119.713,
+        "layer": "top_layer"
+      },
+      {
+        "net": "KETH_RX_N",
+        "flagged_count": 1,
+        "minimum_flagged_ohm": 260.574,
+        "maximum_flagged_ohm": 260.574,
+        "layer": "top_layer"
+      },
+      {
+        "net": "KETH_RX_P",
+        "flagged_count": 1,
+        "minimum_flagged_ohm": 260.574,
+        "maximum_flagged_ohm": 260.574,
+        "layer": "top_layer"
+      }
+    ],
+    "PHY_Inner2_flagged_records": 0,
+    "scope": "Only flagged sections under the current configured scan; absence of flagged rows is not an independently exported complete normal impedance profile."
+  },
+  "native_HTML_summary_as_displayed": [
+    {
+      "pair": "DIFF_ETH_RX",
+      "violation": "Yes",
+      "Z_of_max_ohm": 291.2,
+      "length_of_max_mm": 0.525,
+      "Z_longest_ohm": 120.1,
+      "longest_length_mm": 1.73,
+      "pairing_ratio_percent": 53.6
+    },
+    {
+      "pair": "DIFF_ETH_TX",
+      "violation": "Yes",
+      "Z_of_max_ohm": 69.1,
+      "length_of_max_mm": 0.7,
+      "Z_longest_ohm": 69.1,
+      "longest_length_mm": 0.7,
+      "pairing_ratio_percent": 58.4
+    },
+    {
+      "pair": "DIFF_KETH_RX",
+      "violation": "No",
+      "Z_of_max_ohm": 103.4,
+      "length_of_max_mm": 3.95,
+      "Z_longest_ohm": 102.6,
+      "longest_length_mm": 19.996,
+      "pairing_ratio_percent": 77.4
+    },
+    {
+      "pair": "DIFF_KETH_TX",
+      "violation": "No",
+      "Z_of_max_ohm": 96.8,
+      "length_of_max_mm": 0.212,
+      "Z_longest_ohm": 102.2,
+      "longest_length_mm": 10.92,
+      "pairing_ratio_percent": 80.0
+    }
+  ],
+  "native_report_scope_caveat": "Both KETH HTML rows are green with Violation No, while the CSV retains one 260.574 ohm fragment per KETH_RX leg. Preserve both observations. The reason for the different report scopes is unverified; do not assert a minimum-length filter or a global profile pass.",
+  "selected_current_locations": [
+    {
+      "case": "Tiny KETH_RX connector fanout flagged interval",
+      "native_ohm": 260.574,
+      "native_length_display_mm": 0.026486646,
+      "native_display_coordinate_precision": "Up to nine decimal places in the strict GUI; full raw native coordinates not locally reparsed by this reviewer.",
+      "native_N_bounds_mm": [
+        [
+          41.37699878,
+          -188.06301478
+        ],
+        [
+          41.395727667,
+          -188.081743667
+        ]
+      ],
+      "native_P_bounds_mm": [
+        [
+          38.818269893,
+          -190.621743667
+        ],
+        [
+          38.83699878,
+          -190.640472554
+        ]
+      ],
+      "source_P_line_index": 2,
+      "source_P_full_line": [
+        "top_layer",
+        [
+          "38.657393658",
+          "-190.460867432"
+        ],
+        [
+          "38.83699878",
+          "-190.640472554"
+        ],
+        "0.254"
+      ],
+      "source_N_line_index": 1,
+      "source_N_full_line": [
+        "top_layer",
+        [
+          "41.37699878",
+          "-188.06301478"
+        ],
+        [
+          "42.418",
+          "-189.104016"
+        ],
+        "0.254"
+      ],
+      "source_parallel_overlap_mm": 0.026486646003775538,
+      "source_edge_gap_mm": 3.364589094431219,
+      "source_width_mm": 0.254,
+      "classification": "Ordinary connector-side diagonal fanout outside the actual RJ1.3 and RJ1.6 pad outlines; not the long .100 mm-gap section. The native interval lies at the corner-to-fanout transitions.",
+      "action": "Preserve footprint pads. Record this very short exception separately; do not require tuning a roughly .0265 mm fragment to 100 ohms solely from this flag. Whole-link impact is not determined by this local 2D scan."
+    },
+    {
+      "case": "Long KETH routes",
+      "current_width_mm": 0.254,
+      "main_edge_gap_mm": 0.0999998,
+      "native_TX_longest_reported_ohm": 102.2,
+      "native_TX_longest_reported_length_mm": 10.92,
+      "native_RX_longest_reported_ohm": 102.6,
+      "native_RX_longest_reported_length_mm": 19.996,
+      "action": "The requested wider cable-side routing has been implemented and its long native reported sections are near 100 ohms. Keep cable-side plane clearance and the present .254/.100 geometry; do not repeat the old width-change task."
+    },
+    {
+      "case": "PHY Inner2 routes",
+      "current_flagged_records": 0,
+      "action": "Prior Inner2 impedance flags are absent in this fresh scan; remove the old instruction to apply the historical .127/.2794 rule. No new internal routing recipe is specified."
+    },
+    {
+      "case": "PHY Top TX footprint pads",
+      "native_flagged_ohm": 69.0933,
+      "native_reported_length_mm": 0.7,
+      "classification": "Unchanged U9.20/U9.21 footprint pads, not R35/R36 or the separate D4-side wide trace remnant.",
+      "action": "Preserve the footprint pads; do not shrink them to chase the local 69 ohm value.",
+      "source_correlation_reference": "fresh1938-selected-native-source-correlation-2026-12-08.json"
+    },
+    {
+      "case": "PHY Top RX approach",
+      "native_flagged_ohm": 291.205,
+      "native_HTML_total_interval_mm": 0.525,
+      "native_N_split_bounds_mm": [
+        [
+          13.97,
+          -178.959687816
+        ],
+        [
+          13.97,
+          -178.458248656
+        ],
+        [
+          13.97,
+          -178.435
+        ]
+      ],
+      "native_P_split_bounds_mm": [
+        [
+          16.51,
+          -178.959687816
+        ],
+        [
+          16.51,
+          -178.458248656
+        ],
+        [
+          16.51,
+          -178.435
+        ]
+      ],
+      "classification": "Unchanged U10.8/U10.6 oval tips plus ordinary .127 mm approach over a local main-GND reference hole. The 291 ohm interval is not entirely footprint pad copper.",
+      "action": "Preserve pads and legal antipads. Review the ordinary PHY-side approach and its local contiguous GND reference, shortening the unreferenced approach or correcting the local reference where legitimate. Do not blanket-fill the cable side or short signal vias to GND.",
+      "source_correlation_reference": "fresh1938-selected-native-source-correlation-2026-12-08.json",
+      "current_reference_contours_unchanged_evidence": "fresh2213-all-copper-reference-delta-2026-12-08.json"
+    }
+  ],
+  "remaining_source_actions": [
+    "Review the PHY-side Top RX local reference gap/ordinary fanout; preserve pad dimensions and required clearance.",
+    "Treat the unchanged PHY Top pad and fanout exceptions separately from the now-good long KETH sections.",
+    "Do not repeat completed KETH width or old Inner2 gap tasks."
+  ],
+  "evidence": [
+    {
+      "capture": "19-native-four-pair-summary-full-private.jpg",
+      "bytes": 122005,
+      "sha256": "eba3be0e442ad47558fcfc58a3b0e4755ed6de0ddb5edfa942e365a886d45d0c",
+      "independently_opened_locally": true,
+      "public_crop_required": true
+    },
+    {
+      "capture": "22-current-accepted-native-statistics-full-private.jpg",
+      "bytes": 273102,
+      "sha256": "2793e63713fdb432990a7c029f1639e2748039c9a168db24d5c5d99664fcabed",
+      "independently_opened_locally": true,
+      "public_crop_required": true
+    }
+  ],
+  "native_original_outputs_reparsed_locally_by_this_reviewer": false,
+  "solver_called_by_this_reviewer": false,
+  "CAD_modified": false,
+  "board_order_approval": false,
+  "limitations": [
+    "This is a local 100 MHz 2D impedance review, not a transient eye, BER, magnetics/channel model, EMC result or final fabrication DRC.",
+    "Main-GND source surface observations are not a complete return-current extraction.",
+    "Tiny KETH_RX CSV flag and green HTML summary are distinct observations; their reporting difference has not been explained by native documentation."
+  ]
+}

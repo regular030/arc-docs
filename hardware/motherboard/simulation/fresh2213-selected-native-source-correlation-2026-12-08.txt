@@ -1,0 +1,13 @@
+COMPLETED 22:13 ETHERNET — SELECTED NATIVE OBSERVATIONS AND SOURCE LOCATIONS
+
+Fresh strict viewer: 66 flagged leg records. All remaining flags are Top-layer sections: 25 per PHY RX leg, 7 per PHY TX leg and 1 per KETH RX leg. KETH TX has none; Inner2 has no flagged records. This is not a complete normal impedance profile.
+
+Both KETH HTML report rows are green (Violation No). Long sections are 102.2 ohm over 10.920 mm TX and 102.6 ohm over 19.996 mm RX. The .254 mm / .100 mm wider-routing task is completed. Do not repeat it or the old Inner2 spacing task.
+
+The CSV separately retains 260.574 ohm over 0.026486646 mm on each KETH_RX leg. This maps exactly to the short projected overlap of P source line 2 and N line 1 at the RJ1-side diagonal fanout, outside actual pads. It is not the long .100 mm-gap route. Preserve pads and record the tiny exception separately; do not mandate chasing this roughly .0265 mm fragment to 100 ohms. The green-summary/raw-flag difference remains unexplained.
+
+The main remaining source review is PHY-side Top RX: the 291.205-ohm region mixes U10 oval tips with ordinary approach over a local GND reference hole. Preserve pads and legal antipads; review the ordinary approach and local PHY-side return reference. Keep cable-side plane clearance.
+
+The roughly 69-ohm Top TX interval remains U9.20/U9.21 footprint pads. Do not shrink those pads to chase local impedance.
+
+Evidence is the actual native report and strict viewer. Displayed native coordinates have up to nine decimal places; original native assets were not reparsed locally by this reviewer. No CAD edits, solver calls or board-order approval by this reviewer.

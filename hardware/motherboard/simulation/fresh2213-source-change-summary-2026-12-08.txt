@@ -1,0 +1,10 @@
+22:13 vs 21:19 Ethernet source changes
+Both cable-side KETH pairs now use .254 mm trace width and approximately .100 mm main edge gap (.354 mm pitch).
+Main KTX paired horizontal span: 11.132 mm; main diagonal: 5.062 mm.
+Main KRX paired horizontal span: 19.996 mm; diagonals: 3.950 mm and .862 mm.
+PHY Inner2 routes were spread, but their actual edge gap varies: TX about .142/.164/.190/.227 mm; RX about .206 mm.
+All four PHY Top route sets are unchanged, including the 1.166 mm wide TX_N remnant.
+Only the eight MDI copper groups changed. All GND copper and the two main reference contours are identical to 21:19.
+263 components, 213 named nets plus NONE; component parts and pin nets unchanged. All 26 CAD/ODB sets match; all terminal graphs connected.
+Two conservative RJ1 annulus predicates stay False, with actual-source positive-area witnesses supplied separately. Fresh native non-disjoint checks remain required.
+These are source geometry observations, not an impedance result or board-order approval.

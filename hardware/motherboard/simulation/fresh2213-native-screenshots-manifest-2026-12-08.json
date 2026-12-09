@@ -1,0 +1,77 @@
+{
+  "source_ODB_sha256": "bb565a1ef12116f1621335b2ec3eb72968599c6fcf2d1b23c0dd990f42008d7b",
+  "scan_name": "d8m2213z",
+  "screenshots": [
+    {
+      "crop_box_px": [
+        20,
+        230,
+        1815,
+        406
+      ],
+      "output_sha256": "194db4f800295d61037ecc1e821ba33cb00b5f19a5dd9b288317631005cfa7b2",
+      "output": "plots/fresh2213-native-summary-2026-12-08.png",
+      "source_private_basename": "19-native-four-pair-summary-full-private.jpg",
+      "source_sha256": "eba3be0e442ad47558fcfc58a3b0e4755ed6de0ddb5edfa942e365a886d45d0c",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "note": "Actual native differential summary. Both KETH rows are green with Violation No and reported long-section values102.2/102.6ohm. These summary entries are distinct from tiny individual raw flags."
+    },
+    {
+      "crop_box_px": [
+        330,
+        106,
+        1591,
+        776
+      ],
+      "output_sha256": "a3b2b9764be06c2652e665a563e15a39e452afd05ef02df568afd50fb66b5cdd",
+      "output": "plots/fresh2213-native-flagged-sections-2026-12-08.png",
+      "source_private_basename": "20-current-flagged-sections-full-private.jpg",
+      "source_sha256": "2b17de312da652c793a2c5936de5009fdc4992ef20a2c001cfa476827fca23f1",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "note": "Actual first viewport of the Show All native flag table with zero display-length filter. Includes a tiny KETH_RX flag; not a complete normal profile."
+    },
+    {
+      "crop_box_px": [
+        139,
+        140,
+        1322,
+        538
+      ],
+      "output_sha256": "38c30c9cb2bf02be17095dea817eb4f000f09d89ef1bc8b4b4b297822b4ada27",
+      "output": "plots/fresh2213-accepted-flagged-statistics-2026-12-08.png",
+      "source_private_basename": "22-current-accepted-native-statistics-full-private.jpg",
+      "source_sha256": "2793e63713fdb432990a7c029f1639e2748039c9a168db24d5c5d99664fcabed",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "note": "Source-bound strict actual review:66 DP/DN-matched flagged leg records. Zero KETH_TX flags and no inner_layer2 flagged rows; KETH_RX has one tiny flagged segment per leg."
+    },
+    {
+      "crop_box_px": [
+        254,
+        210,
+        1640,
+        622
+      ],
+      "output_sha256": "c55c6cac0b2ef8ef090e6241d1eb7505999bec8629a1002c1184f6532d2cf73c",
+      "output": "plots/fresh2213-native-warning-overlay-2026-12-08.png",
+      "source_private_basename": "23-current-warning-overlay-full-private.jpg",
+      "source_sha256": "69b6d045f4d8f264eeea7bbdb8c4830d3285a4150c7b59932c6d836432876eaf",
+      "source_dimensions_px": [
+        1920,
+        889
+      ],
+      "note": "Actual current native warning/violation classification overlay. Green indicates normal classification, orange warning, red violation and gray uncoupled; surrounding context copper is not a continuous numerical impedance profile."
+    }
+  ],
+  "date": "2026-12-08",
+  "method": "Unannotated pixel crops only; no numerical editing, recoloring or recreation. Account paths and host header excluded.",
+  "revision": "d8m-2213"
+}

@@ -363,26 +363,26 @@
   },
   "simulationUpdate": {
     "date": "2026-12-08",
-    "title": "21:19 Ethernet scan completed — routing fixes remain",
-    "status": "Fresh actual-board summaries: KETH_RX 121.1 ohms /22.172 mm; KETH_TX 120.9 ohms /10.960 mm. Internal flagged rows 84.718–89.2497 ohms. 178 flagged P/N segment rows accepted; not 178 distinct problems or a full normal profile.",
-    "nextChange": "KETH actual tracks 0.254 mm width /0.100 mm gap /0.354 mm pitch, with coupled transformer-side fanout. Inner2 next candidate 0.127/0.2794 mm, validated after rerouting. Review the local PHY RX reference hole and Top TX spread, preserving pads and KETH plane clearance. Editing rules alone does not change old copper. KTX 193.047-ohm short row and 136.7-ohm summary have different scopes.",
-    "scope": "The separate 102.95-ohm uniform Q2D trial is not current-board validation. Native originals remain remote unless actual receipt is verified. No full-link/PVT/fabrication/order pass. The 16 schematic cards/sheet 08 are unchanged.",
+    "title": "22:13 Ethernet scan: long cable pairs now close to 100 ohms",
+    "status": "Actual routed-board results: KETH_TX 102.2 ohms /10.920 mm and KETH_RX 102.6 ohms /19.996 mm; both native summaries green. No Inner2 flags remain. Keep the applied cable dimensions and current internal routing.",
+    "nextChange": "Review only the remaining local PHY Top fanout/reference areas: RX ordinary approach above U10.6/U10.8 over a local GND hole, TX partner spread and separate wide N trace outside D4.6. Preserve footprint pads and cable isolation. Do not repeat completed KETH-width or internal-gap changes. One tiny KETH_RX 260.574-ohm /0.02649 mm flag per leg remains separate from the green summary.",
+    "scope": "66 accepted P/N fragments are flagged-only, not 66 faults or a full normal profile. Native originals remain remote; no ZIP was attempted for this run. Local geometry results are separate from full-link/PVT/fabrication/order checks. The 16 cards and sheet 08 are unchanged.",
     "links": [
       {
         "label": "Fresh native results and screenshots",
-        "href": "simulation/ethernet-2119-native-2026-12-08.html"
+        "href": "simulation/ethernet-2213-native-2026-12-08.html"
       },
       {
-        "label": "Exact current flag/source locations",
-        "href": "simulation/fresh2119-selected-native-source-correlation-2026-12-08.txt"
+        "label": "Remaining local flag/source locations",
+        "href": "simulation/fresh2213-selected-native-source-correlation-2026-12-08.txt"
       },
       {
-        "label": "Exact next routing candidates and diagram",
+        "label": "Applied dimensions and supporting study",
         "href": "simulation/ethernet-routing-settings-2026-12-08.html"
       },
       {
-        "label": "21:19 source changes",
-        "href": "simulation/fresh2119-source-change-summary-2026-12-08.txt"
+        "label": "22:13 source changes",
+        "href": "simulation/fresh2213-source-change-summary-2026-12-08.txt"
       }
     ]
   }

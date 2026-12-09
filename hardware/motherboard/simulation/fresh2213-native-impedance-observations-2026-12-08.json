@@ -1,0 +1,240 @@
+{
+  "schema": "arc.observed-current-native-local-impedance.v1",
+  "revision": "d8m-2213",
+  "status": "COMPLETED_CURRENT2213_NATIVE_SCAN_KETH_MAIN_ROUTES_IN_TARGET_BAND",
+  "outcome": "KETH_MAIN_ROUTES_GOOD_IN_CURRENT_DIAGNOSTIC_PHY_TOP_LOCAL_REVIEW_REMAINS",
+  "source": {
+    "raw_odb_sha256": "bb565a1ef12116f1621335b2ec3eb72968599c6fcf2d1b23c0dd990f42008d7b",
+    "raw_odb_bytes": 528425,
+    "saved_cad_snapshot_sha256": "7f1180ef4af6cd2405e5c5e4941874780e9996a7d7195bb179036cd0786ec04d",
+    "simulation_compatible_sha256": "039436817684cc2d0ef79fbf82e6241806c03c93c04444ca1070480257b930e8",
+    "source_only_summary_file": "fresh2213-source-change-summary-2026-12-08.json"
+  },
+  "source_geometry": {
+    "KETH_width_mm": 0.254,
+    "KETH_main_gap_mm": 0.0999998,
+    "KETH_main_pitch_mm": 0.3539998,
+    "coupon_geometry_applied_in_source": true,
+    "coupon_Z0_is_not_current_native_measurement": true,
+    "Inner2_TX_source_gaps_mm": [
+      0.14240768363207623,
+      0.164197439,
+      0.1898023613408128,
+      0.2269998
+    ],
+    "Inner2_RX_source_gap_mm": 0.20601029669785353,
+    "PHY_Top_route_sets_unchanged_vs2119": true,
+    "all_GND_and_reference_copper_unchanged_vs2119": true,
+    "all26_CAD_ODB_geometry_match": true,
+    "all26_terminal_graphs_connected": true
+  },
+  "native": {
+    "GUI_launch_observed_at_Toronto": "2026-12-08 22:18",
+    "proper_reload_reported_by_root_at_Toronto": "2026-12-08 22:22",
+    "final_custody_popup_observed": true,
+    "source_project": "n8fa0c46303911/p.siw",
+    "source_project_sha256": "355299ac7258b64b49d49c5492e12bc272eac7adf571f680ce55f69010c626d2",
+    "readiness_sha256": "34117380989de75131e23c6bd4b81b12c2cf891eafa5ccc6b9f8a2505e706d9b",
+    "derivative_project": "z81fb552f9643e/p.siw",
+    "preparation_sha256": "1bcf81f4fdfda51acb22d43a26ede82ab8b2df37aad3700e47cc5ede07c6305e",
+    "all8_native_non_disjoint_false_observed": true,
+    "199_original_RLC_preserved_observed": true
+  },
+  "scan": {
+    "run": "d8m2213z",
+    "launch_observed": true,
+    "completion_observed": true,
+    "actual_settings": {
+      "differential_pairs": 4,
+      "target_ohm": 100,
+      "warning_percent": 10,
+      "violation_percent": 20,
+      "frequency_MHz": 100,
+      "minimum_trace_mm": 0.1,
+      "single_ended_targets": 0,
+      "physical_net_selection": "Use current selection",
+      "physical_net_count_verified_by_guard": 213,
+      "CPUs": 4,
+      "memory_limit_percent": 75,
+      "distribution": "Workgroup"
+    },
+    "summary_rows": [
+      {
+        "pair": "ETH_RX",
+        "type": "Diff",
+        "target_ohm": 100,
+        "native_violation": true,
+        "Z_at_max_deviation_ohm": 291.2,
+        "max_deviation_length_mm": 0.525,
+        "Z_at_longest_summary_section_ohm": 120.1,
+        "longest_summary_section_mm": 1.73,
+        "pairing_ratio_percent": 53.6,
+        "signed_max_deviation_percent": 191.2
+      },
+      {
+        "pair": "ETH_TX",
+        "type": "Diff",
+        "target_ohm": 100,
+        "native_violation": true,
+        "Z_at_max_deviation_ohm": 69.1,
+        "max_deviation_length_mm": 0.7,
+        "Z_at_longest_summary_section_ohm": 69.1,
+        "longest_summary_section_mm": 0.7,
+        "pairing_ratio_percent": 58.4,
+        "signed_max_deviation_percent": -30.9
+      },
+      {
+        "pair": "KETH_RX",
+        "type": "Diff",
+        "target_ohm": 100,
+        "native_violation": false,
+        "Z_at_max_deviation_ohm": 103.4,
+        "max_deviation_length_mm": 3.95,
+        "Z_at_longest_summary_section_ohm": 102.6,
+        "longest_summary_section_mm": 19.996,
+        "pairing_ratio_percent": 77.4,
+        "signed_max_deviation_percent": 3.4
+      },
+      {
+        "pair": "KETH_TX",
+        "type": "Diff",
+        "target_ohm": 100,
+        "native_violation": false,
+        "Z_at_max_deviation_ohm": 96.8,
+        "max_deviation_length_mm": 0.212,
+        "Z_at_longest_summary_section_ohm": 102.2,
+        "longest_summary_section_mm": 10.92,
+        "pairing_ratio_percent": 80.0,
+        "signed_max_deviation_percent": -3.2
+      }
+    ],
+    "strict_reader_sha256": "89d47fae8b3227c90333c08763574f0b357622b6876c274a57ea42b6acf6499d",
+    "matched_flagged_records": 66,
+    "per_leg_layer_flagged_ranges": [
+      {
+        "net": "ETH_RX_P",
+        "count": 25,
+        "min_ohm": 50.2667,
+        "max_ohm": 291.205,
+        "layer": "top_layer",
+        "scope": "flagged_sections_only"
+      },
+      {
+        "net": "ETH_RX_N",
+        "count": 25,
+        "min_ohm": 50.2667,
+        "max_ohm": 291.205,
+        "layer": "top_layer",
+        "scope": "flagged_sections_only"
+      },
+      {
+        "net": "ETH_TX_P",
+        "count": 7,
+        "min_ohm": 69.0933,
+        "max_ohm": 119.713,
+        "layer": "top_layer",
+        "scope": "flagged_sections_only"
+      },
+      {
+        "net": "ETH_TX_N",
+        "count": 7,
+        "min_ohm": 69.0933,
+        "max_ohm": 119.713,
+        "layer": "top_layer",
+        "scope": "flagged_sections_only"
+      },
+      {
+        "net": "KETH_RX_P",
+        "count": 1,
+        "min_ohm": 260.574,
+        "max_ohm": 260.574,
+        "layer": "top_layer",
+        "scope": "flagged_sections_only"
+      },
+      {
+        "net": "KETH_RX_N",
+        "count": 1,
+        "min_ohm": 260.574,
+        "max_ohm": 260.574,
+        "layer": "top_layer",
+        "scope": "flagged_sections_only"
+      },
+      {
+        "net": "KETH_TX_P",
+        "count": 0,
+        "min_ohm": null,
+        "max_ohm": null,
+        "layer": null,
+        "scope": "flagged_sections_only"
+      },
+      {
+        "net": "KETH_TX_N",
+        "count": 0,
+        "min_ohm": null,
+        "max_ohm": null,
+        "layer": null,
+        "scope": "flagged_sections_only"
+      }
+    ],
+    "complete_normal_profile_verified": false,
+    "launched_at_Toronto": "2026-12-08 22:29:25",
+    "prepared_strict_reader_sha256": "89d47fae8b3227c90333c08763574f0b357622b6876c274a57ea42b6acf6499d",
+    "warnings_observed": [
+      "Top/bottom soldermask zero thickness ignored",
+      "DUMMY-only warning observed"
+    ],
+    "completed_at_Toronto": "2026-12-08 22:40:52",
+    "no_Inner2_flagged_rows": true,
+    "tiny_KETH_RX_exception": {
+      "flagged_rows_per_leg": 1,
+      "ohm": 260.574,
+      "length_mm": 0.026486646,
+      "native_green_summary_preserved": true,
+      "source_correlation": "fresh2213-selected-native-source-correlation-2026-12-08.json",
+      "scope_discrepancy_cause_not_inferred": true,
+      "GUI_summary_minimum_trace_setting_mm": 0.1,
+      "source_classification": "Ordinary short RJ1-side diagonal fanout outside actual footprint pads; do not mandate chasing this tiny section to100ohm.",
+      "summary_vs_raw_discrepancy_reason_verified": false
+    }
+  },
+  "assessment": {
+    "long_ordinary_KETH_tracks": {
+      "status": "ACTUAL_NATIVE_SUMMARY_GOOD_IN_CURRENT_DIAGNOSTIC",
+      "KETH_TX_ohm": 102.2,
+      "KETH_TX_length_mm": 10.92,
+      "KETH_RX_ohm": 102.6,
+      "KETH_RX_length_mm": 19.996,
+      "both_native_summary_rows_green_No_violation": true,
+      "geometry_change_already_applied": true
+    },
+    "ordinary_PHY_Inner2_tracks": {
+      "status": "NO_FLAGGED_ROWS_IN_CURRENT_DIAGNOSTIC",
+      "exact_normal_profile_ohms_not_observed": true,
+      "old_gap_change_task_removed": true
+    },
+    "intentional_pad_transition_flags": [
+      "Top ETH_TX69.0933 ohm interval is U9.20/U9.21 pad geometry; keep pads."
+    ],
+    "actionable_ordinary_track_or_reference_flags": [
+      "Unchanged Top RX transformer fanout includes ordinary trace above U10.6/U10.8 tips over a local reference hole; review locally.",
+      "Top TX ordinary partner spread and separate wide D4.6 exit trace remain local review items."
+    ],
+    "remaining_geometry_changes": "Only source-correlated PHY Top fanout/reference work and selected short approach review; do not repeat completed KETH width or Inner2 gap changes.",
+    "require_zero_native_flags": false
+  },
+  "screenshots_manifest": "fresh2213-native-screenshots-manifest-2026-12-08.json",
+  "selected_native_source_map": "fresh2213-selected-native-source-correlation-2026-12-08.json",
+  "native_original_raw_files_retrieved_locally": false,
+  "new_native_archive_generation": null,
+  "new_native_archive_SHA256": null,
+  "new_native_archive_transfer_attempt": null,
+  "prior_archive_metadata_inherited": false,
+  "whole_link_waveform_fabrication_or_order_approval": false,
+  "evidence_scope": [
+    "Native GUI summaries and source-bound strict reader observed and independently peered; original native files remain remote.",
+    "66 records are flagged P/N fragments, not66 separate faults or a full normal profile.",
+    "No new ZIP generation, transfer or receipt attempted for this run.",
+    "Preliminary100MHz local impedance model; mask0 and omitted dielectric loss remain model limits.",
+    "No full-link waveform, PVT, fabrication tolerance or board-order approval."
+  ]
+}

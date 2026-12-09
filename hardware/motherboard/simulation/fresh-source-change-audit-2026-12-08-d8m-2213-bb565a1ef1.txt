@@ -1,0 +1,11 @@
+22:13 source audit (no new native result)
+Raw SHA256: bb565a1ef12116f1621335b2ec3eb72968599c6fcf2d1b23c0dd990f42008d7b
+Saved CAD SHA256: 7f1180ef4af6cd2405e5c5e4941874780e9996a7d7195bb179036cd0786ec04d
+Inventory: 263 components; 213 named nets plus NONE.
+All 26 saved CAD/ODB copper sets match; all 26 terminal graphs are connected.
+All 8 MDI nets changed; the other 18 Ethernet digital nets are unchanged.
+No component part, pin-net assignment, addition or removal changed.
+Original conservative endpoint-contact predicates remain False for KETH_TX_P/RJ1.1 and KETH_RX_P/RJ1.3.
+Both have constructive positive-area overlap witnesses on actual source lines; the complete .127 mm half-width disk lies within the actual plated annulus with >.025399999 mm inner and outer clearance.
+This does not replace fresh native all-eight non-disjoint checks.
+No live CAD change, solver run, full DRC, timing or board-order approval.
